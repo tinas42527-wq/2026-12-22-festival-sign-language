@@ -44,6 +44,9 @@ input,textarea{font:inherit;width:100%;padding:8px;border:2px solid #f0d7e4;bord
 .quiz{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:14px;margin:10px 0}
 .opt{display:block;width:100%;text-align:left;border-radius:14px;margin:6px 0}
 .task{border:2px dashed #e58bb1;border-radius:20px;padding:22px;text-align:center;background:#fff0f6}
+.taskImg{display:block;width:100%;max-width:760px;max-height:460px;object-fit:contain;margin:16px auto;border-radius:16px;background:#fff}
+.taskNoImg{max-width:760px;margin:16px auto;padding:34px 18px;border:2px dashed #eab8cf;border-radius:16px;background:rgba(255,255,255,.65);color:#b06a8f;font-weight:700}
+.taskImgBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px}
 .foot{text-align:center;color:#b08fa0;padding:26px}
 .editbox{background:#fff;border:2px solid #f0d7e4;border-radius:16px;padding:14px;margin:12px 0}
 .editbox label{display:block;font-weight:700;color:#7a5568;margin-top:8px}
@@ -434,6 +437,7 @@ let cur="chuxi",filter="all",hideZh=false,big=false,editingVocab=false,editingDl
 let saved=JSON.parse(localStorage.getItem("festivalState")||'{"vocab":{},"dialogue":{},"info":{},"quiz":{},"stamps":[],"quizBest":{},"page":{"title":"東西方節日手語教材"},"ts":0}');
 let vocabImgs=JSON.parse(localStorage.getItem("festivalImgs")||"{}");
 let heroImgs=JSON.parse(localStorage.getItem("festivalHeroImgs")||"{}");
+let taskImgs=JSON.parse(localStorage.getItem("festivalTaskImgs")||"{}");
 function normalize(){saved.vocab=saved.vocab||{};saved.dialogue=saved.dialogue||{};saved.info=saved.info||{};saved.quiz=saved.quiz||{};saved.stamps=saved.stamps||[];saved.quizBest=saved.quizBest||{};saved.page=saved.page||{title:"東西方節日手語教材"};}
 normalize();
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -457,7 +461,9 @@ async function loadCloud(){try{const d=await(await fetch(FB+"/festivalState.json
  const im=await(await fetch(FB+"/festivalImages.json")).json();
  if(im){vocabImgs={...vocabImgs,...im};localStorage.setItem("festivalImgs",JSON.stringify(vocabImgs));render();}
  const hi=await(await fetch(FB+"/festivalHeroImages.json")).json();
- if(hi){heroImgs={...heroImgs,...hi};localStorage.setItem("festivalHeroImgs",JSON.stringify(heroImgs));render();}}catch(e){}}
+ if(hi){heroImgs={...heroImgs,...hi};localStorage.setItem("festivalHeroImgs",JSON.stringify(heroImgs));render();}
+ const ti=await(await fetch(FB+"/festivalTaskImages.json")).json();
+ if(ti){taskImgs={...taskImgs,...ti};localStorage.setItem("festivalTaskImgs",JSON.stringify(taskImgs));render();}}catch(e){}}
 function buildQuiz(f){if(saved.quiz[f.id])return saved.quiz[f.id];
  const others=FESTIVALS.filter(x=>x.id!==f.id).map(eff);
  const pick=(seed,get)=>{const opts=[get(f),get(others[seed%others.length]),get(others[(seed+4)%others.length]),get(others[(seed+8)%others.length])];
@@ -552,6 +558,10 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
  <div class="task">${task?`<span class="pill" style="background:${f.color}">${esc(task.category)}</span>
    <p class="gloss" style="font-size:24px">${glossHtml(f.name+"／"+task.word+"／挑戰")}</p><p>${esc(effTaskText(task.category,f,task.word))}</p>`
   :`<p>九種任務隨機抽，抽到哪張就挑戰哪張，全部用手語完成。</p>`}
+  ${taskImgs[f.id]?`<img class="taskImg" src="${taskImgs[f.id]}" alt="${esc(f.name)}任務圖片（看圖說故事）">`
+   :`<div class="taskNoImg">尚未上傳${esc(f.name)}的任務圖片<br><span style="font-weight:400">上傳一張圖，抽到「看圖說故事」時就能看著圖片用手語說故事。</span></div>`}
+  <div class="taskImgBtns"><label><button type="button" onclick="this.nextElementSibling.click()">${taskImgs[f.id]?"更換任務圖片":"上傳任務圖片"}</button><input type="file" accept="image/*" style="display:none" onchange="uploadTaskImg(this)"></label>
+  ${taskImgs[f.id]?`<button onclick="delTaskImg()">刪除任務圖片</button>`:""}</div>
   <button onclick="drawTask()">${task?"再抽一張":"抽任務卡"}</button></div>
  <div class="bar" style="justify-content:flex-start"><button onclick="editingTask=!editingTask;render()">${editingTask?"完成編輯":"✏️ 編輯任務卡"}</button>
  ${(saved.taskCats||saved.taskTexts)?`<button onclick="restoreTask()">還原預設任務卡</button>`:""}</div>
@@ -621,5 +631,12 @@ function uploadHero(key,input){const file=input.files[0];if(!file)return;
   cloudPut("/festivalHeroImages/"+encodeURIComponent(key)+".json",url).then(()=>setSaveNote("主圖已保存（雲端）")).catch(()=>setSaveNote("主圖已保存（本機），雲端稍後再試"));});}
 function restoreHero(key){delete heroImgs[key];localStorage.setItem("festivalHeroImgs",JSON.stringify(heroImgs));render();
  cloudPut("/festivalHeroImages/"+encodeURIComponent(key)+".json",null).catch(()=>{});}
+function uploadTaskImg(input){const file=input.files[0];if(!file)return;const key=F().id;
+ readImage(file,1200,url=>{taskImgs[key]=url;
+  localStorage.setItem("festivalTaskImgs",JSON.stringify(taskImgs));render();setSaveNote("任務圖片保存中…");
+  cloudPut("/festivalTaskImages/"+encodeURIComponent(key)+".json",url).then(()=>setSaveNote("任務圖片已保存（雲端）")).catch(()=>setSaveNote("任務圖片已保存（本機），雲端稍後再試"));});}
+function delTaskImg(){const key=F().id;delete taskImgs[key];
+ localStorage.setItem("festivalTaskImgs",JSON.stringify(taskImgs));render();setSaveNote("任務圖片已刪除");
+ cloudPut("/festivalTaskImages/"+encodeURIComponent(key)+".json",null).catch(()=>{});}
 render();loadCloud();
 </script></body></html>
