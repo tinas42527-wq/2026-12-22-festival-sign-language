@@ -9,12 +9,6 @@ h1{text-align:center;font-size:34px;margin:14px 0 4px}.sub{text-align:center;col
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
 button{font:inherit;cursor:pointer;border:2px solid #f0d7e4;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;color:#7a5568}
 button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
-.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
-.month{min-height:96px;background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:8px}
-.month>b{display:block;font-size:14px;color:#9a7b8a;margin-bottom:6px}
-.mpill{display:flex;align-items:center;gap:6px;width:100%;border:0;border-radius:999px;padding:4px 10px 4px 4px;margin:4px 0;font-size:14px;text-align:left}
-.mpill img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
-.month .none{color:#c9a3b5;font-size:13px}
 .note{color:#9a7b8a;font-size:14px;margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .card{position:relative;border:2px solid #f3dbe7;border-radius:18px;overflow:hidden;background:#fff;padding:0;text-align:left}
@@ -53,8 +47,7 @@ input,textarea{font:inherit;width:100%;padding:8px;border:2px solid #f0d7e4;bord
 select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .heroBtns{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .heroesWrap{position:relative}.videoWrap{position:relative;aspect-ratio:16/9;background:#000;border-radius:20px;overflow:hidden;margin:10px 0}.videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.saveNote{text-align:center;color:#9a7b8a;font-size:14px;min-height:20px;margin:4px 0}
-@media(max-width:900px){.cal{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:640px){.heroes img{height:130px}.hero img{height:220px}.cal{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.card>img{height:110px}h1{font-size:26px}.row .g{font-size:19px}}
+@media(max-width:640px){.heroes img{height:130px}.hero img{height:220px}.cards{grid-template-columns:repeat(2,1fr)}.card>img{height:110px}h1{font-size:26px}.row .g{font-size:19px}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -680,10 +673,6 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  let h=`<h1>${esc(saved.page.title)}</h1><p class="saveNote" id="saveNote"></p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
  <div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"><span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換圖片</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${k}',this)"></label>${heroImgs[k]?`<button onclick="restoreHero('${k}')">還原圖片</button>`:""}</span></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
- <h2>全年節日地圖</h2>
- <div class="cal">${Array.from({length:12},(_,i)=>i+1).map(m=>{const inM=list.filter(x=>x.months.includes(m));
-  return`<div class="month"><b>${m} 月</b>${inM.length?inM.map(x=>`<button class="mpill" style="background:${x.soft};color:${x.color}" onclick="sel('${x.id}')" aria-label="前往${esc(x.name)}"><img src="${heroOf(x)}" alt="">${x.name}${saved.stamps.includes(x.id)?" ✓":""}</button>`).join(""):'<span class="none">—</span>'}</div>`}).join("")}</div>
- <p class="note">農曆節日的國曆月份每年不同，地圖以常見月份標示；點節日名稱前往該站。</p>
  <h2>選一個節日出發</h2>
  <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span>${saved.stamps.includes(x.id)?`<span class="done" style="border:3px solid ${x.color};color:${x.color}">完成</span>`:""}</button>`).join("")}</div>
  <div class="hero"><img src="${heroOf(f)}" alt="${esc(f.name)}"><span class="tag">${esc(f.greeting)}</span>
