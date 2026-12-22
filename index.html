@@ -468,10 +468,10 @@ function buildQuiz(f){if(saved.quiz[f.id])return saved.quiz[f.id];
  {q:f.name+"的祝賀語是哪一句？",gloss:"祝賀／話／哪一句？",...pick(seed+2,x=>x.greeting)}];}
 function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(f);
  const list=FESTIVALS.map(eff).filter(x=>filter==="all"||x.side===filter);
- let h=`<h1>${esc(saved.page.title)}</h1><p class="saveNote" id="saveNote"></p><p class="sub gloss">${glossHtml("節日／東方／西方／手語／一起／學")}　集章 ${saved.stamps.length} / 12</p>
+ let h=`<h1>${esc(saved.page.title)}</h1><p class="saveNote" id="saveNote"></p><p class="sub">集章 ${saved.stamps.length} / 12</p>
  <div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"><span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換圖片</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${k}',this)"></label>${heroImgs[k]?`<button onclick="restoreHero('${k}')">還原圖片</button>`:""}</span></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
- <h2>全年節日地圖 <span class="gloss">${glossHtml("一年／十二個月／節日／地圖／看")}</span></h2>
+ <h2>全年節日地圖</h2>
  <div class="cal">${Array.from({length:12},(_,i)=>i+1).map(m=>{const inM=list.filter(x=>x.months.includes(m));
   return`<div class="month"><b>${m} 月</b>${inM.length?inM.map(x=>`<button class="mpill" style="background:${x.soft};color:${x.color}" onclick="sel('${x.id}')" aria-label="前往${esc(x.name)}"><img src="${heroOf(x)}" alt="">${x.name}${saved.stamps.includes(x.id)?" ✓":""}</button>`).join(""):'<span class="none">—</span>'}</div>`}).join("")}</div>
  <p class="note">農曆節日的國曆月份每年不同，地圖以常見月份標示；點節日名稱前往該站。</p>
@@ -498,7 +498,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
   <label>祝賀語（主圖標籤）<input value="${esc(f.greeting)}" oninput="editInfo('greeting',this.value)"></label>
   <label>介紹・手語語序<input value="${esc(f.introGloss)}" oninput="editInfo('introGloss',this.value)" placeholder="辭彙間用／隔開"></label>
   <label>介紹・中文<textarea rows="2" oninput="editInfo('introZh',this.value)">${esc(f.introZh)}</textarea></label></div>`:""}
- <h2>詞彙卡 <span class="gloss">${glossHtml("詞彙／手語／學")}</span></h2>
+ <h2>詞彙卡</h2>
  <div class="bar" style="justify-content:flex-start"><button onclick="editingVocab=!editingVocab;render()">${editingVocab?"完成編輯":"✏️ 編輯詞彙"}</button>
  ${saved.vocab[f.id]?`<button onclick="restoreVocab()">還原預設詞彙</button>`:""}</div>
  <div class="vocab">${vocab.map((v,i)=>{const key=v.imgKey||f.id+"_"+v.word;return`<div class="vcard">
@@ -513,7 +513,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
   ${vocabImgs[key]?`<button onclick="delVocabImg(${i})">刪除圖片</button>`:""}
  </div>`}).join("")}</div>
  ${editingVocab?`<div class="bar" style="justify-content:flex-start"><button onclick="addVocab()">＋新增詞彙卡</button></div>`:""}
- <h2>祝賀對話 <span class="gloss">${glossHtml("對話／練習／表演")}</span></h2>
+ <h2>祝賀對話</h2>
  <div class="bar" style="justify-content:flex-start">
   <span class="pill" style="background:${f.color}">A 同學</span><span class="pill" style="background:#b06ab0">B 同學</span>
   <span>共 ${dlg.length} 句，A、B 句數平均</span>
@@ -531,7 +531,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
     <button onclick="delDlg(${i})">刪除這一句</button>`
    :`<div class="g gloss">${glossHtml(ln.gloss)}</div>${hideZh?"":`<div class="zh">${esc(ln.zh)}</div>`}<div class="expr">表情：${esc(ln.expr)}</div>`}</div></div>`}).join("")}</div>
  ${editingDlg?`<div class="bar" style="justify-content:flex-start"><button onclick="addDlg()">＋新增一句</button></div>`:""}
- <h2>節日小測驗 <span class="gloss">${glossHtml("測驗／問題／回答")}</span></h2>
+ <h2>節日小測驗</h2>
  <div class="bar" style="justify-content:flex-start"><button onclick="editingQuiz=!editingQuiz;render()">${editingQuiz?"完成編輯":"✏️ 編輯測驗"}</button>
  ${saved.quiz[f.id]?`<button onclick="restoreQuiz()">還原預設測驗</button>`:""}</div>
  ${editingQuiz?quiz.map((q,qi)=>`<div class="editbox"><b>第 ${qi+1} 題</b>
@@ -548,7 +548,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
   ?`<button ${quizAns.some(a=>a===null)?"disabled style='opacity:.4'":""} onclick="submitQuiz()">交卷看分數</button>`
   :`<b>答對 ${quizAns.filter((a,i)=>a===quiz[i].answer).length} / 3 題</b><button onclick="quizAns=[null,null,null];quizDone=false;render()">再測一次</button>`}
   ${saved.quizBest[f.id]!==undefined?`<span>最佳成績：${saved.quizBest[f.id]} / 3</span>`:""}</div>
- <h2>抽一張任務卡 <span class="gloss">${glossHtml("任務卡／抽／挑戰")}</span></h2>
+ <h2>抽一張任務卡</h2>
  <div class="task">${task?`<span class="pill" style="background:${f.color}">${esc(task.category)}</span>
    <p class="gloss" style="font-size:24px">${glossHtml(f.name+"／"+task.word+"／挑戰")}</p><p>${esc(effTaskText(task.category,f,task.word))}</p>`
   :`<p>九種任務隨機抽，抽到哪張就挑戰哪張，全部用手語完成。</p>`}
@@ -558,7 +558,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
  ${editingTask?`<div class="editbox"><p class="note">任務文字可用代號：{name} 節日名、{word} 詞彙、{greeting} 祝賀語、{introZh} 介紹中文、{activity} 第一個活動。邊打邊保存。</p>
   ${taskCatsOf().map((c,i)=>`<label>類別 ${i+1}<input value="${esc(c)}" oninput="editTaskCat(${i},this.value)"></label>
    <label>任務文字<textarea rows="2" oninput="editTaskText(${i},this.value)">${esc(taskTextsOf()[i]||"")}</textarea></label>`).join("")}</div>`:""}
- <h2>這一站集章 <span class="gloss">${glossHtml("學完／蓋章／完成")}</span></h2>
+ <h2>這一站集章</h2>
  <div class="bar" style="justify-content:flex-start"><button onclick="toggleStamp()">${saved.stamps.includes(f.id)?"取消這一站的章":esc(f.name)+"學完了，蓋章！"}</button>
  <span>已集 ${saved.stamps.length} / 12 個節日章${saved.stamps.length===12?"，全部完成，太棒了！🎉":""}</span></div>
  <p class="foot">東西方節日手語教材・編輯會自動保存（本機＋雲端）</p>`;
