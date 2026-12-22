@@ -456,7 +456,7 @@ function render(){const f=F(),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(f);
  <div class="cal">${Array.from({length:12},(_,i)=>i+1).map(m=>{const inM=list.filter(x=>x.months.includes(m));
   return`<div class="month"><b>${m} 月</b>${inM.length?inM.map(x=>`<button class="mpill" style="background:${x.soft};color:${x.color}" onclick="sel('${x.id}')" aria-label="前往${x.name}"><img src="${IMGS[x.id]}" alt="">${x.name}${saved.stamps.includes(x.id)?" ✓":""}</button>`).join(""):'<span class="none">—</span>'}</div>`}).join("")}</div>
  <p class="note">農曆節日的國曆月份每年不同，地圖以常見月份標示；點節日名稱前往該站。</p>
- <h2>選一個節日出發 <span class="gloss">${glossHtml("節日／選／出發／玩")}</span></h2>
+ <h2>選一個節日出發</h2>
  <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><img src="${IMGS[x.id]}" alt="${x.name}插圖"><span class="badge" style="background:${x.color}">${x.badge}</span><b>${x.name}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span>${saved.stamps.includes(x.id)?`<span class="done" style="border:3px solid ${x.color};color:${x.color}">完成</span>`:""}</button>`).join("")}</div>
  <div class="hero"><img src="${IMGS[f.id]}" alt="${f.name}"><span class="tag">${esc(f.greeting)}</span>
  ${saved.stamps.includes(f.id)?`<span class="stamp" style="border:4px solid ${f.color};color:${f.color}">集章完成</span>`:""}</div>
