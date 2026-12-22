@@ -543,7 +543,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgOf(f),quiz=buildQuiz(
   ${q.options.map((o,oi)=>{let st="";if(quizDone&&oi===q.answer)st="background:#e7f3ea;border-color:#5a9e6f";
    else if(quizDone&&quizAns[qi]===oi)st="background:#fdeae6;border-color:#c94f42";
    else if(quizAns[qi]===oi)st=`background:${f.soft};border-color:${f.color}`;
-   return`<button class="opt" style="${st}" onclick="if(!quizDone){quizAns[${qi}]=${oi};render()}">${esc(o)}${quizDone&&oi===q.answer?" ✓":quizDone&&quizAns[qi]===oi?" ✗":""}</button>`}).join("")}</div>`).join("")}}
+   return`<button class="opt" style="${st}" onclick="if(!quizDone){quizAns[${qi}]=${oi};render()}">${esc(o)}${quizDone&&oi===q.answer?" ✓":quizDone&&quizAns[qi]===oi?" ✗":""}</button>`}).join("")}</div>`).join("")}
  <div class="bar" style="justify-content:flex-start">${!quizDone
   ?`<button ${quizAns.some(a=>a===null)?"disabled style='opacity:.4'":""} onclick="submitQuiz()">交卷看分數</button>`
   :`<b>答對 ${quizAns.filter((a,i)=>a===quiz[i].answer).length} / 3 題</b><button onclick="quizAns=[null,null,null];quizDone=false;render()">再測一次</button>`}
