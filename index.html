@@ -82,6 +82,7 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .secNav{position:sticky;top:8px;z-index:50;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;margin:14px 0;background:rgba(255,248,251,.92);border:1.5px solid #f0d7e4;border-radius:999px;box-shadow:0 6px 18px rgba(176,106,143,.14);backdrop-filter:blur(6px)}
 .secNav::-webkit-scrollbar{display:none}
 .secNav button{flex:0 0 auto;padding:7px 14px;font-size:14.5px;white-space:nowrap;background:#fff;color:#8a5f76;border:1.5px solid #eed3e0;box-shadow:none}
+.backBtn{margin:14px 0 0;padding:9px 18px;font-size:15px;font-weight:700}
 .secNav button.on{background:#e58bb1;border-color:#e58bb1;color:#fff}
 #sec-list,#sec-intro,#sec-vocab,#sec-dialogue,#sec-quiz,#sec-task,#sec-stamp{scroll-margin-top:76px}
 @media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}}
@@ -933,7 +934,7 @@ function loadVocabDefaults(id){
    vocabDefaultsCache[id]=out;})
   .catch(()=>{/* 離線/失敗：不快取，下次點選再試 */})
   .finally(()=>{delete vocabDefaultsLoading[id];if(cur===id)render();});}
-let cur="chuxi",filter="all",hideZh=false,big=false,editingVocab=false,editingDlg=false,editingDlgCats=false,editingInfo=false,editingVideo=false,editingQuiz=false,editingTask=false,quizAns=[null,null,null],quizDone=false,task=null;
+let cur="chuxi",view="list",filter="all",hideZh=false,big=false,editingVocab=false,editingDlg=false,editingDlgCats=false,editingInfo=false,editingVideo=false,editingQuiz=false,editingTask=false,quizAns=[null,null,null],quizDone=false,task=null;
 let saved=JSON.parse(localStorage.getItem(LS_STATE)||'{"vocab":{},"dialogue":{},"info":{},"quiz":{},"stamps":[],"quizBest":{},"page":{"title":"東西方節日手語教材"},"video":{},"ts":0}');
 let vocabImgs=JSON.parse(localStorage.getItem(LS_IMGS)||"{}");
 let heroImgs=JSON.parse(localStorage.getItem(LS_HERO)||"{}");
@@ -1043,11 +1044,12 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  <div class="rnGrid">${roomList().map(r=>`<label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" oninput="editRoomName('${r}',this.value)"></label>`).join("")}</div></div>`:""}
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
  <p class="saveNote" id="saveNote"></p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
- <div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"></div>`).join("")}</div>
+ ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
- <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>
- <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="jumpSec('sec-list')">回到節日列表</button></nav>
+ <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
+ ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>
+ <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="backList()">回到節日列表</button></nav>
  <div class="hero" id="sec-intro"><img src="${heroOf(f)}" alt="${esc(f.name)}"><span class="tag">${esc(f.greeting)}</span>
  <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
 </div>
@@ -1169,7 +1171,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  <h2 id="sec-stamp">這一站集章</h2>
  <div class="bar" style="justify-content:flex-start"><button onclick="toggleStamp()">${saved.stamps.includes(f.id)?"取消這一站的章":esc(f.name)+"學完了，蓋章！"}</button>
  <span>已集 ${saved.stamps.length} / ${FESTIVALS.length} 個節日章${saved.stamps.length===FESTIVALS.length?"，全部完成，太棒了！🎉":""}</span></div>
- </div>
+ </div>`:""}
  <p class="foot">東西方節日手語教材・編輯會自動保存（本機＋雲端）</p>`;
  document.getElementById("app").innerHTML=h;document.querySelectorAll(".tabPane").forEach(p=>p.classList.toggle("on",p.dataset.pane===curTab));document.querySelectorAll(".secNav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===curTab));}
 function jumpSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -1177,7 +1179,7 @@ let curTab="intro";
 function setTab(id){curTab=id;
  document.querySelectorAll(".tabPane").forEach(p=>p.classList.toggle("on",p.dataset.pane===id));
  document.querySelectorAll(".secNav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
- const nav=document.querySelector(".secNav");if(nav)nav.scrollIntoView({behavior:"smooth",block:"start"});}
+}
 let _secObs=null;
 function setupSecNav(){if(_secObs)_secObs.disconnect();
  if(!("IntersectionObserver" in window))return;
@@ -1185,8 +1187,9 @@ function setupSecNav(){if(_secObs)_secObs.disconnect();
   document.querySelectorAll(".secNav button").forEach(b=>b.classList.toggle("on",b.dataset.sec===e.target.id));});},
   {rootMargin:"-70px 0px -65% 0px"});
  ["sec-intro","sec-vocab","sec-dialogue","sec-quiz","sec-task","sec-stamp"].forEach(id=>{const el=document.getElementById(id);if(el)_secObs.observe(el);});}
-function sel(id){cur=id;curTab="intro";loadVocabDefaults(id);quizAns=[null,null,null];quizDone=false;task=null;editingVocab=false;editingDlg=false;editingDlgCats=false;editingInfo=false;editingVideo=false;editingQuiz=false;editingTask=false;render();
- document.querySelector(".hero").scrollIntoView({behavior:"smooth"});}
+function backList(){view="list";render();window.scrollTo({top:0});}
+function sel(id){cur=id;view="station";curTab="intro";loadVocabDefaults(id);quizAns=[null,null,null];quizDone=false;task=null;editingVocab=false;editingDlg=false;editingDlgCats=false;editingInfo=false;editingVideo=false;editingQuiz=false;editingTask=false;render();
+ window.scrollTo({top:0});}
 function ensureVocab(){const f=F();if(!saved.vocab[f.id])saved.vocab[f.id]=JSON.parse(JSON.stringify(f.vocab));return saved.vocab[f.id];}
 function editVocab(i,k,val){ensureVocab()[i][k]=val;persist();}
 function addVocab(){ensureVocab().push({word:"新詞彙",gloss:"新詞彙／例句",zh:"中文意思。"});persist();render();}
