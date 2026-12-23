@@ -1054,10 +1054,9 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  <div class="task">${task?`<span class="pill" style="background:${f.color}">${esc(task.category)}</span>
    <p class="gloss" style="font-size:24px">${glossHtml(f.name+"／"+task.word+"／挑戰")}</p><p>${esc(effTaskText(task.category,f,task.word))}</p>`
   :`<p>九種任務隨機抽，抽到哪張就挑戰哪張，全部用手語完成。</p>`}
-  ${taskImgs[f.id]?`<img class="taskImg" src="${taskImgs[f.id]}" alt="${esc(f.name)}任務圖片（看圖說故事）">`
-   :`<div class="taskNoImg">尚未上傳${esc(f.name)}的任務圖片<br><span style="font-weight:400">上傳一張圖，抽到「看圖說故事」時就能看著圖片用手語說故事。</span></div>`}
-  <div class="taskImgBtns"><label><button type="button" onclick="this.nextElementSibling.click()">${taskImgs[f.id]?"更換任務圖片":"上傳任務圖片"}</button><input type="file" accept="image/*" style="display:none" onchange="uploadTaskImg(this)"></label>
-  ${taskImgs[f.id]?`<button onclick="delTaskImg()">刪除任務圖片</button>`:""}</div>
+  <img class="taskImg" src="${taskImgs[f.id]||heroOf(f)}" alt="${esc(f.name)}任務圖片（看圖說故事）">
+  <div class="taskImgBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換任務圖片</button><input type="file" accept="image/*" style="display:none" onchange="uploadTaskImg(this)"></label>
+  ${taskImgs[f.id]?`<button onclick="delTaskImg()">刪除任務圖片（回到預設圖）</button>`:""}</div>
   <button onclick="drawTask()">${task?"再抽一張":"抽任務卡"}</button></div>
  <div class="bar" style="justify-content:flex-start"><button onclick="editingTask=!editingTask;render()">${editingTask?"完成編輯":"✏️ 編輯任務卡"}</button>
  ${(saved.taskCats||saved.taskTexts)?`<button onclick="restoreTask()">還原預設任務卡</button>`:""}</div>
