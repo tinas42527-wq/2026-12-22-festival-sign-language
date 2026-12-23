@@ -50,12 +50,17 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .heroesWrap{position:relative}.videoWrap{position:relative;aspect-ratio:16/9;background:#000;border-radius:20px;overflow:hidden;margin:10px 0}.videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.saveNote{text-align:center;color:#9a7b8a;font-size:14px;min-height:20px;margin:4px 0}
 .roomPick{margin:10px auto 0;display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;align-items:center;width:100%;max-width:780px}
 .roomPick .rpLabel{flex:0 0 auto;white-space:nowrap;font-size:15px;font-weight:700;color:#96707f;letter-spacing:.12em}
-.roomPick a{flex:1 1 0;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;border-radius:999px;background:rgba(255,255,255,.85);border:1.5px solid #e8c9d8;color:#8a5f76;font-size:16.5px;font-weight:700;text-decoration:none}
+.roomPick a{flex:1 1 0;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;border-radius:999px;background:rgba(255,255,255,.85);border:1.5px solid #e8c9d8;color:#8a5f76;font-size:16.5px;font-weight:700;text-decoration:none;overflow:hidden}
+.roomPick a .rpName{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .roomPick a.on{background:#e58bb1;border-color:#e58bb1;color:#fff;box-shadow:0 8px 22px rgba(229,139,177,.4)}
 .roomPickNote{text-align:center;margin:8px 0 0;font-size:13.5px;color:#a98293}
-.roomBadge{display:inline-block;margin:8px auto 0;padding:3px 14px;border-radius:999px;background:#e58bb1;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
+.roomNameBtn{display:block;margin:8px auto 0;padding:5px 16px;font-size:13.5px}
+.roomNameBox{max-width:780px;margin:10px auto 0;text-align:left}
+.roomNameBox .rnGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.roomNameBox label{display:block;font-weight:700;color:#7a5568;font-size:14px}
+.roomBadge{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin:8px auto 0;padding:3px 14px;border-radius:999px;background:#e58bb1;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
 .roomBadgeWrap{text-align:center}
-@media(max-width:640px){.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{min-height:40px;padding:8px 2px;font-size:13.5px}}
+@media(max-width:640px){.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{min-height:40px;padding:8px 2px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero{aspect-ratio:16/10}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
@@ -67,6 +72,37 @@ const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const LS_STATE="festivalState"+ROOM_SUFFIX,LS_IMGS="festivalImgs"+ROOM_SUFFIX,
  LS_HERO="festivalHeroImgs"+ROOM_SUFFIX,LS_TASK="festivalTaskImgs"+ROOM_SUFFIX;
 const cloudPath=(name,key)=>"/"+name+ROOM_SUFFIX+(key?"/"+encodeURIComponent(key):"")+".json";
+/* 教室代稱：四間教室共用同一份名稱（不分教室），存共用雲端鍵 festivalRoomNames，
+   所有老師看到的按鈕名稱一致，避免搞混；本機 localStorage 同鍵備份。 */
+const LS_ROOM_NAMES="festivalRoomNames";
+let editingRoomNames=false;
+let roomNames=(()=>{try{const d=JSON.parse(localStorage.getItem(LS_ROOM_NAMES)||"{}");
+ return{names:(d&&typeof d.names==="object"&&d.names)||{},ts:(d&&d.ts)||0};}catch(_){return{names:{},ts:0};}})();
+function roomLabel(r){if(!r)return"共用版";
+ const n=String((roomNames.names||{})[r]||"").trim();return n||("教室 "+r);}
+function updateRoomNameDisplay(){
+ document.querySelectorAll("[data-room-pick]").forEach(a=>{const r=a.getAttribute("data-room-pick"),t=roomLabel(r);
+  a.title=t;const s=a.querySelector(".rpName");if(s)s.textContent=t;});
+ const b=document.getElementById("roomBadge");
+ if(b&&ROOM){const t=roomLabel(ROOM)+"（本教室獨立保存）";b.textContent=t;b.title=t;}}
+let roomNamesTimer=null;
+function persistRoomNames(){roomNames.ts=Date.now();
+ try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
+ updateRoomNameDisplay();setSaveNote("教室名稱保存中…");
+ clearTimeout(roomNamesTimer);
+ roomNamesTimer=setTimeout(()=>{fetch(FB+"/festivalRoomNames.json",{method:"PUT",
+  headers:{"Content-Type":"application/json"},body:JSON.stringify(roomNames)})
+  .then(()=>setSaveNote("教室名稱已保存（雲端）"))
+  .catch(()=>setSaveNote("教室名稱已保存（本機），雲端稍後再試"));},600);}
+function editRoomName(r,val){roomNames.names=roomNames.names||{};
+ if(String(val).trim())roomNames.names[r]=val;else delete roomNames.names[r];
+ persistRoomNames();}
+async function loadRoomNames(){try{const res=await fetch(FB+"/festivalRoomNames.json");
+ if(!res.ok)return;const d=await res.json();
+ if(d&&typeof d.names==="object"&&d.names&&(d.ts||0)>(roomNames.ts||0)){
+  roomNames={names:d.names,ts:d.ts||0};
+  try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
+  if(editingRoomNames)updateRoomNameDisplay();else render();}}catch(_){}}
 /* 教室版第一次開啟：該教室雲端為空、共用版有資料時，自動複製共用版當起點並寫入教室鍵；
    之後各教室獨立保存。同一鍵的並發讀取共用同一個 promise，避免複製的 PUT 蓋掉剛存的內容。 */
 const _roomInFlight={};
@@ -704,9 +740,12 @@ function buildQuiz(f){if(saved.quiz[f.id])return saved.quiz[f.id];
 function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=saved.dlgSel[f.id],dlgCats=dlgCatsOf(f),quiz=buildQuiz(f);
  const list=FESTIVALS.map(eff).filter(x=>filter==="all"||x.side===filter);
  let h=`<h1>${esc(saved.page.title)}</h1>
- <nav class="roomPick" aria-label="選擇教室"><span class="rpLabel">選擇教室</span>${[["","共用版"],["1","教室 1"],["2","教室 2"],["3","教室 3"],["4","教室 4"]].map(([r,t])=>`<a data-room-pick="${r}" class="${ROOM===r?"on":""}" ${ROOM===r?'aria-current="true"':""} href="index.html${r?"?room="+r:""}">${t}</a>`).join("")}</nav>
+ <nav class="roomPick" aria-label="選擇教室"><span class="rpLabel">選擇教室</span>${["","1","2","3","4"].map(r=>`<a data-room-pick="${r}" class="${ROOM===r?"on":""}" ${ROOM===r?'aria-current="true"':""} title="${esc(roomLabel(r))}" href="index.html${r?"?room="+r:""}"><span class="rpName">${esc(roomLabel(r))}</span></a>`).join("")}</nav>
  <p class="roomPickNote">每位老師各選一間教室，編輯與圖片各自保存、互不影響。</p>
- ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge">教室 ${esc(ROOM)}（本教室獨立保存）</span></p>`:""}
+ <button type="button" class="roomNameBtn" onclick="editingRoomNames=!editingRoomNames;render()">${editingRoomNames?"完成編輯":"✏️ 編輯教室名稱"}</button>
+ ${editingRoomNames?`<div class="editbox roomNameBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。</p>
+ <div class="rnGrid">${["1","2","3","4"].map(r=>`<label>教室 ${r}<input value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" oninput="editRoomName('${r}',this.value)"></label>`).join("")}</div></div>`:""}
+ ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
  <p class="saveNote" id="saveNote"></p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
  <div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
@@ -916,5 +955,5 @@ function delTaskImg(){const key=F().id;delete taskImgs[key];delete taskImgs.__em
  localStorage.setItem(LS_TASK,JSON.stringify(taskImgs));render();setSaveNote("任務圖片已刪除");
  if(Object.keys(taskImgs).length===0)cloudPut(cloudPath("festivalTaskImages"),{__empty:1}).catch(()=>{});
  else cloudPut(cloudPath("festivalTaskImages",key),null).catch(()=>{});}
-render();loadCloud();
+render();loadCloud();loadRoomNames();
 </script></body></html>
