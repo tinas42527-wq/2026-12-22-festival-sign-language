@@ -1118,7 +1118,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  <div class="tabPane" data-pane="dialogue">
  <h2 id="sec-dialogue">祝賀對話</h2>
  <div class="bar" style="justify-content:flex-start">
-  <span class="pill" style="background:${f.color}">A 同學</span><span class="pill" style="background:#b06ab0">B 同學</span>
+  <span class="pill" style="background:#b03a5f">A 同學</span><span class="pill" style="background:#2f6da3">B 同學</span>
   <span>共 ${dlg.length} 句（A ${dlg.filter(x=>x.speaker==="A").length} 句、B ${dlg.filter(x=>x.speaker==="B").length} 句）</span>
   <button onclick="randomDlg()">🎲 隨機換一組</button>
   <button class="editBtn" onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
@@ -1133,8 +1133,8 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
    <button class="editBtn" onclick="addDlgCat('${k}')">＋新增${label}</button>`).join("")}
   ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
  <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
-  return`<div class="row" style="background:${a?f.soft:"#f6e8f6"};border-color:${a?f.color:"#b06ab0"}">
-   <span class="pill" style="background:${a?f.color:"#b06ab0"}">${ln.speaker} 同學・${i+1}</span>
+  return`<div class="row" style="background:${a?"#fde8f0":"#e3f0fd"};border-color:${a?"#d95f8e":"#5b93cf"}">
+   <span class="pill" style="background:${a?"#b03a5f":"#2f6da3"}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
     <input value="${esc(ln.zh)}" oninput="editDlg(${i},'zh',this.value)">
     <input value="${esc(ln.expr)}" oninput="editDlg(${i},'expr',this.value)">
