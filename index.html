@@ -30,6 +30,12 @@ h2{margin:28px 0 10px;font-size:26px}
 .vcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:12px;background:#fff7fb;margin:0;padding:0}
 .vcard .noimg{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#c9a3b5;background:#fff7fb;border-radius:12px}
 .vcard h3{margin:8px 0 4px;font-size:22px}.zh{color:#8a6b7a}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px}
+.vhead h3{margin:0;min-width:0;overflow-wrap:anywhere}
+.vhead label{flex:none;margin:0}
+.vhead button{padding:6px 14px;font-size:14px;white-space:nowrap}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+.vbtns button{padding:6px 14px;font-size:14px;white-space:nowrap}
 .row{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin:10px 0;border-left:6px solid}
 .pill{flex:none;border-radius:999px;padding:4px 14px;font-weight:900;color:#fff}
 .row .g{font-size:22px;font-weight:900}.big .row .g{font-size:32px}.big .zh{font-size:20px}
@@ -681,7 +687,7 @@ let taskImgs=JSON.parse(localStorage.getItem(LS_TASK)||"{}");
 function normalize(){saved.vocab=saved.vocab||{};saved.dialogue=saved.dialogue||{};saved.info=saved.info||{};saved.quiz=saved.quiz||{};saved.stamps=saved.stamps||[];saved.quizBest=saved.quizBest||{};saved.page=saved.page||{title:"東西方節日手語教材"};saved.video=saved.video||{};saved.dlgSel=saved.dlgSel||{};saved.dlgCats=saved.dlgCats||{};}
 normalize();
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const glossHtml=s=>esc(String(s).replace(/\s*\/\s*/g,"／").replace(/ /g,"／")).replace(/／/g,'<span class="sep">／</span>');
+const glossHtml=s=>esc(String(s).replace(/\s*[／\/]\s*/g,"／").replace(/ /g,"／")).replace(/／/g,'<span class="sep">／</span>');
 const F=()=>FESTIVALS.find(f=>f.id===cur);
 const vocabOf=f=>saved.vocab[f.id]||f.vocab;
 const dlgOf=f=>saved.dialogue[f.id]||f.dialogue;
@@ -821,17 +827,16 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  ${saved.vocab[f.id]?`<button onclick="restoreVocab()">還原預設詞彙</button>`:""}</div>
  <div class="vocab">${vocab.map((v,i)=>{const key=v.imgKey||f.id+"_"+v.word;
   const defImg=VOCAB_DEFAULTS[key]||(f.id==="christmas"?VOCAB_DEFAULTS["christmas_"+v.word]:"");
-  const shownImg=vocabImgs[key]||defImg;return`<div class="vcard">
+  const shownImg=vocabImgs[key]||defImg;
+  const imgBtn=`<label><button type="button" onclick="this.nextElementSibling.click()">${shownImg?"更換圖片":"上傳手語圖片"}</button><input type="file" accept="image/*" style="display:none" onchange="uploadVocabImg(${i},this)"></label>`;
+  const delImgBtn=vocabImgs[key]?`<button onclick="delVocabImg(${i})">${defImg?"刪除圖片（回到預設圖）":"刪除圖片"}</button>`:"";
+  return`<div class="vcard">
   ${shownImg?`<img src="${shownImg}" alt="${esc(v.word)}圖片">`:`<div class="noimg">尚無手語圖片</div>`}
-  ${defImg&&!vocabImgs[key]?`<div class="note">預設圖片，老師可上傳更換</div>`:""}
   ${editingVocab?`<input value="${esc(v.word)}" oninput="editVocab(${i},'word',this.value)" aria-label="詞彙">
    <input value="${esc(v.gloss)}" oninput="editVocab(${i},'gloss',this.value)" aria-label="手語語序" placeholder="辭彙間用／隔開">
    <input value="${esc(v.zh)}" oninput="editVocab(${i},'zh',this.value)" aria-label="中文">
-   <button onclick="delVocab(${i})">刪除</button>`
-  :`<h3>${esc(v.word)}</h3><div class="gloss">${glossHtml(v.gloss)}</div><div class="zh">${esc(v.zh)}</div>`}
-  <label style="display:inline-block;margin-top:8px"><button type="button" onclick="this.nextElementSibling.click()">${shownImg?"更換圖片":"上傳手語圖片"}</button>
-  <input type="file" accept="image/*" style="display:none" onchange="uploadVocabImg(${i},this)"></label>
-  ${vocabImgs[key]?`<button onclick="delVocabImg(${i})">${defImg?"刪除圖片（回到預設圖）":"刪除圖片"}</button>`:""}
+   <div class="vbtns"><button onclick="delVocab(${i})">刪除</button>${imgBtn}${delImgBtn}</div>`
+  :`<div class="vhead"><h3>${esc(v.word)}</h3>${imgBtn}</div><div class="gloss">${glossHtml(v.gloss)}</div><div class="zh">${esc(v.zh)}</div>${delImgBtn?`<div class="vbtns">${delImgBtn}</div>`:""}`}
  </div>`}).join("")}</div>
  ${editingVocab?`<div class="bar" style="justify-content:flex-start"><button onclick="addVocab()">＋新增詞彙卡</button></div>`:""}
  <h2>祝賀對話</h2>
