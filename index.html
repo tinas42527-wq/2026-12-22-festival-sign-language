@@ -24,6 +24,7 @@ button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
 .info div{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:12px}.info b{color:#c05a86}
 .gloss{font-weight:900}.gloss .sep{color:#e58bb1}
 h2{margin:28px 0 10px;font-size:26px}
+.festHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.festHead h2{margin:0}.festHead button{flex:none}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vcard{background:#fff;border:2px solid #f3dbe7;border-radius:18px;padding:14px}
 .vcard img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:12px;background:#fff7fb;margin:0;padding:0}
@@ -663,6 +664,7 @@ function substDlgText(s,f,sel,isGloss){if(!sel)return s;let out=String(s);
 const dlgDisplay=f=>{const sel=saved.dlgSel[f.id];
  return dlgOf(f).map(ln=>({...ln,gloss:substDlgText(ln.gloss,f,sel,true),zh:substDlgText(ln.zh,f,sel,false)}));};
 const eff=f=>({...f,...(saved.info[f.id]||{})});
+const monthsText=f=>"一年之中常見月份："+f.months.map(m=>m+"月").join("、")+((f.date||"").startsWith("農曆")?"（農曆節日，國曆日期每年不同）":f.id==="dongzhi"?"（節氣）":"");
 const heroOf=f=>heroImgs[f.id]||IMGS[f.id];
 const DEFAULT_VIDEO_URL="https://www.youtube.com/watch?v=M7u9tmwQm54";
 const DEFAULT_VIDEOS={chuxi:42,chunjie:81,valentine:109,yuanxiao:135,duanwu:189,zhongqiu:216,christmas:243,newyear:25};
@@ -713,13 +715,12 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  <div class="hero"><img src="${heroOf(f)}" alt="${esc(f.name)}"><span class="tag">${esc(f.greeting)}</span>
  <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
 </div>
- <h2>${esc(f.name)}</h2><p class="note">一年之中常見月份：${f.months.map(m=>m+"月").join("、")}${f.date.startsWith("農曆")?"（農曆節日，國曆日期每年不同）":f.id==="dongzhi"?"（節氣）":""}</p>
- <p class="gloss" style="font-size:22px">${glossHtml(f.introGloss)}</p><p class="zh">${esc(f.introZh)}</p>
- <div class="info"><div><b>日期</b><br>${esc(f.date)}</div><div><b>由來</b><br>${esc(f.origin)}</div>
- <div><b>食物</b><br>${esc(f.food)}</div><div><b>活動</b><br>${esc(f.activity)}</div></div>
- <div class="bar" style="justify-content:flex-start"><button onclick="editingInfo=!editingInfo;render()">${editingInfo?"完成編輯":"✏️ 編輯節日文字"}</button>
+ <div class="festHead"><h2 id="festName">${esc(f.name)}</h2>
+ <button onclick="editingInfo=!editingInfo;render()">${editingInfo?"完成編輯":"✏️ 編輯節日文字"}</button>
  ${saved.info[f.id]?`<button onclick="restoreInfo()">還原預設文字</button>`:""}</div>
- ${editingInfo?`<div class="editbox"><p class="note">邊打邊保存（本機＋雲端）；按「完成編輯」後畫面全部更新。</p>
+ <p class="note" id="festMonths">${esc(monthsText(f))}</p>
+ <p class="gloss" id="festIntroGloss" style="font-size:22px">${glossHtml(f.introGloss)}</p><p class="zh" id="festIntroZh">${esc(f.introZh)}</p>
+ ${editingInfo?`<div class="editbox"><p class="note">邊打邊保存（本機＋雲端，本教室獨立）；節日名稱、常見月份、介紹會即時更新，其他欄位按「完成編輯」後更新。</p>
   <label>網頁標題<input value="${esc(saved.page.title)}" oninput="editPageTitle(this.value)"></label>
   <label>節日名稱<input value="${esc(f.name)}" oninput="editInfo('name',this.value)"></label>
   <label>徽章字（卡片圓圈）<input value="${esc(f.badge)}" oninput="editInfo('badge',this.value)"></label>
@@ -734,6 +735,8 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
   <label>手語影片連結（YouTube，留空不顯示）<input value="${esc(videoOf(f).url)}" oninput="editVideoUrl(this.value)" placeholder="https://www.youtube.com/watch?v=..."></label>
   <label>影片開始秒數（也可打 1:21）<input value="${videoOf(f).start||0}" oninput="editVideoStart(this.value)" inputmode="numeric"></label>
   ${saved.video[f.id]?`<button onclick="restoreVideo()">還原預設影片</button>`:""}</div>`:""}
+ <div class="info"><div><b>日期</b><br>${esc(f.date)}</div><div><b>由來</b><br>${esc(f.origin)}</div>
+ <div><b>食物</b><br>${esc(f.food)}</div><div><b>活動</b><br>${esc(f.activity)}</div></div>
  ${videoEmbed(f)?`<h2>節日手語影片</h2>
  <div class="videoWrap"><iframe src="${videoEmbed(f)}" title="${esc(f.name)}手語影片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
  <div class="bar" style="justify-content:flex-start"><button onclick="editingVideo=!editingVideo;render()">${editingVideo?"完成編輯":"✏️ 編輯影片"}</button>
@@ -847,9 +850,11 @@ function restoreDlgCats(){delete saved.dlgCats[F().id];persist();render();}
 function editDlg(i,k,val){ensureDlg()[i][k]=val;persist();}
 function restoreDlg(){delete saved.dialogue[F().id];delete saved.dlgSel[F().id];editingDlg=false;persist();render();}
 function ensureInfo(){const f=F();if(!saved.info[f.id])saved.info[f.id]={};return saved.info[f.id];}
-function editInfo(k,val){ensureInfo()[k]=val;persist();}
+function editInfo(k,val){ensureInfo()[k]=val;persist();
+ const ids={name:"festName",introZh:"festIntroZh"};if(ids[k]){const e=document.getElementById(ids[k]);if(e)e.textContent=val;}
+ if(k==="introGloss"){const e=document.getElementById("festIntroGloss");if(e)e.innerHTML=glossHtml(val);}}
 function editMonths(val){const ms=[...new Set(val.split(/[,，、\s]+/).map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=12))];
- if(ms.length)ensureInfo().months=ms;persist();}
+ if(ms.length){ensureInfo().months=ms;const e=document.getElementById("festMonths");if(e)e.textContent=monthsText(eff(F()));}persist();}
 function restoreInfo(){delete saved.info[F().id];editingInfo=false;persist();render();}
 function editPageTitle(val){saved.page.title=val;persist();}
 function ensureVideo(){const f=F();if(!Object.prototype.hasOwnProperty.call(saved.video,f.id))saved.video[f.id]={...videoOf(f)};return saved.video[f.id];}
