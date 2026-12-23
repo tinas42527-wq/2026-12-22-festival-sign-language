@@ -5,19 +5,20 @@
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:#fff7fb;color:#4a3440}
 .wrap{max-width:1080px;margin:0 auto;padding:16px}
 h1{text-align:center;font-size:34px;margin:14px 0 4px}.sub{text-align:center;color:#9a7b8a;margin:0 0 14px}
-.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroesWrap{aspect-ratio:16/10;overflow:hidden;border-radius:20px;background:#fde8f0}.heroes img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroesWrap{aspect-ratio:16/10;overflow:hidden;border-radius:20px;background:#fde8f0}.heroes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
 button{font:inherit;cursor:pointer;border:2px solid #f0d7e4;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;color:#7a5568}
 button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
 .note{color:#9a7b8a;font-size:14px;margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{position:relative;appearance:none;-webkit-appearance:none;margin:0;border:2px solid #f3dbe7;border-radius:18px;overflow:hidden;background:#fff;padding:0;text-align:left}
-.card>img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0;border-radius:16px 16px 0 0}
-.card .badge{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px 0 0 16px;border:3px solid #fff;border-radius:50%;color:#fff;font-size:24px;font-weight:900}
+.card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;appearance:none;-webkit-appearance:none;margin:0;border:2px solid #f3dbe7;border-radius:18px;overflow:hidden;background:#fff;padding:0;text-align:left;vertical-align:top}
+.card .cardImg{position:relative;flex:none;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fde8f0;margin:0;padding:0}
+.card .cardImg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0}
+.card .badge{position:relative;align-self:flex-start;flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px 0 0 16px;border:3px solid #fff;border-radius:50%;color:#fff;font-size:24px;font-weight:900}
 .card b{display:block;padding:6px 16px 0;font-size:20px}
 .card .meta{display:block;padding:2px 16px 14px;color:#9a7b8a;font-size:14px}
 .card.sel{outline:3px solid #e58bb1}
-.hero{position:relative;margin-top:22px;aspect-ratio:21/9;overflow:hidden;border-radius:24px;background:#fde8f0}.hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0}
+.hero{position:relative;margin-top:22px;aspect-ratio:21/9;overflow:hidden;border-radius:24px;background:#fde8f0}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0}
 .hero .tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.9);border-radius:999px;padding:8px 18px;font-weight:900;font-size:20px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
 .info div{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:12px}.info b{color:#c05a86}
@@ -25,8 +26,8 @@ button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
 h2{margin:28px 0 10px;font-size:26px}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vcard{background:#fff;border:2px solid #f3dbe7;border-radius:18px;padding:14px}
-.vcard img{width:100%;height:150px;object-fit:contain;border-radius:12px;background:#fff7fb}
-.vcard .noimg{height:150px;display:flex;align-items:center;justify-content:center;color:#c9a3b5;background:#fff7fb;border-radius:12px}
+.vcard img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:12px;background:#fff7fb;margin:0;padding:0}
+.vcard .noimg{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#c9a3b5;background:#fff7fb;border-radius:12px}
 .vcard h3{margin:8px 0 4px;font-size:22px}.zh{color:#8a6b7a}
 .row{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin:10px 0;border-left:6px solid}
 .pill{flex:none;border-radius:999px;padding:4px 14px;font-weight:900;color:#fff}
@@ -36,7 +37,7 @@ input,textarea{font:inherit;width:100%;padding:8px;border:2px solid #f0d7e4;bord
 .quiz{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:14px;margin:10px 0}
 .opt{display:block;width:100%;text-align:left;border-radius:14px;margin:6px 0}
 .task{border:2px dashed #e58bb1;border-radius:20px;padding:22px;text-align:center;background:#fff0f6}
-.taskImg{display:block;width:100%;max-width:760px;max-height:460px;object-fit:contain;margin:16px auto;border-radius:16px;background:#fff}
+.taskImg{display:block;width:auto;height:auto;max-width:min(100%,760px);max-height:460px;margin:16px auto;border-radius:16px}
 .taskNoImg{max-width:760px;margin:16px auto;padding:34px 18px;border:2px dashed #eab8cf;border-radius:16px;background:rgba(255,255,255,.65);color:#b06a8f;font-weight:700}
 .taskImgBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 16px}
 .foot{text-align:center;color:#b08fa0;padding:26px}
@@ -673,7 +674,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  <div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"><span class="heroBtns"><label><button type="button" aria-label="更換圖片" title="更換圖片" onclick="this.nextElementSibling.click()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${k}',this)"></label>${heroImgs[k]?`<button aria-label="還原圖片" title="還原圖片" onclick="restoreHero('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>`:""}</span></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2>選一個節日出發</h2>
- <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>
+ <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>
  <div class="hero"><img src="${heroOf(f)}" alt="${esc(f.name)}"><span class="tag">${esc(f.greeting)}</span>
  <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
 </div>
