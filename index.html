@@ -1010,8 +1010,16 @@ const taskCatsOf=()=>saved.taskCats||TASK_CATEGORIES;
 const taskTextsOf=()=>saved.taskTexts||DEFAULT_TASK_TEXTS;
 function effTaskText(cat,f,word){const i=taskCatsOf().indexOf(cat);const tpl=(i>=0?taskTextsOf()[i]:null)||"綜合挑戰：{name}／{word}";
  return tpl.replaceAll("{name}",f.name).replaceAll("{word}",word).replaceAll("{greeting}",f.greeting).replaceAll("{introZh}",f.introZh).replaceAll("{activity}",(f.activity||"").split("、")[0]);}
-let saveTimer=null;
-function setSaveNote(s){const e=document.getElementById("saveNote");if(e)e.textContent=s;}
+let saveTimer=null,_saveNoteText="";
+function setSaveNote(s){_saveNoteText=s;const e=document.getElementById("saveNote");if(e)e.textContent=s;}
+/* 按壓中途（pointerdown→up）若雲端載入觸發 render，會換掉正按的按鈕使 click 遺失、需按第二次；
+   按壓期間延後 render，click 派發後再補繪（render 讀最新狀態，不蓋編輯）。 */
+let _ptrDown=false,_renderQueued=false;
+document.addEventListener("pointerdown",()=>{_ptrDown=true;},true);
+document.addEventListener("pointerup",()=>{_ptrDown=false;
+ if(_renderQueued){_renderQueued=false;setTimeout(()=>render(),0);}},true);
+document.addEventListener("pointercancel",()=>{_ptrDown=false;
+ if(_renderQueued){_renderQueued=false;setTimeout(()=>render(),0);}},true);
 function persist(){saved.ts=Date.now();localStorage.setItem(LS_STATE,JSON.stringify(saved));setSaveNote("保存中…");
  clearTimeout(saveTimer);saveTimer=setTimeout(()=>{fetch(FB+cloudPath("festivalState"),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(saved)}).then(()=>setSaveNote("已保存（雲端）")).catch(()=>setSaveNote("已保存（本機），雲端稍後再試"))},600);}
 /* 逐鍵各自 try/catch：一把鍵讀取失敗不擋其他鍵初始化。
@@ -1034,7 +1042,7 @@ function buildQuiz(f){if(saved.quiz[f.id])return saved.quiz[f.id];
  return[{q:f.name+"是什麼時候？",gloss:"節日／日期／什麼時候？",...pick(seed,x=>x.date)},
  {q:f.name+"會吃什麼？",gloss:"節日／吃／什麼？",...pick(seed+1,x=>x.food)},
  {q:f.name+"的祝賀語是哪一句？",gloss:"祝賀／話／哪一句？",...pick(seed+2,x=>x.greeting)}];}
-function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=saved.dlgSel[f.id],dlgCats=dlgCatsOf(f),quiz=buildQuiz(f);
+function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=saved.dlgSel[f.id],dlgCats=dlgCatsOf(f),quiz=buildQuiz(f);
  const list=FESTIVALS.map(eff).filter(x=>filter==="all"||x.side===filter);
  let h=`<h1>${esc(saved.page.title)}</h1>
  <nav class="roomPick" aria-label="選擇教室"><span class="rpLabel">選擇教室</span>${["",...roomList()].map(r=>`<a data-room-pick="${r}" class="${ROOM===r?"on":""}" ${ROOM===r?'aria-current="true"':""} title="${esc(roomLabel(r))}" href="index.html${r?"?room="+r:""}"><span class="rpName">${esc(roomLabel(r))}</span></a>`).join("")}</nav>
@@ -1043,7 +1051,7 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  ${editingRoomNames?`<div class="editbox roomNameBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。教室不夠用，點「＋增加教室」自己加新的一間。</p>
  <div class="rnGrid">${roomList().map(r=>`<label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" oninput="editRoomName('${r}',this.value)"></label>`).join("")}</div></div>`:""}
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
- <p class="saveNote" id="saveNote"></p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
+ <p class="saveNote" id="saveNote">${esc(_saveNoteText)}</p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
  ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
