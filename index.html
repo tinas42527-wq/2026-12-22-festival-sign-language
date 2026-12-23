@@ -68,6 +68,16 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .roomNameBox label{display:block;font-weight:700;color:#7a5568;font-size:14px}
 .roomBadge{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin:8px auto 0;padding:3px 14px;border-radius:999px;background:#e58bb1;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
 .roomBadgeWrap{text-align:center}
+
+/* 編輯/上傳/還原按鈕低調化（2026-12-23）：小字、淺邊框、弱色；
+   學習按鈕（抽任務卡/隨機換一組/測驗/蓋章/篩選）維持醒目不變。 */
+.bar{align-items:center}
+.editBtn,.vhead button,.vbtns button,.editbox button{font-size:12.5px;font-weight:500;color:#b08fa0;background:rgba(255,255,255,.55);border:1px solid #eed3e0;padding:4px 12px;min-height:32px;box-shadow:none}
+.editBtn:hover,.vhead button:hover,.vbtns button:hover,.editbox button:hover{background:#fff;color:#96707f}
+.heroBtns button{font-size:12.5px;font-weight:500;color:#96707f;background:rgba(255,255,255,.78);border:1px solid rgba(238,211,224,.9);padding:4px 12px;min-height:32px;box-shadow:none}
+.roomNameBtn{padding:4px 12px;min-height:32px;font-size:12.5px;font-weight:500;color:#b08fa0;background:rgba(255,255,255,.55);border:1px solid #eed3e0}
+.roomNameBtn:hover{background:#fff;color:#96707f}
+.taskImgBtns button{min-height:32px;padding:4px 10px}
 @media(max-width:640px){.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{flex:1 1 17%;max-width:31%;min-height:40px;padding:8px 2px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero{aspect-ratio:16/10}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}}
 </style></head><body><div class="wrap" id="app"></div>
@@ -957,11 +967,11 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  <h2>選一個節日出發（一年時間序）</h2>
  <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>
  <div class="hero"><img src="${heroOf(f)}" alt="${esc(f.name)}"><span class="tag">${esc(f.greeting)}</span>
- <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
+ <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
 </div>
  <div class="festHead"><h2 id="festName">${esc(f.name)}</h2>
- <button onclick="editingInfo=!editingInfo;render()">${editingInfo?"完成編輯":"✏️ 編輯節日文字"}</button>
- ${saved.info[f.id]?`<button onclick="restoreInfo()">還原預設文字</button>`:""}</div>
+ <button class="editBtn" onclick="editingInfo=!editingInfo;render()">${editingInfo?"完成編輯":"✏️ 編輯節日文字"}</button>
+ ${saved.info[f.id]?`<button class="editBtn" onclick="restoreInfo()">還原預設文字</button>`:""}</div>
  <p class="note" id="festMonths">${esc(monthsText(f))}</p>
  <p class="gloss" id="festIntroGloss" style="font-size:22px">${glossHtml(f.introGloss)}</p><p class="zh" id="festIntroZh">${esc(f.introZh)}</p>
  ${editingInfo?`<div class="editbox"><p class="note">邊打邊保存（本機＋雲端，本教室獨立）；節日名稱、常見月份、介紹會即時更新，其他欄位按「完成編輯」後更新。</p>
@@ -978,66 +988,66 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
   <label>介紹・中文<textarea rows="2" oninput="editInfo('introZh',this.value)">${esc(f.introZh)}</textarea></label>
   <label>手語影片連結（YouTube，留空不顯示）<input value="${esc(videoOf(f).url)}" oninput="editVideoUrl(this.value)" placeholder="https://www.youtube.com/watch?v=..."></label>
   <label>影片開始秒數（也可打 1:21）<input value="${videoOf(f).start||0}" oninput="editVideoStart(this.value)" inputmode="numeric"></label>
-  ${saved.video[f.id]?`<button onclick="restoreVideo()">還原預設影片</button>`:""}</div>`:""}
+  ${saved.video[f.id]?`<button class="editBtn" onclick="restoreVideo()">還原預設影片</button>`:""}</div>`:""}
  <div class="info"><div><b>日期</b><br>${esc(f.date)}</div><div><b>由來</b><br>${esc(f.origin)}</div>
  <div><b>食物</b><br>${esc(f.food)}</div><div><b>活動</b><br>${esc(f.activity)}</div></div>
  ${videoEmbed(f)?`<h2>節日手語影片</h2>
  <div class="videoWrap"><iframe src="${videoEmbed(f)}" title="${esc(f.name)}手語影片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
- <div class="bar" style="justify-content:flex-start"><button onclick="editingVideo=!editingVideo;render()">${editingVideo?"完成編輯":"✏️ 編輯影片"}</button>
+ <div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="editingVideo=!editingVideo;render()">${editingVideo?"完成編輯":"✏️ 編輯影片"}</button>
  <a href="${esc(videoOf(f).url)}${videoOf(f).url.includes("?")?"&":"?"}t=${Math.max(0,Math.floor(Number(videoOf(f).start)||0))}s" target="_blank" rel="noopener"><button type="button">在 YouTube 開啟</button></a>
- ${saved.video[f.id]?`<button onclick="restoreVideo()">還原預設影片</button>`:""}</div>
+ ${saved.video[f.id]?`<button class="editBtn" onclick="restoreVideo()">還原預設影片</button>`:""}</div>
  ${editingVideo?`<div class="editbox"><p class="note">邊打邊保存（本機＋雲端）；按「完成編輯」後影片更新。清空連結可隱藏影片，之後在「編輯節日文字」裡重新加入。</p>
   <label>影片連結（YouTube）<input value="${esc(videoOf(f).url)}" oninput="editVideoUrl(this.value)" placeholder="https://www.youtube.com/watch?v=..."></label>
   <label>開始秒數（也可打 1:21）<input value="${videoOf(f).start||0}" oninput="editVideoStart(this.value)" inputmode="numeric"></label>
-  <button onclick="clearVideo()">清除影片（隱藏）</button></div>`:""}`:""}
+  <button class="editBtn" onclick="clearVideo()">清除影片（隱藏）</button></div>`:""}`:""}
  <h2>詞彙卡</h2>
- <div class="bar" style="justify-content:flex-start"><button onclick="editingVocab=!editingVocab;render()">${editingVocab?"完成編輯":"✏️ 編輯詞彙"}</button>
- ${saved.vocab[f.id]?`<button onclick="restoreVocab()">還原預設詞彙</button>`:""}</div>
+ <div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="editingVocab=!editingVocab;render()">${editingVocab?"完成編輯":"✏️ 編輯詞彙"}</button>
+ ${saved.vocab[f.id]?`<button class="editBtn" onclick="restoreVocab()">還原預設詞彙</button>`:""}</div>
  <div class="vocab">${vocab.map((v,i)=>{const key=v.imgKey||f.id+"_"+v.word;
   const defs=vocabDefaultsCache[f.id]||{};
   const defWord=key.startsWith(f.id+"_")?key.slice(f.id.length+1):v.word;
   const defImg=defs[defWord]||defs[v.word]||"";
   const shownImg=vocabImgs[key]||defImg;
   const imgBtn=`<label><button type="button" onclick="this.nextElementSibling.click()">${shownImg?"更換圖片":"上傳手語圖片"}</button><input type="file" accept="image/*" style="display:none" onchange="uploadVocabImg(${i},this)"></label>`;
-  const delImgBtn=vocabImgs[key]?`<button onclick="delVocabImg(${i})">${defImg?"刪除圖片（回到預設圖）":"刪除圖片"}</button>`:"";
+  const delImgBtn=vocabImgs[key]?`<button class="editBtn" onclick="delVocabImg(${i})">${defImg?"刪除圖片（回到預設圖）":"刪除圖片"}</button>`:"";
   return`<div class="vcard">
   ${shownImg?`<img src="${shownImg}" alt="${esc(v.word)}圖片">`:`<div class="noimg">${vocabDefaultsLoading[f.id]?"圖片載入中…":"尚無手語圖片"}</div>`}
   ${editingVocab?`<input value="${esc(v.word)}" oninput="editVocab(${i},'word',this.value)" aria-label="詞彙">
    <input value="${esc(v.gloss)}" oninput="editVocab(${i},'gloss',this.value)" aria-label="手語語序" placeholder="辭彙間用／隔開">
    <input value="${esc(v.zh)}" oninput="editVocab(${i},'zh',this.value)" aria-label="中文">
-   <div class="vbtns"><button onclick="delVocab(${i})">刪除</button>${imgBtn}${delImgBtn}</div>`
+   <div class="vbtns"><button class="editBtn" onclick="delVocab(${i})">刪除</button>${imgBtn}${delImgBtn}</div>`
   :`<div class="vhead"><h3>${esc(v.word)}</h3>${imgBtn}</div><div class="gloss">${glossHtml(v.gloss)}</div><div class="zh">${esc(v.zh)}</div>${delImgBtn?`<div class="vbtns">${delImgBtn}</div>`:""}`}
  </div>`}).join("")}</div>
- ${editingVocab?`<div class="bar" style="justify-content:flex-start"><button onclick="addVocab()">＋新增詞彙卡</button></div>`:""}
+ ${editingVocab?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="addVocab()">＋新增詞彙卡</button></div>`:""}
  <h2>祝賀對話</h2>
  <div class="bar" style="justify-content:flex-start">
   <span class="pill" style="background:${f.color}">A 同學</span><span class="pill" style="background:#b06ab0">B 同學</span>
   <span>共 ${dlg.length} 句（A ${dlg.filter(x=>x.speaker==="A").length} 句、B ${dlg.filter(x=>x.speaker==="B").length} 句）</span>
   <button onclick="randomDlg()">🎲 隨機換一組</button>
-  <button onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
+  <button class="editBtn" onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
   <button onclick="hideZh=!hideZh;render()">${hideZh?"顯示中文":"隱藏中文"}</button>
   <button onclick="big=!big;render()">${big?"一般字體":"投影大字"}</button>
-  <button onclick="editingDlg=!editingDlg;render()">${editingDlg?"完成編輯":"✏️ 編輯劇本"}</button>
-  ${(saved.dialogue[f.id]||dlgSel)?`<button onclick="restoreDlg()">還原預設劇本</button>`:""}</div>
+  <button class="editBtn" onclick="editingDlg=!editingDlg;render()">${editingDlg?"完成編輯":"✏️ 編輯劇本"}</button>
+  ${(saved.dialogue[f.id]||dlgSel)?`<button class="editBtn" onclick="restoreDlg()">還原預設劇本</button>`:""}</div>
  ${dlgSel?`<p class="note">這一組：人物「${esc(dlgSel.person)}」・食物「${esc(dlgSel.food)}」・活動「${esc(dlgSel.activity)}」・祝賀「${esc(dlgSel.greeting)}」</p>`:""}
  ${editingDlgCats?`<div class="editbox"><p class="note">隨機換一組會從這些詞彙抽，人物、食物、活動、祝賀整組一起換；邊打邊保存（本機＋雲端）。</p>
   ${[["person","人物"],["food","食物"],["activity","活動"],["greeting","祝賀語"]].map(([k,label])=>`<label>${label}</label>
-   ${dlgCats[k].map((w,i)=>`<div style="display:flex;gap:8px"><input value="${esc(w)}" oninput="editDlgCat('${k}',${i},this.value)" aria-label="${label}">${dlgCats[k].length>1?`<button onclick="delDlgCat('${k}',${i})">刪除</button>`:""}</div>`).join("")}
-   <button onclick="addDlgCat('${k}')">＋新增${label}</button>`).join("")}
-  ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
+   ${dlgCats[k].map((w,i)=>`<div style="display:flex;gap:8px"><input value="${esc(w)}" oninput="editDlgCat('${k}',${i},this.value)" aria-label="${label}">${dlgCats[k].length>1?`<button class="editBtn" onclick="delDlgCat('${k}',${i})">刪除</button>`:""}</div>`).join("")}
+   <button class="editBtn" onclick="addDlgCat('${k}')">＋新增${label}</button>`).join("")}
+  ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
  <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
   return`<div class="row" style="background:${a?f.soft:"#f6e8f6"};border-color:${a?f.color:"#b06ab0"}">
    <span class="pill" style="background:${a?f.color:"#b06ab0"}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
     <input value="${esc(ln.zh)}" oninput="editDlg(${i},'zh',this.value)">
     <input value="${esc(ln.expr)}" oninput="editDlg(${i},'expr',this.value)">
-    <button onclick="toggleSpeaker(${i})">換成 ${ln.speaker==="A"?"B":"A"} 同學</button>
-    <button onclick="delDlg(${i})">刪除這一句</button>`
+    <button class="editBtn" onclick="toggleSpeaker(${i})">換成 ${ln.speaker==="A"?"B":"A"} 同學</button>
+    <button class="editBtn" onclick="delDlg(${i})">刪除這一句</button>`
    :`<div class="g gloss">${glossHtml(ln.gloss)}</div>${hideZh?"":`<div class="zh">${esc(ln.zh)}</div>`}<div class="expr">表情：${esc(ln.expr)}</div>`}</div></div>`}).join("")}</div>
- ${editingDlg?`<div class="bar" style="justify-content:flex-start"><button onclick="addDlg()">＋新增一句</button></div>`:""}
+ ${editingDlg?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="addDlg()">＋新增一句</button></div>`:""}
  <h2>節日小測驗</h2>
- <div class="bar" style="justify-content:flex-start"><button onclick="editingQuiz=!editingQuiz;render()">${editingQuiz?"完成編輯":"✏️ 編輯測驗"}</button>
- ${saved.quiz[f.id]?`<button onclick="restoreQuiz()">還原預設測驗</button>`:""}</div>
+ <div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="editingQuiz=!editingQuiz;render()">${editingQuiz?"完成編輯":"✏️ 編輯測驗"}</button>
+ ${saved.quiz[f.id]?`<button class="editBtn" onclick="restoreQuiz()">還原預設測驗</button>`:""}</div>
  ${editingQuiz?quiz.map((q,qi)=>`<div class="editbox"><b>第 ${qi+1} 題</b>
    <label>題目<input value="${esc(q.q)}" oninput="editQuiz(${qi},'q',this.value)"></label>
    <label>手語語序<input value="${esc(q.gloss)}" oninput="editQuiz(${qi},'gloss',this.value)" placeholder="辭彙間用／隔開"></label>
@@ -1058,10 +1068,10 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
   :`<p>九種任務隨機抽，抽到哪張就挑戰哪張，全部用手語完成。</p>`}
   <img class="taskImg" src="${taskImgs[f.id]||heroOf(f)}" alt="${esc(f.name)}任務圖片（看圖說故事）">
   <div class="taskImgBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換任務圖片</button><input type="file" accept="image/*" style="display:none" onchange="uploadTaskImg(this)"></label>
-  ${taskImgs[f.id]?`<button onclick="delTaskImg()">刪除任務圖片（回到預設圖）</button>`:""}</div>
+  ${taskImgs[f.id]?`<button class="editBtn" onclick="delTaskImg()">刪除任務圖片（回到預設圖）</button>`:""}</div>
   <button onclick="drawTask()">${task?"再抽一張":"抽任務卡"}</button></div>
- <div class="bar" style="justify-content:flex-start"><button onclick="editingTask=!editingTask;render()">${editingTask?"完成編輯":"✏️ 編輯任務卡"}</button>
- ${(saved.taskCats||saved.taskTexts)?`<button onclick="restoreTask()">還原預設任務卡</button>`:""}</div>
+ <div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="editingTask=!editingTask;render()">${editingTask?"完成編輯":"✏️ 編輯任務卡"}</button>
+ ${(saved.taskCats||saved.taskTexts)?`<button class="editBtn" onclick="restoreTask()">還原預設任務卡</button>`:""}</div>
  ${editingTask?`<div class="editbox"><p class="note">任務文字可用代號：{name} 節日名、{word} 詞彙、{greeting} 祝賀語、{introZh} 介紹中文、{activity} 第一個活動。邊打邊保存。</p>
   ${taskCatsOf().map((c,i)=>`<label>類別 ${i+1}<input value="${esc(c)}" oninput="editTaskCat(${i},this.value)"></label>
    <label>任務文字<textarea rows="2" oninput="editTaskText(${i},this.value)">${esc(taskTextsOf()[i]||"")}</textarea></label>`).join("")}</div>`:""}
