@@ -5,19 +5,19 @@
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:#fff7fb;color:#4a3440}
 .wrap{max-width:1080px;margin:0 auto;padding:16px}
 h1{text-align:center;font-size:34px;margin:14px 0 4px}.sub{text-align:center;color:#9a7b8a;margin:0 0 14px}
-.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroes img{width:100%;height:210px;object-fit:cover;border-radius:20px}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroesWrap{aspect-ratio:16/10;overflow:hidden;border-radius:20px;background:#fde8f0}.heroes img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
 button{font:inherit;cursor:pointer;border:2px solid #f0d7e4;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;color:#7a5568}
 button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
 .note{color:#9a7b8a;font-size:14px;margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{position:relative;border:2px solid #f3dbe7;border-radius:18px;overflow:hidden;background:#fff;padding:0;text-align:left}
-.card>img{width:100%;height:140px;object-fit:cover;display:block}
+.card{position:relative;appearance:none;-webkit-appearance:none;margin:0;border:2px solid #f3dbe7;border-radius:18px;overflow:hidden;background:#fff;padding:0;text-align:left}
+.card>img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0;border-radius:16px 16px 0 0}
 .card .badge{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px 0 0 16px;border:3px solid #fff;border-radius:50%;color:#fff;font-size:24px;font-weight:900}
 .card b{display:block;padding:6px 16px 0;font-size:20px}
 .card .meta{display:block;padding:2px 16px 14px;color:#9a7b8a;font-size:14px}
 .card.sel{outline:3px solid #e58bb1}
-.hero{position:relative;margin-top:22px}.hero img{width:100%;height:340px;object-fit:cover;border-radius:24px;display:block}
+.hero{position:relative;margin-top:22px;aspect-ratio:21/9;overflow:hidden;border-radius:24px;background:#fde8f0}.hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0;padding:0;border:0}
 .hero .tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.9);border-radius:999px;padding:8px 18px;font-weight:900;font-size:20px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
 .info div{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:12px}.info b{color:#c05a86}
@@ -46,7 +46,7 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .heroBtns{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .heroesWrap .heroBtns{right:10px;bottom:10px;gap:6px}.heroesWrap .heroBtns button{width:36px;height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(74,52,64,.18);backdrop-filter:blur(4px)}.heroesWrap .heroBtns button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .heroesWrap{position:relative}.videoWrap{position:relative;aspect-ratio:16/9;background:#000;border-radius:20px;overflow:hidden;margin:10px 0}.videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.saveNote{text-align:center;color:#9a7b8a;font-size:14px;min-height:20px;margin:4px 0}
-@media(max-width:640px){.heroes img{height:130px}.hero img{height:220px}.cards{grid-template-columns:repeat(2,1fr)}.card>img{height:110px}h1{font-size:26px}.row .g{font-size:19px}}
+@media(max-width:640px){.hero{aspect-ratio:16/10}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
