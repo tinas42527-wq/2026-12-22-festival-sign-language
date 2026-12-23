@@ -88,7 +88,7 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 @media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}}
 @media(max-width:640px){.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{flex:1 1 17%;max-width:31%;min-height:40px;padding:8px 2px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero{aspect-ratio:16/10}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}}
-</style></head><body><div class="wrap" id="app"></div>
+.confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 1.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.85}}</style></head><body><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 /* 教室分流 ?room=N：編輯狀態與三種圖片各教室獨立保存（雲端與本機鍵加 _roomN 後綴）；
@@ -1250,14 +1250,15 @@ function restoreTask(){delete saved.taskCats;delete saved.taskTexts;task=null;ed
 function toggleSpeaker(i){const d=ensureDlg();d[i].speaker=d[i].speaker==="A"?"B":"A";persist();render();}
 function addDlg(){ensureDlg().push({speaker:"A",gloss:"新句子／手語",zh:"中文句子。",expr:"表情提示"});persist();render();}
 function delDlg(i){const d=ensureDlg();if(d.length>1)d.splice(i,1);persist();render();}
+function confetti(){const cols=["#ff2e88","#ff8a00","#ffd400","#00c853","#00b0ff","#7c4dff"];for(let i=0;i<80;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%cols.length];d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*.15)+"s";d.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}}
 function submitQuiz(){quizDone=true;const f=eff(F()),q=buildQuiz(f);
  const score=quizAns.filter((a,i)=>a===q[i].answer).length;
- saved.quizBest[f.id]=Math.max(score,saved.quizBest[f.id]||0);persist();render();}
+ saved.quizBest[f.id]=Math.max(score,saved.quizBest[f.id]||0);persist();render();if(score===q.length)confetti();}
 function drawTask(){const f=eff(F()),vocab=vocabOf(f);
  task={category:taskCatsOf()[Math.floor(Math.random()*taskCatsOf().length)],
  word:(vocab[Math.floor(Math.random()*vocab.length)]||{}).word||f.name};render();}
 function toggleStamp(){const f=F();
- saved.stamps=saved.stamps.includes(f.id)?saved.stamps.filter(x=>x!==f.id):[...saved.stamps,f.id];persist();render();}
+ const _had=saved.stamps.includes(f.id);saved.stamps=_had?saved.stamps.filter(x=>x!==f.id):[...saved.stamps,f.id];persist();render();if(!_had)confetti();}
 function cloudPut(path,val){return fetch(FB+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});}
 function readImage(file,maxW,cb){const img=new Image();img.onload=()=>{const scale=Math.min(1,maxW/Math.max(img.width,img.height));
   const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
