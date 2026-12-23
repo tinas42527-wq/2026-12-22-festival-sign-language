@@ -139,20 +139,43 @@ async function loadRoomNames(){try{const res=await fetch(FB+"/festivalRoomNames.
   ts:Math.max(d.ts||0,roomNames.ts||0)};
  try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
  if(editingRoomNames)updateRoomNameDisplay();else render();}catch(_){}}
-/* 教室版第一次開啟：該教室雲端為空、共用版有資料時，自動複製共用版當起點並寫入教室鍵；
+/* 教室版第一次開啟：該教室雲端為空、共用版有資料時，自動複製共用版當起點並寫入教室鍵，
+   同時寫入逐鍵「已初始化」標記，之後永不再複製（共用版後來新增的照片不會流進教室）；
    之後各教室獨立保存。同一鍵的並發讀取共用同一個 promise，避免複製的 PUT 蓋掉剛存的內容。 */
 const _roomInFlight={};
 function _cloudEmpty(d){return d==null||(typeof d==="object"&&Object.keys(d).length===0);}
+/* 每把教室雲端鍵各自的「已初始化」標記（雲端 <鍵>__init＋本機 localStorage）：
+   教室第一次開啟只複製共用版一次（共用版當時是空的也一樣標記），之後永不再複製，
+   所以共用版後來新增的照片/編輯不會再流進已開啟過的教室。
+   既有教室已有資料時直接標記、不複製。標記逐鍵獨立，避免第一把鍵
+   （例如課文）複製完就擋住其他鍵（例如圖片）第一次複製。 */
+function _roomInitMark(url){const base=url.replace(/\.json$/,"");
+ return{cloud:base+"__init.json",local:"roomInit:"+base};}
+async function _roomSetInit(url){const m=_roomInitMark(url);
+ try{localStorage.setItem(m.local,"1");}catch(_){}
+ try{await fetch(m.cloud,{method:"PUT",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({ts:Date.now()})});}catch(_){}}
 async function roomCloudData(url){
  if(!ROOM||url.indexOf(ROOM_SUFFIX)<0){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return r.json();}
  if(_roomInFlight[url])return _roomInFlight[url];
  const p=(async()=>{
   const r=await fetch(url);if(!r.ok)throw new Error(r.status);const d=await r.json();
-  if(!_cloudEmpty(d))return d;
+  const m=_roomInitMark(url);
+  let localInit=false;try{localInit=!!localStorage.getItem(m.local);}catch(_){}
+  if(!_cloudEmpty(d)){if(!localInit)_roomSetInit(url);return d;}
+  if(localInit){_roomSetInit(url);return d;}
+  let cloudInit=false;
+  try{const mr=await fetch(m.cloud);if(!mr.ok)return d;cloudInit=!!(await mr.json());}
+  catch(_){return d;}
+  if(cloudInit){try{localStorage.setItem(m.local,"1");}catch(_){}return d;}
   const sr=await fetch(url.replace(ROOM_SUFFIX,""));if(!sr.ok)return d;
-  const sd=await sr.json();if(_cloudEmpty(sd))return d;
-  try{await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(sd)});}catch(_){}
-  return sd;})();
+  const sd=await sr.json();
+  if(!_cloudEmpty(sd)){
+   try{const pr=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(sd)});if(!pr.ok)return sd;}
+   catch(_){return sd;}}
+  await _roomSetInit(url);
+  return _cloudEmpty(sd)?d:sd;})();
  _roomInFlight[url]=p;
  try{return await p;}finally{if(_roomInFlight[url]===p)delete _roomInFlight[url];}}
 
