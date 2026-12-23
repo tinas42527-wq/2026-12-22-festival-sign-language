@@ -178,6 +178,26 @@ async function roomCloudData(url){
   return _cloudEmpty(sd)?d:sd;})();
  _roomInFlight[url]=p;
  try{return await p;}finally{if(_roomInFlight[url]===p)delete _roomInFlight[url];}}
+/* 重新複製共用版（只在教室版顯示）：老師主動按下才把共用版編輯與三種圖片
+   覆蓋回本教室。先全部讀取共用版，讀不到就中止、不動本教室；逐鍵寫入後
+   補已初始化標記，清掉本教室本機舊編輯再重新整理。取消確認什麼都不做。 */
+const RECOPY_KEYS=["festivalState","festivalImages","festivalHeroImages","festivalTaskImages"];
+let _recopying=false;
+async function recopyShared(btn){
+ if(!ROOM||_recopying)return;
+ if(!confirm("確定要重新複製共用版到「"+roomLabel(ROOM)+"」嗎？\n\n這會覆蓋本教室目前的編輯與圖片，改成和共用版一樣，無法復原。"))return;
+ _recopying=true;if(btn){btn.disabled=true;btn.textContent="複製中…";}
+ setSaveNote("正在重新複製共用版…");
+ try{
+  const data=[];
+  for(const k of RECOPY_KEYS){const r=await fetch(FB+"/"+k+".json");if(!r.ok)throw new Error(k);data.push([k,await r.json()]);}
+  for(const [k,d] of data){const url=FB+"/"+k+ROOM_SUFFIX+".json";
+   const r=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+   if(!r.ok)throw new Error(k);await _roomSetInit(url);}
+  try{Object.keys(localStorage).filter(x=>x.endsWith(ROOM_SUFFIX)&&!x.startsWith("roomInit:")).forEach(x=>localStorage.removeItem(x));}catch(_){}
+  setSaveNote("已重新複製共用版，重新整理中…");location.reload();
+ }catch(e){_recopying=false;if(btn){btn.disabled=false;btn.textContent="重新複製共用版";}
+  setSaveNote("複製失敗，請檢查網路後再試一次");}}
 
 const v=(word,gloss,zh)=>({word,gloss,zh});
 const l=(speaker,gloss,zh,expr)=>({speaker,gloss,zh,expr});
@@ -815,8 +835,8 @@ function render(){const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=sav
  const list=FESTIVALS.map(eff).filter(x=>filter==="all"||x.side===filter);
  let h=`<h1>${esc(saved.page.title)}</h1>
  <nav class="roomPick" aria-label="選擇教室"><span class="rpLabel">選擇教室</span>${["",...roomList()].map(r=>`<a data-room-pick="${r}" class="${ROOM===r?"on":""}" ${ROOM===r?'aria-current="true"':""} title="${esc(roomLabel(r))}" href="index.html${r?"?room="+r:""}"><span class="rpName">${esc(roomLabel(r))}</span></a>`).join("")}</nav>
- <p class="roomPickNote">每位老師各選一間教室，編輯與圖片各自保存、互不影響。教室不夠用，點「＋增加教室」自己加。</p>
- <div class="roomBtns"><button type="button" class="roomNameBtn" onclick="editingRoomNames=!editingRoomNames;render()">${editingRoomNames?"完成編輯":"✏️ 編輯教室名稱"}</button><button type="button" class="roomNameBtn" onclick="addRoom()">＋增加教室</button></div>
+ <p class="roomPickNote">每位老師各選一間教室，編輯與圖片各自保存、互不影響。教室不夠用，點「＋增加教室」自己加；想讓教室跟共用版一樣，在教室裡點「重新複製共用版」（會覆蓋本教室編輯）。</p>
+ <div class="roomBtns"><button type="button" class="roomNameBtn" onclick="editingRoomNames=!editingRoomNames;render()">${editingRoomNames?"完成編輯":"✏️ 編輯教室名稱"}</button><button type="button" class="roomNameBtn" onclick="addRoom()">＋增加教室</button>${ROOM?`<button type="button" class="roomNameBtn" onclick="recopyShared(this)">重新複製共用版</button>`:""}</div>
  ${editingRoomNames?`<div class="editbox roomNameBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。教室不夠用，點「＋增加教室」自己加新的一間。</p>
  <div class="rnGrid">${roomList().map(r=>`<label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" oninput="editRoomName('${r}',this.value)"></label>`).join("")}</div></div>`:""}
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
