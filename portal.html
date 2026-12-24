@@ -3,16 +3,26 @@
 <title>手語教材總入口</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fdeef5,#fff 55%,#e8f3fd);color:#4a3440;min-height:100vh}
-main{max-width:880px;margin:0 auto;padding:22px 16px 64px}
-h1{text-align:center;font-size:clamp(28px,6vw,40px);margin:8px 0 4px;color:#7a3b5c}
-.sub{text-align:center;color:#9a7285;margin:0 0 18px;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:18px 16px 64px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 22px 30px;margin-bottom:18px;text-align:center;background:linear-gradient(135deg,#f9c9dc 0%,#fde3ef 38%,#fdf0d5 68%,#cfe6fb 100%);box-shadow:0 14px 34px rgba(176,74,125,.18);border:2px solid #fff}
+.hero .deco{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero h1,.hero .sub{position:relative;z-index:1}
+h1{text-align:center;font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c;letter-spacing:.04em}
+.sub{text-align:center;color:#8a556e;margin:0;font-size:16.5px;font-weight:600}
 #q{width:100%;padding:14px 18px;border:2px solid #f3c9dc;border-radius:999px;font-size:18px;outline:none;background:#fff}
 #q:focus{border-color:#e58bb4}
 h2{font-size:20px;color:#7a3b5c;margin:26px 4px 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{display:block;text-decoration:none;color:inherit;border-radius:22px;padding:22px 20px;min-height:118px;box-shadow:0 8px 24px rgba(122,59,92,.10);border:2px solid #fff;position:relative}
-.card .t{font-size:24px;font-weight:800;margin-bottom:6px}
+.card{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;border-radius:24px;padding:20px;min-height:112px;box-shadow:0 8px 24px rgba(122,59,92,.10);border:2px solid #fff;position:relative;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 34px rgba(122,59,92,.20);outline:none}
+.card:active{transform:translateY(-1px)}
+.ico{flex:0 0 auto;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 4px 12px rgba(122,59,92,.12)}
+.ico svg{width:34px;height:34px;stroke:#a04a72;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico svg .f{fill:#f3b8cf;stroke:none}
+.card .tx{flex:1;min-width:0}
+.card .t{font-size:23px;font-weight:800;margin-bottom:5px;line-height:1.3}
 .card .n{font-size:15px;color:#7d5a6b;line-height:1.5;word-break:break-all}
+.go{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.75);color:#b04a7d;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
 .c1{background:#fde3ef}.c2{background:#e2f5e9}.c3{background:#fdf0d5}.c4{background:#e3f0fd}.c5{background:#fde8f0}.c6{background:#eee7fb}.c7{background:#e6f7f4}.c8{background:#fdeee2}
 .ops{position:absolute;top:10px;right:10px;display:flex;gap:6px}
 .ops button{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.75);color:#9a7285;cursor:pointer}
@@ -26,10 +36,10 @@ form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-wei
 #save{background:#d95f8e;color:#fff}#cancel{background:#f6e3ec;color:#7a3b5c}
 #msg{text-align:center;color:#b04a7d;min-height:24px;margin-top:12px;font-weight:700}
 .empty{text-align:center;color:#9a7285;padding:18px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card{min-height:96px;padding:18px}.card .t{font-size:22px}}
+@media(max-width:640px){main{padding:14px 12px 56px}.hero{padding:26px 16px 24px;border-radius:24px}.grid{grid-template-columns:1fr}.card{min-height:92px;padding:16px;gap:13px}.card .t{font-size:21px}.ico{width:52px;height:52px}.ico svg{width:30px;height:30px}}
 </style></head><body><main>
-<h1>手語教材總入口</h1>
-<p class="sub">全部網頁都在這裡，點卡片直接開啟</p>
+<div class="hero"><svg class="deco" viewBox="0 0 880 180" preserveAspectRatio="none" aria-hidden="true"><circle cx="70" cy="34" r="46" fill="#fff" opacity=".45"/><circle cx="150" cy="150" r="30" fill="#f9c9dc" opacity=".7"/><circle cx="800" cy="30" r="54" fill="#fff" opacity=".4"/><circle cx="720" cy="155" r="26" fill="#b9d7f5" opacity=".8"/><path d="M250 42c6-10 24-8 24 4 0 10-12 16-24 26-12-10-24-16-24-26 0-12 18-14 24-4z" fill="#e58bb4" opacity=".65"/><path d="M640 118c5-8 20-7 20 3 0 8-10 13-20 21-10-8-20-13-20-21 0-10 15-11 20-3z" fill="#e58bb4" opacity=".55"/><path d="M420 150q14-16 28 0t28 0 28 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg><h1>手語教材總入口</h1>
+<p class="sub">全部網頁都在這裡，點卡片直接開啟</p></div>
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
 <h2>教材網頁</h2><div class="grid" id="fixed"></div>
 <h2>我加入的網頁</h2><div class="grid" id="mine"></div>
@@ -46,15 +56,25 @@ form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-wei
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const FIXED=[
-{name:"東西方節日手語教材",url:"index.html",note:"20個節日站",cls:"c1"},
-{name:"第7冊《逛菜市場》",url:"https://tinas42527-wq.github.io/2026-12-22-book7-classroom/",note:"教師上課用",cls:"c2"},
-{name:"第8冊《去餐廳吃飯》",url:"https://tinas42527-wq.github.io/2026-12-22-book8-classroom-Public-/",note:"教師上課用",cls:"c3"},
-{name:"第9冊《狗狗生病了》",url:"https://tinas42527-wq.github.io/2026-12-21-book9-classroom/",note:"教師上課用",cls:"c5"},
-{name:"第10冊《妹妹過生日》",url:"https://tinas42527-wq.github.io/2026-12-21-book10-classroom/",note:"教師上課用",cls:"c4"},
-{name:"學生自學網站",url:"https://tinas42527-wq.github.io/2026-12-10-text-single-word-match/",note:"給學生自學",cls:"c6"},
-{name:"全班同步測驗",url:"https://tinas42527-wq.github.io/2026-12-18Picture-Vocabulary-Test-/",note:"全班一起作答",cls:"c7"},
-{name:"詞彙圖片裁切工具",url:"https://tinas42527-wq.github.io/2026-12-07Image-Cropping/",note:"裁切詞彙圖片",cls:"c8"}];
+{icon:"lantern",name:"東西方節日手語教材",url:"index.html",note:"20個節日站",cls:"c1"},
+{icon:"basket",name:"第7冊《逛菜市場》",url:"https://tinas42527-wq.github.io/2026-12-22-book7-classroom/",note:"教師上課用",cls:"c2"},
+{icon:"bowl",name:"第8冊《去餐廳吃飯》",url:"https://tinas42527-wq.github.io/2026-12-22-book8-classroom-Public-/",note:"教師上課用",cls:"c3"},
+{icon:"paw",name:"第9冊《狗狗生病了》",url:"https://tinas42527-wq.github.io/2026-12-21-book9-classroom/",note:"教師上課用",cls:"c5"},
+{icon:"cake",name:"第10冊《妹妹過生日》",url:"https://tinas42527-wq.github.io/2026-12-21-book10-classroom/",note:"教師上課用",cls:"c4"},
+{icon:"book",name:"學生自學網站",url:"https://tinas42527-wq.github.io/2026-12-10-text-single-word-match/",note:"給學生自學",cls:"c6"},
+{icon:"quiz",name:"全班同步測驗",url:"https://tinas42527-wq.github.io/2026-12-18Picture-Vocabulary-Test-/",note:"全班一起作答",cls:"c7"},
+{icon:"scissors",name:"詞彙圖片裁切工具",url:"https://tinas42527-wq.github.io/2026-12-07Image-Cropping/",note:"裁切詞彙圖片",cls:"c8"}];
 const CLS=["c1","c2","c3","c4","c5","c6","c7","c8"];
+const ICONS={
+lantern:'<svg viewBox="0 0 24 24"><path d="M9 3h6M12 3v2"/><ellipse cx="12" cy="12" rx="6.5" ry="7"/><path d="M8.5 6.5c-1.6 3.4-1.6 7.6 0 11M15.5 6.5c1.6 3.4 1.6 7.6 0 11M9 20h6M12 20v1.5"/></svg>',
+basket:'<svg viewBox="0 0 24 24"><path d="M5 10h14l-1.6 9.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z"/><path d="M8.5 10l3.5-6 3.5 6M9 14v4M12 14v4M15 14v4"/></svg>',
+bowl:'<svg viewBox="0 0 24 24"><path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 8.5c0-1.8 2-1.8 2-3.5M13 8.5c0-1.8 2-1.8 2-3.5M7 21h10"/></svg>',
+paw:'<svg viewBox="0 0 24 24"><ellipse class="f" cx="6" cy="9" rx="2" ry="2.6"/><ellipse class="f" cx="10" cy="5.8" rx="2.1" ry="2.8"/><ellipse class="f" cx="14.5" cy="5.8" rx="2.1" ry="2.8"/><ellipse class="f" cx="18.2" cy="9.2" rx="2" ry="2.6"/><path d="M12 11.5c3.4 0 6.2 2.8 6.2 5.6 0 2-1.6 3.4-3.7 3.4-1 0-1.6-.4-2.5-.4s-1.5.4-2.5.4c-2.1 0-3.7-1.4-3.7-3.4 0-2.8 2.8-5.6 6.2-5.6z"/></svg>',
+cake:'<svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-6.5h14V21M5 14.5c1.8 1.6 3.4-1.4 5.2 0s3.4-1.4 5.2 0 2.8 1 3.6.2"/><path d="M12 11V8M12 5.2c1.2-1.2 1.2-2.6 0-3.7-1.2 1.1-1.2 2.5 0 3.7z"/></svg>',
+book:'<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.7-4.7-2.2-8-2v14c3.3-.2 6 .3 8 2 2-1.7 4.7-2.2 8-2V4c-3.3-.2-6 .3-8 2z"/><path d="M12 6v14"/></svg>',
+quiz:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6M8.5 12l2.4 2.4L15.5 9.8M8.5 18h7"/></svg>',
+scissors:'<svg viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.8 8.2L20 19M8.8 15.8L20 5"/></svg>',
+link:'<svg viewBox="0 0 24 24"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg>'};
 let mine=[];try{mine=JSON.parse(localStorage.getItem("portalLinks")||"[]")}catch(e){mine=[]}
 let editId=null;
 const $=id=>document.getElementById(id);
@@ -63,7 +83,7 @@ function card(x,i,custom){
  const q=$("q").value.trim();
  if(q&&!(x.name+x.note+x.url).includes(q))return "";
  const ops=custom?`<span class="ops"><button data-edit="${x.id}">編輯</button><button data-del="${x.id}">刪除</button></span>`:"";
- return `<a class="card ${x.cls||CLS[i%8]}" href="${esc(x.url)}">${ops}<div class="t">${esc(x.name)}</div><div class="n">${esc(x.note||"")}</div></a>`;
+ return `<a class="card ${x.cls||CLS[i%8]}" href="${esc(x.url)}">${ops}<span class="ico">${ICONS[x.icon]||ICONS.link}</span><span class="tx"><div class="t">${esc(x.name)}</div><div class="n">${esc(x.note||"")}</div></span><span class="go">›</span></a>`;
 }
 function render(){
  $("fixed").innerHTML=FIXED.map((x,i)=>card(x,i,false)).join("")||'<div class="empty">找不到符合的網頁</div>';
