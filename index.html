@@ -54,6 +54,7 @@ h2{margin:28px 0 10px;font-size:26px}
 .vhead button{padding:6px 14px;font-size:14px;white-space:nowrap}
 .vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
 .vbtns button{padding:6px 14px;font-size:14px;white-space:nowrap}
+.row.clickable{cursor:pointer}.vpop .dgloss{font-size:clamp(30px,5.2vw,44px);font-weight:900;line-height:1.55;margin:18px 0 6px;overflow-wrap:anywhere}.vpop.big .dgloss{font-size:clamp(38px,6vw,56px)}.vpop .dexpr{color:#9a7b8a;margin-top:8px}@media(max-width:640px){.vpop .dgloss{font-size:30px}}
 .row{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin:10px 0;border-left:6px solid}
 .pill{flex:none;border-radius:999px;padding:4px 14px;font-weight:900;color:#fff}
 .row .g{font-size:22px;font-weight:900}.big .row .g{font-size:32px}.big .zh{font-size:20px}
@@ -952,7 +953,7 @@ function loadVocabDefaults(id){
    vocabDefaultsCache[id]=out;})
   .catch(()=>{/* 離線/失敗：不快取，下次點選再試 */})
   .finally(()=>{delete vocabDefaultsLoading[id];if(cur===id)render();});}
-let vocabPop=null,_vpopTouchX=null;
+let vocabPop=null,_vpopTouchX=null,dlgPop=null,_dpopTouchX=null;
 let cur="chuxi",view="list",filter="all",hideZh=false,big=false,editingVocab=false,editingDlg=false,editingDlgCats=false,editingInfo=false,editingVideo=false,editingQuiz=false,editingTask=false,quizAns=[null,null,null],quizDone=false,task=null;
 let saved=JSON.parse(localStorage.getItem(LS_STATE)||'{"vocab":{},"dialogue":{},"info":{},"quiz":{},"stamps":[],"quizBest":{},"page":{"title":"東西方節日手語教材"},"video":{},"ts":0}');
 let vocabImgs=JSON.parse(localStorage.getItem(LS_IMGS)||"{}");
@@ -1145,7 +1146,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
   <button class="editBtn" onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
   <button onclick="hideZh=!hideZh;render()">${hideZh?"顯示中文":"隱藏中文"}</button>
   <button onclick="big=!big;render()">${big?"一般字體":"投影大字"}</button>
-  <button class="editBtn" onclick="editingDlg=!editingDlg;render()">${editingDlg?"完成編輯":"✏️ 編輯劇本"}</button>
+  <button class="editBtn" onclick="editingDlg=!editingDlg;dlgPop=null;render()">${editingDlg?"完成編輯":"✏️ 編輯劇本"}</button>
   ${(saved.dialogue[f.id]||dlgSel)?`<button class="editBtn" onclick="restoreDlg()">還原預設劇本</button>`:""}</div>
  ${dlgSel?`<p class="note">這一組：人物「${esc(dlgSel.person)}」・食物「${esc(dlgSel.food)}」・活動「${esc(dlgSel.activity)}」・祝賀「${esc(dlgSel.greeting)}」</p>`:""}
  ${editingDlgCats?`<div class="editbox"><p class="note">隨機換一組會從這些詞彙抽，人物、食物、活動、祝賀整組一起換；邊打邊保存（本機＋雲端）。</p>
@@ -1153,8 +1154,9 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
    ${dlgCats[k].map((w,i)=>`<div style="display:flex;gap:8px"><input value="${esc(w)}" oninput="editDlgCat('${k}',${i},this.value)" aria-label="${label}">${dlgCats[k].length>1?`<button class="editBtn" onclick="delDlgCat('${k}',${i})">刪除</button>`:""}</div>`).join("")}
    <button class="editBtn" onclick="addDlgCat('${k}')">＋新增${label}</button>`).join("")}
   ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
+ ${editingDlg?"":`<p class="note">點一句放大看，彈窗裡可直接切換上一句／下一句。</p>`}
  <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
-  return`<div class="row" style="background:${a?"#fde8f0":"#e3f0fd"};border-color:${a?"#d95f8e":"#5b93cf"}">
+  return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`onclick="openDlgPop(${i},event)" title="點一下放大看"`} style="background:${a?"#fde8f0":"#e3f0fd"};border-color:${a?"#d95f8e":"#5b93cf"}">
    <span class="pill" style="background:${a?"#b03a5f":"#2f6da3"}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
     <input value="${esc(ln.zh)}" oninput="editDlg(${i},'zh',this.value)">
@@ -1201,7 +1203,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  <div class="bar" style="justify-content:flex-start"><button onclick="toggleStamp()">${saved.stamps.includes(f.id)?"取消這一站的章":esc(f.name)+"學完了，蓋章！"}</button>
  <span>已集 ${saved.stamps.length} / ${FESTIVALS.length} 個節日章${saved.stamps.length===FESTIVALS.length?"，全部完成，太棒了！🎉":""}</span></div>
  </div>`:""}
- ${vocabPopHtml(f,vocab)}
+ ${vocabPopHtml(f,vocab)}${dlgPopHtml(f,dlg)}
  <p class="foot">東西方節日手語教材・編輯會自動保存（本機＋雲端）</p>`;
  document.getElementById("app").innerHTML=h;document.querySelectorAll(".tabPane").forEach(p=>p.classList.toggle("on",p.dataset.pane===curTab));document.querySelectorAll(".secNav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===curTab));}
 function vocabPopHtml(f,vocab){
@@ -1232,11 +1234,39 @@ function stepVocabPop(d){const n=vocabOf(F()).length;if(!n){vocabPop=null;render
 function vpopSwipe(ev){if(_vpopTouchX===null)return;
  const dx=ev.changedTouches[0].clientX-_vpopTouchX;_vpopTouchX=null;
  if(Math.abs(dx)>50)stepVocabPop(dx<0?1:-1);}
-document.addEventListener("keydown",e=>{if(vocabPop===null)return;
+function dlgPopHtml(f,dlg){
+ if(dlgPop===null||view!=="station"||editingDlg||!dlg.length)return"";
+ if(dlgPop<0||dlgPop>=dlg.length)dlgPop=Math.max(0,Math.min(dlgPop,dlg.length-1));
+ const i=dlgPop,ln=dlg[i],a=ln.speaker==="A";
+ return`<div class="vpopOverlay" onclick="if(event.target===this)closeDlgPop()">
+ <div class="vpop ${big?"big":""}" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?"#fde8f0":"#e3f0fd"};border-left:10px solid ${a?"#d95f8e":"#5b93cf"}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
+ <button type="button" class="vpopClose" onclick="closeDlgPop()" aria-label="關閉">✕</button>
+ <div class="vpopFest">${esc(f.name)}・祝賀對話</div>
+ <span class="pill" style="background:${a?"#b03a5f":"#2f6da3"};font-size:19px;padding:6px 22px">${ln.speaker} 同學</span>
+ <div class="dgloss">${glossHtml(ln.gloss)}</div>
+ ${hideZh?"":`<div class="zh" style="font-size:clamp(20px,3vw,26px)">${esc(ln.zh)}</div>`}
+ <div class="dexpr">表情：${esc(ln.expr)}</div>
+ <div class="vpopNav" style="background:transparent"><button type="button" ${i<=0?"disabled style='opacity:.35'":""} onclick="stepDlgPop(-1)">‹ 上一句</button><span>第 ${i+1} / 共 ${dlg.length} 句</span><button type="button" ${i>=dlg.length-1?"disabled style='opacity:.35'":""} onclick="stepDlgPop(1)">下一句 ›</button></div>
+ </div></div>`;}
+function openDlgPop(i,ev){if(editingDlg)return;
+ if(ev&&ev.target&&ev.target.closest&&ev.target.closest("button,label,input,textarea,select,a"))return;
+ dlgPop=i;render();}
+function closeDlgPop(){dlgPop=null;render();}
+function stepDlgPop(d){const n=dlgDisplay(F()).length;if(!n){dlgPop=null;render();return;}
+ const i=(dlgPop===null?0:dlgPop)+d;if(i<0||i>=n)return;dlgPop=i;render();}
+function dpopSwipe(ev){if(_dpopTouchX===null)return;
+ const dx=ev.changedTouches[0].clientX-_dpopTouchX;_dpopTouchX=null;
+ if(Math.abs(dx)>50)stepDlgPop(dx<0?1:-1);}
+document.addEventListener("keydown",e=>{if(vocabPop===null&&dlgPop===null)return;
  const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName||""))return;
- if(e.key==="Escape")closeVocabPop();
- else if(e.key==="ArrowRight")stepVocabPop(1);
- else if(e.key==="ArrowLeft")stepVocabPop(-1);});
+ if(vocabPop!==null){
+  if(e.key==="Escape")closeVocabPop();
+  else if(e.key==="ArrowRight")stepVocabPop(1);
+  else if(e.key==="ArrowLeft")stepVocabPop(-1);}
+ else{
+  if(e.key==="Escape")closeDlgPop();
+  else if(e.key==="ArrowRight")stepDlgPop(1);
+  else if(e.key==="ArrowLeft")stepDlgPop(-1);}});
 function jumpSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
 let curTab="intro";
 function setTab(id){curTab=id;
@@ -1250,8 +1280,8 @@ function setupSecNav(){if(_secObs)_secObs.disconnect();
   document.querySelectorAll(".secNav button").forEach(b=>b.classList.toggle("on",b.dataset.sec===e.target.id));});},
   {rootMargin:"-70px 0px -65% 0px"});
  ["sec-intro","sec-vocab","sec-dialogue","sec-quiz","sec-task","sec-stamp"].forEach(id=>{const el=document.getElementById(id);if(el)_secObs.observe(el);});}
-function backList(){vocabPop=null;view="list";render();window.scrollTo({top:0});}
-function sel(id){vocabPop=null;cur=id;view="station";curTab="intro";loadVocabDefaults(id);quizAns=[null,null,null];quizDone=false;task=null;editingVocab=false;editingDlg=false;editingDlgCats=false;editingInfo=false;editingVideo=false;editingQuiz=false;editingTask=false;render();
+function backList(){vocabPop=null;dlgPop=null;view="list";render();window.scrollTo({top:0});}
+function sel(id){vocabPop=null;dlgPop=null;cur=id;view="station";curTab="intro";loadVocabDefaults(id);quizAns=[null,null,null];quizDone=false;task=null;editingVocab=false;editingDlg=false;editingDlgCats=false;editingInfo=false;editingVideo=false;editingQuiz=false;editingTask=false;render();
  window.scrollTo({top:0});}
 function ensureVocab(){const f=F();if(!saved.vocab[f.id])saved.vocab[f.id]=JSON.parse(JSON.stringify(f.vocab));return saved.vocab[f.id];}
 function editVocab(i,k,val){ensureVocab()[i][k]=val;persist();}
@@ -1259,7 +1289,7 @@ function addVocab(){ensureVocab().push({word:"新詞彙",gloss:"新詞彙／例�
 function delVocab(i){vocabPop=null;ensureVocab().splice(i,1);persist();render();}
 function restoreVocab(){vocabPop=null;delete saved.vocab[F().id];persist();render();}
 function ensureDlg(){const f=eff(F());saved.dialogue[f.id]=JSON.parse(JSON.stringify(dlgDisplay(f)));return saved.dialogue[f.id];}
-function randomDlg(){const f=eff(F()),cats=dlgCatsOf(f),old=saved.dlgSel[f.id];
+function randomDlg(){dlgPop=null;const f=eff(F()),cats=dlgCatsOf(f),old=saved.dlgSel[f.id];
  const pick=a=>a[Math.floor(Math.random()*a.length)];let sel=null;
  for(let n=0;n<40;n++){sel={person:pick(cats.person),food:pick(cats.food),activity:pick(cats.activity),
    greeting:pick(cats.greeting),tpl:Math.floor(Math.random()*DLG_TPLS.length)};
@@ -1276,7 +1306,7 @@ function addDlgCat(k){ensureDlgCats()[k].push(k==="greeting"?"新的祝賀語！
 function delDlgCat(k,i){const cats=ensureDlgCats();if(cats[k].length>1)cats[k].splice(i,1);persist();render();}
 function restoreDlgCats(){delete saved.dlgCats[F().id];persist();render();}
 function editDlg(i,k,val){ensureDlg()[i][k]=val;persist();}
-function restoreDlg(){delete saved.dialogue[F().id];delete saved.dlgSel[F().id];editingDlg=false;persist();render();}
+function restoreDlg(){dlgPop=null;delete saved.dialogue[F().id];delete saved.dlgSel[F().id];editingDlg=false;persist();render();}
 function ensureInfo(){const f=F();if(!saved.info[f.id])saved.info[f.id]={};return saved.info[f.id];}
 function editInfo(k,val){ensureInfo()[k]=val;persist();
  const ids={name:"festName",introZh:"festIntroZh"};if(ids[k]){const e=document.getElementById(ids[k]);if(e)e.textContent=val;}
@@ -1304,7 +1334,7 @@ function editTaskText(i,val){ensureTask();saved.taskTexts[i]=val;persist();}
 function restoreTask(){delete saved.taskCats;delete saved.taskTexts;task=null;editingTask=false;persist();render();}
 function toggleSpeaker(i){const d=ensureDlg();d[i].speaker=d[i].speaker==="A"?"B":"A";persist();render();}
 function addDlg(){ensureDlg().push({speaker:"A",gloss:"新句子／手語",zh:"中文句子。",expr:"表情提示"});persist();render();}
-function delDlg(i){const d=ensureDlg();if(d.length>1)d.splice(i,1);persist();render();}
+function delDlg(i){dlgPop=null;const d=ensureDlg();if(d.length>1)d.splice(i,1);persist();render();}
 function confetti(){const cols=["#ff2e88","#ff8a00","#ffd400","#00c853","#00b0ff","#7c4dff"];for(let i=0;i<80;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%cols.length];d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*.15)+"s";d.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}}
 function submitQuiz(){quizDone=true;const f=eff(F()),q=buildQuiz(f);
  const score=quizAns.filter((a,i)=>a===q[i].answer).length;
