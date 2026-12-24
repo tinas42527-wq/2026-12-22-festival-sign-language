@@ -19,7 +19,7 @@ button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
 .card .meta{display:block;padding:2px 16px 14px;color:#9a7b8a;font-size:14px}
 .card.sel{outline:3px solid #e58bb1}
 .hero{position:relative;margin:22px auto 0;width:min(100%,128dvh);aspect-ratio:16/9;overflow:hidden;border-radius:24px;background:#fde8f0;isolation:isolate;clip-path:inset(0 round 24px);line-height:0;font-size:0}.hero img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
-.hero .tag{position:absolute;z-index:2;left:16px;bottom:16px;box-sizing:border-box;max-width:calc(100% - 32px);background:rgba(255,255,255,.92);border-radius:999px;padding:10px 20px;font-weight:900;font-size:20px;line-height:1.35;box-shadow:0 4px 16px rgba(74,52,64,.16);overflow-wrap:anywhere}
+.heroMeta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px auto 0;width:min(100%,128dvh)}.heroMeta .tag{font-weight:900;font-size:20px;line-height:1.35;color:#7a445e;overflow-wrap:anywhere}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
 .info div{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:12px}.info b{color:#c05a86}
 .gloss{font-weight:900}.gloss .sep{color:#e58bb1}
@@ -71,7 +71,7 @@ input,textarea{font:inherit;width:100%;padding:8px;border:2px solid #f0d7e4;bord
 .editbox{background:#fff;border:2px solid #f0d7e4;border-radius:16px;padding:14px;margin:12px 0}
 .editbox label{display:block;font-weight:700;color:#7a5568;margin-top:8px}
 select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
-.heroBtns{position:absolute;z-index:3;right:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;line-height:1.35;font-size:12.5px}
+.heroBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;line-height:1.35;font-size:12.5px;margin-left:auto}
 .heroesWrap .heroBtns{right:10px;top:10px;bottom:auto;gap:6px}.heroesWrap .heroBtns button{width:36px;height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(74,52,64,.18);backdrop-filter:blur(4px)}.heroesWrap .heroBtns button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .heroesWrap{position:relative}.videoWrap{position:relative;aspect-ratio:16/9;background:#000;border-radius:20px;overflow:hidden;margin:10px 0}.videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.saveNote{text-align:center;color:#9a7b8a;font-size:14px;min-height:20px;margin:4px 0}
 .roomPick{margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;max-width:780px}
@@ -106,7 +106,7 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 #sec-list,#sec-intro,#sec-vocab,#sec-dialogue,#sec-quiz,#sec-task,#sec-stamp{scroll-margin-top:76px}
 @media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}}
 @media(max-width:640px){.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{flex:1 1 17%;max-width:31%;min-height:40px;padding:8px 2px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.hero{aspect-ratio:4/3}.heroesWrap{aspect-ratio:4/3}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}.hero .tag{left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 16px;font-size:17px;line-height:1.35}.heroBtns{right:10px;top:10px;gap:6px}.heroBtns button{padding:4px 10px}}
+@media(max-width:640px){.hero{aspect-ratio:4/3}.heroesWrap{aspect-ratio:4/3}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}.heroMeta .tag{font-size:17px}.heroBtns{gap:6px}.heroBtns button{padding:4px 10px}}
 .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 1.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.85}}</style></head><body><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -1079,9 +1079,9 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
  ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>
  <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="backList()">回到節日列表</button></nav>
- <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img src="${heroOf(f)}" alt="${esc(f.name)}" onload="fitHero(this)"><span class="tag">${esc(f.greeting)}</span>
- <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
-</div>
+ <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img src="${heroOf(f)}" alt="${esc(f.name)}" onload="fitHero(this)"></div>
+ <div class="heroMeta"><span class="tag">${esc(f.greeting)}</span>
+ <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span></div>
  <div class="festHead"><h2 id="festName">${esc(f.name)}</h2>
  <button class="editBtn" onclick="editingInfo=!editingInfo;render()">${editingInfo?"完成編輯":"✏️ 編輯節日文字"}</button>
  ${saved.info[f.id]?`<button class="editBtn" onclick="restoreInfo()">還原預設文字</button>`:""}</div>
@@ -1097,7 +1097,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
   <label>由來<textarea rows="3" oninput="editInfo('origin',this.value)">${esc(f.origin)}</textarea></label>
   <label>食物<input value="${esc(f.food)}" oninput="editInfo('food',this.value)"></label>
   <label>活動<input value="${esc(f.activity)}" oninput="editInfo('activity',this.value)"></label>
-  <label>祝賀語（主圖標籤）<input value="${esc(f.greeting)}" oninput="editInfo('greeting',this.value)"></label>
+  <label>祝賀語（主圖下方）<input value="${esc(f.greeting)}" oninput="editInfo('greeting',this.value)"></label>
   <label>介紹・手語語序<input value="${esc(f.introGloss)}" oninput="editInfo('introGloss',this.value)" placeholder="辭彙間用／隔開"></label>
   <label>介紹・中文<textarea rows="2" oninput="editInfo('introZh',this.value)">${esc(f.introZh)}</textarea></label>
   <label>手語影片連結（YouTube，留空不顯示）<input value="${esc(videoOf(f).url)}" oninput="editVideoUrl(this.value)" placeholder="https://www.youtube.com/watch?v=..."></label>
