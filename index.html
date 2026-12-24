@@ -18,7 +18,7 @@ button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
 .card b{display:block;padding:6px 16px 0;font-size:20px}
 .card .meta{display:block;padding:2px 16px 14px;color:#9a7b8a;font-size:14px}
 .card.sel{outline:3px solid #e58bb1}
-.hero{position:relative;margin-top:22px;aspect-ratio:16/9;overflow:hidden;border-radius:24px;background:#fde8f0}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
+.hero{position:relative;margin:22px auto 0;max-width:100%;max-height:72dvh;aspect-ratio:16/9;overflow:hidden;border-radius:24px;background:#fde8f0}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
 .hero .tag{position:absolute;z-index:2;left:16px;bottom:16px;background:rgba(255,255,255,.9);border-radius:999px;padding:8px 18px;font-weight:900;font-size:20px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
 .info div{background:#fff;border:2px solid #f3dbe7;border-radius:16px;padding:12px}.info b{color:#c05a86}
@@ -1014,6 +1014,7 @@ const dlgDisplay=f=>{const sel=saved.dlgSel[f.id];
 const eff=f=>({...f,...(saved.info[f.id]||{})});
 const monthsText=f=>"一年之中常見月份："+f.months.map(m=>m+"月").join("、")+((f.date||"").startsWith("農曆")?"（農曆節日，國曆日期每年不同）":f.id==="dongzhi"?"（節氣）":"");
 const heroOf=f=>heroImgs[f.id]||IMGS[f.id];
+function fitHero(img){const r=img.naturalWidth/img.naturalHeight;if(!r)return;const box=img.parentElement;const cr=Math.max(.75,Math.min(2.1,r));box.style.aspectRatio=cr;if(cr<1.2){box.style.maxWidth="560px"}else{box.style.maxWidth="100%"}}
 const DEFAULT_VIDEO_URL="https://www.youtube.com/watch?v=M7u9tmwQm54";
 const DEFAULT_VIDEOS={chuxi:42,chunjie:81,valentine:109,yuanxiao:135,duanwu:189,zhongqiu:216,christmas:243,newyear:25};
 const videoOf=f=>Object.prototype.hasOwnProperty.call(saved.video,f.id)?saved.video[f.id]
@@ -1071,13 +1072,13 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  <div class="rnGrid">${roomList().map(r=>`<label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" oninput="editRoomName('${r}',this.value)"></label>`).join("")}</div></div>`:""}
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
  <p class="saveNote" id="saveNote">${esc(_saveNoteText)}</p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
- ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}"></div>`).join("")}</div>
+ ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img src="${heroImgs[k]||IMGS[k]}" alt="${tt}" onload="fitHero(this)"></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
  <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
  ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>
  <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="backList()">回到節日列表</button></nav>
- <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img src="${heroOf(f)}" alt="${esc(f.name)}"><span class="tag">${esc(f.greeting)}</span>
+ <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img src="${heroOf(f)}" alt="${esc(f.name)}" onload="fitHero(this)"><span class="tag">${esc(f.greeting)}</span>
  <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
 </div>
  <div class="festHead"><h2 id="festName">${esc(f.name)}</h2>
