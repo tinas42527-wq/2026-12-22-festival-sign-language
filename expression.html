@@ -49,7 +49,13 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .drawbtn{display:block;margin:14px auto 6px;padding:18px 52px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(217,95,142,.35)}
 .drawbtn:active{transform:scale(.97)}
 .taskcount{text-align:center;color:#9a7285;font-weight:700;margin-top:8px}
-#taskEdit{width:100%;min-height:300px;border:2px solid #f3c9dc;border-radius:16px;padding:12px;font-size:16px;line-height:2.1;font-family:inherit;white-space:pre;overflow-x:auto;overflow-y:auto;box-sizing:border-box}
+.taskitem{background:#fffdfd;border:2px solid #fde3ef;border-radius:20px;padding:14px;margin:0 0 14px}
+.taskitem .num{font-weight:900;color:#b04a7d;margin:0 0 8px}
+.taskitem label{display:block;font-size:13px;font-weight:800;color:#9a7285;margin:8px 2px 4px}
+.taskitem input,.taskitem select{width:100%;box-sizing:border-box;border:2px solid #f3c9dc;border-radius:14px;padding:12px 14px;font-size:17px;font-family:inherit;background:#fff;color:#4a2c3a}
+.taskitem input:focus,.taskitem select:focus{outline:none;border-color:#e58bb4}
+.taskitem .del{display:block;margin:12px 0 0 auto;font-size:13px;padding:6px 16px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer}
+#taskAddBtn{display:block;margin:4px auto 14px;padding:12px 34px;border:2px dashed #e58bb4;border-radius:999px;background:#fff5f9;color:#b04a7d;font-size:17px;font-weight:900;cursor:pointer}
 .taskhint{font-size:14.5px;color:#9a7285;line-height:1.7;margin:8px 0}
 .overlay{position:fixed;inset:0;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
 .overlay[hidden]{display:none}
@@ -94,8 +100,9 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 <div class="taskcount" id="taskCount"></div>
 <div class="editbar" style="margin-top:16px"><button id="taskEditBtn">編輯任務句子</button></div>
 <div id="taskEditor" hidden>
-<p class="taskhint">一行一題，不會自動換行，太長可左右滑動。<br>格式：手語語序｜中文｜表情名稱<br>例：我／禮物／收到／開心｜我收到禮物，好開心。｜開心<br>表情名稱可填對照卡上的名稱（開心、驚訝、搖頭…），不填或填錯會隨機配表情。</p>
-<textarea id="taskEdit" wrap="off" spellcheck="false" rows="12"></textarea>
+<p class="taskhint">一題一組：手語語序、中文、表情名稱各填一個框，不會搞亂。</p>
+<div id="taskItems"></div>
+<button id="taskAddBtn" type="button">＋ 增加一題</button>
 <div class="editbar" style="justify-content:space-between;margin-top:10px"><button id="taskRestoreBtn">還原預設句子</button><button id="taskSaveBtn">完成編輯</button></div>
 </div>
 <div id="taskMsg" style="text-align:center;color:#b04a7d;font-weight:700;min-height:24px"></div>
@@ -303,31 +310,47 @@ $("taskClose").onclick=closeTask;
 $("taskOverlay").addEventListener("click",e=>{if(e.target===$("taskOverlay"))closeTask()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});
 let taskEditing=false;
+function renderTaskEditor(){
+ const opts=e=>`<option value="">隨機配表情</option>`+ALL.map(x=>`<option value="${x.id}"${x.id===e?" selected":""}>${esc(x.name)}</option>`).join("");
+ $("taskItems").innerHTML=taskList.map((t,i)=>`<div class="taskitem" data-i="${i}">
+  <p class="num">第 ${i+1} 題</p>
+  <label>手語語序</label><input class="tg" value="${esc(t.g)}" placeholder="例：我／禮物／收到／開心">
+  <label>中文</label><input class="tz" value="${esc(t.z)}" placeholder="例：我收到禮物，好開心。">
+  <label>表情名稱</label><select class="te">${opts(t.e||"")}</select>
+  <button class="del" type="button">刪除這一題</button>
+ </div>`).join("");
+ document.querySelectorAll("#taskItems .del").forEach(b=>b.onclick=()=>{
+  const items=collectTaskEditor();items.splice(+b.closest(".taskitem").dataset.i,1);
+  taskList=items.length?items:[{g:"",z:"",e:""}];renderTaskEditor();});
+}
+function collectTaskEditor(){
+ return [...document.querySelectorAll("#taskItems .taskitem")].map(el=>({
+  g:el.querySelector(".tg").value.trim().replace(/\s*[/／]\s*/g,"／"),
+  z:el.querySelector(".tz").value.trim(),
+  e:el.querySelector(".te").value}));
+}
+$("taskAddBtn").onclick=()=>{
+ taskList=collectTaskEditor();taskList.push({g:"",z:"",e:""});renderTaskEditor();
+ const inputs=document.querySelectorAll("#taskItems .tg");
+ const last=inputs[inputs.length-1];last.scrollIntoView({behavior:"smooth",block:"center"});last.focus();};
 $("taskEditBtn").onclick=()=>{
  taskEditing=!taskEditing;
  $("taskEditor").hidden=!taskEditing;
  $("taskEditBtn").textContent=taskEditing?"收起編輯":"編輯任務句子";
- if(taskEditing)$("taskEdit").value=taskList.map(t=>{
-  const x=ALL.find(v=>v.id===t.e);return t.g+"｜"+t.z+"｜"+(x?x.name:"")}).join("\n");
+ if(taskEditing)renderTaskEditor();
 };
 $("taskSaveBtn").onclick=()=>{
- const lines=$("taskEdit").value.split("\n").map(v=>v.trim()).filter(Boolean);
- const parsed=lines.map(line=>{
-  const p=line.split(/[｜|]/).map(v=>v.trim());
-  const x=ALL.find(v=>v.name===p[2]||v.id===p[2]);
-  return {g:(p[0]||"").replace(/\s*[/／]\s*/g,"／"),z:p[1]||"",e:x?x.id:""};
- }).filter(t=>t.g);
+ const parsed=collectTaskEditor().filter(t=>t.g);
  if(!parsed.length){$("taskMsg").textContent="至少要有一句手語語序喔";return}
  taskList=parsed;saveTasks("任務句子已保存（雲端）");
  taskEditing=false;$("taskEditor").hidden=true;$("taskEditBtn").textContent="編輯任務句子";
 };
 $("taskRestoreBtn").onclick=()=>{
  taskList=TASK_DEFAULT.slice();saveTasks("已還原預設句子（雲端）");
- if(taskEditing)$("taskEdit").value=taskList.map(t=>{
-  const x=ALL.find(v=>v.id===t.e);return t.g+"｜"+t.z+"｜"+(x?x.name:"")}).join("\n");
+ if(taskEditing)renderTaskEditor();
 };
 fetch(FB+"/expressionTaskCards.json").then(r=>r.json()).then(d=>{
- if(d&&Array.isArray(d.list)&&d.list.length&&(d.ts||0)>taskTs){
+ if(!taskEditing&&d&&Array.isArray(d.list)&&d.list.length&&(d.ts||0)>taskTs){
   taskList=d.list;taskTs=d.ts||0;
   localStorage.setItem("expressionTaskCards",JSON.stringify(d));taskCountText();}
 }).catch(()=>{});
