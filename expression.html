@@ -49,7 +49,7 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .drawbtn{display:block;margin:14px auto 6px;padding:18px 52px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(217,95,142,.35)}
 .drawbtn:active{transform:scale(.97)}
 .taskcount{text-align:center;color:#9a7285;font-weight:700;margin-top:8px}
-#taskEdit{width:100%;min-height:260px;border:2px solid #f3c9dc;border-radius:16px;padding:12px;font-size:16px;line-height:1.7;font-family:inherit}
+#taskEdit{width:100%;min-height:300px;border:2px solid #f3c9dc;border-radius:16px;padding:12px;font-size:16px;line-height:2.1;font-family:inherit;white-space:pre;overflow-x:auto;overflow-y:auto;box-sizing:border-box}
 .taskhint{font-size:14.5px;color:#9a7285;line-height:1.7;margin:8px 0}
 .overlay{position:fixed;inset:0;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
 .overlay[hidden]{display:none}
@@ -94,8 +94,8 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 <div class="taskcount" id="taskCount"></div>
 <div class="editbar" style="margin-top:16px"><button id="taskEditBtn">編輯任務句子</button></div>
 <div id="taskEditor" hidden>
-<p class="taskhint">一行一句，格式：手語語序｜中文｜表情名稱<br>例：我／禮物／收到／開心｜我收到禮物，好開心。｜開心<br>表情名稱可填對照卡上的名稱（開心、驚訝、搖頭…），不填或填錯會隨機配表情。</p>
-<textarea id="taskEdit"></textarea>
+<p class="taskhint">一行一題，不會自動換行，太長可左右滑動。<br>格式：手語語序｜中文｜表情名稱<br>例：我／禮物／收到／開心｜我收到禮物，好開心。｜開心<br>表情名稱可填對照卡上的名稱（開心、驚訝、搖頭…），不填或填錯會隨機配表情。</p>
+<textarea id="taskEdit" wrap="off" spellcheck="false" rows="12"></textarea>
 <div class="editbar" style="justify-content:space-between;margin-top:10px"><button id="taskRestoreBtn">還原預設句子</button><button id="taskSaveBtn">完成編輯</button></div>
 </div>
 <div id="taskMsg" style="text-align:center;color:#b04a7d;font-weight:700;min-height:24px"></div>
