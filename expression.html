@@ -184,6 +184,7 @@ body.quiz-on .next{padding:9px 30px}
 <div class="popnav"><button id="cardPrev">← 上一個</button><span class="count" id="cardCount"></span><button id="cardNext">下一個 →</button></div>
 </div>
 </div>
+<input type="file" id="exprImgFile" accept="image/*" hidden>
 <div class="overlay" id="taskOverlay" hidden>
 <div class="bigcard">
 <button class="close" id="taskClose" aria-label="關閉">✕</button>
@@ -237,7 +238,7 @@ function restoreExprImage(id){
  imgCustom[id]={img:"",ts:Date.now()};saveExprImages();refreshExprImages();
  $("msg").textContent="已還原預設圖片（雲端）";
 }
-$("exprImgFile").addEventListener("change",e=>{
+$("exprImgFile")&&$("exprImgFile").addEventListener("change",e=>{
  const f=e.target.files[0];if(!f||!pendingImgId)return;
  const id=pendingImgId;pendingImgId=null;
  const url=URL.createObjectURL(f);const im=new Image();
