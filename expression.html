@@ -227,41 +227,77 @@ function imgOf(id){const c=imgCustom[id];return c&&c.img?c.img:FACE_IMG[id]}
 function face(x){return `<img class="faceimg" src="${imgOf(x.id)}" alt="${esc(x.name)}">`;}
 function renderStrip(){$("faceStrip").innerHTML=["happy","surprise","yesno","shake","shrug"].map(id=>`<img src="${imgOf(id)}" alt="">`).join("")}
 renderStrip();
-function saveExprImages(){
- localStorage.setItem("expressionImages",JSON.stringify(imgCustom));
- fetch(FB+"/expressionImages.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(imgCustom)}).catch(()=>{});
+function toast(t){
+ let el=document.getElementById("toast");
+ if(!el){el=document.createElement("div");el.id="toast";
+  el.style.cssText="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#7a3b5c;color:#fff;font-weight:800;font-size:17px;padding:13px 26px;border-radius:999px;box-shadow:0 14px 34px rgba(43,26,40,.35);z-index:200;max-width:92vw;text-align:center";
+  document.body.appendChild(el);}
+ el.textContent=t;el.style.display="block";
+ clearTimeout(el._t);el._t=setTimeout(()=>{el.style.display="none"},3800);
+ const m=$("msg");if(m)m.textContent=t;
 }
-function refreshExprImages(){renderStrip();renderCards();if(!$("cardOverlay").hidden)renderCardPop();if(!$("taskOverlay").hidden){}startQuiz()}
-let pendingImgId=null;
-function pickExprImage(id){pendingImgId=id;$("exprImgFile").value="";$("exprImgFile").click()}
-function restoreExprImage(id){
- imgCustom[id]={img:"",ts:Date.now()};saveExprImages();refreshExprImages();
- $("msg").textContent="已還原預設圖片（雲端）";
+function saveExprImages(doneMsg){
+ let localOk=true;
+ try{localStorage.setItem("expressionImages",JSON.stringify(imgCustom))}
+ catch(e){try{localStorage.removeItem("expressionImages");localStorage.setItem("expressionImages",JSON.stringify(imgCustom))}catch(e2){localOk=false}}
+ fetch(FB+"/expressionImages.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(imgCustom)})
+  .then(r=>{if(!r.ok)throw 0;toast(doneMsg+(localOk?"（雲端）":"（雲端；本機空間不足）"))})
+  .catch(()=>toast(doneMsg+"，但雲端保存失敗，請檢查網路後再換一次"));
 }
-$("exprImgFile")&&$("exprImgFile").addEventListener("change",e=>{
- const f=e.target.files[0];if(!f||!pendingImgId)return;
- const id=pendingImgId;pendingImgId=null;
- const url=URL.createObjectURL(f);const im=new Image();
- im.onload=()=>{
-  const scale=Math.min(1,880/Math.max(im.width,im.height));
-  const cv=document.createElement("canvas");
-  cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);
-  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-  URL.revokeObjectURL(url);
-  imgCustom[id]={img:cv.toDataURL("image/jpeg",0.82),ts:Date.now()};
-  saveExprImages();refreshExprImages();
-  $("msg").textContent="圖片已更換（雲端）";
+function refreshExprImages(){
+ try{renderStrip()}catch(e){}
+ try{renderCards()}catch(e){}
+ try{if(!$("cardOverlay").hidden)renderCardPop()}catch(e){}
+ try{startQuiz()}catch(e){}
+}
+function pickExprImage(id){
+ const inp=document.createElement("input");
+ inp.type="file";inp.accept="image/*";inp.style.display="none";
+ document.body.appendChild(inp);
+ inp.onchange=()=>{const f=inp.files&&inp.files[0];try{inp.remove()}catch(e){}if(f)handleExprFile(id,f)};
+ inp.click();
+}
+function handleExprFile(id,f){
+ if(f.type&&f.type.indexOf("image/")!==0){toast("這不是圖片檔，請選一張圖片");return}
+ toast("圖片處理中…");
+ const rd=new FileReader();
+ rd.onerror=()=>toast("圖片讀取失敗，請換一張");
+ rd.onload=()=>{
+  const im=new Image();
+  im.onerror=()=>toast("圖片讀取失敗，請換一張 JPG 或 PNG");
+  im.onload=()=>{
+   try{
+    let data="";
+    const steps=[[720,0.8],[560,0.72],[440,0.62]];
+    for(let s=0;s<steps.length;s++){
+     const scale=Math.min(1,steps[s][0]/Math.max(im.width,im.height));
+     const cv=document.createElement("canvas");
+     cv.width=Math.max(1,Math.round(im.width*scale));cv.height=Math.max(1,Math.round(im.height*scale));
+     cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+     data=cv.toDataURL("image/jpeg",steps[s][1]);
+     if(data.length<550000)break;
+    }
+    imgCustom[id]={img:data,ts:Date.now()};
+    refreshExprImages();
+    saveExprImages("圖片已更換");
+   }catch(e){toast("圖片處理失敗，請換一張再試")}
+  };
+  im.src=rd.result;
  };
- im.onerror=()=>{URL.revokeObjectURL(url);$("msg").textContent="圖片讀取失敗，請換一張"};
- im.src=url;
-});
+ rd.readAsDataURL(f);
+}
+function restoreExprImage(id){
+ imgCustom[id]={img:"",ts:Date.now()};
+ refreshExprImages();
+ saveExprImages("已還原預設圖片");
+}
 fetch(FB+"/expressionImages.json").then(r=>r.json()).then(d=>{
  if(d&&typeof d==="object"){
   let changed=false;
   Object.keys(d).forEach(id=>{
    if(!imgCustom[id]||(d[id]&&d[id].ts||0)>(imgCustom[id].ts||0)){imgCustom[id]=d[id];changed=true}
   });
-  if(changed){localStorage.setItem("expressionImages",JSON.stringify(imgCustom));refreshExprImages()}
+  if(changed){try{localStorage.setItem("expressionImages",JSON.stringify(imgCustom))}catch(e){}refreshExprImages()}
  }
 }).catch(()=>{});
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
