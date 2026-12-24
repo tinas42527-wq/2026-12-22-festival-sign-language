@@ -45,6 +45,26 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .card textarea{width:100%;min-height:74px;border:2px solid #f3c9dc;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
 #msg{text-align:center;color:#b04a7d;font-weight:700;min-height:24px;margin-top:10px}
 .back{display:inline-block;margin-bottom:12px;color:#b04a7d;font-weight:800;text-decoration:none;font-size:16px}
+.taskintro{text-align:center;font-size:18px;line-height:1.7;font-weight:700;color:#6b4a5a;margin:4px 0 8px}
+.drawbtn{display:block;margin:14px auto 6px;padding:18px 52px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(217,95,142,.35)}
+.drawbtn:active{transform:scale(.97)}
+.taskcount{text-align:center;color:#9a7285;font-weight:700;margin-top:8px}
+#taskEdit{width:100%;min-height:260px;border:2px solid #f3c9dc;border-radius:16px;padding:12px;font-size:16px;line-height:1.7;font-family:inherit}
+.taskhint{font-size:14.5px;color:#9a7285;line-height:1.7;margin:8px 0}
+.overlay{position:fixed;inset:0;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
+.overlay[hidden]{display:none}
+.bigcard{background:#fff;border-radius:28px;max-width:640px;width:100%;max-height:94dvh;overflow:auto;padding:20px 22px 22px;text-align:center;box-shadow:0 24px 70px rgba(43,26,40,.45);position:relative}
+.bigcard .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:#fde3ef;color:#a04a72;font-size:20px;font-weight:900;cursor:pointer}
+.bigcard img{width:min(70vw,300px);aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center;border-radius:22px;box-shadow:0 12px 30px rgba(122,59,92,.18)}
+.bigcard .exprname{font-size:clamp(28px,6vw,38px);font-weight:900;color:#7a3b5c;margin:12px 0 2px}
+.bigcard .exprmean{font-size:18px;font-weight:800;color:#b04a7d}
+.bigcard .taskgloss{font-size:clamp(30px,7vw,44px);font-weight:900;color:#3f6d9e;line-height:1.45;margin:14px 0 4px;word-break:keep-all}
+.bigcard .taskzh{font-size:clamp(20px,4.5vw,26px);font-weight:700;color:#5c3a4c;margin:0 0 8px}
+.bigcard .perform{background:#fdf0d5;border-radius:16px;padding:12px;font-size:18px;font-weight:800;color:#9a7422;line-height:1.6;margin:12px 0}
+.bigcard .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.bigcard .row button{padding:14px 34px;border:none;border-radius:999px;font-size:19px;font-weight:900;cursor:pointer}
+#againBtn{background:#d95f8e;color:#fff}
+#doneBtn{background:#e3f0fd;color:#3f6d9e}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 @media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center}.tabs button{padding:11px 18px;font-size:16.5px}}
@@ -86,6 +106,13 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 <div id="msg"></div>
 </section>
 </main>
+<div class="overlay" id="taskOverlay" hidden>
+<div class="bigcard">
+<button class="close" id="taskClose" aria-label="關閉">✕</button>
+<div id="taskCardBody"></div>
+<div class="row"><button id="againBtn">再抽一張</button><button id="doneBtn">完成</button></div>
+</div>
+</div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const EXPR=[
