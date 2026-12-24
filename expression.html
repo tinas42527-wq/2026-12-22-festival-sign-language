@@ -82,8 +82,44 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 #doneBtn{background:#e3f0fd;color:#3f6d9e}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+
+/* quiz one screen */
+body.quiz-on main{padding-top:8px;padding-bottom:10px}
+body.quiz-on .back{margin-bottom:4px;font-size:14px}
+body.quiz-on .hero{padding:10px 16px 8px;margin-bottom:8px;border-radius:20px}
+body.quiz-on h1{font-size:clamp(24px,4vw,32px);margin:0}
+body.quiz-on .sub{display:none}
+body.quiz-on .tabs{margin:8px 0;gap:8px}
+body.quiz-on .tabs button{padding:8px 20px;font-size:16px}
+body.quiz-on .panel{padding:12px 16px;border-radius:20px}
+body.quiz-on .modes button{padding:7px 16px;font-size:15px}
+body.quiz-on .score{margin:7px 0 0;font-size:15px}
+body.quiz-on .prompt{font-size:clamp(19px,3.4vw,25px);line-height:1.4;margin:5px 0 10px}
+body.quiz-on .opts{grid-template-columns:repeat(4,1fr);gap:10px}
+body.quiz-on .opt{padding:8px;font-size:17px}
+body.quiz-on .opt img{width:auto;max-width:100%;height:min(36dvh,calc(100dvh - 470px));min-height:110px}
+body.quiz-on .bigface{margin:0 0 8px}
+body.quiz-on .bigface img{width:auto;max-width:92vw;height:min(40dvh,calc(100dvh - 510px));min-height:130px}
+body.quiz-on .feedback{min-height:42px;font-size:16px;line-height:1.45;margin:8px 0 2px}
+body.quiz-on .next{padding:10px 34px;font-size:17px;margin-top:2px}
+body.quiz-on .next[hidden]{display:block;visibility:hidden}
+@media(max-width:640px){
+body.quiz-on main{padding:6px 8px 8px}
+body.quiz-on .hero{padding:7px 10px 6px}
+body.quiz-on h1{font-size:23px}
+body.quiz-on .tabs button{padding:7px 13px;font-size:15px}
+body.quiz-on .panel{padding:9px 10px}
+body.quiz-on .modes{gap:6px}body.quiz-on .modes button{padding:6px 11px;font-size:14px}
+body.quiz-on .prompt{font-size:19px;margin:4px 0 7px}
+body.quiz-on .opts{grid-template-columns:1fr 1fr;gap:8px}
+body.quiz-on .opt{padding:6px;font-size:16px}
+body.quiz-on .opt img{height:min(23dvh,calc((100dvh - 385px)/2));min-height:88px}
+body.quiz-on .bigface img{height:min(29dvh,calc(100dvh - 455px));min-height:110px}
+body.quiz-on .feedback{min-height:38px;font-size:15px;margin-top:6px}
+body.quiz-on .next{padding:9px 30px}
+}
 @media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center}.tabs button{padding:11px 18px;font-size:16.5px}}
-</style></head><body><main>
+</style></head><body class="quiz-on"><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴型、頭部、眼神、身體、肩膀，都是手語的一部分</p></div>
 <div class="tabs">
@@ -245,7 +281,7 @@ $("editBtn").onclick=()=>{
  $("editBtn").textContent=editing?"完成編輯":"編輯對照文字";
  renderCards();
 };
-function setTab(which){
+function setTab(which){document.body.classList.toggle("quiz-on",which==="quiz");
  $("tabQuiz").classList.toggle("on",which==="quiz");
  $("tabTask").classList.toggle("on",which==="task");
  $("tabCards").classList.toggle("on",which==="cards");
