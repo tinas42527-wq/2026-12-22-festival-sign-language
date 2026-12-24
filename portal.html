@@ -57,6 +57,7 @@ form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-wei
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const FIXED=[
 {icon:"lantern",name:"東西方節日手語教材",url:"index.html",note:"20個節日站",cls:"c1"},
+{icon:"face",name:"手語表情練習",url:"expression.html",note:"表情猜猜看＋對照卡",cls:"c5"},
 {icon:"basket",name:"第7冊《逛菜市場》",url:"https://tinas42527-wq.github.io/2026-12-22-book7-classroom/",note:"教師上課用",cls:"c2"},
 {icon:"bowl",name:"第8冊《去餐廳吃飯》",url:"https://tinas42527-wq.github.io/2026-12-22-book8-classroom-Public-/",note:"教師上課用",cls:"c3"},
 {icon:"paw",name:"第9冊《狗狗生病了》",url:"https://tinas42527-wq.github.io/2026-12-21-book9-classroom/",note:"教師上課用",cls:"c5"},
@@ -74,6 +75,7 @@ cake:'<svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-6.5h14V21M5 14.5c1.8 1.6 
 book:'<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.7-4.7-2.2-8-2v14c3.3-.2 6 .3 8 2 2-1.7 4.7-2.2 8-2V4c-3.3-.2-6 .3-8 2z"/><path d="M12 6v14"/></svg>',
 quiz:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6M8.5 12l2.4 2.4L15.5 9.8M8.5 18h7"/></svg>',
 scissors:'<svg viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.8 8.2L20 19M8.8 15.8L20 5"/></svg>',
+face:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.2q1.4-1.3 2.8 0M13.7 8.2q1.4-1.3 2.8 0"/><circle class="f" cx="9" cy="11" r="1.1"/><circle class="f" cx="15" cy="11" r="1.1"/><path d="M8.2 14.8q3.8 3.2 7.6 0"/></svg>',
 link:'<svg viewBox="0 0 24 24"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg>'};
 let mine=[];try{mine=JSON.parse(localStorage.getItem("portalLinks")||"[]")}catch(e){mine=[]}
 let editId=null;

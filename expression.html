@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手語表情練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fdeef5,#fff 55%,#e8f3fd);color:#4a3440;min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:18px 16px 64px}
+.hero{border-radius:28px;padding:30px 22px 26px;margin-bottom:16px;text-align:center;background:linear-gradient(135deg,#f9c9dc,#fde3ef 40%,#fdf0d5 70%,#cfe6fb);box-shadow:0 14px 34px rgba(176,74,125,.18);border:2px solid #fff}
+h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
+.sub{color:#8a556e;margin:0;font-size:16.5px;font-weight:600}
+.tabs{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.tabs button{padding:12px 26px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:18px;font-weight:800;color:#9a5a7c;cursor:pointer}
+.tabs button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
+.panel{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:26px;padding:22px;box-shadow:0 10px 28px rgba(122,59,92,.12)}
+.modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.modes button{padding:11px 20px;border-radius:999px;border:2px solid #b9d7f5;background:#e3f0fd;font-size:17px;font-weight:800;color:#3f6d9e;cursor:pointer}
+.modes button.on{background:#5b93cf;border-color:#5b93cf;color:#fff}
+.score{text-align:center;font-size:17px;font-weight:800;color:#7a3b5c;margin:16px 0 4px}
+.prompt{text-align:center;font-size:clamp(21px,4.5vw,27px);font-weight:800;line-height:1.55;margin:10px 0 18px}
+.prompt .gloss{color:#b04a7d}
+.bigface{display:flex;justify-content:center;margin:4px 0 16px}
+.bigface svg{width:190px;height:190px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border:3px solid #f3c9dc;background:#fff;border-radius:22px;padding:14px;cursor:pointer;font-size:19px;font-weight:800;color:#5c3a4c;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-3px);border-color:#e58bb4}
+.opt svg{width:118px;height:118px}
+.opt.good{border-color:#4caf7d;background:#e9f8ef}
+.opt.bad{border-color:#e57373;background:#fdecec}
+.opt:disabled{cursor:default;transform:none}
+.feedback{min-height:64px;text-align:center;font-size:18px;line-height:1.6;margin:16px 0 6px;font-weight:700}
+.next{display:block;margin:8px auto 0;padding:14px 38px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.next[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(122,59,92,.10);border:2px solid #fde3ef}
+.card svg{width:130px;height:130px}
+.card h3{margin:6px 0 4px;font-size:22px;color:#7a3b5c}
+.card .mean{font-weight:800;color:#b04a7d;margin-bottom:8px}
+.card p{margin:4px 0;font-size:15.5px;line-height:1.65;color:#6b4a5a;text-align:left}
+.card .gloss{color:#3f6d9e;font-weight:800}
+.parts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.parts span{font-size:13.5px;font-weight:800;padding:4px 11px;border-radius:999px}
+.p-brow{background:#fde3ef;color:#a04a72}.p-mouth{background:#fdf0d5;color:#9a7422}.p-sh{background:#e3f0fd;color:#3f6d9e}
+.editbar{display:flex;justify-content:flex-end;margin-bottom:10px}
+.editbar button{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer}
+.card textarea{width:100%;min-height:74px;border:2px solid #f3c9dc;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
+#msg{text-align:center;color:#b04a7d;font-weight:700;min-height:24px;margin-top:10px}
+.back{display:inline-block;margin-bottom:12px;color:#b04a7d;font-weight:800;text-decoration:none;font-size:16px}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt svg{width:96px;height:96px}.bigface svg{width:160px;height:160px}.tabs button{padding:11px 18px;font-size:16.5px}}
+</style></head><body><main>
+<a class="back" href="portal.html">← 回總入口</a>
+<div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴巴、肩膀，也是手語的一部分</p></div>
+<div class="tabs">
+<button id="tabQuiz" class="on">表情猜猜看</button>
+<button id="tabCards">表情對照卡</button>
+</div>
+<section class="panel" id="quizPanel">
+<div class="modes">
+<button id="modeScene" class="on">看情境，選表情</button>
+<button id="modeMean">看表情，選意思</button>
+</div>
+<div class="score" id="score"></div>
+<div class="prompt" id="prompt"></div>
+<div class="bigface" id="bigface"></div>
+<div class="opts" id="opts"></div>
+<div class="feedback" id="feedback"></div>
+<button class="next" id="nextBtn" hidden>下一題</button>
+</section>
+<section id="cardsPanel" hidden>
+<div class="editbar"><button id="editBtn">編輯對照文字</button></div>
+<div class="grid" id="cards"></div>
+<div id="msg"></div>
+</section>
+</main>
+<script>
+const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
+const EXPR=[
+{id:"yesno",name:"是非問句",mean:"問「是不是？」",scene:"你想問同學：「你明天來嗎？」",gloss:"你／明天／來",brow:"up",mouth:"flat",eyes:"wide",sh:"level",browT:"眉毛上揚",mouthT:"嘴巴放鬆",shT:"頭微微前傾",desc:"眉毛上揚、眼睛睜大、頭微微前傾，問的是「是或不是」。"},
+{id:"wh",name:"疑問句（問什麼）",mean:"問「什麼？哪裡？誰？」",scene:"你想問：「你的書在哪裡？」",gloss:"你／書／哪裡",brow:"furrow",mouth:"open",eyes:"narrow",sh:"level",browT:"眉毛皺起",mouthT:"嘴巴微張",shT:"肩膀不動",desc:"眉毛皺在一起、頭微微傾斜，問的是「什麼、哪裡、誰」這類問題。"},
+{id:"topic",name:"主題（先說重點）",mean:"先點出要講的主題",scene:"你要先說重點：「狗狗，牠生病了。」",gloss:"狗狗／生病",brow:"raised",mouth:"flat",eyes:"normal",sh:"level",browT:"眉毛微抬",mouthT:"嘴巴放鬆",shT:"停頓一下",desc:"講主題時眉毛微微抬起，講完停頓一下，再接著說後面的內容。"},
+{id:"neg",name:"否定",mean:"表示「不、沒有」",scene:"你要回答：「我沒有去。」",gloss:"我／去／沒有",brow:"furrow",mouth:"tight",eyes:"narrow",sh:"level",browT:"眉毛微皺",mouthT:"嘴巴抿緊",shT:"搖頭",desc:"配合搖頭、眉毛微皺、嘴巴抿緊，讓「不」的意思更清楚。"},
+{id:"degree",name:"程度很強",mean:"表示「非常、很」",scene:"你要強調：「今天非常熱！」",gloss:"今天／熱／很",brow:"furrow",mouth:"tight",eyes:"narrow",sh:"shrug",browT:"眉毛用力皺",mouthT:"嘴巴用力",shT:"肩膀微聳",desc:"表情越用力，程度越強。皺眉、抿嘴、肩膀微聳，表示「非常」。"},
+{id:"surprise",name:"驚訝",mean:"嚇一跳、沒想到",scene:"朋友突然出現在你面前，你嚇了一跳！",gloss:"你／來／嚇一跳",brow:"high",mouth:"o",eyes:"wide",sh:"shrug",browT:"眉毛高高抬起",mouthT:"嘴巴張成 O",shT:"肩膀聳起",desc:"眉毛高高抬起、眼睛睜大、嘴巴張成 O 形、肩膀聳起來。"},
+{id:"happy",name:"開心",mean:"高興、喜歡",scene:"收到喜歡的禮物，你好開心！",gloss:"禮物／我／喜歡／很",brow:"relax",mouth:"smile",eyes:"smile",sh:"level",browT:"眉毛舒展",mouthT:"嘴角上揚",shT:"肩膀放鬆",desc:"眉毛舒展、眼睛彎彎、嘴角上揚，整個臉都在笑。"},
+{id:"sad",name:"難過",mean:"傷心、不舒服",scene:"狗狗生病了，你很擔心又難過。",gloss:"狗狗／生病／我／難過",brow:"sad",mouth:"frown",eyes:"down",sh:"droop",browT:"眉毛內側上斜",mouthT:"嘴角下垂",shT:"肩膀垂下",desc:"眉毛內側往上斜、嘴角下垂、肩膀垂下來，身體也跟著沒力氣。"},
+{id:"angry",name:"生氣",mean:"生氣、不滿意",scene:"有人把你的東西弄壞了，你很生氣！",gloss:"你／弄壞／我／生氣",brow:"angry",mouth:"tight",eyes:"narrow",sh:"shrug",browT:"眉毛下壓",mouthT:"嘴巴抿緊",shT:"肩膀聳起",desc:"眉毛往下壓、眼睛瞪著、嘴巴抿緊、肩膀聳起，身體變得緊繃。"},
+{id:"helpless",name:"無奈",mean:"沒辦法、只好這樣",scene:"下雨了不能去玩，你覺得好無奈。",gloss:"下雨／玩／不能／沒辦法",brow:"sad",mouth:"flat",eyes:"down",sh:"shrug",browT:"眉毛微斜",mouthT:"嘴巴扁扁",shT:"聳肩攤手",desc:"聳肩、攤手、眉毛微斜、嘴巴扁扁，表示「沒辦法，只好這樣」。"}];
+let custom={};try{custom=JSON.parse(localStorage.getItem("expressionDesc")||"{}")}catch(e){custom={}}
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function descOf(x){return custom[x.id]||x.desc}
+function browPath(kind,side){
+ const x=side<0?38:82;
+ const P={
+  up:`M${x-16} 52 Q${x} 38 ${x+16} 52`,
+  high:`M${x-16} 46 Q${x} 30 ${x+16} 46`,
+  raised:`M${x-16} 54 Q${x} 44 ${x+16} 54`,
+  relax:`M${x-16} 56 Q${x} 48 ${x+16} 56`,
+  furrow:side<0?`M${x-16} 50 Q${x+2} 44 ${x+16} 60`:`M${x-16} 60 Q${x-2} 44 ${x+16} 50`,
+  angry:side<0?`M${x-16} 46 L${x+16} 62`:`M${x-16} 62 L${x+16} 46`,
+  sad:side<0?`M${x-16} 60 Q${x} 46 ${x+16} 44`:`M${x-16} 44 Q${x} 46 ${x+16} 60`};
+ return P[kind]||P.relax;
+}
+function mouthPath(kind){
+ const P={smile:"M42 92 Q60 108 78 92",frown:"M42 102 Q60 88 78 102",flat:"M46 96 Q60 99 74 96",
+  tight:"M44 97 L76 97",open:"M48 94 Q60 106 72 94 Q60 100 48 94",o:""};
+ return P[kind]||P.flat;
+}
+function face(x){
+ const eyeY=70;
+ let eyes="";
+ if(x.eyes==="smile")eyes=`<path d="M28 ${eyeY+2} Q38 ${eyeY-8} 48 ${eyeY+2}"/><path d="M72 ${eyeY+2} Q82 ${eyeY-8} 92 ${eyeY+2}"/>`;
+ else if(x.eyes==="down")eyes=`<path d="M28 ${eyeY-2} Q38 ${eyeY+6} 48 ${eyeY-2}"/><path d="M72 ${eyeY-2} Q82 ${eyeY+6} 92 ${eyeY-2}"/>`;
+ else{const r=x.eyes==="wide"?5.5:4;const ry=x.eyes==="narrow"?2.2:r;
+  eyes=`<ellipse cx="38" cy="${eyeY}" rx="${r}" ry="${ry}" fill="#5c3a4c" stroke="none"/><ellipse cx="82" cy="${eyeY}" rx="${r}" ry="${ry}" fill="#5c3a4c" stroke="none"/>`;}
+ const mouth=x.mouth==="o"?`<ellipse cx="60" cy="97" rx="9" ry="12" fill="#a04a72" stroke="none"/>`:`<path d="${mouthPath(x.mouth)}"/>`;
+ const shY=x.sh==="shrug"?126:x.sh==="droop"?140:133;
+ const sh=`<path d="M14 ${shY+14} Q34 ${shY-4} 52 ${shY+2} M68 ${shY+2} Q86 ${shY-4} 106 ${shY+14}"/>`;
+ return `<svg viewBox="0 0 120 150" role="img" aria-label="${esc(x.name)}">
+ <circle cx="60" cy="72" r="52" fill="#fff3e2" stroke="#e8b98a" stroke-width="3"/>
+ <circle cx="26" cy="88" r="8" fill="#f9c9dc" opacity=".8"/><circle cx="94" cy="88" r="8" fill="#f9c9dc" opacity=".8"/>
+ <g fill="none" stroke="#5c3a4c" stroke-width="4" stroke-linecap="round">
+ <path d="${browPath(x.brow,-1)}"/><path d="${browPath(x.brow,1)}"/>${eyes}${mouth}${sh}</g></svg>`;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let mode="scene",order=[],qi=0,score=0,answered=false;
+function startQuiz(){
+ order=shuffle(EXPR);qi=0;score=0;showQ();
+}
+function showQ(){
+ answered=false;
+ const x=order[qi];
+ $("score").textContent=`第 ${qi+1}／${order.length} 題　答對 ${score} 題`;
+ $("feedback").textContent="";$("nextBtn").hidden=true;
+ const opts=shuffle([x].concat(shuffle(EXPR.filter(v=>v.id!==x.id)).slice(0,3)));
+ if(mode==="scene"){
+  $("prompt").innerHTML=`${esc(x.scene)}<br><span class="gloss">${esc(x.gloss)}</span><br>臉上應該是什麼表情？`;
+  $("bigface").innerHTML="";
+  $("opts").innerHTML=opts.map(o=>`<button class="opt" data-id="${o.id}">${face(o)}</button>`).join("");
+ }else{
+  $("prompt").textContent="這個表情是什麼意思？";
+  $("bigface").innerHTML=face(x);
+  $("opts").innerHTML=opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.name)}<span style="font-size:15px;color:#9a7285">${esc(o.mean)}</span></button>`).join("");
+ }
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,x));
+}
+function confetti(){
+ const colors=["#e91e63","#ff9800","#ffc107","#4caf50","#2196f3","#9c27b0"];
+ for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";
+  d.style.left=Math.random()*100+"vw";d.style.background=colors[i%6];
+  d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*0.25)+"s";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
+}
+function answer(btn,x){
+ if(answered)return;answered=true;
+ const ok=btn.dataset.id===x.id;
+ document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;
+  if(b.dataset.id===x.id)b.classList.add("good");else if(b===btn)b.classList.add("bad");});
+ if(ok){score++;confetti();$("feedback").innerHTML=`答對了！這是「${esc(x.name)}」。<br>${esc(descOf(x))}`;}
+ else $("feedback").innerHTML=`再想想，正確是「${esc(x.name)}」。<br>${esc(descOf(x))}`;
+ $("score").textContent=`第 ${qi+1}／${order.length} 題　答對 ${score} 題`;
+ $("nextBtn").textContent=qi+1>=order.length?"看結果":"下一題";
+ $("nextBtn").hidden=false;$("nextBtn").focus();
+}
+let finished=false;
+$("nextBtn").onclick=()=>{
+ if(finished){finished=false;startQuiz();return}
+ if(qi+1<order.length){qi++;showQ();return}
+ finished=true;
+ $("prompt").innerHTML=`完成！答對 ${score}／${order.length} 題`;
+ $("bigface").innerHTML=face(EXPR.find(v=>v.id==="happy"));
+ $("opts").innerHTML="";$("feedback").textContent=score>=8?"太棒了，表情高手！":score>=5?"不錯，再練一次會更熟。":"沒關係，看完對照卡再來一次。";
+ if(score>=5)confetti();
+ $("nextBtn").textContent="再玩一次";$("nextBtn").hidden=false;
+};
+function setMode(m){
+ mode=m;
+ $("modeScene").classList.toggle("on",m==="scene");
+ $("modeMean").classList.toggle("on",m==="mean");
+ startQuiz();
+}
+$("modeScene").onclick=()=>setMode("scene");
+$("modeMean").onclick=()=>setMode("mean");
+let editing=false;
+function renderCards(){
+ $("cards").innerHTML=EXPR.map(x=>`<div class="card">${face(x)}<h3>${esc(x.name)}</h3>
+ <div class="mean">${esc(x.mean)}</div>
+ <div class="parts"><span class="p-brow">眉毛：${esc(x.browT)}</span><span class="p-mouth">嘴巴：${esc(x.mouthT)}</span><span class="p-sh">肩膀：${esc(x.shT)}</span></div>
+ <p class="gloss">${esc(x.gloss)}</p>
+ ${editing?`<textarea data-desc="${x.id}">${esc(descOf(x))}</textarea>`:`<p>${esc(descOf(x))}</p>`}
+ </div>`).join("");
+}
+$("editBtn").onclick=()=>{
+ if(editing){
+  document.querySelectorAll("[data-desc]").forEach(t=>{
+   const x=EXPR.find(v=>v.id===t.dataset.desc);
+   if(t.value.trim()&&t.value.trim()!==x.desc)custom[x.id]=t.value.trim();else delete custom[x.id];});
+  localStorage.setItem("expressionDesc",JSON.stringify(custom));
+  $("msg").textContent="保存中…";
+  fetch(FB+"/expressionDesc.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(custom)})
+   .then(r=>{if(!r.ok)throw 0;$("msg").textContent="已保存（雲端）"})
+   .catch(()=>{$("msg").textContent="已保存（本機），雲端稍後再試"});
+ }
+ editing=!editing;
+ $("editBtn").textContent=editing?"完成編輯":"編輯對照文字";
+ renderCards();
+};
+function setTab(quiz){
+ $("tabQuiz").classList.toggle("on",quiz);
+ $("tabCards").classList.toggle("on",!quiz);
+ $("quizPanel").hidden=!quiz;$("cardsPanel").hidden=quiz;
+ if(!quiz)renderCards();
+}
+$("tabQuiz").onclick=()=>setTab(true);
+$("tabCards").onclick=()=>setTab(false);
+renderCards();startQuiz();
+fetch(FB+"/expressionDesc.json").then(r=>r.json()).then(d=>{
+ if(d&&typeof d==="object"){custom=Object.assign({},d,custom);localStorage.setItem("expressionDesc",JSON.stringify(custom));renderCards()}
+}).catch(()=>{});
+</script></body></html>
