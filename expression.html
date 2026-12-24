@@ -18,11 +18,11 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .prompt{text-align:center;font-size:clamp(21px,4.5vw,27px);font-weight:800;line-height:1.55;margin:10px 0 18px}
 .prompt .gloss{color:#b04a7d}
 .bigface{display:flex;justify-content:center;margin:4px 0 16px}
-.bigface svg{width:190px;height:190px}
+.bigface svg{width:200px;height:auto}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{border:3px solid #f3c9dc;background:#fff;border-radius:22px;padding:14px;cursor:pointer;font-size:19px;font-weight:800;color:#5c3a4c;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .15s}
 .opt:hover{transform:translateY(-3px);border-color:#e58bb4}
-.opt svg{width:118px;height:118px}
+.opt svg{width:122px;height:auto}
 .opt.good{border-color:#4caf7d;background:#e9f8ef}
 .opt.bad{border-color:#e57373;background:#fdecec}
 .opt:disabled{cursor:default;transform:none}
@@ -31,7 +31,7 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .next[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .card{background:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(122,59,92,.10);border:2px solid #fde3ef}
-.card svg{width:130px;height:130px}
+.card svg{width:138px;height:auto}
 .card h3{margin:6px 0 4px;font-size:22px;color:#7a3b5c}
 .card .mean{font-weight:800;color:#b04a7d;margin-bottom:8px}
 .card p{margin:4px 0;font-size:15.5px;line-height:1.65;color:#6b4a5a;text-align:left}
@@ -46,7 +46,7 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .back{display:inline-block;margin-bottom:12px;color:#b04a7d;font-weight:800;text-decoration:none;font-size:16px}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
-@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt svg{width:96px;height:96px}.bigface svg{width:160px;height:160px}.tabs button{padding:11px 18px;font-size:16.5px}}
+@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt svg{width:100px;height:auto}.bigface svg{width:168px;height:auto}.tabs button{padding:11px 18px;font-size:16.5px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴巴、肩膀，也是手語的一部分</p></div>
@@ -89,39 +89,82 @@ let custom={};try{custom=JSON.parse(localStorage.getItem("expressionDesc")||"{}"
 const $=id=>document.getElementById(id);
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function descOf(x){return custom[x.id]||x.desc}
+let faceSeq=0;
 function browPath(kind,side){
- const x=side<0?38:82;
+ const x=side<0?58:102;
  const P={
-  up:`M${x-16} 52 Q${x} 38 ${x+16} 52`,
-  high:`M${x-16} 46 Q${x} 30 ${x+16} 46`,
-  raised:`M${x-16} 54 Q${x} 44 ${x+16} 54`,
-  relax:`M${x-16} 56 Q${x} 48 ${x+16} 56`,
-  furrow:side<0?`M${x-16} 50 Q${x+2} 44 ${x+16} 60`:`M${x-16} 60 Q${x-2} 44 ${x+16} 50`,
-  angry:side<0?`M${x-16} 46 L${x+16} 62`:`M${x-16} 62 L${x+16} 46`,
-  sad:side<0?`M${x-16} 60 Q${x} 46 ${x+16} 44`:`M${x-16} 44 Q${x} 46 ${x+16} 60`};
+  up:`M${x-15} 84 Q${x} 70 ${x+15} 84`,
+  high:`M${x-15} 78 Q${x} 62 ${x+15} 78`,
+  raised:`M${x-15} 86 Q${x} 76 ${x+15} 86`,
+  relax:`M${x-15} 88 Q${x} 80 ${x+15} 88`,
+  furrow:side<0?`M${x-15} 80 Q${x+1} 74 ${x+15} 90`:`M${x-15} 90 Q${x-1} 74 ${x+15} 80`,
+  angry:side<0?`M${x-15} 76 L${x+15} 92`:`M${x-15} 92 L${x+15} 76`,
+  sad:side<0?`M${x-15} 92 Q${x} 78 ${x+15} 76`:`M${x-15} 76 Q${x} 78 ${x+15} 92`};
  return P[kind]||P.relax;
 }
-function mouthPath(kind){
- const P={smile:"M42 92 Q60 108 78 92",frown:"M42 102 Q60 88 78 102",flat:"M46 96 Q60 99 74 96",
-  tight:"M44 97 L76 97",open:"M48 94 Q60 106 72 94 Q60 100 48 94",o:""};
- return P[kind]||P.flat;
+function eyeSvg(cx,kind,side,uid){
+ const cy=98,lash=side<0?-1:1;
+ const lashes=`<path d="M${cx+lash*10} ${cy-4} l${lash*5} -4 M${cx+lash*11} ${cy} l${lash*6} -1" stroke="#5c3a2e" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+ if(kind==="smile")return `<path d="M${cx-12} ${cy+2} Q${cx} ${cy-10} ${cx+12} ${cy+2}" fill="none" stroke="#5c3a2e" stroke-width="4.4" stroke-linecap="round"/>${lashes}`;
+ if(kind==="down")return `<path d="M${cx-12} ${cy-3} Q${cx} ${cy+7} ${cx+12} ${cy-3}" fill="none" stroke="#5c3a2e" stroke-width="4.4" stroke-linecap="round"/><path d="M${cx-8} ${cy+6} q3 3 6 1 M${cx+2} ${cy+7} q3 2 6-1" fill="none" stroke="#5c3a2e" stroke-width="2.2" stroke-linecap="round"/>`;
+ const wide=kind==="wide",narrow=kind==="narrow";
+ const ry=wide?10:narrow?4.5:8,ir=wide?6.4:narrow?4.6:5.6;
+ return `<path d="M${cx-12} ${cy} Q${cx} ${cy-ry-2} ${cx+12} ${cy} Q${cx} ${cy+ry} ${cx-12} ${cy} Z" fill="#fffdfb"/>
+ <circle cx="${cx}" cy="${cy+(narrow?1:0)}" r="${ir}" fill="url(#iris${uid})"/>
+ <circle cx="${cx}" cy="${cy+(narrow?1:0)}" r="${ir*0.48}" fill="#33231f"/>
+ <circle cx="${cx-2}" cy="${cy-2+(narrow?1:0)}" r="1.8" fill="#fff"/>
+ <circle cx="${cx+2.4}" cy="${cy+2.4+(narrow?1:0)}" r="1" fill="#fff" opacity=".85"/>
+ <path d="M${cx-12} ${cy} Q${cx} ${cy-ry-3} ${cx+12} ${cy}" fill="none" stroke="#5c3a2e" stroke-width="3.6" stroke-linecap="round"/>${lashes}`;
+}
+function mouthSvg(kind){
+ if(kind==="smile")return `<path d="M62 123 Q80 144 98 123 Q80 131 62 123 Z" fill="#9e445e"/><path d="M66 125 Q80 132 94 125 Q80 129 66 125 Z" fill="#fff"/><path d="M70 134 Q80 128 90 134 Q80 140 70 134 Z" fill="#f28bab"/>`;
+ if(kind==="o")return `<ellipse cx="80" cy="129" rx="10" ry="13" fill="#8f3d57"/><ellipse cx="80" cy="129" rx="10" ry="13" fill="none" stroke="#c65b78" stroke-width="3.4"/><ellipse cx="80" cy="136" rx="5.5" ry="4" fill="#f28bab"/>`;
+ if(kind==="open")return `<path d="M64 124 Q80 138 96 124 Q80 131 64 124 Z" fill="#9e445e"/><path d="M70 132 Q80 127 90 132 Q80 137 70 132 Z" fill="#f28bab"/>`;
+ if(kind==="frown")return `<path d="M63 134 Q80 120 97 134" fill="none" stroke="#b45a72" stroke-width="4.6" stroke-linecap="round"/>`;
+ if(kind==="tight")return `<path d="M62 128 Q80 125 98 128 Q80 132 62 128 Z" fill="#c65b78"/><path d="M62 128 L98 128" stroke="#8f3d57" stroke-width="2.6" stroke-linecap="round"/>`;
+ return `<path d="M64 128 Q80 131 96 128" fill="none" stroke="#b45a72" stroke-width="4.2" stroke-linecap="round"/>`;
 }
 function face(x){
- const eyeY=70;
- let eyes="";
- if(x.eyes==="smile")eyes=`<path d="M28 ${eyeY+2} Q38 ${eyeY-8} 48 ${eyeY+2}"/><path d="M72 ${eyeY+2} Q82 ${eyeY-8} 92 ${eyeY+2}"/>`;
- else if(x.eyes==="down")eyes=`<path d="M28 ${eyeY-2} Q38 ${eyeY+6} 48 ${eyeY-2}"/><path d="M72 ${eyeY-2} Q82 ${eyeY+6} 92 ${eyeY-2}"/>`;
- else{const r=x.eyes==="wide"?5.5:4;const ry=x.eyes==="narrow"?2.2:r;
-  eyes=`<ellipse cx="38" cy="${eyeY}" rx="${r}" ry="${ry}" fill="#5c3a4c" stroke="none"/><ellipse cx="82" cy="${eyeY}" rx="${r}" ry="${ry}" fill="#5c3a4c" stroke="none"/>`;}
- const mouth=x.mouth==="o"?`<ellipse cx="60" cy="97" rx="9" ry="12" fill="#a04a72" stroke="none"/>`:`<path d="${mouthPath(x.mouth)}"/>`;
- const shY=x.sh==="shrug"?126:x.sh==="droop"?140:133;
- const sh=`<path d="M14 ${shY+14} Q34 ${shY-4} 52 ${shY+2} M68 ${shY+2} Q86 ${shY-4} 106 ${shY+14}"/>`;
- return `<svg viewBox="0 0 120 150" role="img" aria-label="${esc(x.name)}">
- <circle cx="60" cy="72" r="52" fill="#fff3e2" stroke="#e8b98a" stroke-width="3"/>
- <circle cx="26" cy="88" r="8" fill="#f9c9dc" opacity=".8"/><circle cx="94" cy="88" r="8" fill="#f9c9dc" opacity=".8"/>
- <g fill="none" stroke="#5c3a4c" stroke-width="4" stroke-linecap="round">
- <path d="${browPath(x.brow,-1)}"/><path d="${browPath(x.brow,1)}"/>${eyes}${mouth}${sh}</g></svg>`;
+ const uid=++faceSeq;
+ const pal={yesno:["#ffe3ef","#cfe6fb","#7fb2dd"],wh:["#e3f0fd","#d9f2e4","#6aa98c"],topic:["#fdf0d5","#ffe3ef","#e0a458"],neg:["#ece7f7","#dfe9f5","#8b7bb8"],degree:["#ffe0d6","#ffd9e2","#d97b5f"],surprise:["#fff3c9","#ffe3ef","#e0a458"],happy:["#ffe3ef","#fdf0d5","#e58bb4"],sad:["#dfe9f5","#ece7f7","#7d94b8"],angry:["#ffd9d9","#ffe0d6","#c65b5b"],helpless:["#e6f2ec","#fdf0d5","#7aa98c"]};
+ const c=pal[x.id]||pal.happy;
+ const shY=x.sh==="shrug"?146:x.sh==="droop"?164:156;
+ return `<svg viewBox="0 0 160 190" role="img" aria-label="${esc(x.name)}">
+ <defs>
+ <radialGradient id="bg${uid}" cx="38%" cy="30%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="${c[0]}"/><stop offset="100%" stop-color="${c[1]}"/></radialGradient>
+ <radialGradient id="skin${uid}" cx="42%" cy="34%" r="80%"><stop offset="0%" stop-color="#fff6ec"/><stop offset="62%" stop-color="#ffe7d2"/><stop offset="100%" stop-color="#f7cfae"/></radialGradient>
+ <linearGradient id="hair${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a5a44"/><stop offset="55%" stop-color="#6f4433"/><stop offset="100%" stop-color="#54301f"/></linearGradient>
+ <radialGradient id="iris${uid}" cx="38%" cy="34%" r="75%"><stop offset="0%" stop-color="#a9744f"/><stop offset="70%" stop-color="#6b4230"/><stop offset="100%" stop-color="#40261a"/></radialGradient>
+ <radialGradient id="blush${uid}"><stop offset="0%" stop-color="#f78fb0" stop-opacity=".75"/><stop offset="100%" stop-color="#f78fb0" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="80" cy="92" r="76" fill="url(#bg${uid})"/>
+ <circle cx="80" cy="92" r="76" fill="none" stroke="#ffffff" stroke-width="3"/>
+ <g fill="#ffffff" opacity=".75"><circle cx="30" cy="52" r="3"/><circle cx="128" cy="44" r="2.4"/><circle cx="136" cy="96" r="3"/><circle cx="24" cy="112" r="2.2"/><path d="M118 66 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+ <path d="M26 190 C30 ${shY+12} 52 ${shY} 80 ${shY} C108 ${shY} 130 ${shY+12} 134 190 Z" fill="${c[2]}"/>
+ <path d="M26 190 C30 ${shY+12} 52 ${shY} 80 ${shY} C108 ${shY} 130 ${shY+12} 134 190" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
+ <path d="M62 ${shY+2} Q80 ${shY+18} 98 ${shY+2} L92 ${shY+16} Q80 ${shY+24} 68 ${shY+16} Z" fill="#fffaf4"/>
+ <circle cx="80" cy="${shY+27}" r="3" fill="#ffffff" opacity=".9"/>
+ <rect x="69" y="126" width="22" height="34" rx="9" fill="#f3c39c"/>
+ <ellipse cx="80" cy="134" rx="13" ry="7" fill="#e0a878" opacity=".45"/>
+ <ellipse cx="80" cy="84" rx="50" ry="64" fill="url(#hair${uid})"/>
+ <circle cx="37" cy="96" r="10" fill="url(#skin${uid})"/><circle cx="123" cy="96" r="10" fill="url(#skin${uid})"/>
+ <circle cx="37" cy="96" r="4.6" fill="#f2b8a0"/><circle cx="123" cy="96" r="4.6" fill="#f2b8a0"/>
+ <ellipse cx="80" cy="94" rx="43" ry="50" fill="url(#skin${uid})"/>
+ <path d="M37 82 C34 44 56 27 80 27 C104 27 126 44 123 82 C116 60 104 52 92 58 C84 48 68 47 58 57 C48 55 41 66 37 82 Z" fill="url(#hair${uid})"/>
+ <path d="M48 48 Q64 34 86 36 M58 42 Q76 31 98 40" fill="none" stroke="#c99a76" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+ <path d="M36 76 C33 104 36 126 44 140 C38 112 40 92 43 74 Z M124 76 C127 104 124 126 116 140 C122 112 120 92 117 74 Z" fill="url(#hair${uid})"/>
+ <circle cx="112" cy="42" r="7" fill="#f7a8bc"/><circle cx="112" cy="42" r="3" fill="#fff3f7"/>
+ <ellipse cx="52" cy="117" rx="12" ry="7" fill="url(#blush${uid})"/>
+ <ellipse cx="108" cy="117" rx="12" ry="7" fill="url(#blush${uid})"/>
+ <g fill="#e8a37c" opacity=".7"><circle cx="60" cy="113" r="1.1"/><circle cx="65" cy="116" r="1"/><circle cx="100" cy="113" r="1.1"/><circle cx="95" cy="116" r="1"/></g>
+ <path d="M80 105 Q84 111 79 114" fill="none" stroke="#d99a76" stroke-width="2.6" stroke-linecap="round"/>
+ <g fill="none" stroke="#6b4632" stroke-width="4.6" stroke-linecap="round">
+ <path d="${browPath(x.brow,-1)}"/><path d="${browPath(x.brow,1)}"/></g>
+ ${eyeSvg(58,x.eyes,-1,uid)}${eyeSvg(102,x.eyes,1,uid)}
+ ${mouthSvg(x.mouth)}
+ </svg>`;
 }
+
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let mode="scene",order=[],qi=0,score=0,answered=false;
 function startQuiz(){
