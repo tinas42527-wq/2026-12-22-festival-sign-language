@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手語教材總入口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fdeef5,#fff 55%,#e8f3fd);color:#4a3440;min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:22px 16px 64px}
+h1{text-align:center;font-size:clamp(28px,6vw,40px);margin:8px 0 4px;color:#7a3b5c}
+.sub{text-align:center;color:#9a7285;margin:0 0 18px;font-size:16px}
+#q{width:100%;padding:14px 18px;border:2px solid #f3c9dc;border-radius:999px;font-size:18px;outline:none;background:#fff}
+#q:focus{border-color:#e58bb4}
+h2{font-size:20px;color:#7a3b5c;margin:26px 4px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{display:block;text-decoration:none;color:inherit;border-radius:22px;padding:22px 20px;min-height:118px;box-shadow:0 8px 24px rgba(122,59,92,.10);border:2px solid #fff;position:relative}
+.card .t{font-size:24px;font-weight:800;margin-bottom:6px}
+.card .n{font-size:15px;color:#7d5a6b;line-height:1.5;word-break:break-all}
+.c1{background:#fde3ef}.c2{background:#e2f5e9}.c3{background:#fdf0d5}.c4{background:#e3f0fd}.c5{background:#fde8f0}.c6{background:#eee7fb}.c7{background:#e6f7f4}.c8{background:#fdeee2}
+.ops{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.ops button{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.75);color:#9a7285;cursor:pointer}
+.add{display:block;width:100%;margin-top:14px;padding:16px;border:2px dashed #e58bb4;border-radius:22px;background:rgba(255,255,255,.7);font-size:19px;font-weight:800;color:#b04a7d;cursor:pointer}
+form{background:#fff;border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 8px 24px rgba(122,59,92,.10);display:none}
+form.open{display:block}
+form label{display:block;font-size:15px;font-weight:700;color:#7a3b5c;margin:10px 0 4px}
+form input{width:100%;padding:12px 14px;border:2px solid #f3c9dc;border-radius:14px;font-size:17px;outline:none}
+form .row{display:flex;gap:10px;margin-top:16px}
+form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;border:none}
+#save{background:#d95f8e;color:#fff}#cancel{background:#f6e3ec;color:#7a3b5c}
+#msg{text-align:center;color:#b04a7d;min-height:24px;margin-top:12px;font-weight:700}
+.empty{text-align:center;color:#9a7285;padding:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{min-height:96px;padding:18px}.card .t{font-size:22px}}
+</style></head><body><main>
+<h1>手語教材總入口</h1>
+<p class="sub">全部網頁都在這裡，點卡片直接開啟</p>
+<input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
+<h2>教材網頁</h2><div class="grid" id="fixed"></div>
+<h2>我加入的網頁</h2><div class="grid" id="mine"></div>
+<div class="empty" id="emptyMine">還沒有自己加入的網頁，按下面按鈕加入。</div>
+<button class="add" id="addBtn">＋ 加入網頁</button>
+<form id="form">
+<label>名稱</label><input id="fName" placeholder="例如：第6冊狗狗朋友">
+<label>網址</label><input id="fUrl" placeholder="https://…" inputmode="url">
+<label>備註（可空白）</label><input id="fNote" placeholder="例如：上課用">
+<div class="row"><button type="button" id="cancel">取消</button><button type="submit" id="save">儲存</button></div>
+</form>
+<div id="msg"></div>
+</main>
+<script>
+const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
+const FIXED=[
+{name:"東西方節日手語教材",url:"index.html",note:"20個節日站",cls:"c1"},
+{name:"第7冊《逛菜市場》",url:"https://tinas42527-wq.github.io/2026-12-22-book7-classroom/",note:"教師上課用",cls:"c2"},
+{name:"第8冊《去餐廳吃飯》",url:"https://tinas42527-wq.github.io/2026-12-22-book8-classroom-Public-/",note:"教師上課用",cls:"c3"},
+{name:"第9冊《狗狗生病了》",url:"https://tinas42527-wq.github.io/2026-12-21-book9-classroom/",note:"教師上課用",cls:"c5"},
+{name:"第10冊《妹妹過生日》",url:"https://tinas42527-wq.github.io/2026-12-21-book10-classroom/",note:"教師上課用",cls:"c4"},
+{name:"學生自學網站",url:"https://tinas42527-wq.github.io/2026-12-10-text-single-word-match/",note:"給學生自學",cls:"c6"},
+{name:"全班同步測驗",url:"https://tinas42527-wq.github.io/2026-12-18Picture-Vocabulary-Test-/",note:"全班一起作答",cls:"c7"},
+{name:"詞彙圖片裁切工具",url:"https://tinas42527-wq.github.io/2026-12-07Image-Cropping/",note:"裁切詞彙圖片",cls:"c8"}];
+const CLS=["c1","c2","c3","c4","c5","c6","c7","c8"];
+let mine=[];try{mine=JSON.parse(localStorage.getItem("portalLinks")||"[]")}catch(e){mine=[]}
+let editId=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function card(x,i,custom){
+ const q=$("q").value.trim();
+ if(q&&!(x.name+x.note+x.url).includes(q))return "";
+ const ops=custom?`<span class="ops"><button data-edit="${x.id}">編輯</button><button data-del="${x.id}">刪除</button></span>`:"";
+ return `<a class="card ${x.cls||CLS[i%8]}" href="${esc(x.url)}">${ops}<div class="t">${esc(x.name)}</div><div class="n">${esc(x.note||"")}</div></a>`;
+}
+function render(){
+ $("fixed").innerHTML=FIXED.map((x,i)=>card(x,i,false)).join("")||'<div class="empty">找不到符合的網頁</div>';
+ $("mine").innerHTML=mine.map((x,i)=>card(x,i,true)).join("");
+ $("emptyMine").style.display=mine.length?"none":"block";
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.preventDefault();startEdit(b.dataset.edit)});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.preventDefault();delLink(b.dataset.del)});
+}
+function persist(note){
+ localStorage.setItem("portalLinks",JSON.stringify(mine));
+ $("msg").textContent="保存中…";
+ fetch(FB+"/portalLinks.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(mine)})
+  .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"已保存（雲端）"})
+  .catch(()=>{$("msg").textContent="已保存（本機），雲端稍後再試"});
+}
+function normUrl(u){u=u.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u}
+function startEdit(id){
+ const x=mine.find(v=>v.id===id);if(!x)return;editId=id;
+ $("fName").value=x.name;$("fUrl").value=x.url;$("fNote").value=x.note||"";
+ $("form").classList.add("open");$("form").scrollIntoView({behavior:"smooth",block:"center"});$("fName").focus();
+}
+function delLink(id){
+ const x=mine.find(v=>v.id===id);if(!x)return;
+ if(!confirm("刪除「"+x.name+"」？"))return;
+ mine=mine.filter(v=>v.id!==id);render();persist("已刪除並保存（雲端）");
+}
+$("addBtn").onclick=()=>{editId=null;$("fName").value="";$("fUrl").value="";$("fNote").value="";
+ $("form").classList.add("open");$("form").scrollIntoView({behavior:"smooth",block:"center"});$("fName").focus()};
+$("cancel").onclick=()=>{$("form").classList.remove("open");editId=null};
+$("form").onsubmit=e=>{e.preventDefault();
+ const name=$("fName").value.trim(),url=normUrl($("fUrl").value),note=$("fNote").value.trim();
+ if(!name){$("msg").textContent="請輸入名稱";$("fName").focus();return}
+ if(!url){$("msg").textContent="請輸入網址";$("fUrl").focus();return}
+ if(editId){const x=mine.find(v=>v.id===editId);if(x){x.name=name;x.url=url;x.note=note;x.ts=Date.now()}}
+ else mine.push({id:"p"+Date.now(),name,url,note,ts:Date.now()});
+ editId=null;$("form").classList.remove("open");render();persist();
+};
+$("q").oninput=render;
+render();
+fetch(FB+"/portalLinks.json").then(r=>r.json()).then(d=>{
+ if(Array.isArray(d)){const m={};d.concat(mine).forEach(x=>{if(x&&x.id&&(!m[x.id]||(x.ts||0)>=(m[x.id].ts||0)))m[x.id]=x});mine=Object.values(m);localStorage.setItem("portalLinks",JSON.stringify(mine));render()}
+}).catch(()=>{});
+</script></body></html>
