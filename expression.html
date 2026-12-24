@@ -43,6 +43,14 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .editbar{display:flex;justify-content:flex-end;margin-bottom:10px}
 .editbar button{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer}
 .card textarea{width:100%;min-height:74px;border:2px solid #f3c9dc;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
+.card.clickable{cursor:pointer}.card.clickable:hover{border-color:#e58bb4;box-shadow:0 12px 30px rgba(176,106,143,.20);transform:translateY(-3px)}
+.cardpop img{width:auto;max-width:92%;height:min(44dvh,calc(94dvh - 360px));min-height:170px}
+.cardpop .desc{font-size:17px;line-height:1.65;color:#6b4a5a;margin:10px 0 2px}
+.cardpop .gloss{font-size:clamp(24px,5vw,34px);font-weight:900;color:#3f6d9e;margin:8px 0 2px}
+.popnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.popnav button{padding:12px 26px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.popnav .count{font-weight:800;color:#9a7285}
+@media(max-width:640px){.cardpop{padding:14px 14px 16px}.cardpop img{height:min(38dvh,calc(94dvh - 380px));min-height:150px}.popnav button{padding:11px 20px}}
 #msg{text-align:center;color:#b04a7d;font-weight:700;min-height:24px;margin-top:10px}
 .back{display:inline-block;margin-bottom:12px;color:#b04a7d;font-weight:800;text-decoration:none;font-size:16px}
 .taskintro{text-align:center;font-size:18px;line-height:1.7;font-weight:700;color:#6b4a5a;margin:4px 0 8px}
@@ -158,6 +166,13 @@ body.quiz-on .next{padding:9px 30px}
 <div id="msg"></div>
 </section>
 </main>
+<div class="overlay" id="cardOverlay" hidden>
+<div class="bigcard cardpop">
+<button class="close" id="cardClose" aria-label="關閉">✕</button>
+<div id="cardPopBody"></div>
+<div class="popnav"><button id="cardPrev">← 上一個</button><span class="count" id="cardCount"></span><button id="cardNext">下一個 →</button></div>
+</div>
+</div>
 <div class="overlay" id="taskOverlay" hidden>
 <div class="bigcard">
 <button class="close" id="taskClose" aria-label="關閉">✕</button>
@@ -257,15 +272,44 @@ function setMode(m){
 $("modeScene").onclick=()=>setMode("scene");
 $("modeMean").onclick=()=>setMode("mean");
 let editing=false;
-function cardHtml(x){return `<div class="card">${face(x)}<h3>${esc(x.name)}</h3>
+function cardHtml(x,i){return `<div class="card ${editing?"":"clickable"}" ${editing?"":`onclick="openCardPop(${i})" title="點一下放大看"`}>${face(x)}<h3>${esc(x.name)}</h3>
  <div class="mean">${esc(x.mean)}</div>
  <div class="parts"><span class="p-brow">眉毛：${esc(x.browT)}</span><span class="p-mouth">嘴巴：${esc(x.mouthT)}</span><span class="p-sh">肩膀：${esc(x.shT)}</span></div>
  <p class="gloss">${esc(x.gloss)}</p>
  ${editing?`<textarea data-desc="${x.id}">${esc(descOf(x))}</textarea>`:`<p>${esc(descOf(x))}</p>`}
  </div>`}
 function renderCards(){
- $("cards").innerHTML=`<h2 class="grouph">表情</h2>`+EXPR.map(cardHtml).join("")+`<h2 class="grouph">非手語標記：嘴型・頭部・眼神・身體・肩膀</h2>`+NMM.map(cardHtml).join("");
+ $("cards").innerHTML=`<h2 class="grouph">表情</h2>`+EXPR.map((x,i)=>cardHtml(x,i)).join("")+`<h2 class="grouph">非手語標記：嘴型・頭部・眼神・身體・肩膀</h2>`+NMM.map((x,i)=>cardHtml(x,EXPR.length+i)).join("");
 }
+let cardIdx=0;
+function renderCardPop(){
+ const x=ALL[cardIdx];
+ $("cardPopBody").innerHTML=face(x)+
+  `<div class="exprname">${esc(x.name)}</div><div class="exprmean">${esc(x.mean)}</div>`+
+  `<div class="parts"><span class="p-brow">眉毛：${esc(x.browT)}</span><span class="p-mouth">嘴巴：${esc(x.mouthT)}</span><span class="p-sh">肩膀：${esc(x.shT)}</span></div>`+
+  `<div class="gloss">${esc(x.gloss)}</div><p class="desc">${esc(descOf(x))}</p>`;
+ $("cardCount").textContent=`第 ${cardIdx+1}／${ALL.length} 個`;
+}
+function openCardPop(i){cardIdx=i;renderCardPop();$("cardOverlay").hidden=false}
+function closeCardPop(){$("cardOverlay").hidden=true}
+function cardNav(d){cardIdx=(cardIdx+d+ALL.length)%ALL.length;renderCardPop()}
+$("cardPrev").onclick=()=>cardNav(-1);
+$("cardNext").onclick=()=>cardNav(1);
+$("cardClose").onclick=closeCardPop;
+$("cardOverlay").addEventListener("click",e=>{if(e.target===$("cardOverlay"))closeCardPop()});
+let cardTouchX=null;
+$("cardOverlay").addEventListener("touchstart",e=>{cardTouchX=e.changedTouches[0].clientX},{passive:true});
+$("cardOverlay").addEventListener("touchend",e=>{
+ if(cardTouchX===null)return;
+ const dx=e.changedTouches[0].clientX-cardTouchX;cardTouchX=null;
+ if(Math.abs(dx)>50)cardNav(dx<0?1:-1);
+},{passive:true});
+document.addEventListener("keydown",e=>{
+ if($("cardOverlay").hidden)return;
+ if(e.key==="Escape")closeCardPop();
+ else if(e.key==="ArrowLeft")cardNav(-1);
+ else if(e.key==="ArrowRight")cardNav(1);
+});
 $("editBtn").onclick=()=>{
  if(editing){
   document.querySelectorAll("[data-desc]").forEach(t=>{
