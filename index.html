@@ -1156,7 +1156,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
   ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
  ${editingDlg?"":`<p class="note">點一句放大看，彈窗裡可直接切換上一句／下一句。</p>`}
  <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
-  return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`onclick="openDlgPop(${i},event)" title="點一下放大看"`} style="background:${a?"#fde8f0":"#e3f0fd"};border-color:${a?"#d95f8e":"#5b93cf"}">
+  return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`data-dlg-i="${i}" title="點一下放大看"`} style="background:${a?"#fde8f0":"#e3f0fd"};border-color:${a?"#d95f8e":"#5b93cf"}">
    <span class="pill" style="background:${a?"#b03a5f":"#2f6da3"}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
     <input value="${esc(ln.zh)}" oninput="editDlg(${i},'zh',this.value)">
@@ -1252,6 +1252,7 @@ function openDlgPop(i,ev){if(editingDlg)return;
  if(ev&&ev.target&&ev.target.closest&&ev.target.closest("button,label,input,textarea,select,a"))return;
  dlgPop=i;render();}
 function closeDlgPop(){dlgPop=null;render();}
+document.addEventListener("click",function(e){const row=e.target.closest?e.target.closest("[data-dlg-i]"):null;if(!row)return;openDlgPop(+row.dataset.dlgI,e);});
 function stepDlgPop(d){const n=dlgDisplay(F()).length;if(!n){dlgPop=null;render();return;}
  const i=(dlgPop===null?0:dlgPop)+d;if(i<0||i>=n)return;dlgPop=i;render();}
 function dpopSwipe(ev){if(_dpopTouchX===null)return;
