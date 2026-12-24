@@ -54,6 +54,7 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 <div class="tabs">
 <button id="tabQuiz" class="on">表情猜猜看</button>
 <button id="tabCards">表情對照卡</button>
+<button id="tabTask">表情任務卡</button>
 </div>
 <section class="panel" id="quizPanel">
 <div class="modes">
@@ -66,6 +67,18 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
 <button class="next" id="nextBtn" hidden>下一題</button>
+</section>
+<section class="panel" id="taskPanel" hidden>
+<p class="taskintro">隨機抽一張：一個表情 ＋ 一句簡單手語<br>抽到的同學上台，把表情和手語一起打出來！</p>
+<button class="drawbtn" id="drawBtn">🎲 隨機抽一張</button>
+<div class="taskcount" id="taskCount"></div>
+<div class="editbar" style="margin-top:16px"><button id="taskEditBtn">編輯任務句子</button></div>
+<div id="taskEditor" hidden>
+<p class="taskhint">一行一句，格式：手語語序｜中文｜表情名稱<br>例：我／禮物／收到／開心｜我收到禮物，好開心。｜開心<br>表情名稱可填對照卡上的名稱（開心、驚訝、搖頭…），不填或填錯會隨機配表情。</p>
+<textarea id="taskEdit"></textarea>
+<div class="editbar" style="justify-content:space-between;margin-top:10px"><button id="taskRestoreBtn">還原預設句子</button><button id="taskSaveBtn">完成編輯</button></div>
+</div>
+<div id="taskMsg" style="text-align:center;color:#b04a7d;font-weight:700;min-height:24px"></div>
 </section>
 <section id="cardsPanel" hidden>
 <div class="editbar"><button id="editBtn">編輯對照文字</button></div>
@@ -188,14 +201,110 @@ $("editBtn").onclick=()=>{
  $("editBtn").textContent=editing?"完成編輯":"編輯對照文字";
  renderCards();
 };
-function setTab(quiz){
- $("tabQuiz").classList.toggle("on",quiz);
- $("tabCards").classList.toggle("on",!quiz);
- $("quizPanel").hidden=!quiz;$("cardsPanel").hidden=quiz;
- if(!quiz)renderCards();
+function setTab(which){
+ $("tabQuiz").classList.toggle("on",which==="quiz");
+ $("tabTask").classList.toggle("on",which==="task");
+ $("tabCards").classList.toggle("on",which==="cards");
+ $("quizPanel").hidden=which!=="quiz";
+ $("taskPanel").hidden=which!=="task";
+ $("cardsPanel").hidden=which!=="cards";
+ if(which==="cards")renderCards();
 }
-$("tabQuiz").onclick=()=>setTab(true);
-$("tabCards").onclick=()=>setTab(false);
+$("tabQuiz").onclick=()=>setTab("quiz");
+$("tabTask").onclick=()=>setTab("task");
+$("tabCards").onclick=()=>setTab("cards");
+
+const TASK_DEFAULT=[
+{g:"我／禮物／收到／開心",z:"我收到禮物，好開心。",e:"happy"},
+{g:"狗狗／可愛／我／喜歡",z:"狗狗好可愛，我喜歡。",e:"happy"},
+{g:"你／明天／學校／來",z:"你明天來學校嗎？",e:"yesno"},
+{g:"你／吃飯／已經",z:"你吃飯了嗎？",e:"yesno"},
+{g:"你／書／哪裡",z:"你的書在哪裡？",e:"wh"},
+{g:"他／誰",z:"他是誰？",e:"wh"},
+{g:"狗狗／生病",z:"狗狗，牠生病了。",e:"topic"},
+{g:"明天／考試／我／準備",z:"明天考試，我要準備。",e:"topic"},
+{g:"我／吃／不",z:"我不吃。",e:"neg"},
+{g:"我／要／不",z:"我不要。",e:"shake"},
+{g:"今天／熱／很",z:"今天非常熱！",e:"degree"},
+{g:"狗狗／大／很",z:"狗狗好大！",e:"mouthbig"},
+{g:"一點點／少",z:"只有一點點。",e:"mouthsmall"},
+{g:"你／來／嚇一跳",z:"你來了，嚇我一跳！",e:"surprise"},
+{g:"狗狗／生病／我／難過",z:"狗狗生病了，我很難過。",e:"sad"},
+{g:"我／累／很",z:"我好累。",e:"droop"},
+{g:"你／弄壞／我／生氣",z:"你弄壞了，我很生氣！",e:"angry"},
+{g:"下雨／玩／不能／沒辦法",z:"下雨不能玩，沒辦法。",e:"helpless"},
+{g:"我／知道／不",z:"我不知道。",e:"shrug"},
+{g:"對／我／同意",z:"對，我同意。",e:"nod"},
+{g:"什麼／不懂",z:"什麼？我不懂。",e:"tilt"},
+{g:"他（左邊）／來",z:"他（左邊那位）來了。",e:"gaze"},
+{g:"我／看／專心",z:"我專心看。",e:"leanfwd"},
+{g:"燙／我／退開",z:"好燙，我退開。",e:"leanback"}];
+let taskList=TASK_DEFAULT.slice(),taskTs=0;
+try{const t=JSON.parse(localStorage.getItem("expressionTaskCards")||"null");
+ if(t&&Array.isArray(t.list)&&t.list.length){taskList=t.list;taskTs=t.ts||0}}catch(e){}
+function taskCountText(){$("taskCount").textContent=`共 ${taskList.length} 句任務句子 × ${ALL.length} 種表情`}
+function saveTasks(msg){
+ taskTs=Date.now();
+ const payload={list:taskList,ts:taskTs};
+ localStorage.setItem("expressionTaskCards",JSON.stringify(payload));
+ $("taskMsg").textContent="保存中…";
+ fetch(FB+"/expressionTaskCards.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  .then(r=>{if(!r.ok)throw 0;$("taskMsg").textContent=msg||"已保存（雲端）"})
+  .catch(()=>{$("taskMsg").textContent="已保存（本機），雲端稍後再試"});
+ taskCountText();
+}
+let lastTaskKey="";
+function drawTask(){
+ let item,key,tries=0;
+ do{item=taskList[Math.floor(Math.random()*taskList.length)];
+    key=item.g+"|"+(item.e||"");tries++}while(taskList.length>1&&key===lastTaskKey&&tries<20);
+ lastTaskKey=key;
+ const x=ALL.find(v=>v.id===item.e)||ALL[Math.floor(Math.random()*ALL.length)];
+ $("taskCardBody").innerHTML=face(x)+
+  `<div class="exprname">${esc(x.name)}</div><div class="exprmean">${esc(x.mean)}</div>`+
+  `<div class="parts"><span class="p-brow">眉毛：${esc(x.browT)}</span><span class="p-mouth">嘴巴：${esc(x.mouthT)}</span><span class="p-sh">肩膀：${esc(x.shT)}</span></div>`+
+  `<div class="taskgloss">${esc(item.g)}</div><p class="taskzh">${esc(item.z)}</p>`+
+  `<div class="perform">上台任務：用「${esc(x.name)}」的表情，把這句手語打出來！</div>`;
+ $("taskOverlay").hidden=false;
+ confetti();
+}
+$("drawBtn").onclick=drawTask;
+$("againBtn").onclick=drawTask;
+function closeTask(){$("taskOverlay").hidden=true}
+$("doneBtn").onclick=closeTask;
+$("taskClose").onclick=closeTask;
+$("taskOverlay").addEventListener("click",e=>{if(e.target===$("taskOverlay"))closeTask()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});
+let taskEditing=false;
+$("taskEditBtn").onclick=()=>{
+ taskEditing=!taskEditing;
+ $("taskEditor").hidden=!taskEditing;
+ $("taskEditBtn").textContent=taskEditing?"收起編輯":"編輯任務句子";
+ if(taskEditing)$("taskEdit").value=taskList.map(t=>{
+  const x=ALL.find(v=>v.id===t.e);return t.g+"｜"+t.z+"｜"+(x?x.name:"")}).join("\n");
+};
+$("taskSaveBtn").onclick=()=>{
+ const lines=$("taskEdit").value.split("\n").map(v=>v.trim()).filter(Boolean);
+ const parsed=lines.map(line=>{
+  const p=line.split(/[｜|]/).map(v=>v.trim());
+  const x=ALL.find(v=>v.name===p[2]||v.id===p[2]);
+  return {g:(p[0]||"").replace(/\s*[/／]\s*/g,"／"),z:p[1]||"",e:x?x.id:""};
+ }).filter(t=>t.g);
+ if(!parsed.length){$("taskMsg").textContent="至少要有一句手語語序喔";return}
+ taskList=parsed;saveTasks("任務句子已保存（雲端）");
+ taskEditing=false;$("taskEditor").hidden=true;$("taskEditBtn").textContent="編輯任務句子";
+};
+$("taskRestoreBtn").onclick=()=>{
+ taskList=TASK_DEFAULT.slice();saveTasks("已還原預設句子（雲端）");
+ if(taskEditing)$("taskEdit").value=taskList.map(t=>{
+  const x=ALL.find(v=>v.id===t.e);return t.g+"｜"+t.z+"｜"+(x?x.name:"")}).join("\n");
+};
+fetch(FB+"/expressionTaskCards.json").then(r=>r.json()).then(d=>{
+ if(d&&Array.isArray(d.list)&&d.list.length&&(d.ts||0)>taskTs){
+  taskList=d.list;taskTs=d.ts||0;
+  localStorage.setItem("expressionTaskCards",JSON.stringify(d));taskCountText();}
+}).catch(()=>{});
+taskCountText();
 renderCards();startQuiz();
 fetch(FB+"/expressionDesc.json").then(r=>r.json()).then(d=>{
  if(d&&typeof d==="object"){custom=Object.assign({},d,custom);localStorage.setItem("expressionDesc",JSON.stringify(custom));renderCards()}

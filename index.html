@@ -107,6 +107,26 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 @media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}}
 @media(max-width:640px){.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{flex:1 1 17%;max-width:31%;min-height:40px;padding:8px 2px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero{aspect-ratio:4/3}.heroesWrap{aspect-ratio:4/3}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}.heroMeta .tag{font-size:17px}.heroBtns{gap:6px}.heroBtns button{padding:4px 10px}}
+.taskintro{text-align:center;font-size:18px;line-height:1.7;font-weight:700;color:#6b4a5a;margin:4px 0 8px}
+.drawbtn{display:block;margin:14px auto 6px;padding:18px 52px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(217,95,142,.35)}
+.drawbtn:active{transform:scale(.97)}
+.taskcount{text-align:center;color:#9a7285;font-weight:700;margin-top:8px}
+#taskEdit{width:100%;min-height:260px;border:2px solid #f3c9dc;border-radius:16px;padding:12px;font-size:16px;line-height:1.7;font-family:inherit}
+.taskhint{font-size:14.5px;color:#9a7285;line-height:1.7;margin:8px 0}
+.overlay{position:fixed;inset:0;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
+.overlay[hidden]{display:none}
+.bigcard{background:#fff;border-radius:28px;max-width:640px;width:100%;max-height:94dvh;overflow:auto;padding:20px 22px 22px;text-align:center;box-shadow:0 24px 70px rgba(43,26,40,.45);position:relative}
+.bigcard .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:#fde3ef;color:#a04a72;font-size:20px;font-weight:900;cursor:pointer}
+.bigcard img{width:min(70vw,300px);aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center;border-radius:22px;box-shadow:0 12px 30px rgba(122,59,92,.18)}
+.bigcard .exprname{font-size:clamp(28px,6vw,38px);font-weight:900;color:#7a3b5c;margin:12px 0 2px}
+.bigcard .exprmean{font-size:18px;font-weight:800;color:#b04a7d}
+.bigcard .taskgloss{font-size:clamp(30px,7vw,44px);font-weight:900;color:#3f6d9e;line-height:1.45;margin:14px 0 4px;word-break:keep-all}
+.bigcard .taskzh{font-size:clamp(20px,4.5vw,26px);font-weight:700;color:#5c3a4c;margin:0 0 8px}
+.bigcard .perform{background:#fdf0d5;border-radius:16px;padding:12px;font-size:18px;font-weight:800;color:#9a7422;line-height:1.6;margin:12px 0}
+.bigcard .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.bigcard .row button{padding:14px 34px;border:none;border-radius:999px;font-size:19px;font-weight:900;cursor:pointer}
+#againBtn{background:#d95f8e;color:#fff}
+#doneBtn{background:#e3f0fd;color:#3f6d9e}
 .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 1.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.85}}</style></head><body><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
