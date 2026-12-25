@@ -91,6 +91,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 .rankRow{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;background:#fff;border:2px solid #fde3ef;border-radius:16px;padding:9px 12px;margin:7px 0;animation:rankIn .55s both}
 .rankRow.top1{border-color:#f6c453;background:#fff8dc}.rankRow.top2{border-color:#cfd8dc;background:#f7fafc}.rankRow.top3{border-color:#e0a370;background:#fff3e8}
 .rankRow.me{outline:3px solid #5b93cf}
+.rankRow.noAnim{animation:none}
 .rankNo{font-size:22px;font-weight:900;text-align:center;color:#7a3b5c}
 .rankName{font-weight:900;color:#5c3a4c}.rankSub{font-size:13px;color:#9a7285;font-weight:700}
 .rankPts{font-size:20px;font-weight:900;color:#d95f8e;text-align:right}
@@ -371,7 +372,7 @@ $("modeImg").onclick=()=>{quizMode="img";$("modeImg").classList.add("on");$("mod
 $("modeName").onclick=()=>{quizMode="name";$("modeName").classList.add("on");$("modeImg").classList.remove("on");startQuiz()};
 /* 全班同步測驗：雲端 handshapeClassQuiz/rooms/{代碼}，與其他教材分開 */
 const SYNC="/handshapeClassQuiz/rooms/";
-let syncRole=null,syncCode="",syncMe=null,syncState=null,syncStudents={},syncAnswers={},syncTimer=null,syncBusy=false,syncTick=null,syncSeen={},syncConfettiKey="",syncAutoKey="";
+let syncRole=null,syncCode="",syncMe=null,syncState=null,syncStudents={},syncAnswers={},syncTimer=null,syncBusy=false,syncTick=null,syncSeen={},syncConfettiKey="",syncAutoKey="",syncRenderSig="",syncBoardAnimKey="";
 const byId=id=>all().find(x=>x.id===id);
 function cloudGet(path){return fetch(FB+path+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
 function cloudPatch(path,val){return fetch(FB+path+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)}).then(r=>{if(!r.ok)throw new Error(r.status)})}
@@ -430,13 +431,13 @@ async function joinRoom(){
 }
 function enterRoom(){
  $("syncHome").hidden=true;$("syncRoom").hidden=false;
- syncSeen={};syncConfettiKey="";syncAutoKey="";
+ syncSeen={};syncConfettiKey="";syncAutoKey="";syncRenderSig="";syncBoardAnimKey="";
  pollSync();
  clearInterval(syncTimer);syncTimer=setInterval(pollSync,1000);
  clearInterval(syncTick);syncTick=setInterval(updateSyncTimer,200);
 }
 function leaveRoom(){
- clearInterval(syncTimer);syncTimer=null;clearInterval(syncTick);syncTick=null;syncSeen={};
+ clearInterval(syncTimer);syncTimer=null;clearInterval(syncTick);syncTick=null;syncSeen={};syncRenderSig="";syncBoardAnimKey="";
  syncRole=null;syncCode="";syncMe=null;syncState=null;syncStudents={};syncAnswers={};
  $("syncRoom").hidden=true;$("syncHome").hidden=false;setMsg("");
 }
@@ -487,6 +488,9 @@ function syncStandings(upto){
 }
 function leaderboardHtml(upto,title,limit){
  const rows=syncStandings(upto);if(!rows.length)return"";
+ const animKey=syncCode+"|board|"+upto;
+ const animate=syncBoardAnimKey!==animKey;
+ if(animate)syncBoardAnimKey=animKey;
  const prev={};if(upto>0)syncStandings(upto-1).forEach(r=>prev[r.key]=r.rank);
  const medals=["🥇","🥈","🥉"];
  const shown=rows.slice(0,limit||10);
@@ -494,7 +498,7 @@ function leaderboardHtml(upto,title,limit){
  const rowHtml=r=>{
   const d=prev[r.key]==null?null:prev[r.key]-r.rank;
   const delta=d==null?"":d>0?`<span class="delta up">▲${d}</span>`:d<0?`<span class="delta down">▼${-d}</span>`:'<span class="delta same">—</span>';
-  return `<div class="rankRow ${r.rank<=3?"top"+r.rank:""} ${syncMe&&r.key===syncMe.key?"me":""}" style="animation-delay:${(r.rank-1)*0.07}s">
+  return `<div class="rankRow ${r.rank<=3?"top"+r.rank:""} ${syncMe&&r.key===syncMe.key?"me":""} ${animate?"":"noAnim"}" style="animation-delay:${animate?(r.rank-1)*0.07:0}s">
    <div class="rankNo">${medals[r.rank-1]||r.rank}</div>
    <div><div class="rankName">${esc(r.name)} ${delta}</div><div class="rankSub">${r.cls}班${r.seat}號・答對 ${r.correct} 題</div></div>
    <div class="rankPts">${r.points}<div class="rankSub">分</div></div></div>`;
@@ -520,9 +524,19 @@ function updateSyncTimer(){
   if(syncRole==="teacher"&&syncAutoKey!==key){syncAutoKey=key;syncSet({status:"reveal"})}
  }
 }
+function syncStable(v){
+ if(Array.isArray(v))return "["+v.map(syncStable).join(",")+"]";
+ if(v&&typeof v==="object")return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+syncStable(v[k])).join(",")+"}";
+ return JSON.stringify(v);
+}
 function renderSync(){
  const st=syncState;if(!st)return;
  if(st.status==="question"&&syncSeen[st.qi]==null)syncSeen[st.qi]=Math.max(Date.now(),st.qStartedAt||0);
+ // Polling fetches every second; only touch the DOM when something actually
+ // changed, otherwise innerHTML rebuilds replay the rankIn animation (flicker).
+ const sig=syncStable({role:syncRole,code:syncCode,me:syncMe,state:st,students:syncStudents,answers:syncAnswers});
+ if(sig===syncRenderSig)return;
+ syncRenderSig=sig;
  const stu=Object.values(syncStudents).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
  const head=syncRole==="teacher"
   ?`房間代碼<div class="roomCode">${syncCode}</div>已加入 ${stu.length} 人`
