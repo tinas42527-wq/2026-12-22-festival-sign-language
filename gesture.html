@@ -32,6 +32,11 @@ h2{font-size:25px;color:#7a3b5c;margin:4px 0 10px}h3{font-size:19px;color:#7a3b5
 .gcard .ans{display:none;margin-top:9px;background:rgba(255,255,255,.82);border-radius:13px;padding:9px 11px;font-weight:900;color:#9b4d70;line-height:1.6}
 .gcard.open .ans{display:block}
 .c1{background:#fde3ef}.c2{background:#e2f5e9}.c3{background:#fdf0d5}.c4{background:#e3f0fd}.c5{background:#eee7fb}.c6{background:#fdeee2}
+.country{display:inline-block;border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.85);color:#9b4d70;font-size:13.5px;font-weight:900;margin-bottom:2px}
+.cultureAns{text-align:left}.cultureAns p{margin:7px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:13px 0}
+.steps div{background:#fff7fa;border:2px solid #f6e3ec;border-radius:17px;padding:13px;line-height:1.65}
+.steps b{display:block;color:#9b4d70;font-size:17px;margin-bottom:3px}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .vscol{border-radius:22px;padding:18px;border:2px solid #fff}
 .vscol.gesture{background:#fdf0d5}.vscol.sign{background:#fde3ef}
@@ -123,14 +128,14 @@ main{width:100%}
 .paramInfo p{margin:0;font-weight:700}
 .paramNav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px}
 .paramNav button{border:2px solid #f0d5e2;background:#fff7fa;color:#9b4d70;border-radius:999px;padding:8px 17px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}
-@media(max-width:640px){main{padding:10px 11px 60px}.card{padding:16px}.tabs{justify-content:flex-start}.tabs button{font-size:13.5px;padding:6px 11px}.vs,.opts,.evidence,.method{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hero{padding:22px 16px}.pop{padding:18px 15px}.pop.videoPop{width:min(96vw,calc((94dvh - 112px)*16/9));padding:10px 10px 9px}.pop.videoPop h3{font-size:18px;margin-bottom:8px}.videoHint{font-size:13.5px}.videoPoster .play{width:62px;height:62px;font-size:26px;top:45%}.videoPoster .videoCap{bottom:10px;padding:6px 12px;font-size:14px}.videoHead h2{font-size:23px}th,td{padding:10px 9px}td:first-child{white-space:normal}.pop.brainPop{width:min(96vw,calc((94dvh - 196px)*2.023));padding:10px}.brainPopTitle{font-size:17px;margin-bottom:8px}.brainHot{border-width:2px}.brainHot span{top:4px;padding:3px 7px;font-size:11.5px}.brainInfo{min-height:96px;margin-top:9px;padding:10px 12px;font-size:14.5px;line-height:1.55}.brainInfo h4{font-size:17px}.pop.paramPop{width:min(96vw,calc((94dvh - 252px)*1.978));padding:10px}.paramHot{border-width:2px;border-radius:11px}.paramHot span{left:3px;top:3px;padding:2px 6px;font-size:10.5px}.paramInfo{min-height:96px;margin-top:9px;padding:10px 12px;font-size:14.5px;line-height:1.55}.paramInfo h4{font-size:17px}.paramNav button{padding:7px 13px;font-size:14px}}
+@media(max-width:640px){main{padding:10px 11px 60px}.card{padding:16px}.tabs{justify-content:flex-start}.tabs button{font-size:13.5px;padding:6px 11px}.vs,.opts,.evidence,.method,.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hero{padding:22px 16px}.pop{padding:18px 15px}.pop.videoPop{width:min(96vw,calc((94dvh - 112px)*16/9));padding:10px 10px 9px}.pop.videoPop h3{font-size:18px;margin-bottom:8px}.videoHint{font-size:13.5px}.videoPoster .play{width:62px;height:62px;font-size:26px;top:45%}.videoPoster .videoCap{bottom:10px;padding:6px 12px;font-size:14px}.videoHead h2{font-size:23px}th,td{padding:10px 9px}td:first-child{white-space:normal}.pop.brainPop{width:min(96vw,calc((94dvh - 196px)*2.023));padding:10px}.brainPopTitle{font-size:17px;margin-bottom:8px}.brainHot{border-width:2px}.brainHot span{top:4px;padding:3px 7px;font-size:11.5px}.brainInfo{min-height:96px;margin-top:9px;padding:10px 12px;font-size:14.5px;line-height:1.55}.brainInfo h4{font-size:17px}.pop.paramPop{width:min(96vw,calc((94dvh - 252px)*1.978));padding:10px}.paramHot{border-width:2px;border-radius:11px}.paramHot span{left:3px;top:3px;padding:2px 6px;font-size:10.5px}.paramInfo{min-height:96px;margin-top:9px;padding:10px 12px;font-size:14.5px;line-height:1.55}.paramInfo h4{font-size:17px}.paramNav button{padding:7px 13px;font-size:14px}}
 </style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #e8b7cc;border-radius:999px;background:rgba(255,255,255,.92);color:#9b4d70;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(155,77,112,.08);position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>手勢？手語？</h1>
 <p>從「義式標配」手勢出發<br>發現：手勢幫忙說話，手語本身就是語言</p></div>
 <div id="saveMsg" role="status"></div>
 <nav class="tabs" id="tabs"></nav>
 <div id="pages"></div>
-<p class="dim small" style="text-align:center;margin-top:22px">義大利手勢會因地區、情境與個人習慣不同；台灣手語詞彙打法請以台灣手語線上辭典與課本為準。</p>
+<p class="dim small" style="text-align:center;margin-top:22px">各國手勢會因地區、世代、情境與個人習慣不同；台灣手語詞彙打法請以台灣手語線上辭典與課本為準。</p>
 </main>
 <div class="overlay" id="overlay" hidden><div class="pop" id="pop"></div></div>
 <script>
@@ -169,6 +174,17 @@ const GESTURES=[
 {emo:"🤑",name:"拇指搓食指",desc:"拇指和食指互相搓動，像在數鈔票。",ans:"常見意思：「錢／要付錢。」",note:"它能指出話題和錢有關，卻說不出多少錢、誰付給誰。"},
 {emo:"🤪",name:"食指在太陽穴旁轉圈",desc:"食指放在頭側，畫小圈圈。",ans:"常見意思：「你瘋了嗎／太誇張了。」",note:"這類手勢帶有評價意味，使用時要注意禮貌與對象。"},
 {emo:"🖐️",name:"手掌向外推一推",desc:"手掌朝向對方，向外推，像把事情擋回去。",ans:"常見意思：「等一下／先停／不要。」",note:"同樣是手掌向外，停下、拒絕或請人等待要靠情境分辨。"}];
+const CULTURES=[
+{emo:"👍",country:"阿富汗",name:"拇指向上",desc:"握拳，只把拇指往上豎起來。",ans:"在阿富汗等部分地區，這個動作可能帶有強烈侮辱意味，要避免隨意使用。",tw:"台灣常見意思：「讚、好、沒問題。」",note:"同一個「讚」，換了文化可能完全相反。"},
+{emo:"🤏",country:"韓國",name:"拇指食指捏近",desc:"拇指和食指靠近，像捏著很小的東西。",ans:"在韓國，這個動作曾被用來嘲笑男性，可能引起爭議與不舒服。",tw:"台灣常見意思：「一點點、差不多。」",note:"網路迷因會放大手勢的負面聯想，更要看場合。"},
+{emo:"👌",country:"巴西",name:"拇指食指圈成 OK",desc:"拇指和食指碰成一個圈，其他手指伸直。",ans:"在巴西等部分地區，這個圈可能被看成粗俗、侮辱的手勢。",tw:"台灣常見意思：「OK、沒問題、很好。」",note:"在潛水等專業情境，它又有特定的安全訊號。"},
+{emo:"✊",country:"印尼",name:"握拳拇指夾在指間",desc:"握拳時，拇指從手指之間伸出來。",ans:"在印尼等部分地區，這類握法可能帶有挑釁或侮辱意味。",tw:"台灣多半只是握拳、加油，拇指位置通常不被特別注意。",note:"細節差一點，別人讀到的意思可能差很多。"},
+{emo:"✋",country:"希臘",name:"張開手掌向前推",desc:"五指張開，手掌朝向對方往前推。",ans:"在希臘，這種推掌動作可能被視為侮辱或強烈拒絕。",tw:"台灣常見意思：「等一下、停、不要。」",note:"手掌朝向誰、推得多用力，都會改變感受。"},
+{emo:"🤞",country:"越南",name:"食指中指交叉",desc:"把食指和中指交叉疊在一起。",ans:"在越南，這個交叉手勢可能被聯想到女性身體，帶有不禮貌意味。",tw:"台灣受西方影響，常見意思：「祈求好運、希望成功。」",note:"祈求好運的習慣，到了別處可能變成失禮。"},
+{emo:"🤘",country:"西班牙",name:"食指小指豎起",desc:"食指和小指伸直，中間兩指彎下，像一對角。",ans:"在西班牙等部分地區，對著人比可能暗示伴侶不忠，是嘲笑人的意思。",tw:"台灣常見意思：「搖滾、很酷、音樂派對。」",note:"在演唱會是歡呼，對著陌生人比卻可能變成挑釁。"},
+{emo:"🫳",country:"義大利",name:"指背從下巴向外彈",desc:"手指放在下巴下方，快速向外彈開。",ans:"在義大利，這個動作常見意思接近：「我不知道／我不在乎／沒辦法。」",tw:"台灣沒有完全相同的固定意思，別人可能只看到揮手。",note:"它需要配合表情與說話內容，單獨看很容易猜錯。"},
+{emo:"🖐️",country:"巴基斯坦",name:"五指張開掌心向外",desc:"手掌完全張開，掌心正對著對方。",ans:"在巴基斯坦等部分地區，張掌正對人可能被感受為侮辱或不尊重。",tw:"台灣常見意思：「停、等一下、打招呼或數字五。」",note:"同樣是張開手，距離和對象不同，禮貌程度也不同。"},
+{emo:"☝️",country:"菲律賓",name:"一根手指勾一勾召喚",desc:"伸出一根手指，朝自己的方向勾動，叫人過來。",ans:"在菲律賓，用一根手指勾人可能像在召喚動物，被認為不禮貌。",tw:"台灣常見意思：「過來一下。」",note:"叫人時改用整隻手掌、眼神或開口，通常更尊重。"}];
 const QUIZ=[
 {q:"義大利人說話時五指捏合上下晃，通常是在做什麼？",opts:["配合口語強調疑問或不耐","用完整手語文法造句","表示已經吃飽"],a:0,why:"它是伴隨口語的手勢，意思要看情境。"},
 {q:"哪一句最正確？",opts:["手語只是比較慢的手勢","手語有詞彙與文法，是完整語言","全世界手語都一樣"],a:1,why:"台灣手語有自己的詞彙、語序與文法。"},
@@ -191,7 +207,7 @@ const DEFAULT_TASKS=[
 "挑戰：同一個意思，先只用手勢，再用完整手語句子，比較哪個比較清楚。",
 "空間定位：左邊放「健康」、右邊放「錢」，打：健康（左）／錢（右）／比較。",
 "方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。"];
-const TABS=[["video","影片導入"],["start","義式手勢猜一猜"],["vs","手勢 vs 手語"],["brain","大腦證據"],["grammar","手語文法"],["challenge","挑戰任務"]];
+const TABS=[["video","影片導入"],["start","義式手勢猜一猜"],["vs","手勢 vs 手語"],["culture","跨文化猜一猜"],["brain","大腦證據"],["grammar","手語文法"],["challenge","挑戰任務"]];
 let curTab="video",videoEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
 function tabsHtml(){return TABS.map(t=>`<button class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("")+
  `<button onclick="toggleBig()">${document.body.classList.contains("big")?"一般字體":"投影大字"}</button>`}
@@ -271,6 +287,26 @@ function pageVs(){return `<section class="page on"><div class="card">
 <tr><td>換國家</td><td>意思可能不同</td><td>各國手語也不同，要學習</td></tr></table>
 <div class="signbox"><div class="gloss">手勢／幫忙／說話</div><div class="zh">手勢是幫忙說話。</div>
 <div class="gloss" style="margin-top:9px">手語／語言／完整</div><div class="zh">手語是完整的語言。</div></div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('culture')">下一步：跨文化猜一猜 →</button></div>
+</div></section>`}
+function cultureCards(){return `<div class="grid">${CULTURES.map((g,i)=>`
+ <button class="gcard c${i%6+1}" onclick="openCulture(${i})">
+ <span class="emo">${g.emo}</span><span class="country">${esc(g.country)}</span>
+ <b>${esc(g.name)}</b><span>${esc(g.desc)}</span>
+ <span style="display:block;margin-top:9px;font-weight:900;color:#d95f8e;font-size:14px">點開猜一猜 ›</span></button>`).join("")}</div>`}
+function pageCulture(){return `<section class="page on"><div class="card">
+<h2>各國手勢意義大不同</h2>
+<p class="dim">同一個手勢，換一個國家、換一個場合，意思可能完全相反。手勢受<b>文化、歷史與情境</b>影響，<b>不是國際通用的語言</b>。先猜猜看，再點卡片公布答案。</p>
+<div class="steps">
+<div><b>1. 先猜</b>只看國家與動作，全班先投票猜意思。</div>
+<div><b>2. 再公布</b>點卡片開彈窗，想好後才按「顯示答案」。</div>
+<div><b>3. 討論</b>為什麼手勢不能全世界通用？</div></div>
+<div class="row"><button class="btn blue" onclick="openCulture(Math.floor(Math.random()*${CULTURES.length}))">🎲 隨機抽一國挑戰</button></div>
+${cultureCards()}
+<div class="signbox"><div class="gloss">手勢／文化／不同／意思／不同</div>
+<div class="zh">手勢會因文化不同，意思也不同。</div>
+<p class="dim" style="margin:10px 0 0">文化提醒：這些是<b>部分地區、部分情境</b>可能出現的理解，不代表每個當地人都這樣想；年齡、世代與關係也會影響。不確定時，先觀察、開口詢問，不要急著模仿。</p></div>
+<div class="signbox"><h3>課堂討論</h3><p class="dim" style="margin:0">如果手勢不能國際通用，為什麼手語也不能只靠「猜」？<br><b>因為每一種手語都有自己的詞彙與文法，需要學習與尊重。</b></p></div>
 <div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('brain')">下一步：大腦證據 →</button></div>
 </div></section>`}
 function pageBrain(){return `<section class="page on"><div class="card">
@@ -391,6 +427,20 @@ function openGesture(i,revealed=false){popI=i;popKind="gesture";popRevealed=reve
  <button onclick="openGesture((popI+1)%${GESTURES.length})">下一個 →</button></div>`;
  $("overlay").hidden=false}
 function revealGesture(){if(popKind==="gesture")openGesture(popI,true)}
+function openCulture(i,revealed=false){popI=i;popKind="culture";popRevealed=revealed;$("pop").className="pop";const g=CULTURES[i];
+ const answerHtml=popRevealed
+  ?`<div class="signbox cultureAns"><div class="gloss" style="font-size:21px">${esc(g.country)}：${esc(g.ans)}</div>
+    <p class="dim"><b>${esc(g.tw)}</b></p><p class="dim">文化提醒：${esc(g.note)}</p></div>`
+  :`<div class="signbox"><p class="dim" style="margin:0 0 13px;font-size:18px;font-weight:800">先猜猜看：在${esc(g.country)}，這個手勢可能是什麼意思？</p>
+    <button class="btn" onclick="revealCulture()">顯示答案</button></div>`;
+ $("pop").innerHTML=`<button class="x" onclick="closePop()">×</button><div class="emo">${g.emo}</div>
+ <span class="country">${esc(g.country)}</span><h3>${esc(g.name)}</h3><p class="dim">${esc(g.desc)}</p>
+ ${answerHtml}
+ <div class="popnav"><button onclick="openCulture((popI+${CULTURES.length}-1)%${CULTURES.length})">← 上一個</button>
+ <span class="dim"><b>${i+1} / ${CULTURES.length}</b></span>
+ <button onclick="openCulture((popI+1)%${CULTURES.length})">下一個 →</button></div>`;
+ $("overlay").hidden=false}
+function revealCulture(){if(popKind==="culture")openCulture(popI,true)}
 function openBrain(){popKind="brain";$("pop").className="pop brainPop";
  $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉大圖">×</button>
  <h3 class="brainPopTitle">點一點左腦、右腦</h3>
@@ -448,22 +498,22 @@ function openLine(i){popKind="line";$("pop").className="pop";const x=LINES[i];
 function closePop(){$("overlay").hidden=true;$("pop").innerHTML="";$("pop").className="pop";popKind="";popRevealed=false}
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
- if(!$("overlay").hidden&&(popKind==="gesture"||popKind==="params")){
-  const len=popKind==="gesture"?GESTURES.length:PARAMS.length;
-  const open=popKind==="gesture"?openGesture:openParams;
+ if(!$("overlay").hidden&&(popKind==="gesture"||popKind==="culture"||popKind==="params")){
+  const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
+  const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
   if(e.key==="ArrowRight")open((popI+1)%len);
   if(e.key==="ArrowLeft")open((popI+len-1)%len)}});
 let touchX=null;
 $("overlay").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX},{passive:true});
-$("overlay").addEventListener("touchend",e=>{if(touchX===null||(popKind!=="gesture"&&popKind!=="params"))return;
+$("overlay").addEventListener("touchend",e=>{if(touchX===null||(popKind!=="gesture"&&popKind!=="culture"&&popKind!=="params"))return;
  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
- const len=popKind==="gesture"?GESTURES.length:PARAMS.length;
- const open=popKind==="gesture"?openGesture:openParams;
+ const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
+ const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
  if(dx<-45)open((popI+1)%len);
  if(dx>45)open((popI+len-1)%len)},{passive:true});
 function render(){$("tabs").innerHTML=tabsHtml();
  $("pages").innerHTML=curTab==="video"?pageVideo():curTab==="start"?pageStart():
- curTab==="vs"?pageVs():curTab==="brain"?pageBrain():curTab==="grammar"?pageGrammar():pageChallenge()}
+ curTab==="vs"?pageVs():curTab==="culture"?pageCulture():curTab==="brain"?pageBrain():curTab==="grammar"?pageGrammar():pageChallenge()}
 try{if(localStorage.getItem("gestureBig")==="1")document.body.classList.add("big")}catch(e){}
 render();
 fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
