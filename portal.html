@@ -36,6 +36,21 @@ form .row{display:flex;gap:10px;margin-top:16px}
 form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;border:none}
 #save{background:#d95f8e;color:#fff}#cancel{background:#f6e3ec;color:#7a3b5c}
 #msg{text-align:center;color:#b04a7d;min-height:24px;margin-top:12px;font-weight:700}
+.toolbar{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;align-items:center}
+.toolbtn{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.75);color:#9a7285;cursor:pointer;font-weight:700}
+.toolbtn.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
+#resetOrder{display:none}body.reordering #resetOrder{display:inline-block}
+#reorderHint{display:none;text-align:center;color:#9a7285;font-size:14px;margin-top:8px;font-weight:600}
+body.reordering #reorderHint{display:block}
+.move{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);flex-direction:column;gap:5px;z-index:2}
+body.reordering .move{display:flex}
+body.reordering .card{padding-right:58px;cursor:grab}
+body.reordering .go{display:none}
+body.reordering .ops{display:none}
+.move button{width:38px;height:34px;border-radius:12px;border:1px solid #e3c3d2;background:rgba(255,255,255,.92);color:#b04a7d;font-size:17px;font-weight:800;cursor:pointer;line-height:1;padding:0}
+.move .handle{cursor:grab;touch-action:none;font-size:19px;letter-spacing:-2px}
+.move button:active{transform:scale(.94)}
+.card.dragging{opacity:.55;transform:scale(.985);box-shadow:0 18px 38px rgba(122,59,92,.28);z-index:3}
 .empty{text-align:center;color:#9a7285;padding:18px}
 
 @media(max-width:640px){main{padding:14px 12px 56px}.hero{padding:26px 16px 24px;border-radius:24px}.grid{grid-template-columns:1fr}.card{min-height:92px;padding:16px;gap:13px}.card .t{font-size:21px}.ico{width:52px;height:52px}.ico svg{width:30px;height:30px}}
@@ -43,6 +58,8 @@ form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-wei
 <div class="hero"><svg class="deco" viewBox="0 0 880 180" preserveAspectRatio="none" aria-hidden="true"><circle cx="70" cy="34" r="46" fill="#fff" opacity=".45"/><circle cx="150" cy="150" r="30" fill="#f9c9dc" opacity=".7"/><circle cx="800" cy="30" r="54" fill="#fff" opacity=".4"/><circle cx="720" cy="155" r="26" fill="#b9d7f5" opacity=".8"/><path d="M250 42c6-10 24-8 24 4 0 10-12 16-24 26-12-10-24-16-24-26 0-12 18-14 24-4z" fill="#e58bb4" opacity=".65"/><path d="M640 118c5-8 20-7 20 3 0 8-10 13-20 21-10-8-20-13-20-21 0-10 15-11 20-3z" fill="#e58bb4" opacity=".55"/><path d="M420 150q14-16 28 0t28 0 28 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg><h1>手語教材總入口</h1>
 <p class="sub">全部網頁都在這裡，點卡片直接開啟</p></div>
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
+<div class="toolbar"><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="reorderBtn">↕ 移動排序</button></div>
+<div id="reorderHint">按住 ⠿ 拖拉卡片，或按 ↑ ↓ 移動；順序會自動保存</div>
 <h2>教材網頁</h2><div class="grid" id="fixed"></div>
 <h2>我加入的網頁</h2><div class="grid" id="mine"></div>
 <div class="empty" id="emptyMine">還沒有自己加入的網頁，按下面按鈕加入。</div>
@@ -58,16 +75,16 @@ form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-wei
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const FIXED=[
-{icon:"lantern",name:"東西方節日手語教材",url:"index.html",note:"20個節日站",cls:"c1"},
-{icon:"face",name:"手語表情練習",url:"expression.html",note:"表情猜猜看＋對照卡＋任務卡",cls:"c5"},
-{icon:"clapper",name:"生活情境手語短劇",url:"scene.html",note:"分班分組・3–4人抽情境拍片",cls:"c6"},
-{icon:"basket",name:"第7冊《逛菜市場》",url:"https://tinas42527-wq.github.io/2026-12-22-book7-classroom/",note:"教師上課用",cls:"c2"},
-{icon:"bowl",name:"第8冊《去餐廳吃飯》",url:"https://tinas42527-wq.github.io/2026-12-22-book8-classroom-Public-/",note:"教師上課用",cls:"c3"},
-{icon:"paw",name:"第9冊《狗狗生病了》",url:"https://tinas42527-wq.github.io/2026-12-21-book9-classroom/",note:"教師上課用",cls:"c5"},
-{icon:"cake",name:"第10冊《妹妹過生日》",url:"https://tinas42527-wq.github.io/2026-12-21-book10-classroom/",note:"教師上課用",cls:"c4"},
-{icon:"book",name:"學生自學網站",url:"https://tinas42527-wq.github.io/2026-12-10-text-single-word-match/",note:"給學生自學",cls:"c6"},
-{icon:"quiz",name:"全班同步測驗",url:"https://tinas42527-wq.github.io/2026-12-18Picture-Vocabulary-Test-/",note:"全班一起作答",cls:"c7"},
-{icon:"scissors",name:"詞彙圖片裁切工具",url:"https://tinas42527-wq.github.io/2026-12-07Image-Cropping/",note:"裁切詞彙圖片",cls:"c8"}];
+{id:"festival",icon:"lantern",name:"東西方節日手語教材",url:"index.html",note:"20個節日站",cls:"c1"},
+{id:"expression",icon:"face",name:"手語表情練習",url:"expression.html",note:"表情猜猜看＋對照卡＋任務卡",cls:"c5"},
+{id:"scene",icon:"clapper",name:"生活情境手語短劇",url:"scene.html",note:"分班分組・3–4人抽情境拍片",cls:"c6"},
+{id:"book7",icon:"basket",name:"第7冊《逛菜市場》",url:"https://tinas42527-wq.github.io/2026-12-22-book7-classroom/",note:"教師上課用",cls:"c2"},
+{id:"book8",icon:"bowl",name:"第8冊《去餐廳吃飯》",url:"https://tinas42527-wq.github.io/2026-12-22-book8-classroom-Public-/",note:"教師上課用",cls:"c3"},
+{id:"book9",icon:"paw",name:"第9冊《狗狗生病了》",url:"https://tinas42527-wq.github.io/2026-12-21-book9-classroom/",note:"教師上課用",cls:"c5"},
+{id:"book10",icon:"cake",name:"第10冊《妹妹過生日》",url:"https://tinas42527-wq.github.io/2026-12-21-book10-classroom/",note:"教師上課用",cls:"c4"},
+{id:"student",icon:"book",name:"學生自學網站",url:"https://tinas42527-wq.github.io/2026-12-10-text-single-word-match/",note:"給學生自學",cls:"c6"},
+{id:"quiz",icon:"quiz",name:"全班同步測驗",url:"https://tinas42527-wq.github.io/2026-12-18Picture-Vocabulary-Test-/",note:"全班一起作答",cls:"c7"},
+{id:"crop",icon:"scissors",name:"詞彙圖片裁切工具",url:"https://tinas42527-wq.github.io/2026-12-07Image-Cropping/",note:"裁切詞彙圖片",cls:"c8"}];
 const CLS=["c1","c2","c3","c4","c5","c6","c7","c8"];
 const ICONS={
 lantern:'<svg viewBox="0 0 24 24"><path d="M9 3h6M12 3v2"/><ellipse cx="12" cy="12" rx="6.5" ry="7"/><path d="M8.5 6.5c-1.6 3.4-1.6 7.6 0 11M15.5 6.5c1.6 3.4 1.6 7.6 0 11M9 20h6M12 20v1.5"/></svg>',
@@ -82,24 +99,97 @@ face:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 8.2q
 clapper:'<svg viewBox="0 0 24 24"><path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4.5 10.5L6 4.8a1.6 1.6 0 0 1 2-1.1l11.6 3a1.6 1.6 0 0 1 1.1 2l-.7 2.3"/><path d="M8.5 5.6l1.6 3.4M13 6.8l1.6 3.4M17.5 8l1.4 2.9"/></svg>',
 link:'<svg viewBox="0 0 24 24"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></svg>'};
 let mine=[];try{mine=JSON.parse(localStorage.getItem("portalLinks")||"[]")}catch(e){mine=[]}
+let portalOrder=[],portalOrderTs=0,reordering=false,dragState=null;
+try{const o=JSON.parse(localStorage.getItem("portalOrder")||"null");if(Array.isArray(o))portalOrder=o;else if(o&&Array.isArray(o.order)){portalOrder=o.order;portalOrderTs=o.ts||0}}catch(e){}
 let editId=null;
 const $=id=>document.getElementById(id);
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function sortedCards(list){
+ return list.map((x,i)=>[x,i]).sort((a,b)=>{
+  const ai=portalOrder.indexOf(a[0].id),bi=portalOrder.indexOf(b[0].id);
+  const av=ai<0?100000+a[1]:ai,bv=bi<0?100000+b[1]:bi;
+  return av-bv||a[1]-b[1];
+ }).map(v=>v[0]);
+}
 function card(x,i,custom){
  const q=$("q").value.trim();
  if(q&&!(x.name+x.note+x.url).includes(q))return "";
- const ops=custom?`<span class="ops"><button data-edit="${x.id}">編輯</button><button data-del="${x.id}">刪除</button></span>`:"";
- return `<a class="card ${x.cls||CLS[i%8]}" href="${esc(x.url)}">${ops}<span class="ico">${ICONS[x.icon]||ICONS.link}</span><span class="tx"><div class="t">${esc(x.name)}</div><div class="n">${esc(x.note||"")}</div></span><span class="go">›</span></a>`;
+ const ops=custom?`<span class="ops"><button data-edit="${esc(x.id)}">編輯</button><button data-del="${esc(x.id)}">刪除</button></span>`:"";
+ const move=`<span class="move"><button type="button" class="handle" data-drag="${esc(x.id)}" aria-label="拖拉移動" title="按住拖拉">⠿</button><button type="button" data-move="-1" data-id="${esc(x.id)}" aria-label="上移">↑</button><button type="button" data-move="1" data-id="${esc(x.id)}" aria-label="下移">↓</button></span>`;
+ return `<a class="card ${x.cls||CLS[i%8]}" data-id="${esc(x.id)}" href="${esc(x.url)}">${ops}${move}<span class="ico">${ICONS[x.icon]||ICONS.link}</span><span class="tx"><div class="t">${esc(x.name)}</div><div class="n">${esc(x.note||"")}</div></span><span class="go">›</span></a>`;
 }
 function render(){
- $("fixed").innerHTML=FIXED.map((x,i)=>card(x,i,false)).join("")||'<div class="empty">找不到符合的網頁</div>';
- $("mine").innerHTML=mine.map((x,i)=>card(x,i,true)).join("");
+ $("fixed").innerHTML=sortedCards(FIXED).map((x,i)=>card(x,i,false)).join("")||'<div class="empty">找不到符合的網頁</div>';
+ $("mine").innerHTML=sortedCards(mine).map((x,i)=>card(x,i,true)).join("");
  $("emptyMine").style.display=mine.length?"none":"block";
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.preventDefault();startEdit(b.dataset.edit)});
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.preventDefault();delLink(b.dataset.del)});
+ document.querySelectorAll("[data-move]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();moveCard(b.dataset.id,Number(b.dataset.move))});
+ document.querySelectorAll("[data-drag]").forEach(b=>b.addEventListener("pointerdown",e=>startDrag(e,b.dataset.drag)));
+ document.querySelectorAll(".card").forEach(a=>a.addEventListener("click",e=>{if(reordering)e.preventDefault()}));
+}
+function saveOrder(note){
+ try{localStorage.setItem("portalOrder",JSON.stringify({order:portalOrder,ts:portalOrderTs}))}catch(e){}
+ $("msg").textContent="順序保存中…";
+ fetch(FB+"/portalOrder.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:portalOrder,ts:portalOrderTs})})
+  .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"順序已保存（雲端）"})
+  .catch(()=>{$("msg").textContent="順序已保存（本機），雲端稍後再試"});
+}
+function commitOrder(fixedList,mineList,note){
+ portalOrder=fixedList.map(x=>x.id).concat(mineList.map(x=>x.id));
+ portalOrderTs=Date.now();render();saveOrder(note);
+}
+function moveCard(id,dir){
+ let fixed=sortedCards(FIXED),own=sortedCards(mine),list=fixed.some(x=>x.id===id)?fixed:own;
+ const i=list.findIndex(x=>x.id===id),j=i+dir;
+ if(i<0||j<0||j>=list.length){$("msg").textContent=dir<0?"已經在最上面了":"已經在最下面了";return}
+ [list[i],list[j]]=[list[j],list[i]];
+ commitOrder(fixed,own);
+ const btn=document.querySelector(`[data-move="${dir}"][data-id="${CSS.escape(id)}"]`);if(btn)btn.focus();
+}
+function startDrag(e,id){
+ if(!reordering)return;
+ e.preventDefault();e.stopPropagation();
+ const el=e.currentTarget.closest(".card");if(!el)return;
+ dragState={id,el,grid:el.parentElement,pointerId:e.pointerId,moved:false};
+ el.classList.add("dragging");
+ try{el.setPointerCapture(e.pointerId)}catch(err){}
+ document.addEventListener("pointermove",onDragMove);
+ document.addEventListener("pointerup",onDragUp);
+ document.addEventListener("pointercancel",onDragUp);
+}
+function onDragMove(e){
+ if(!dragState||e.pointerId!==dragState.pointerId)return;
+ e.preventDefault();
+ const {el,grid}=dragState;
+ const sibs=[...grid.querySelectorAll(".card:not(.dragging)")];
+ let placed=false;
+ for(const sib of sibs){
+  const r=sib.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
+   const after=(e.clientY>r.top+r.height/2)||(Math.abs(e.clientY-(r.top+r.height/2))<r.height/4&&e.clientX>r.left+r.width/2);
+   grid.insertBefore(el,after?sib.nextSibling:sib);placed=true;dragState.moved=true;break;
+  }
+ }
+ if(!placed&&sibs.length){
+  const first=sibs[0].getBoundingClientRect(),last=sibs[sibs.length-1].getBoundingClientRect();
+  if(e.clientY<first.top){grid.insertBefore(el,sibs[0]);dragState.moved=true}
+  else if(e.clientY>last.bottom){grid.appendChild(el);dragState.moved=true}
+ }
+}
+function onDragUp(e){
+ if(!dragState||e.pointerId!==dragState.pointerId)return;
+ document.removeEventListener("pointermove",onDragMove);
+ document.removeEventListener("pointerup",onDragUp);
+ document.removeEventListener("pointercancel",onDragUp);
+ const moved=dragState.moved;dragState.el.classList.remove("dragging");dragState=null;
+ if(!moved)return;
+ const idsIn=id=>[...$(id).querySelectorAll(".card")].map(a=>a.dataset.id);
+ portalOrder=idsIn("fixed").concat(idsIn("mine"));
+ portalOrderTs=Date.now();render();saveOrder();
 }
 function persist(note){
- localStorage.setItem("portalLinks",JSON.stringify(mine));
+ try{localStorage.setItem("portalLinks",JSON.stringify(mine))}catch(e){}
  $("msg").textContent="保存中…";if($("mMsg"))$("mMsg").textContent="保存中…";
  fetch(FB+"/portalLinks.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(mine)})
   .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"已保存（雲端）";if($("mMsg"))$("mMsg").textContent=note||"已保存（雲端）"})
@@ -127,9 +217,27 @@ $("form").onsubmit=e=>{e.preventDefault();
  else mine.push({id:"p"+Date.now(),name,url,note,ts:Date.now()});
  editId=null;$("form").classList.remove("open");render();persist();
 };
+$("reorderBtn").onclick=()=>{
+ reordering=!reordering;
+ document.body.classList.toggle("reordering",reordering);
+ $("reorderBtn").classList.toggle("on",reordering);
+ $("reorderBtn").textContent=reordering?"✓ 完成排序":"↕ 移動排序";
+ if(reordering){$("q").value="";$("msg").textContent="移動排序中：拖拉或按 ↑ ↓"}
+ render();
+};
+$("resetOrder").onclick=()=>{portalOrder=[];portalOrderTs=Date.now();render();saveOrder("已還原預設順序（雲端）")};
 $("q").oninput=render;
 render();
 fetch(FB+"/portalLinks.json").then(r=>r.json()).then(d=>{
  if(Array.isArray(d)){const m={};d.concat(mine).forEach(x=>{if(x&&x.id&&(!m[x.id]||(x.ts||0)>=(m[x.id].ts||0)))m[x.id]=x});mine=Object.values(m);localStorage.setItem("portalLinks",JSON.stringify(mine));render()}
+}).catch(()=>{});
+fetch(FB+"/portalOrder.json").then(r=>r.json()).then(d=>{
+ const ord=Array.isArray(d)?d:(d&&Array.isArray(d.order)?d.order:null);
+ const ts=Array.isArray(d)?0:(d&&d.ts||0);
+ if(ord&&!reordering&&!dragState&&(ts>portalOrderTs||(!portalOrder.length&&ord.length))){
+  portalOrder=ord;portalOrderTs=ts;
+  try{localStorage.setItem("portalOrder",JSON.stringify({order:portalOrder,ts:portalOrderTs}))}catch(e){}
+  render();
+ }
 }).catch(()=>{});
 </script></body></html>
