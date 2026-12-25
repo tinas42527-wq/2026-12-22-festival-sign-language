@@ -80,6 +80,23 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 .resTable{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 .resTable th,.resTable td{border-bottom:1px solid #fde3ef;padding:8px 6px;text-align:center}
 .resTable th{color:#9a5a7c}
+.timerWrap{max-width:560px;margin:8px auto 14px;text-align:center}
+.timerNum{font-size:30px;font-weight:900;color:#d95f8e;line-height:1.1}
+.timerNum.urgent{color:#e53935;animation:pulse .5s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+.timerTrack{height:14px;background:#fde3ef;border-radius:999px;overflow:hidden;margin-top:6px}
+.timerBar{height:100%;width:100%;background:linear-gradient(90deg,#4caf7d,#ffca28,#e57373);border-radius:999px;transition:width .2s linear}
+.board{max-width:640px;margin:18px auto 4px;background:linear-gradient(160deg,#fff7fa,#fff);border:2px solid #f3c9dc;border-radius:20px;padding:14px}
+.board h3{margin:0 0 10px;text-align:center;color:#7a3b5c;font-size:21px}
+.rankRow{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;background:#fff;border:2px solid #fde3ef;border-radius:16px;padding:9px 12px;margin:7px 0;animation:rankIn .55s both}
+.rankRow.top1{border-color:#f6c453;background:#fff8dc}.rankRow.top2{border-color:#cfd8dc;background:#f7fafc}.rankRow.top3{border-color:#e0a370;background:#fff3e8}
+.rankRow.me{outline:3px solid #5b93cf}
+.rankNo{font-size:22px;font-weight:900;text-align:center;color:#7a3b5c}
+.rankName{font-weight:900;color:#5c3a4c}.rankSub{font-size:13px;color:#9a7285;font-weight:700}
+.rankPts{font-size:20px;font-weight:900;color:#d95f8e;text-align:right}
+.delta{font-size:13px;font-weight:900}.delta.up{color:#2e7d52}.delta.down{color:#c62828}.delta.same{color:#9a7285}
+@keyframes rankIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.resTable tr.me td{background:#e3f0fd;font-weight:900}
 @media(max-width:640px){.syncGrid{grid-template-columns:1fr}main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
@@ -129,6 +146,11 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 <option value="all">全部 55 種</option>
 <option value="主">只考主手形 12 種</option>
 <option value="副">只考副手形 43 種</option></select>
+<label>每題秒數（搶答計時）</label><select id="syncSeconds">
+<option value="10">10 秒（刺激）</option>
+<option value="15" selected>15 秒</option>
+<option value="20">20 秒</option>
+<option value="30">30 秒（慢慢想）</option></select>
 <button class="syncBtn" id="createRoomBtn">建立房間</button>
 <button class="syncBtn ghost" id="resumeRoomBtn" hidden>回到上次的房間</button>
 </div>
@@ -140,7 +162,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 <button class="syncBtn blue" id="joinRoomBtn">加入測驗</button>
 </div>
 </div>
-<p class="src">老師建立房間後，把 4 位代碼告訴全班；學生輸入代碼、班級、座號、姓名加入。<br>老師按開始，全班同時作答，老師控制公布答案與下一題。</p>
+<p class="src">老師建立房間後，把 4 位代碼告訴全班；學生輸入代碼、班級、座號、姓名加入。<br>老師按開始，全班同時搶答：答對有速度分，越快分越高；時間到自動公布答案，排行榜即時更新。</p>
 </div>
 <div id="syncRoom" hidden>
 <div class="syncStat" id="syncStat"></div>
@@ -349,7 +371,7 @@ $("modeImg").onclick=()=>{quizMode="img";$("modeImg").classList.add("on");$("mod
 $("modeName").onclick=()=>{quizMode="name";$("modeName").classList.add("on");$("modeImg").classList.remove("on");startQuiz()};
 /* 全班同步測驗：雲端 handshapeClassQuiz/rooms/{代碼}，與其他教材分開 */
 const SYNC="/handshapeClassQuiz/rooms/";
-let syncRole=null,syncCode="",syncMe=null,syncState=null,syncStudents={},syncAnswers={},syncTimer=null,syncBusy=false;
+let syncRole=null,syncCode="",syncMe=null,syncState=null,syncStudents={},syncAnswers={},syncTimer=null,syncBusy=false,syncTick=null,syncSeen={},syncConfettiKey="",syncAutoKey="";
 const byId=id=>all().find(x=>x.id===id);
 function cloudGet(path){return fetch(FB+path+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
 function cloudPatch(path,val){return fetch(FB+path+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)}).then(r=>{if(!r.ok)throw new Error(r.status)})}
@@ -374,7 +396,7 @@ async function createRoom(){
   if(!code)throw new Error("nocode");
   const qs=makeQuestions($("syncMode").value,+$("syncCount").value,$("syncScope").value);
   await cloudPut(SYNC+code,{created:Date.now(),status:"lobby",qi:0,total:qs.length,
-   mode:$("syncMode").value,scope:$("syncScope").value,questions:qs,ts:Date.now()});
+   mode:$("syncMode").value,scope:$("syncScope").value,seconds:+$("syncSeconds").value,questions:qs,ts:Date.now()});
   syncRole="teacher";syncCode=code;syncMe=null;
   try{localStorage.setItem("handshapeSyncTeacher",code)}catch(e){}
   enterRoom();setMsg("房間建立好了，把代碼告訴全班");
@@ -408,11 +430,13 @@ async function joinRoom(){
 }
 function enterRoom(){
  $("syncHome").hidden=true;$("syncRoom").hidden=false;
+ syncSeen={};syncConfettiKey="";syncAutoKey="";
  pollSync();
- clearInterval(syncTimer);syncTimer=setInterval(pollSync,1500);
+ clearInterval(syncTimer);syncTimer=setInterval(pollSync,1000);
+ clearInterval(syncTick);syncTick=setInterval(updateSyncTimer,200);
 }
 function leaveRoom(){
- clearInterval(syncTimer);syncTimer=null;
+ clearInterval(syncTimer);syncTimer=null;clearInterval(syncTick);syncTick=null;syncSeen={};
  syncRole=null;syncCode="";syncMe=null;syncState=null;syncStudents={};syncAnswers={};
  $("syncRoom").hidden=true;$("syncHome").hidden=false;setMsg("");
 }
@@ -427,8 +451,78 @@ async function pollSync(){
 }
 function answeredKeys(qi){return Object.keys((syncAnswers||{})[qi]||{})}
 function myAnswer(){return syncMe&&syncAnswers[syncState.qi]&&syncAnswers[syncState.qi][syncMe.key]}
+function syncDurationMs(){return ((syncState&&syncState.seconds)||15)*1000}
+function syncDeadline(){
+ if(!syncState||syncState.status!=="question")return 0;
+ const start=syncState.qStartedAt||syncSeen[syncState.qi]||Date.now();
+ return start+syncDurationMs();
+}
+function scorePoints(correct,elapsedMs,durationMs){
+ if(!correct||elapsedMs>durationMs)return 0;
+ const ratio=Math.max(0,Math.min(1,1-Math.max(0,elapsedMs)/durationMs));
+ return 500+Math.round(500*ratio);
+}
+function answerPoints(a){
+ if(!a||!a.correct)return 0;
+ if(typeof a.elapsedMs==="number")return scorePoints(true,a.elapsedMs,syncDurationMs());
+ if(typeof a.points==="number")return a.points;
+ return 500;
+}
+function syncStandings(upto){
+ const map={};
+ Object.entries(syncStudents).forEach(([key,s])=>{map[key]={key,cls:s.cls,seat:s.seat,name:s.name,points:0,correct:0,answered:0,elapsedTotal:0}});
+ if(upto>=0&&syncState&&syncState.questions){
+  for(let qi=0;qi<=Math.min(upto,syncState.questions.length-1);qi++){
+   Object.entries(syncAnswers[qi]||{}).forEach(([key,a])=>{
+    if(!map[key])map[key]={key,cls:a.cls||0,seat:a.seat||0,name:a.name||"",points:0,correct:0,answered:0,elapsedTotal:0};
+    map[key].answered++;if(a.correct)map[key].correct++;
+    map[key].points+=answerPoints(a);
+    if(typeof a.elapsedMs==="number")map[key].elapsedTotal+=a.elapsedMs;
+   });
+  }
+ }
+ return Object.values(map).map(r=>({...r,avgMs:r.answered?r.elapsedTotal/r.answered:Infinity}))
+  .sort((a,b)=>b.points-a.points||b.correct-a.correct||a.avgMs-b.avgMs||a.cls-b.cls||a.seat-b.seat)
+  .map((r,i)=>({...r,rank:i+1}));
+}
+function leaderboardHtml(upto,title,limit){
+ const rows=syncStandings(upto);if(!rows.length)return"";
+ const prev={};if(upto>0)syncStandings(upto-1).forEach(r=>prev[r.key]=r.rank);
+ const medals=["🥇","🥈","🥉"];
+ const shown=rows.slice(0,limit||10);
+ const mine=syncMe?rows.find(r=>r.key===syncMe.key):null;
+ const rowHtml=r=>{
+  const d=prev[r.key]==null?null:prev[r.key]-r.rank;
+  const delta=d==null?"":d>0?`<span class="delta up">▲${d}</span>`:d<0?`<span class="delta down">▼${-d}</span>`:'<span class="delta same">—</span>';
+  return `<div class="rankRow ${r.rank<=3?"top"+r.rank:""} ${syncMe&&r.key===syncMe.key?"me":""}" style="animation-delay:${(r.rank-1)*0.07}s">
+   <div class="rankNo">${medals[r.rank-1]||r.rank}</div>
+   <div><div class="rankName">${esc(r.name)} ${delta}</div><div class="rankSub">${r.cls}班${r.seat}號・答對 ${r.correct} 題</div></div>
+   <div class="rankPts">${r.points}<div class="rankSub">分</div></div></div>`;
+ };
+ return `<div class="board"><h3>🏆 ${esc(title||"即時排行榜")}</h3>${shown.map(rowHtml).join("")}
+  ${mine&&mine.rank>shown.length?rowHtml(mine):""}</div>`;
+}
+function updateSyncTimer(){
+ const num=$("syncTimerNum"),bar=$("syncTimerBar");
+ if(!num||!bar||!syncState)return;
+ if(syncState.status==="reveal"){num.textContent="已公布答案";bar.style.width="0%";return}
+ if(syncState.status!=="question")return;
+ const remain=syncDeadline()-Date.now();
+ const sec=Math.max(0,Math.ceil(remain/1000));
+ num.textContent=remain>0?sec+" 秒":"時間到！";
+ num.classList.toggle("urgent",remain>0&&remain<=5000);
+ bar.style.width=Math.max(0,Math.min(100,remain/syncDurationMs()*100))+"%";
+ if(remain<=0){
+  document.querySelectorAll(".syncOpt").forEach(b=>b.disabled=true);
+  const fb=$("syncFeedback");
+  if(fb&&syncRole==="student"&&!myAnswer())fb.textContent="時間到，等老師公布答案";
+  const key=syncCode+"-"+syncState.qi;
+  if(syncRole==="teacher"&&syncAutoKey!==key){syncAutoKey=key;syncSet({status:"reveal"})}
+ }
+}
 function renderSync(){
  const st=syncState;if(!st)return;
+ if(st.status==="question"&&syncSeen[st.qi]==null)syncSeen[st.qi]=Math.max(Date.now(),st.qStartedAt||0);
  const stu=Object.values(syncStudents).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
  const head=syncRole==="teacher"
   ?`房間代碼<div class="roomCode">${syncCode}</div>已加入 ${stu.length} 人`
@@ -441,6 +535,8 @@ function renderSync(){
   const q=st.questions[st.qi],x=byId(q.id),done=answeredKeys(st.qi);
   stat=`第 ${st.qi+1} / ${st.total} 題・已作答 ${done.length} / ${stu.length} 人`;
   body=syncQuestionHtml(q,st.status==="reveal");
+  if(st.status==="reveal")body+=leaderboardHtml(st.qi,"即時排行榜",10);
+  else if(st.qi>0)body+=leaderboardHtml(st.qi-1,"目前排行榜",5);
   if(syncRole==="teacher"){
    ctrl=st.status==="question"
     ?`<button class="syncBtn" id="syncReveal">公布答案</button>`
@@ -449,7 +545,7 @@ function renderSync(){
   }
  }else if(st.status==="finished"){
   stat="測驗結束";
-  body=syncResultsHtml();
+  body=leaderboardHtml(st.total-1,"最終排行榜",10)+syncResultsHtml();
   if(syncRole==="teacher")ctrl=`<button class="syncBtn blue" id="syncCsv">📄 下載成績 CSV</button>`;
  }
  $("syncStat").innerHTML=head+"<br>"+stat;
@@ -459,11 +555,22 @@ function renderSync(){
  $("syncStudents").innerHTML=stu.map(s=>{
   const k="c"+s.cls+"s"+s.seat;
   return `<span class="${doneSet.has(k)?"done":""}">${s.cls}班${s.seat}號 ${esc(s.name)}${doneSet.has(k)?" ✓":""}</span>`}).join("");
+ updateSyncTimer();
+ const cKey=syncCode+"-"+st.status+"-"+st.qi;
+ if(syncConfettiKey!==cKey){
+  let celebrate=false;
+  if(st.status==="reveal"&&syncRole==="student"&&myAnswer()&&myAnswer().correct)celebrate=true;
+  if(st.status==="finished"){
+   const rows=syncStandings(st.total-1),mine=syncMe?rows.find(r=>r.key===syncMe.key):null;
+   if(syncRole==="teacher"||(mine&&mine.rank<=3))celebrate=true;
+  }
+  if(celebrate){syncConfettiKey=cKey;confetti()}
+ }
  document.querySelectorAll(".syncOpt").forEach(b=>b.onclick=()=>syncAnswer(b.dataset.id));
  const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
- on("syncStart",()=>syncSet({status:"question",qi:0}));
+ on("syncStart",()=>syncSet({status:"question",qi:0,qStartedAt:Date.now()}));
  on("syncReveal",()=>syncSet({status:"reveal"}));
- on("syncNext",()=>syncSet({status:"question",qi:syncState.qi+1}));
+ on("syncNext",()=>syncSet({status:"question",qi:syncState.qi+1,qStartedAt:Date.now()}));
  on("syncFinish",()=>syncSet({status:"finished"}));
  on("syncCsv",downloadCsv);
 }
@@ -481,19 +588,25 @@ function syncQuestionHtml(q,reveal){
  }).join("");
  let fb="";
  if(syncRole==="student"){
-  if(reveal)fb=mine?(mine.choice===q.id?`答對了！「${esc(x.name)}」，例子詞：${esc(x.example)}`
+  if(reveal)fb=mine?(mine.choice===q.id?`答對了！＋${answerPoints(mine)} 分${typeof mine.elapsedMs==="number"?"（"+(mine.elapsedMs/1000).toFixed(1)+" 秒）":""}「${esc(x.name)}」，例子詞：${esc(x.example)}`
     :`答案是「${esc(x.name)}」，例子詞：${esc(x.example)}`):`答案是「${esc(x.name)}」，例子詞：${esc(x.example)}`;
-  else fb=mine?"已作答，等老師公布答案":"選一個答案";
+  else fb=mine?"已作答，等公布答案看得分":"快選一個答案，越快分越高！";
  }else if(reveal)fb=`答案：「${esc(x.name)}」，例子詞：${esc(x.example)}`;
- return (q.mode==="img"
+ const timerHtml=`<div class="timerWrap"><div class="timerNum" id="syncTimerNum">${reveal?"已公布答案":Math.ceil(syncDurationMs()/1000)+" 秒"}</div><div class="timerTrack"><div class="timerBar" id="syncTimerBar"></div></div></div>`;
+ return timerHtml+(q.mode==="img"
    ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img src="${x.qimg}" alt="手形題目"></div>`
    :`<div class="prompt">「${esc(x.name)}」手形是哪一張？</div>`)
-  +`<div class="opts">${optHtml}</div><div class="feedback">${fb}</div>`;
+  +`<div class="opts">${optHtml}</div><div class="feedback" id="syncFeedback">${fb}</div>`;
 }
 async function syncAnswer(choice){
  if(syncRole!=="student"||myAnswer()||syncState.status!=="question")return;
+ if(Date.now()>syncDeadline()){setMsg("時間到了，這題不能再作答");return}
  const q=syncState.questions[syncState.qi];
- const rec={choice,correct:choice===q.id,ts:Date.now(),cls:syncMe.cls,seat:syncMe.seat,name:syncMe.name};
+ const seen=syncSeen[syncState.qi]||syncState.qStartedAt||Date.now();
+ const elapsedMs=Math.max(0,Math.min(syncDurationMs(),Date.now()-seen));
+ const correct=choice===q.id;
+ const rec={choice,correct,elapsedMs,points:scorePoints(correct,elapsedMs,syncDurationMs()),
+  ts:Date.now(),cls:syncMe.cls,seat:syncMe.seat,name:syncMe.name};
  syncAnswers[syncState.qi]=syncAnswers[syncState.qi]||{};
  syncAnswers[syncState.qi][syncMe.key]=rec;renderSync();
  try{await cloudPut(SYNC+syncCode+"/answers/"+syncState.qi+"/"+syncMe.key,rec)}
@@ -506,31 +619,29 @@ async function syncSet(patch){
 }
 function syncResults(){
  const st=syncState;
- return Object.entries(syncStudents).map(([key,s])=>{
-  let correct=0;const per=[];
-  st.questions.forEach((q,qi)=>{
-   const a=syncAnswers[qi]&&syncAnswers[qi][key];
-   if(a&&a.correct)correct++;
-   per.push(a?(byId(a.choice)?byId(a.choice).name:a.choice)+(a.correct?"✓":"✗"):"未作答");
+ return syncStandings(st.total-1).map(r=>{
+  const per=st.questions.map((q,qi)=>{
+   const a=syncAnswers[qi]&&syncAnswers[qi][r.key];
+   return a?(byId(a.choice)?byId(a.choice).name:a.choice)+(a.correct?"✓":"✗"):"未作答";
   });
-  return{cls:s.cls,seat:s.seat,name:s.name,correct,total:st.total,per};
- }).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
+  return{...r,total:st.total,per};
+ });
 }
 function syncResultsHtml(){
  const rows=syncResults();
  if(!rows.length)return'<div class="feedback">沒有學生資料</div>';
- const mine=syncRole==="student"?rows.find(r=>r.cls===syncMe.cls&&r.seat===syncMe.seat):null;
- return (mine?`<div class="prompt">你答對 ${mine.correct} / ${mine.total} 題</div>`:"")
-  +`<table class="resTable"><tr><th>班級</th><th>座號</th><th>姓名</th><th>答對</th><th>正確率</th></tr>`
-  +rows.map(r=>`<tr><td>${r.cls}</td><td>${r.seat}</td><td>${esc(r.name)}</td><td>${r.correct}/${r.total}</td><td>${Math.round(r.correct/r.total*100)}%</td></tr>`).join("")
+ const mine=syncRole==="student"?rows.find(r=>r.key===syncMe.key):null;
+ return (mine?`<div class="prompt">第 ${mine.rank} 名・${mine.points} 分・答對 ${mine.correct} / ${mine.total} 題</div>`:"")
+  +`<table class="resTable"><tr><th>名次</th><th>班級</th><th>座號</th><th>姓名</th><th>總分</th><th>答對</th><th>正確率</th><th>平均秒數</th></tr>`
+  +rows.map(r=>`<tr class="${syncMe&&r.key===syncMe.key?"me":""}"><td>${r.rank}</td><td>${r.cls}</td><td>${r.seat}</td><td>${esc(r.name)}</td><td>${r.points}</td><td>${r.correct}/${r.total}</td><td>${Math.round(r.correct/r.total*100)}%</td><td>${isFinite(r.avgMs)?(r.avgMs/1000).toFixed(1):"—"}</td></tr>`).join("")
   +"</table>";
 }
 function downloadCsv(){
  const st=syncState,rows=syncResults();
- const head=["班級","座號","姓名","答對","總題數","正確率",
+ const head=["名次","班級","座號","姓名","總分","答對","總題數","正確率","平均秒數",
   ...st.questions.map((q,i)=>"第"+(i+1)+"題（答案："+(byId(q.id)?byId(q.id).name:q.id)+"）")];
- const csv="\ufeff"+[head,...rows.map(r=>[r.cls,r.seat,r.name,r.correct,r.total,
-  Math.round(r.correct/r.total*100)+"%",...r.per])]
+ const csv="\ufeff"+[head,...rows.map(r=>[r.rank,r.cls,r.seat,r.name,r.points,r.correct,r.total,
+  Math.round(r.correct/r.total*100)+"%",isFinite(r.avgMs)?(r.avgMs/1000).toFixed(1):"",...r.per])]
   .map(line=>line.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
