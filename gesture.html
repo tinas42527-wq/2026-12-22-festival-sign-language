@@ -122,7 +122,15 @@ const GESTURES=[
 {emo:"👌",name:"食指碰臉頰轉一轉",desc:"食指放在臉頰旁，輕輕轉動。",ans:"常見意思：「好吃！」",note:"同一個動作換到別的文化，可能完全是別的意思。"},
 {emo:"🙏",name:"雙手合掌晃一晃",desc:"雙手合起來，上下輕輕晃。",ans:"常見意思：「拜託啦／求求你。」",note:"它加強語氣，真正的請求內容還是靠口語說出來。"},
 {emo:"👋",name:"手背朝外向外揮",desc:"從下巴附近把手向外一揮。",ans:"常見意思：「算了／我不在乎。」",note:"動作方向與表情一變，意思就可能跟著變。"},
-{emo:"🤏",name:"拇指食指留一點縫",desc:"兩指靠近，中間留一小段距離。",ans:"常見意思：「一點點／差不多。」",note:"它能表示程度，卻不能自己組成有文法的句子。"}];
+{emo:"🤏",name:"拇指食指留一點縫",desc:"兩指靠近，中間留一小段距離。",ans:"常見意思：「一點點／差不多。」",note:"它能表示程度，卻不能自己組成有文法的句子。"},
+{emo:"😘",name:"指尖碰嘴再向外送",desc:"指尖先碰嘴唇，再像送出飛吻一樣向外打開。",ans:"常見意思：「太完美了／太好吃了！」",note:"常配合讚嘆的表情與語氣，單看手勢容易和飛吻混在一起。"},
+{emo:"☝️",name:"食指左右搖一搖",desc:"食指舉起來，在面前左右晃動。",ans:"常見意思：「不行／不可以／不是這樣。」",note:"搖的速度和表情會影響是提醒、拒絕，還是責備。"},
+{emo:"👐",name:"雙手掌心向下壓一壓",desc:"兩手掌心朝下，慢慢向下壓幾次。",ans:"常見意思：「冷靜一點／慢慢來。」",note:"像把情緒往下壓，真正的安慰內容仍要靠說話補充。"},
+{emo:"🤚",name:"一手掌緣切另一手掌",desc:"一隻手掌立起，輕輕切在另一隻手掌上。",ans:"常見意思：「夠了／到此為止。」",note:"動作俐落時，語氣可能變得比較強硬，要看場合。"},
+{emo:"🫳",name:"手掌朝下手指往內勾",desc:"手掌朝下，手指反覆向自己的方向勾。",ans:"常見意思：「過來／來這裡。」",note:"和台灣常見掌心朝上招手不同，方向習慣會因文化而異。"},
+{emo:"🤑",name:"拇指搓食指",desc:"拇指和食指互相搓動，像在數鈔票。",ans:"常見意思：「錢／要付錢。」",note:"它能指出話題和錢有關，卻說不出多少錢、誰付給誰。"},
+{emo:"🤪",name:"食指在太陽穴旁轉圈",desc:"食指放在頭側，畫小圈圈。",ans:"常見意思：「你瘋了嗎／太誇張了。」",note:"這類手勢帶有評價意味，使用時要注意禮貌與對象。"},
+{emo:"🖐️",name:"手掌向外推一推",desc:"手掌朝向對方，向外推，像把事情擋回去。",ans:"常見意思：「等一下／先停／不要。」",note:"同樣是手掌向外，停下、拒絕或請人等待要靠情境分辨。"}];
 const QUIZ=[
 {q:"義大利人說話時五指捏合上下晃，通常是在做什麼？",opts:["配合口語強調疑問或不耐","用完整手語文法造句","表示已經吃飽"],a:0,why:"它是伴隨口語的手勢，意思要看情境。"},
 {q:"哪一句最正確？",opts:["手語只是比較慢的手勢","手語有詞彙與文法，是完整語言","全世界手語都一樣"],a:1,why:"台灣手語有自己的詞彙、語序與文法。"},
@@ -154,7 +162,7 @@ function setTab(t){curTab=t;render();window.scrollTo({top:0,behavior:"smooth"})}
 function gestureCards(openable){return `<div class="grid">${GESTURES.map((g,i)=>`
  <button class="gcard c${i%6+1}" onclick="${openable?`openGesture(${i})`:`this.classList.toggle('open')`}">
  <span class="emo">${g.emo}</span><b>${esc(g.name)}</b><span>${esc(g.desc)}</span>
- <span class="ans">${esc(g.ans)}<br><small>${esc(g.note)}</small></span></button>`).join("")}</div>`}
+ ${openable?'<span style="display:block;margin-top:9px;font-weight:900;color:#d95f8e;font-size:14px">點開看答案 ›</span>':''}<span class="ans">${esc(g.ans)}<br><small>${esc(g.note)}</small></span></button>`).join("")}</div>`}
 
 function ytId(url){const u=String(url||"").trim();if(!u)return "";
  let m=u.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
@@ -202,9 +210,9 @@ function clearVideo(){state.videoUrl="";saveState();const input=$("videoUrlInput
 function restoreVideo(){state.videoUrl=DEFAULT_VIDEO;saveState();const input=$("videoUrlInput");if(input)input.value=DEFAULT_VIDEO;refreshVideoPreview()}
 function pageStart(){return `<section class="page on"><div class="card">
 <h2>義式手勢猜一猜</h2>
-<p class="dim">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。先看動作猜意思，再點卡片看答案。</p>
+<p class="dim">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。先看動作猜意思，再點卡片放大看答案；彈窗裡可以按「上一個／下一個」或左右滑動，連續看其他手勢。</p>
 <div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="openVideo()">▶ 大畫面播放義式標配影片</button></div>
-${gestureCards(false)}
+${gestureCards(true)}
 <div class="signbox"><h3>想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
 <div class="signbox"><h3>老師提醒</h3><p class="dim" style="margin:0">不要把義大利人想成「每個人都這樣」。手勢會因地區、年齡、場合不同；我們借它來觀察：<b>手可以幫忙表達，但幫忙不等於語言本身。</b></p></div>
 <div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('vs')">下一步：手勢 vs 手語 →</button></div>
