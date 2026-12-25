@@ -64,7 +64,23 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 #msg{text-align:center;color:#b04a7d;font-weight:700;min-height:24px;margin-top:10px}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
-@media(max-width:640px){main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
+.syncGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.syncBox{background:#fff7fa;border:2px solid #fde3ef;border-radius:18px;padding:14px}
+.syncBox h3{margin:0 0 10px;color:#7a3b5c;font-size:18px}
+.syncBox label{display:block;font-size:13.5px;font-weight:800;color:#9a7285;margin:8px 2px 3px}
+.syncBox input,.syncBox select{width:100%;border:2px solid #f3c9dc;border-radius:12px;padding:9px 12px;font-size:16px;font-family:inherit;background:#fff;color:#4a2c3a;outline:none}
+.syncBtn{display:block;width:100%;margin-top:12px;padding:11px 16px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit}
+.syncBtn.blue{background:#5b93cf}.syncBtn.ghost{background:#fff;color:#9a5a7c;border:2px solid #f3c9dc}
+.syncBtn:disabled{opacity:.45;cursor:default}
+.roomCode{text-align:center;font-size:44px;font-weight:900;letter-spacing:8px;color:#d95f8e;margin:6px 0}
+.syncStat{text-align:center;font-weight:800;color:#7a3b5c;margin:10px 0;line-height:1.7}
+.stuList{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.stuList span{background:#fde3ef;color:#a04a72;font-size:13.5px;font-weight:800;padding:4px 11px;border-radius:999px}
+.stuList span.done{background:#e9f8ef;color:#2e7d52}
+.resTable{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.resTable th,.resTable td{border-bottom:1px solid #fde3ef;padding:8px 6px;text-align:center}
+.resTable th{color:#9a5a7c}
+@media(max-width:640px){.syncGrid{grid-template-columns:1fr}main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <div class="hero"><h1>台灣手語基本手形</h1>
@@ -72,6 +88,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 <div class="tabs">
 <button id="tabCards" class="on">手形卡</button>
 <button id="tabQuiz">手形猜猜看</button>
+<button id="tabSync">全班同步測驗</button>
 </div>
 <section class="panel" id="cardsPanel">
 <div class="filters">
@@ -96,6 +113,42 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
 <button class="next" id="nextBtn" hidden>下一題</button>
+</section>
+<section class="panel" id="syncPanel" hidden>
+<div id="syncHome">
+<div class="syncGrid">
+<div class="syncBox"><h3>👩‍🏫 老師開房間</h3>
+<label>題型</label><select id="syncMode">
+<option value="img">看圖，選名稱</option>
+<option value="name">看名稱，選圖</option>
+<option value="mixed">混合（兩種輪流）</option></select>
+<label>題數</label><select id="syncCount">
+<option value="5">5 題</option><option value="10" selected>10 題</option>
+<option value="15">15 題</option><option value="20">20 題</option></select>
+<label>範圍</label><select id="syncScope">
+<option value="all">全部 55 種</option>
+<option value="主">只考主手形 12 種</option>
+<option value="副">只考副手形 43 種</option></select>
+<button class="syncBtn" id="createRoomBtn">建立房間</button>
+<button class="syncBtn ghost" id="resumeRoomBtn" hidden>回到上次的房間</button>
+</div>
+<div class="syncBox"><h3>🙋 學生加入</h3>
+<label>房間代碼（4 位數字）</label><input id="joinCode" inputmode="numeric" maxlength="4" placeholder="例如 1234">
+<label>班級（數字）</label><input id="joinClass" inputmode="numeric" placeholder="例如 201">
+<label>座號（數字）</label><input id="joinSeat" inputmode="numeric" placeholder="例如 5">
+<label>姓名</label><input id="joinName" placeholder="你的名字">
+<button class="syncBtn blue" id="joinRoomBtn">加入測驗</button>
+</div>
+</div>
+<p class="src">老師建立房間後，把 4 位代碼告訴全班；學生輸入代碼、班級、座號、姓名加入。<br>老師按開始，全班同時作答，老師控制公布答案與下一題。</p>
+</div>
+<div id="syncRoom" hidden>
+<div class="syncStat" id="syncStat"></div>
+<div id="syncBody"></div>
+<div class="stuList" id="syncStudents"></div>
+<div id="syncControls"></div>
+<button class="syncBtn ghost" id="leaveRoomBtn">離開房間</button>
+</div>
 </section>
 <div id="msg"></div>
 </main>
@@ -280,15 +333,218 @@ function confetti(){
   s.style.animationDuration=(0.9+Math.random()*0.6)+"s";s.style.animationDelay=(Math.random()*0.25)+"s";
   document.body.appendChild(s);setTimeout(()=>s.remove(),2200)}
 }
-function setTab(quizOn){
- $("tabCards").classList.toggle("on",!quizOn);$("tabQuiz").classList.toggle("on",quizOn);
- $("cardsPanel").hidden=quizOn;$("quizPanel").hidden=!quizOn;
- if(quizOn&&!quiz.length)startQuiz();
+function setTab(which){
+ $("tabCards").classList.toggle("on",which==="cards");
+ $("tabQuiz").classList.toggle("on",which==="quiz");
+ $("tabSync").classList.toggle("on",which==="sync");
+ $("cardsPanel").hidden=which!=="cards";
+ $("quizPanel").hidden=which!=="quiz";
+ $("syncPanel").hidden=which!=="sync";
+ if(which==="quiz"&&!quiz.length)startQuiz();
 }
-$("tabCards").onclick=()=>setTab(false);
-$("tabQuiz").onclick=()=>setTab(true);
+$("tabCards").onclick=()=>setTab("cards");
+$("tabQuiz").onclick=()=>setTab("quiz");
+$("tabSync").onclick=()=>setTab("sync");
 $("modeImg").onclick=()=>{quizMode="img";$("modeImg").classList.add("on");$("modeName").classList.remove("on");startQuiz()};
 $("modeName").onclick=()=>{quizMode="name";$("modeName").classList.add("on");$("modeImg").classList.remove("on");startQuiz()};
+/* 全班同步測驗：雲端 handshapeClassQuiz/rooms/{代碼}，與其他教材分開 */
+const SYNC="/handshapeClassQuiz/rooms/";
+let syncRole=null,syncCode="",syncMe=null,syncState=null,syncStudents={},syncAnswers={},syncTimer=null,syncBusy=false;
+const byId=id=>all().find(x=>x.id===id);
+function cloudGet(path){return fetch(FB+path+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})}
+function cloudPatch(path,val){return fetch(FB+path+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)}).then(r=>{if(!r.ok)throw new Error(r.status)})}
+function makeQuestions(mode,count,scope){
+ const pool=all().filter(x=>scope==="all"||x.kind===scope);
+ return shuffle(pool).slice(0,Math.min(count,pool.length)).map((x,i)=>{
+  const same=shuffle(all().filter(y=>y.id!==x.id&&y.family===x.family));
+  const other=shuffle(all().filter(y=>y.id!==x.id&&y.family!==x.family));
+  return{id:x.id,opts:shuffle([x.id,...same.concat(other).slice(0,3).map(y=>y.id)]),
+   mode:mode==="mixed"?(i%2?"name":"img"):mode};
+ });
+}
+async function createRoom(){
+ if(syncBusy)return;syncBusy=true;$("createRoomBtn").disabled=true;setMsg("建立房間中…");
+ try{
+  let code="";
+  for(let t=0;t<20&&!code;t++){
+   const c=String(Math.floor(1000+Math.random()*9000));
+   const old=await cloudGet(SYNC+c);
+   if(!old||(Date.now()-(old.created||0)>12*3600*1000))code=c;
+  }
+  if(!code)throw new Error("nocode");
+  const qs=makeQuestions($("syncMode").value,+$("syncCount").value,$("syncScope").value);
+  await cloudPut(SYNC+code,{created:Date.now(),status:"lobby",qi:0,total:qs.length,
+   mode:$("syncMode").value,scope:$("syncScope").value,questions:qs,ts:Date.now()});
+  syncRole="teacher";syncCode=code;syncMe=null;
+  try{localStorage.setItem("handshapeSyncTeacher",code)}catch(e){}
+  enterRoom();setMsg("房間建立好了，把代碼告訴全班");
+ }catch(e){setMsg("建立失敗，檢查網路再試一次")}
+ syncBusy=false;$("createRoomBtn").disabled=false;
+}
+async function joinRoom(){
+ if(syncBusy)return;
+ const code=$("joinCode").value.trim(),cls=$("joinClass").value.trim(),
+  seat=$("joinSeat").value.trim(),name=$("joinName").value.trim();
+ if(!/^\d{4}$/.test(code)){setMsg("房間代碼要 4 位數字");return}
+ if(!/^\d+$/.test(cls)){setMsg("班級請填數字");return}
+ if(!/^\d+$/.test(seat)){setMsg("座號請填數字");return}
+ if(!name){setMsg("請填姓名");return}
+ syncBusy=true;$("joinRoomBtn").disabled=true;setMsg("加入中…");
+ try{
+  const room=await cloudGet(SYNC+code);
+  if(!room){setMsg("找不到這個房間，代碼再確認一次");return}
+  const key="c"+(+cls)+"s"+(+seat);
+  let token="";try{token=localStorage.getItem("handshapeSyncToken_"+code)||""}catch(e){}
+  const existed=await cloudGet(SYNC+code+"/students/"+key);
+  if(existed&&existed.token&&existed.token!==token){
+   setMsg("這個班級座號已經有人加入了，檢查一下");return}
+  if(!token){token=Math.random().toString(36).slice(2)+Date.now().toString(36);
+   try{localStorage.setItem("handshapeSyncToken_"+code,token)}catch(e){}}
+  syncMe={key,cls:+cls,seat:+seat,name,token};
+  await cloudPut(SYNC+code+"/students/"+key,{cls:+cls,seat:+seat,name,token,joined:Date.now()});
+  syncRole="student";syncCode=code;enterRoom();setMsg("加入成功，等老師開始");
+ }catch(e){setMsg("加入失敗，檢查網路再試一次")}
+ finally{syncBusy=false;$("joinRoomBtn").disabled=false}
+}
+function enterRoom(){
+ $("syncHome").hidden=true;$("syncRoom").hidden=false;
+ pollSync();
+ clearInterval(syncTimer);syncTimer=setInterval(pollSync,1500);
+}
+function leaveRoom(){
+ clearInterval(syncTimer);syncTimer=null;
+ syncRole=null;syncCode="";syncMe=null;syncState=null;syncStudents={};syncAnswers={};
+ $("syncRoom").hidden=true;$("syncHome").hidden=false;setMsg("");
+}
+async function pollSync(){
+ if(!syncCode)return;
+ try{
+  const room=await cloudGet(SYNC+syncCode);
+  if(!room){setMsg("房間不見了，請重新加入");leaveRoom();return}
+  syncState=room;syncStudents=room.students||{};syncAnswers=room.answers||{};
+  renderSync();
+ }catch(e){}
+}
+function answeredKeys(qi){return Object.keys((syncAnswers||{})[qi]||{})}
+function myAnswer(){return syncMe&&syncAnswers[syncState.qi]&&syncAnswers[syncState.qi][syncMe.key]}
+function renderSync(){
+ const st=syncState;if(!st)return;
+ const stu=Object.values(syncStudents).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
+ const head=syncRole==="teacher"
+  ?`房間代碼<div class="roomCode">${syncCode}</div>已加入 ${stu.length} 人`
+  :`${esc(syncMe.name)}（${syncMe.cls} 班 ${syncMe.seat} 號）・房間 ${syncCode}`;
+ let stat="",body="",ctrl="";
+ if(st.status==="lobby"){
+  stat=syncRole==="teacher"?"等學生加入，好了就按開始":"等老師開始…";
+  if(syncRole==="teacher")ctrl=`<button class="syncBtn" id="syncStart" ${stu.length?"":"disabled"}>開始測驗（${st.total} 題）</button>`;
+ }else if(st.status==="question"||st.status==="reveal"){
+  const q=st.questions[st.qi],x=byId(q.id),done=answeredKeys(st.qi);
+  stat=`第 ${st.qi+1} / ${st.total} 題・已作答 ${done.length} / ${stu.length} 人`;
+  body=syncQuestionHtml(q,st.status==="reveal");
+  if(syncRole==="teacher"){
+   ctrl=st.status==="question"
+    ?`<button class="syncBtn" id="syncReveal">公布答案</button>`
+    :(st.qi<st.total-1?`<button class="syncBtn" id="syncNext">下一題</button>`
+      :`<button class="syncBtn" id="syncFinish">結束，看成績</button>`);
+  }
+ }else if(st.status==="finished"){
+  stat="測驗結束";
+  body=syncResultsHtml();
+  if(syncRole==="teacher")ctrl=`<button class="syncBtn blue" id="syncCsv">📄 下載成績 CSV</button>`;
+ }
+ $("syncStat").innerHTML=head+"<br>"+stat;
+ $("syncBody").innerHTML=body;
+ $("syncControls").innerHTML=ctrl;
+ const doneSet=new Set(st.status==="question"||st.status==="reveal"?answeredKeys(st.qi):[]);
+ $("syncStudents").innerHTML=stu.map(s=>{
+  const k="c"+s.cls+"s"+s.seat;
+  return `<span class="${doneSet.has(k)?"done":""}">${s.cls}班${s.seat}號 ${esc(s.name)}${doneSet.has(k)?" ✓":""}</span>`}).join("");
+ document.querySelectorAll(".syncOpt").forEach(b=>b.onclick=()=>syncAnswer(b.dataset.id));
+ const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+ on("syncStart",()=>syncSet({status:"question",qi:0}));
+ on("syncReveal",()=>syncSet({status:"reveal"}));
+ on("syncNext",()=>syncSet({status:"question",qi:syncState.qi+1}));
+ on("syncFinish",()=>syncSet({status:"finished"}));
+ on("syncCsv",downloadCsv);
+}
+function syncQuestionHtml(q,reveal){
+ const x=byId(q.id),mine=myAnswer();
+ const optHtml=q.opts.map(id=>{
+  const o=byId(id);let cls="opt syncOpt";
+  if(reveal&&id===q.id)cls+=" good";
+  else if(reveal&&mine&&mine.choice===id)cls+=" bad";
+  else if(!reveal&&mine&&mine.choice===id)cls+=" good";
+  const dis=(syncRole!=="student"||reveal||mine)?"disabled":"";
+  return q.mode==="img"
+   ?`<button class="${cls}" data-id="${id}" ${dis}>${esc(o.name)}</button>`
+   :`<button class="${cls}" data-id="${id}" ${dis}><img src="${o.qimg}" alt="手形選項"></button>`;
+ }).join("");
+ let fb="";
+ if(syncRole==="student"){
+  if(reveal)fb=mine?(mine.choice===q.id?`答對了！「${esc(x.name)}」，例子詞：${esc(x.example)}`
+    :`答案是「${esc(x.name)}」，例子詞：${esc(x.example)}`):`答案是「${esc(x.name)}」，例子詞：${esc(x.example)}`;
+  else fb=mine?"已作答，等老師公布答案":"選一個答案";
+ }else if(reveal)fb=`答案：「${esc(x.name)}」，例子詞：${esc(x.example)}`;
+ return (q.mode==="img"
+   ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img src="${x.qimg}" alt="手形題目"></div>`
+   :`<div class="prompt">「${esc(x.name)}」手形是哪一張？</div>`)
+  +`<div class="opts">${optHtml}</div><div class="feedback">${fb}</div>`;
+}
+async function syncAnswer(choice){
+ if(syncRole!=="student"||myAnswer()||syncState.status!=="question")return;
+ const q=syncState.questions[syncState.qi];
+ const rec={choice,correct:choice===q.id,ts:Date.now(),cls:syncMe.cls,seat:syncMe.seat,name:syncMe.name};
+ syncAnswers[syncState.qi]=syncAnswers[syncState.qi]||{};
+ syncAnswers[syncState.qi][syncMe.key]=rec;renderSync();
+ try{await cloudPut(SYNC+syncCode+"/answers/"+syncState.qi+"/"+syncMe.key,rec)}
+ catch(e){setMsg("作答傳送失敗，檢查網路")}
+}
+async function syncSet(patch){
+ patch.ts=Date.now();
+ Object.assign(syncState,patch);renderSync();
+ try{await cloudPatch(SYNC+syncCode,patch)}catch(e){setMsg("傳送失敗，檢查網路再按一次")}
+}
+function syncResults(){
+ const st=syncState;
+ return Object.entries(syncStudents).map(([key,s])=>{
+  let correct=0;const per=[];
+  st.questions.forEach((q,qi)=>{
+   const a=syncAnswers[qi]&&syncAnswers[qi][key];
+   if(a&&a.correct)correct++;
+   per.push(a?(byId(a.choice)?byId(a.choice).name:a.choice)+(a.correct?"✓":"✗"):"未作答");
+  });
+  return{cls:s.cls,seat:s.seat,name:s.name,correct,total:st.total,per};
+ }).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
+}
+function syncResultsHtml(){
+ const rows=syncResults();
+ if(!rows.length)return'<div class="feedback">沒有學生資料</div>';
+ const mine=syncRole==="student"?rows.find(r=>r.cls===syncMe.cls&&r.seat===syncMe.seat):null;
+ return (mine?`<div class="prompt">你答對 ${mine.correct} / ${mine.total} 題</div>`:"")
+  +`<table class="resTable"><tr><th>班級</th><th>座號</th><th>姓名</th><th>答對</th><th>正確率</th></tr>`
+  +rows.map(r=>`<tr><td>${r.cls}</td><td>${r.seat}</td><td>${esc(r.name)}</td><td>${r.correct}/${r.total}</td><td>${Math.round(r.correct/r.total*100)}%</td></tr>`).join("")
+  +"</table>";
+}
+function downloadCsv(){
+ const st=syncState,rows=syncResults();
+ const head=["班級","座號","姓名","答對","總題數","正確率",
+  ...st.questions.map((q,i)=>"第"+(i+1)+"題（答案："+(byId(q.id)?byId(q.id).name:q.id)+"）")];
+ const csv="\ufeff"+[head,...rows.map(r=>[r.cls,r.seat,r.name,r.correct,r.total,
+  Math.round(r.correct/r.total*100)+"%",...r.per])]
+  .map(line=>line.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.download="手形同步測驗_房間"+syncCode+"_成績.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$("createRoomBtn").onclick=createRoom;
+try{const lastRoom=localStorage.getItem("handshapeSyncTeacher");
+ if(lastRoom){const rb=$("resumeRoomBtn");rb.hidden=false;rb.textContent="回到上次的房間（"+lastRoom+"）";
+  rb.onclick=async()=>{const room=await cloudGet(SYNC+lastRoom).catch(()=>null);
+   if(!room){setMsg("上次的房間已經不在了，請重新建立");rb.hidden=true;return}
+   syncRole="teacher";syncCode=lastRoom;syncMe=null;enterRoom()}}}catch(e){}
+$("joinRoomBtn").onclick=joinRoom;
+$("leaveRoomBtn").onclick=leaveRoom;
 applyFilter();
 fetch(FB+"/handshapeEdits.json").then(r=>r.json()).then(d=>{
  if(d&&typeof d==="object"){Object.keys(d).forEach(k=>{if(d[k]&&(!edits[k]||(d[k].ts||0)>=(edits[k].ts||0)))edits[k]=d[k]});
