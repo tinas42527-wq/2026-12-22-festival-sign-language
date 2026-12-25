@@ -131,7 +131,7 @@ const DEFAULT_TASKS=[
 "挑戰：同一個意思，先只用手勢，再用完整手語句子，比較哪個比較清楚。",
 "空間定位：左邊放「健康」、右邊放「錢」，打：健康（左）／錢（右）／比較。",
 "方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。"];
-const TABS=[["video","影片導入"],["start","開場猜一猜"],["italy","義式手勢"],["vs","手勢 vs 手語"],["grammar","手語文法"],["challenge","挑戰任務"]];
+const TABS=[["video","影片導入"],["start","義式手勢猜一猜"],["vs","手勢 vs 手語"],["grammar","手語文法"],["challenge","挑戰任務"]];
 let curTab="video",videoEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
 function tabsHtml(){return TABS.map(t=>`<button class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("")+
  `<button onclick="toggleBig()">${document.body.classList.contains("big")?"一般字體":"投影大字"}</button>`}
@@ -166,7 +166,7 @@ function pageVideo(){const valid=!!ytId(state.videoUrl);return `<section class="
 <button class="editbtn" onclick="clearVideo()">清除影片</button>
 ${valid?`<a class="editbtn" style="text-decoration:none" href="${esc(state.videoUrl)}" target="_blank" rel="noopener">開啟原影片 ↗</a>`:""}</div></div>
 <div class="signbox"><h3>看完想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只看手勢，還能知道完整意思嗎？<br><b>手勢常常需要口語和情境；手語本身就能完整說話。</b></p></div>
-<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('start')">下一步：開場猜一猜 →</button></div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('start')">下一步：義式手勢猜一猜 →</button></div>
 </div></section>`}
 function toggleVideoEdit(){videoEditing=!videoEditing;const box=$("videoEdit");if(box)box.hidden=!videoEditing;
  if(videoEditing){const input=$("videoUrlInput");if(input){input.focus();input.setSelectionRange(input.value.length,input.value.length)}}}
@@ -176,18 +176,13 @@ function editVideo(v){state.videoUrl=v;saveState();refreshVideoPreview()}
 function clearVideo(){state.videoUrl="";saveState();const input=$("videoUrlInput");if(input)input.value="";refreshVideoPreview()}
 function restoreVideo(){state.videoUrl=DEFAULT_VIDEO;saveState();const input=$("videoUrlInput");if(input)input.value=DEFAULT_VIDEO;refreshVideoPreview()}
 function pageStart(){return `<section class="page on"><div class="card">
-<h2>先猜猜看：他們在說什麼？</h2>
-<p class="dim">義大利人說話時，手常常一起「說話」。先看動作猜意思，再點卡片看答案。</p>
+<h2>義式手勢猜一猜</h2>
+<p class="dim">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。先看動作猜意思，再點卡片看答案。</p>
+<div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="setTab('video')">▶ 播放義式標配影片</button></div>
 ${gestureCards(false)}
 <div class="signbox"><h3>想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
-<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('vs')">下一步：手勢 vs 手語 →</button></div>
-</div></section>`}
-function pageItaly(){return `<section class="page on"><div class="card">
-<h2>「義式標配」是什麼？</h2>
-<p class="dim">最有名的就是五指捏合、上下晃動。它的重點不是「有一個固定翻譯」，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。</p>
-<div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="setTab('video')">▶ 播放義式標配影片</button></div>
-${gestureCards(true)}
 <div class="signbox"><h3>老師提醒</h3><p class="dim" style="margin:0">不要把義大利人想成「每個人都這樣」。手勢會因地區、年齡、場合不同；我們借它來觀察：<b>手可以幫忙表達，但幫忙不等於語言本身。</b></p></div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('vs')">下一步：手勢 vs 手語 →</button></div>
 </div></section>`}
 function pageVs(){return `<section class="page on"><div class="card">
 <h2>手勢 vs 手語</h2><p class="dim">看起來都在用手，差別其實很大。</p>
@@ -296,16 +291,16 @@ function openLine(i){const x=LINES[i];
 function closePop(){$("overlay").hidden=true}
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
- if(!$("overlay").hidden&&curTab==="italy"){if(e.key==="ArrowRight")openGesture((popI+1)%GESTURES.length);
+ if(!$("overlay").hidden&&curTab==="start"){if(e.key==="ArrowRight")openGesture((popI+1)%GESTURES.length);
  if(e.key==="ArrowLeft")openGesture((popI+GESTURES.length-1)%GESTURES.length)}});
 let touchX=null;
 $("overlay").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX},{passive:true});
-$("overlay").addEventListener("touchend",e=>{if(touchX===null||curTab!=="italy")return;
+$("overlay").addEventListener("touchend",e=>{if(touchX===null||curTab!=="start")return;
  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
  if(dx<-45)openGesture((popI+1)%GESTURES.length);
  if(dx>45)openGesture((popI+GESTURES.length-1)%GESTURES.length)},{passive:true});
 function render(){$("tabs").innerHTML=tabsHtml();
- $("pages").innerHTML=curTab==="video"?pageVideo():curTab==="start"?pageStart():curTab==="italy"?pageItaly():
+ $("pages").innerHTML=curTab==="video"?pageVideo():curTab==="start"?pageStart():
  curTab==="vs"?pageVs():curTab==="grammar"?pageGrammar():pageChallenge()}
 try{if(localStorage.getItem("gestureBig")==="1")document.body.classList.add("big")}catch(e){}
 render();
