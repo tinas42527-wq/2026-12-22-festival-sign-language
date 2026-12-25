@@ -44,11 +44,11 @@ form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-wei
 body.reordering #reorderHint{display:block}
 .move{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);flex-direction:column;gap:5px;z-index:2}
 body.reordering .move{display:flex}
-body.reordering .card{padding-right:58px;cursor:grab}
+body.reordering .card{padding-right:66px}
 body.reordering .go{display:none}
 body.reordering .ops{display:none}
-.move button{width:38px;height:34px;border-radius:12px;border:1px solid #e3c3d2;background:rgba(255,255,255,.92);color:#b04a7d;font-size:17px;font-weight:800;cursor:pointer;line-height:1;padding:0}
-.move .handle{cursor:grab;touch-action:none;font-size:19px;letter-spacing:-2px}
+.move .handle{width:44px;height:44px;border-radius:50%;border:1px solid #e3c3d2;background:rgba(255,255,255,.95);font-size:22px;cursor:grab;touch-action:none;line-height:1;padding:0;box-shadow:0 4px 12px rgba(122,59,92,.16)}
+.move .handle:active{cursor:grabbing}
 .move button:active{transform:scale(.94)}
 .card.dragging{opacity:.55;transform:scale(.985);box-shadow:0 18px 38px rgba(122,59,92,.28);z-index:3}
 .empty{text-align:center;color:#9a7285;padding:18px}
@@ -59,7 +59,7 @@ body.reordering .ops{display:none}
 <p class="sub">全部網頁都在這裡，點卡片直接開啟</p></div>
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
 <div class="toolbar"><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="reorderBtn">↕ 移動排序</button></div>
-<div id="reorderHint">按住 ⠿ 拖拉卡片，或按 ↑ ↓ 移動；順序會自動保存</div>
+<div id="reorderHint">按住 ✋ 抓住卡片移動；順序會自動保存</div>
 <h2>教材網頁</h2><div class="grid" id="fixed"></div>
 <h2>我加入的網頁</h2><div class="grid" id="mine"></div>
 <div class="empty" id="emptyMine">還沒有自己加入的網頁，按下面按鈕加入。</div>
@@ -115,7 +115,7 @@ function card(x,i,custom){
  const q=$("q").value.trim();
  if(q&&!(x.name+x.note+x.url).includes(q))return "";
  const ops=custom?`<span class="ops"><button data-edit="${esc(x.id)}">編輯</button><button data-del="${esc(x.id)}">刪除</button></span>`:"";
- const move=`<span class="move"><button type="button" class="handle" data-drag="${esc(x.id)}" aria-label="拖拉移動" title="按住拖拉">⠿</button><button type="button" data-move="-1" data-id="${esc(x.id)}" aria-label="上移">↑</button><button type="button" data-move="1" data-id="${esc(x.id)}" aria-label="下移">↓</button></span>`;
+ const move=`<span class="move"><button type="button" class="handle" data-drag="${esc(x.id)}" aria-label="抓住移動" title="按住移動">✋</button></span>`;
  return `<a class="card ${x.cls||CLS[i%8]}" data-id="${esc(x.id)}" href="${esc(x.url)}">${ops}${move}<span class="ico">${ICONS[x.icon]||ICONS.link}</span><span class="tx"><div class="t">${esc(x.name)}</div><div class="n">${esc(x.note||"")}</div></span><span class="go">›</span></a>`;
 }
 function render(){
@@ -124,7 +124,6 @@ function render(){
  $("emptyMine").style.display=mine.length?"none":"block";
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.preventDefault();startEdit(b.dataset.edit)});
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.preventDefault();delLink(b.dataset.del)});
- document.querySelectorAll("[data-move]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();moveCard(b.dataset.id,Number(b.dataset.move))});
  document.querySelectorAll("[data-drag]").forEach(b=>b.addEventListener("pointerdown",e=>startDrag(e,b.dataset.drag)));
  document.querySelectorAll(".card").forEach(a=>a.addEventListener("click",e=>{if(reordering)e.preventDefault()}));
 }
@@ -134,18 +133,6 @@ function saveOrder(note){
  fetch(FB+"/portalOrder.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:portalOrder,ts:portalOrderTs})})
   .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"順序已保存（雲端）"})
   .catch(()=>{$("msg").textContent="順序已保存（本機），雲端稍後再試"});
-}
-function commitOrder(fixedList,mineList,note){
- portalOrder=fixedList.map(x=>x.id).concat(mineList.map(x=>x.id));
- portalOrderTs=Date.now();render();saveOrder(note);
-}
-function moveCard(id,dir){
- let fixed=sortedCards(FIXED),own=sortedCards(mine),list=fixed.some(x=>x.id===id)?fixed:own;
- const i=list.findIndex(x=>x.id===id),j=i+dir;
- if(i<0||j<0||j>=list.length){$("msg").textContent=dir<0?"已經在最上面了":"已經在最下面了";return}
- [list[i],list[j]]=[list[j],list[i]];
- commitOrder(fixed,own);
- const btn=document.querySelector(`[data-move="${dir}"][data-id="${CSS.escape(id)}"]`);if(btn)btn.focus();
 }
 function startDrag(e,id){
  if(!reordering)return;
@@ -222,7 +209,7 @@ $("reorderBtn").onclick=()=>{
  document.body.classList.toggle("reordering",reordering);
  $("reorderBtn").classList.toggle("on",reordering);
  $("reorderBtn").textContent=reordering?"✓ 完成排序":"↕ 移動排序";
- if(reordering){$("q").value="";$("msg").textContent="移動排序中：拖拉或按 ↑ ↓"}
+ if(reordering){$("q").value="";$("msg").textContent="移動排序中：按住 ✋ 抓住卡片移動"}
  render();
 };
 $("resetOrder").onclick=()=>{portalOrder=[];portalOrderTs=Date.now();render();saveOrder("已還原預設順序（雲端）")};
