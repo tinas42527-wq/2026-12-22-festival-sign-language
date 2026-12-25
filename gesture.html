@@ -59,9 +59,10 @@ th{background:#fff0f6;color:#7a3b5c}td:first-child{font-weight:900;color:#9b4d70
 .taskbox{background:linear-gradient(135deg,#fff7fa,#eef6ff);border:2px solid #fff;border-radius:20px;padding:20px;min-height:132px;margin:14px 0;line-height:1.8;font-size:19px;font-weight:800;color:#5c4350}
 .videoPoster{position:relative;display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:20px;overflow:hidden;padding:0;cursor:pointer;background:#2b1a28;box-shadow:0 12px 28px rgba(122,59,92,.22);font-family:inherit}
 .videoPoster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.videoPoster .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,40,.05),rgba(43,26,40,.45))}
-.videoPoster .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:rgba(217,95,142,.94);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;padding-left:6px;box-shadow:0 12px 30px rgba(43,26,40,.4);border:3px solid #fff}
-.videoPoster .cap{position:absolute;left:0;right:0;bottom:0;padding:12px;color:#fff;font-size:18px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.videoPoster .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,40,.02) 45%,rgba(43,26,40,.42));pointer-events:none}
+.videoPoster .play{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(217,95,142,.94);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;padding-left:6px;box-shadow:0 12px 30px rgba(43,26,40,.4);border:3px solid #fff}
+.videoPoster .videoCap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:7px 15px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(43,26,40,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#fff;font-size:15.5px;font-weight:900;line-height:1.35;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 18px rgba(43,26,40,.28)}
+.videoHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.videoHead h2{margin:0;line-height:1.35}.videoHead .editbtn{flex:0 0 auto;margin-top:3px}.videoIntro{margin:10px 0 14px}.videoCard .signbox{margin-top:14px}
 .videoEmpty{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff7fa;border:2px dashed #f0c9da;border-radius:20px;color:#9b4d70;font-weight:800;line-height:1.8}
 input[type=url]{width:100%;padding:12px 14px;border:2px solid #f0d5e2;border-radius:15px;font-size:16px;font-family:inherit;background:#fffdfd;outline:none;color:#4a3440}
 input[type=url]:focus{border-color:#e58bb4}
@@ -84,7 +85,7 @@ label.f{display:block;font-size:14px;font-weight:800;color:#9b4d70;margin:13px 0
 .confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:120;pointer-events:none;animation:fall 1.15s ease-in forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
 body.big main{font-size:1.18em}body.big .gloss{font-size:24px}body.big .opt,body.big .cap{font-size:19px}
-@media(max-width:640px){main{padding:10px 11px 60px}.card{padding:16px}.tabs{justify-content:flex-start}.tabs button{font-size:13.5px;padding:6px 11px}.vs,.opts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hero{padding:22px 16px}.pop{padding:18px 15px}.pop.videoPop{width:min(96vw,calc((94dvh - 112px)*16/9));padding:10px 10px 9px}.pop.videoPop h3{font-size:18px;margin-bottom:8px}.videoHint{font-size:13.5px}.videoPoster .play{width:68px;height:68px;font-size:28px}th,td{padding:10px 9px}td:first-child{white-space:normal}}
+@media(max-width:640px){main{padding:10px 11px 60px}.card{padding:16px}.tabs{justify-content:flex-start}.tabs button{font-size:13.5px;padding:6px 11px}.vs,.opts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hero{padding:22px 16px}.pop{padding:18px 15px}.pop.videoPop{width:min(96vw,calc((94dvh - 112px)*16/9));padding:10px 10px 9px}.pop.videoPop h3{font-size:18px;margin-bottom:8px}.videoHint{font-size:13.5px}.videoPoster .play{width:62px;height:62px;font-size:26px;top:45%}.videoPoster .videoCap{bottom:10px;padding:6px 12px;font-size:14px}.videoHead h2{font-size:23px}th,td{padding:10px 9px}td:first-child{white-space:normal}}
 </style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #e8b7cc;border-radius:999px;background:rgba(255,255,255,.92);color:#9b4d70;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(155,77,112,.08);position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>手勢？手語？</h1>
 <p>從「義式標配」手勢出發<br>發現：手勢幫忙說話，手語本身就是語言</p></div>
@@ -167,7 +168,7 @@ function videoPreviewHtml(){const id=ytId(state.videoUrl);
  return `<button class="videoPoster" onclick="openVideo()" aria-label="播放義式標配影片">
  <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">
  <span class="shade"></span><span class="play">▶</span>
- <span class="cap">點一下，大畫面播放</span></button>`}
+ <span class="videoCap">點一下，大畫面播放</span></button>`}
 function openVideo(){const id=ytId(state.videoUrl);
  if(!id){videoEditing=true;curTab="video";render();const i=$("videoUrlInput");if(i)i.focus();return}
  const start=ytStart(state.videoUrl);popKind="video";
@@ -177,10 +178,10 @@ function openVideo(){const id=ytId(state.videoUrl);
  <div class="videoWrap"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1${start?"&start="+start:""}" title="義式標配影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <p class="videoHint">看的時候想一想：關掉聲音，只看手勢，還能知道完整意思嗎？</p>`;
  $("overlay").hidden=false}
-function pageVideo(){const valid=!!ytId(state.videoUrl);return `<section class="page on"><div class="card">
-<div class="row" style="justify-content:space-between"><h2 style="margin:0">先看影片：義式標配</h2>
+function pageVideo(){const valid=!!ytId(state.videoUrl);return `<section class="page on"><div class="card videoCard">
+<div class="videoHead"><h2>先看影片：義式標配</h2>
 <button class="editbtn" onclick="toggleVideoEdit()">✏️ 設定影片</button></div>
-<p class="dim">播放前先問學生：他只是在比手勢，還是正在用一種語言說話？看完再一起找證據。</p>
+<p class="dim videoIntro">播放前先問學生：他只是在比手勢，還是正在用一種語言說話？看完再一起找證據。</p>
 <div id="videoPreview">${videoPreviewHtml()}</div>
 <div id="videoEdit" ${videoEditing?"":"hidden"}>
 <label class="f">YouTube 影片連結（邊打邊保存到雲端）</label>
