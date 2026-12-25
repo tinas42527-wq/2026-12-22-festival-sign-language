@@ -6,11 +6,12 @@
 main{max-width:880px;margin:0 auto;padding:18px 16px 64px}
 .back{display:inline-block;text-decoration:none;color:#9a5a7c;font-weight:700;font-size:15px;margin-bottom:10px}
 .heroImg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:26px;border:3px solid #fff;box-shadow:0 14px 34px rgba(176,74,125,.20);display:block}
-.titleCard{text-align:center;padding:20px 16px 6px}
-h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
-.sub{color:#8a556e;margin:0;font-size:16.5px;font-weight:600;line-height:1.6}
-.tabs{display:flex;gap:10px;justify-content:center;margin:18px 0;flex-wrap:wrap}
-.tabs button{padding:12px 24px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:18px;font-weight:800;color:#9a5a7c;cursor:pointer}
+.titleCard{text-align:center;padding:14px 12px 2px}
+h1{font-size:clamp(27px,5.5vw,38px);margin:0 0 4px;color:#7a3b5c}
+.sub{color:#8a556e;margin:0;font-size:15px;font-weight:600;line-height:1.5}
+.tabs{display:flex;gap:7px;justify-content:flex-start;margin:12px 0;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 16px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:15.5px;font-weight:800;color:#9a5a7c;cursor:pointer;font-family:inherit}
 .tabs button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
 .panel{display:none;background:rgba(255,255,255,.9);border:2px solid #fff;border-radius:26px;padding:22px;box-shadow:0 10px 28px rgba(122,59,92,.12)}
 .panel.on{display:block}
@@ -92,14 +93,18 @@ body.hideZh .lineModal .bigZh{display:none}
 #mSaveBtn{background:#d95f8e;color:#fff;border:none;font-size:15px;padding:9px 22px}
 #mMsg{text-align:center;color:#b04a7d;font-weight:800;font-size:13px;min-height:0;margin-top:2px}
 .viewScriptBtn{display:block;margin:14px auto 2px;padding:14px 34px;border:none;border-radius:999px;background:linear-gradient(135deg,#e58bb4,#d95f8e);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(217,95,142,.35)}
-.groupBar{background:rgba(255,255,255,.9);border:2px solid #fff;border-radius:22px;padding:14px 16px;margin-top:14px;box-shadow:0 8px 22px rgba(122,59,92,.10);text-align:center}
-.groupNow{font-size:18px;font-weight:900;color:#7a3b5c;margin-bottom:10px}
-.groupChips,.classChips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.barLabel{font-size:13.5px;font-weight:800;color:#9a7285;margin:10px 0 6px}
-.groupChips button,.classChips button{padding:9px 18px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:16px;font-weight:800;color:#9a5a7c;cursor:pointer;font-family:inherit}
+.groupBar{background:rgba(255,255,255,.9);border:2px solid #fff;border-radius:20px;padding:10px 12px;margin-top:10px;box-shadow:0 8px 22px rgba(122,59,92,.10)}
+.groupNow{font-size:16px;font-weight:900;color:#7a3b5c;margin-bottom:8px;text-align:center}
+.selectorRow{display:flex;align-items:center;gap:8px;margin-top:6px;min-width:0}
+.barLabel{flex:0 0 auto;font-size:13px;font-weight:900;color:#9a7285;white-space:nowrap}
+.groupChips,.classChips{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;min-width:0;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.groupChips::-webkit-scrollbar,.classChips::-webkit-scrollbar{display:none}
+.groupChips button,.classChips button{flex:0 0 auto;white-space:nowrap;padding:7px 14px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:14.5px;font-weight:800;color:#9a5a7c;cursor:pointer;font-family:inherit}
 .groupChips button.on,.classChips button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
 .classChips button{border-color:#b9d7f5;color:#3f6d9e}.classChips button.on{background:#5b93cf;border-color:#5b93cf;color:#fff}
-.groupTools{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
+.groupTools{display:flex;gap:6px;justify-content:flex-start;align-items:center;flex-wrap:nowrap;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
+.groupTools::-webkit-scrollbar{display:none}
+.groupTools .smallBtn{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:5px 11px}
 #groupSaveMsg{font-size:13px;color:#b04a7d;font-weight:700}
 .aliasEditor{display:none;margin-top:12px;text-align:left}
 .aliasEditor.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
@@ -141,15 +146,15 @@ body.hideZh .lineModal .bigZh{display:none}
  .printLine .pZh{font-size:13.5px;line-height:1.5;color:#6b4a5c;margin-top:1px}
  .printEmpty{border:2px dashed #e8c7d7;border-radius:14px;padding:18px;font-size:15px;color:#7d5a6b;text-align:center}
 }
-@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(10dvh,84px)}.scriptModal .mHead{padding:8px 14px 0}.scriptModal .mBody{padding:2px 12px 12px}.scriptModal .line .gl{font-size:19px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
+@media(max-width:640px){main{padding:12px 10px 52px}.panel{padding:16px 14px}.tabs button{font-size:14.5px;padding:8px 13px}.groupBar{padding:9px 10px}.groupNow{font-size:15px}.barLabel{font-size:12.5px}.groupChips button,.classChips button{font-size:14px;padding:6px 12px}.line .gl{font-size:20px}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(10dvh,84px)}.scriptModal .mHead{padding:8px 14px 0}.scriptModal .mBody{padding:2px 12px 12px}.scriptModal .line .gl{font-size:19px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <img class="heroImg" id="heroImg" alt="生活情境手語短劇">
 <div class="titleCard"><h1>生活情境手語短劇</h1>
 <p class="sub">3–4 人一組・每個人都要入鏡打手語<br>手機放腳架或桌上，全組一起拍</p></div>
 <div class="groupBar"><div class="groupNow" id="groupNow"></div>
-<div class="barLabel">🏫 選班級</div><div class="classChips" id="classChips"></div>
-<div class="barLabel">🙋 選組別（學生選自己那組練習）</div><div class="groupChips" id="groupChips"></div>
+<div class="selectorRow"><div class="barLabel">🏫 班級</div><div class="classChips" id="classChips"></div></div>
+<div class="selectorRow"><div class="barLabel">🙋 組別</div><div class="groupChips" id="groupChips"></div></div>
 <div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn" id="aliasBtn">✏️ 編輯班名／組名</button><span id="groupSaveMsg"></span></div>
 <div class="aliasEditor" id="aliasEditor"></div></div>
 <div class="tabs">
@@ -374,12 +379,12 @@ function groupLabel(n,cls){cls=cls||currentClass();const a=((classRegistry.group
 function renderClassBar(){
  ensureRegistryShape();
  const cc=currentClass();
- $("groupNow").textContent=GROUP_ID?`目前：${classLabel(cc)} ${groupLabel(GROUP_ID)}（自己組的劇本）`:`目前：${classLabel(cc)}（老師）`;
+ $("groupNow").textContent=GROUP_ID?`${classLabel(cc)}・${groupLabel(GROUP_ID)}`:`${classLabel(cc)}・老師`;
  $("classChips").innerHTML=classRegistry.classes.map(n=>
   `<button data-c="${n}" class="${cc===n?"on":""}">${esc(classLabel(n))}</button>`).join("");
  document.querySelectorAll("#classChips button").forEach(b=>b.onclick=()=>{
   location.href=`scene.html?class=${b.dataset.c}`});
- const chips=[`<button data-g="" class="${GROUP_ID?"":"on"}">👩‍🏫 老師總覽</button>`]
+ const chips=[`<button data-g="" class="${GROUP_ID?"":"on"}">👩‍🏫 老師</button>`]
   .concat(classRegistry.groups[cc].map(n=>`<button data-g="${n}" class="${GROUP_ID===n?"on":""}">${esc(groupLabel(n))}</button>`));
  $("groupChips").innerHTML=chips.join("");
  document.querySelectorAll("#groupChips button").forEach(b=>b.onclick=()=>{
