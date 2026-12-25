@@ -45,26 +45,26 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 .next[hidden]{display:none}
 .overlay{position:fixed;inset:0;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
 .overlay[hidden]{display:none}
-.bigcard{background:#fff;border-radius:28px;max-width:640px;width:100%;max-height:94dvh;overflow:auto;padding:20px 22px 22px;text-align:center;box-shadow:0 24px 70px rgba(43,26,40,.45);position:relative}
-.bigcard .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:#fde3ef;color:#a04a72;font-size:20px;font-weight:900;cursor:pointer;z-index:2}
-.bigcard img.main{width:auto;max-width:92%;height:min(46dvh,calc(94dvh - 330px));min-height:190px;aspect-ratio:240/280;object-fit:contain;border-radius:20px;border:2px solid #fde3ef;background:#fff}
-.bigcard .nm{font-size:clamp(30px,6vw,40px);font-weight:900;color:#7a3b5c;margin:10px 0 2px}
-.bigcard .meta{font-size:16px;font-weight:800;color:#b04a7d}
-.bigcard .ex{font-size:20px;font-weight:800;color:#3f6d9e;margin:8px 0 0}
-.bigcard .note{font-size:16px;line-height:1.65;color:#6b4a5a;margin:8px 0 0;white-space:pre-wrap}
-.popnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
-.popnav button{padding:10px 22px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:15.5px;font-weight:900;cursor:pointer;font-family:inherit}
-.popnav .count{font-weight:800;color:#9a7285}
-.editbar{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-.editbar button{font-size:12.5px;padding:6px 14px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.85);color:#9a7285;cursor:pointer;font-family:inherit}
-.editor{text-align:left;margin-top:12px;background:#fff7fa;border:2px solid #fde3ef;border-radius:18px;padding:14px}
-.editor label{display:block;font-size:13px;font-weight:800;color:#9a7285;margin:8px 2px 4px}
-.editor input,.editor textarea{width:100%;border:2px solid #f3c9dc;border-radius:14px;padding:11px 13px;font-size:16px;font-family:inherit;background:#fff;color:#4a2c3a}
-.editor textarea{min-height:64px}
+.bigcard{background:#fff;border-radius:24px;max-width:640px;width:100%;max-height:94dvh;overflow:auto;padding:14px 18px 14px;text-align:center;box-shadow:0 24px 70px rgba(43,26,40,.45);position:relative}
+.bigcard .close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:none;border-radius:50%;background:#fde3ef;color:#a04a72;font-size:17px;font-weight:900;cursor:pointer;z-index:2}
+.bigcard img.main{width:auto;max-width:92%;height:min(50dvh,calc(94dvh - 300px));min-height:150px;aspect-ratio:240/280;object-fit:contain;border-radius:20px;border:2px solid #fde3ef;background:#fff}
+.bigcard .nm{font-size:clamp(26px,5vw,34px);font-weight:900;color:#7a3b5c;margin:6px 0 1px;line-height:1.2}
+.bigcard .meta{font-size:14.5px;font-weight:800;color:#b04a7d}
+.bigcard .ex{font-size:17px;font-weight:800;color:#3f6d9e;margin:5px 0 0}
+.bigcard .note{font-size:15px;line-height:1.55;color:#6b4a5a;margin:5px 0 0;white-space:pre-wrap}
+.popnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.popnav button{padding:9px 20px;min-height:44px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+.popnav .count{font-weight:800;color:#9a7285;font-size:14px;white-space:nowrap}
+.editbar{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.editbar button{font-size:12.5px;padding:5px 12px;min-height:32px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.85);color:#9a7285;cursor:pointer;font-family:inherit}
+.editor{text-align:left;margin-top:8px;background:#fff7fa;border:2px solid #fde3ef;border-radius:16px;padding:10px 12px}
+.editor label{display:block;font-size:13px;font-weight:800;color:#9a7285;margin:6px 2px 3px}
+.editor input,.editor textarea{width:100%;border:2px solid #f3c9dc;border-radius:12px;padding:8px 11px;font-size:15px;font-family:inherit;background:#fff;color:#4a2c3a}
+.editor textarea{min-height:50px}
 #msg{text-align:center;color:#b04a7d;font-weight:700;min-height:24px;margin-top:10px}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;border-radius:3px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
-@media(max-width:640px){main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:16px 14px 18px}.bigcard img.main{height:min(40dvh,calc(94dvh - 360px));min-height:160px}.popnav button{padding:9px 18px;font-size:15px}}
+@media(max-width:640px){main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <div class="hero"><h1>台灣手語基本手形</h1>
