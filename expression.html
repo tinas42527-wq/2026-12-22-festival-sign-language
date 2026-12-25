@@ -53,7 +53,6 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .popnav .count{font-weight:800;color:#9a7285}
 @media(max-width:640px){.cardpop{padding:14px 14px 16px}.cardpop img{height:min(38dvh,calc(94dvh - 380px));min-height:150px}.popnav button{padding:11px 20px}}
 #msg{text-align:center;color:#b04a7d;font-weight:700;min-height:24px;margin-top:10px}
-.back{display:inline-block;margin-bottom:12px;color:#b04a7d;font-weight:800;text-decoration:none;font-size:16px}
 .taskintro{text-align:center;font-size:18px;line-height:1.7;font-weight:700;color:#6b4a5a;margin:4px 0 8px}
 .drawbtn{display:block;margin:14px auto 6px;padding:18px 52px;border:none;border-radius:999px;background:#d95f8e;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(217,95,142,.35)}
 .drawbtn:active{transform:scale(.97)}
@@ -96,8 +95,7 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 
 /* quiz one screen */
 body.quiz-on main{padding-top:8px;padding-bottom:10px}
-body.quiz-on .back{margin-bottom:4px;font-size:14px}
-body.quiz-on .hero{padding:10px 16px 8px;margin-bottom:8px;border-radius:20px}
+body.quiz-on body.quiz-on .hero{padding:10px 16px 8px;margin-bottom:8px;border-radius:20px}
 body.quiz-on h1{font-size:clamp(24px,4vw,32px);margin:0}
 body.quiz-on .sub{display:none}
 body.quiz-on .tabs{margin:8px 0;gap:8px}
@@ -131,8 +129,7 @@ body.quiz-on .feedback{min-height:38px;font-size:15px;margin-top:6px}
 body.quiz-on .next{padding:9px 30px}
 }
 @media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center}.tabs button{padding:11px 18px;font-size:16.5px}}
-</style></head><body class="quiz-on"><main>
-<a class="back" href="portal.html">← 回總入口</a>
+</style></head><body class="quiz-on"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 0;padding:6px 12px;border:1px solid #e8b7cc;border-radius:999px;background:rgba(255,255,255,.88);color:#9b4d70;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴型、頭部、眼神、身體、肩膀，都是手語的一部分</p></div>
 <div class="tabs">
 <button id="tabQuiz" class="on">表情猜猜看</button>
