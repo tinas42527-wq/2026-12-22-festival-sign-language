@@ -41,14 +41,6 @@ table{width:100%;border-collapse:collapse;margin-top:13px;background:#fff;border
 th,td{padding:12px 13px;border-bottom:1px solid #f6e3ec;text-align:left;line-height:1.65;vertical-align:top}
 th{background:#fff0f6;color:#7a3b5c}td:first-child{font-weight:900;color:#9b4d70;white-space:nowrap}
 .signbox{background:linear-gradient(135deg,#fdeef5,#eef6ff);border:2px solid #fff;border-radius:18px;padding:15px 17px;margin-top:12px}
-.brainGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.brainCol{border-radius:22px;padding:18px;border:2px solid #fff;line-height:1.8;color:#5c4350}
-.brainCol.sign{background:#e3f0fd}.brainCol.gesture{background:#fdf0d5}.brainCol h4{margin:0 0 7px;font-size:20px;color:#7a3b5c}
-.culture{margin-top:12px}.culture details{background:#fff;border:2px solid #f6e3ec;border-radius:17px;padding:13px 15px;margin-top:10px}
-.culture summary{cursor:pointer;font-weight:900;color:#7a3b5c;font-size:17px;line-height:1.6}.culture p{margin:9px 0 2px;color:#7d5a6b;line-height:1.75}
-.sourceNote{font-size:13px;color:#9a7285;line-height:1.7;margin-top:12px}.sourceNote a{color:#9b4d70;font-weight:800}
-.paramEn{display:block;font-size:13px;font-weight:800;color:#b04a7d;letter-spacing:.02em;margin-top:2px}
-@media(max-width:640px){.brainGrid{grid-template-columns:1fr}}
 .gloss{font-weight:900;color:#7a3b5c;line-height:1.8;font-size:20px;word-break:break-word}
 .zh{color:#7d5a6b;line-height:1.7}
 .line{border-radius:16px;padding:13px 16px 13px 19px;position:relative;line-height:1.65;margin-top:10px;cursor:pointer}
@@ -147,19 +139,11 @@ const QUIZ=[
 {q:"把「我／告訴（我告訴他）」的方向反過來，會怎樣？",opts:["意思不變","變成他告訴我","變成好吃"],a:1,why:"方向性動詞的方向會改變誰做給誰。"},
 {q:"只靠聳肩手勢，最難表達哪一個？",opts:["我不知道","昨天下雨，我忘了帶傘","沒辦法"],a:1,why:"完整事件需要詞彙、時間與句子結構。"},
 {q:"手形、位置、動作、方向、表情改變時，手語可能？",opts:["意思改變","永遠不變","只變顏色"],a:0,why:"這些是手語詞彙的重要組成。"},
-{q:"看到聾人打手語，最尊重的理解是？",opts:["他們在比手勢猜謎","他們正在使用一種語言溝通","他們不會說話所以亂比"],a:1,why:"手語是聾人社群的語言與文化。"},
-{q:"大腦研究最接近哪一句？",opts:["左腦只管手語、右腦只管手勢","手語會啟動與口語重疊的語言網絡","手語不需要大腦語言區"],a:1,why:"不是簡單左右二分；手語有詞彙文法，會使用核心語言網絡。"},
-{q:"同一個手勢到了不同文化，意思可能？",opts:["永遠一樣","可能不同，要看當地習慣","一定變成手語"],a:1,why:"手勢深受文化與情境影響，不確定時先觀察或詢問。"}];
+{q:"看到聾人打手語，最尊重的理解是？",opts:["他們在比手勢猜謎","他們正在使用一種語言溝通","他們不會說話所以亂比"],a:1,why:"手語是聾人社群的語言與文化。"}];
 const ORDER=[
 {zh:"明天要考試，我要先準備。",words:["準備","明天","我","考試"],ans:["明天","考試","我","準備"],hint:"先提出時間與主題，再說我要做什麼。"},
 {zh:"狗狗生病了，媽媽很擔心。",words:["擔心","媽媽","生病","狗狗"],ans:["狗狗","生病","媽媽","擔心"],hint:"先說誰發生什麼事，再說反應。"},
 {zh:"我不喜歡太甜的蛋糕。",words:["喜歡","蛋糕","不（搖頭）","太甜","我"],ans:["蛋糕","太甜","我","喜歡","不（搖頭）"],hint:"主題先出現，否定配合搖頭。"}];
-const PARAMS=[
-{emo:"✋",name:"手形",en:"Handshape",short:"哪些手指伸出、彎曲或捏合",detail:"手形像口語裡組合詞彙的聲音單位，是構成手語詞彙的基礎；但它不是英文字母，也不是隨意擺出的形狀。",try:"觀察：只換手指形狀，位置和動作不變，意思會不會跟著變？"},
-{emo:"📍",name:"位置",en:"Location",short:"在額頭、臉旁、胸前或身體前方空間",detail:"同一個手形放在不同位置，可能變成不同詞彙。空間本身就是手語的畫布，也能用來指人、指物與比較。",try:"觀察：把手從胸前移到臉旁，別人還看得懂嗎？"},
-{emo:"↗️",name:"動作",en:"Movement",short:"移動路徑、方向、重複、快慢與幅度",detail:"往上、往下、畫圈、敲一下或重複多次，都可能改變詞義、程度或持續的感覺。",try:"觀察：動作只做一次和重複三次，感覺有什麼不同？"},
-{emo:"🧭",name:"掌心朝向",en:"Palm Orientation",short:"掌心朝上、朝下、朝內或朝外",detail:"掌心與手指朝向是詞彙的一部分。它和方向性動詞的「誰做給誰」有關，但不完全是同一件事。",try:"觀察：掌心翻面後，動作看起來還像同一個詞嗎？"},
-{emo:"😊",name:"非手語標記",en:"Non-manual Markers",short:"眉毛、眼神、嘴型、頭與身體動作",detail:"表情不是裝飾。眉毛抬起、皺眉、搖頭、嘴型與身體前傾，都能標示疑問、否定、主題與程度。",try:"觀察：手不變，只把肯定表情換成搖頭，句子意思怎麼變？"}];
 const DEFAULT_TASKS=[
 "只用手勢，不說話：表達「我不知道」，同學猜猜看。",
 "只用手勢，不說話：表達「好吃」，同學猜猜看。",
@@ -168,8 +152,7 @@ const DEFAULT_TASKS=[
 "兩人一組：A 用手勢問「你想怎樣？」，B 用手語語序回答：我／想／回家。",
 "挑戰：同一個意思，先只用手勢，再用完整手語句子，比較哪個比較清楚。",
 "空間定位：左邊放「健康」、右邊放「錢」，打：健康（左）／錢（右）／比較。",
-"方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。",
-"跨文化觀察：選一個常見手勢，討論它在台灣和另一個地方可能有什麼不同意思。"];
+"方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。"];
 const TABS=[["video","影片導入"],["start","義式手勢猜一猜"],["vs","手勢 vs 手語"],["grammar","手語文法"],["challenge","挑戰任務"]];
 let curTab="video",videoEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
 function tabsHtml(){return TABS.map(t=>`<button class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("")+
@@ -248,30 +231,19 @@ function pageVs(){return `<section class="page on"><div class="card">
 <tr><td>能造句嗎</td><td>只能表達片段態度</td><td>能完整造句、說故事</td></tr>
 <tr><td>表情作用</td><td>加強情緒</td><td>也是文法：疑問、否定、程度</td></tr>
 <tr><td>換國家</td><td>意思可能不同</td><td>各國手語也不同，要學習</td></tr></table>
-<h3 style="margin-top:22px">大腦怎麼看？不是簡單的左腦／右腦二分</h3>
-<p class="dim">研究發現，<b>自然手語有詞彙與文法</b>，理解和產生時會啟動與口語重疊、偏左側的語言網絡；伴隨說話的手勢則常用來強調、描繪或表達態度，處理時也會牽涉動作觀察與情境整合。</p>
-<div class="brainGrid">
-<div class="brainCol sign"><h4>自然手語</h4>像台灣手語一樣，有穩定詞彙、語序與文法。大腦不只看見「手在動」，還會解析它要表達的語言結構。</div>
-<div class="brainCol gesture"><h4>伴隨口語的手勢</h4>幫助說話者強調情緒或描繪形狀；若沒有固定詞彙與文法，通常需要口語和情境一起理解。</div></div>
-<div class="signbox"><p class="dim" style="margin:0"><b>小心簡化：</b>不能說「左腦＝手語、右腦＝手勢」。看見動作、理解空間與表達情緒時，左右腦都會參與；真正的關鍵是<b>有沒有完整的詞彙與文法</b>。</p></div>
-<h3 style="margin-top:22px">同一個手勢，換地方可能變意思</h3>
-<p class="dim">先猜猜看，再點開。手勢不是國際通用密碼，意思會隨文化、世代與情境改變。</p>
-<div class="culture">
-<details><summary>👍 大拇指向上，在哪裡都表示「讚」嗎？</summary><p>在台灣常表示好、讚或沒問題；但在部分中東地區，傳統上可能帶有不禮貌的意思。近年受媒體與世代影響，理解也可能混雜，不能把任何一個地方的人一概而論。</p></details>
-<details><summary>👌 拇指和食指圍成圈，一定是「OK」嗎？</summary><p>有些地方表示 OK 或完美；法國也可能表示「零／沒價值」，巴西等地則可能帶有粗俗含義。只看形狀，不看文化，很容易誤會。</p></details>
-<details><summary>✌️ V 字手勢，掌心方向重要嗎？</summary><p>掌心向外常被理解為勝利或和平；掌心向內在英國、澳洲等地可能是不禮貌手勢。方向一變，意思就可能完全不同。</p></details></div>
-<p class="dim">出國或跨文化交流時，不確定就先觀察、詢問，或用說話、點頭、微笑代替。尊重當地習慣，比背一張「不友善手勢表」更重要。</p>
-<p class="sourceNote">延伸閱讀：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4577150/" target="_blank" rel="noopener">手語與手勢的大腦研究（PNAS）↗</a>。課堂上用簡化說法時，記得保留「重疊、參與、可能」這些不絕對的詞。</p>
 <div class="signbox"><div class="gloss">手勢／幫忙／說話</div><div class="zh">手勢是幫忙說話。</div>
 <div class="gloss" style="margin-top:9px">手語／語言／完整</div><div class="zh">手語是完整的語言。</div></div>
 </div></section>`}
 function pageGrammar(){return `<section class="page on"><div class="card">
 <h2>手語為什麼是語言？因為它有文法</h2>
-<p class="dim">手語詞彙可以拆成五大構詞要素。點一張卡，看看改掉其中一個要素，為什麼可能變成另一個意思。</p>
+<p class="dim">手語詞彙由手形、位置、動作、方向與表情一起組成；改掉一個，意思就可能不同。</p>
 <div class="grid">
-${PARAMS.map((x,i)=>`<button class="gcard c${i%6+1}" onclick="openParam(${i})"><span class="emo">${x.emo}</span><b>${x.name}<span class="paramEn">${x.en}</span></b><span>${x.short}</span><span style="display:block;margin-top:9px;font-weight:900;color:#d95f8e;font-size:14px">點開看說明 ›</span></button>`).join("")}
+<div class="gcard c1"><span class="emo">✋</span><b>手形</b><span>手指怎麼伸、怎麼彎</span></div>
+<div class="gcard c2"><span class="emo">📍</span><b>位置</b><span>在臉旁、胸前或空間哪裡</span></div>
+<div class="gcard c3"><span class="emo">↗️</span><b>動作</b><span>往哪裡移動、重複幾次</span></div>
+<div class="gcard c4"><span class="emo">🧭</span><b>方向</b><span>掌心與動作朝向誰</span></div>
+<div class="gcard c5"><span class="emo">😊</span><b>表情</b><span>眉毛、嘴型、搖頭與身體</span></div>
 </div>
-<div class="signbox"><p class="dim" style="margin:0"><b>五要素不是五個裝飾：</b>手形、位置、動作、掌心朝向與非手語標記一起組成詞彙和句子。只學手形、忽略表情與位置，就像只學發音、忽略語調和文法。</p></div>
 <h3 style="margin-top:20px">1. 主題先行</h3>
 <div class="line a" onclick="openLine(0)"><span class="who">A</span><div class="gloss">明天／考試（眉毛抬起、停頓）／我／準備</div><div class="zh">明天要考試，我要先準備。</div></div>
 <h3 style="margin-top:18px">2. 空間定位</h3>
@@ -353,16 +325,6 @@ function openGesture(i,revealed=false){popI=i;popKind="gesture";popRevealed=reve
  <button onclick="openGesture((popI+1)%${GESTURES.length})">下一個 →</button></div>`;
  $("overlay").hidden=false}
 function revealGesture(){if(popKind==="gesture")openGesture(popI,true)}
-function openParam(i){popI=i;popKind="param";popRevealed=false;$("pop").className="pop";const x=PARAMS[i];
- $("pop").innerHTML=`<button class="x" onclick="closePop()">×</button><div class="emo">${x.emo}</div>
- <h3>${esc(x.name)}<span class="paramEn" style="font-size:15px">${esc(x.en)}</span></h3>
- <p class="dim" style="font-size:18px;font-weight:800">${esc(x.short)}</p>
- <div class="signbox"><p class="dim" style="margin:0">${esc(x.detail)}</p></div>
- <div class="signbox"><p class="dim" style="margin:0"><b>${esc(x.try)}</b></p></div>
- <div class="popnav"><button onclick="openParam((popI+${PARAMS.length}-1)%${PARAMS.length})">← 上一個</button>
- <span class="dim"><b>${i+1} / ${PARAMS.length}</b></span>
- <button onclick="openParam((popI+1)%${PARAMS.length})">下一個 →</button></div>`;
- $("overlay").hidden=false}
 function openLine(i){popKind="line";$("pop").className="pop";const x=LINES[i];
  $("pop").innerHTML=`<button class="x" onclick="closePop()">×</button>
  <div class="gloss" style="font-size:clamp(27px,6vw,40px);margin-top:22px">${esc(x[0])}</div>
@@ -372,17 +334,17 @@ function openLine(i){popKind="line";$("pop").className="pop";const x=LINES[i];
 function closePop(){$("overlay").hidden=true;$("pop").innerHTML="";$("pop").className="pop";popKind="";popRevealed=false}
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
- if(!$("overlay").hidden&&(popKind==="gesture"||popKind==="param")){
-  const len=popKind==="gesture"?GESTURES.length:PARAMS.length;
-  const open=popKind==="gesture"?openGesture:openParam;
+ if(!$("overlay").hidden&&(popKind==="gesture")){
+  const len=GESTURES.length;
+  const open=openGesture;
   if(e.key==="ArrowRight")open((popI+1)%len);
   if(e.key==="ArrowLeft")open((popI+len-1)%len)}});
 let touchX=null;
 $("overlay").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX},{passive:true});
-$("overlay").addEventListener("touchend",e=>{if(touchX===null||(popKind!=="gesture"&&popKind!=="param"))return;
+$("overlay").addEventListener("touchend",e=>{if(touchX===null||(popKind!=="gesture"))return;
  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
- const len=popKind==="gesture"?GESTURES.length:PARAMS.length;
- const open=popKind==="gesture"?openGesture:openParam;
+ const len=GESTURES.length;
+ const open=openGesture;
  if(dx<-45)open((popI+1)%len);
  if(dx>45)open((popI+len-1)%len)},{passive:true});
 function render(){$("tabs").innerHTML=tabsHtml();
