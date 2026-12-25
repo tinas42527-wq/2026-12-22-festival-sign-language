@@ -43,7 +43,12 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .editbar{display:flex;justify-content:flex-end;margin-bottom:10px}
 .imgbar{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.imgbar button{font-size:12.5px;padding:6px 14px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer}
 .editbar button{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer}
-.card textarea{width:100%;min-height:74px;border:2px solid #f3c9dc;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
+.card .videoWrap{position:relative;width:100%;aspect-ratio:16/9;background:#2b1a28;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(122,59,92,.18)}
+.videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videoEmpty{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff7fa;border:2px dashed #f0c9da;border-radius:18px;color:#9b4d70;font-weight:800;line-height:1.8}
+input[type=url]{width:100%;padding:12px 14px;border:2px solid #f0d5e2;border-radius:15px;font-size:16px;font-family:inherit;background:#fffdfd;outline:none;color:#4a3440}
+input[type=url]:focus{border-color:#e58bb4}
+textarea{width:100%;min-height:74px;border:2px solid #f3c9dc;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
 .card.clickable{cursor:pointer}.card.clickable:hover{border-color:#e58bb4;box-shadow:0 12px 30px rgba(176,106,143,.20);transform:translateY(-3px)}
 .cardpop img{width:auto;max-width:92%;height:min(44dvh,calc(94dvh - 360px));min-height:170px}
 .cardpop .desc{font-size:17px;line-height:1.65;color:#6b4a5a;margin:10px 0 2px}

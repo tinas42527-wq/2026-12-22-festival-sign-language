@@ -94,7 +94,9 @@ let saveTimer=null;
 function setSave(t){$("saveMsg").textContent=t}
 function localSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function localGet(k,fb){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??fb}catch(e){return fb}}
-let state=Object.assign({note:"",tasks:null,ts:0},localGet("gestureState",{}));
+const DEFAULT_VIDEO="https://www.youtube.com/watch?v=dEECEpSWeJU";
+let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,ts:0},localGet("gestureState",{}));
+if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
 function saveState(){state.ts=Date.now();localSet("gestureState",state);setSave("保存中…");
  clearTimeout(saveTimer);saveTimer=setTimeout(()=>{
   fetch(FB+"/gestureState.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)})
@@ -129,8 +131,8 @@ const DEFAULT_TASKS=[
 "挑戰：同一個意思，先只用手勢，再用完整手語句子，比較哪個比較清楚。",
 "空間定位：左邊放「健康」、右邊放「錢」，打：健康（左）／錢（右）／比較。",
 "方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。"];
-const TABS=[["start","開場猜一猜"],["italy","義式手勢"],["vs","手勢 vs 手語"],["grammar","手語文法"],["challenge","挑戰任務"]];
-let curTab="start",quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
+const TABS=[["video","影片導入"],["start","開場猜一猜"],["italy","義式手勢"],["vs","手勢 vs 手語"],["grammar","手語文法"],["challenge","挑戰任務"]];
+let curTab="video",videoEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
 function tabsHtml(){return TABS.map(t=>`<button class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("")+
  `<button onclick="toggleBig()">${document.body.classList.contains("big")?"一般字體":"投影大字"}</button>`}
 function toggleBig(){document.body.classList.toggle("big");try{localStorage.setItem("gestureBig",document.body.classList.contains("big")?"1":"0")}catch(e){}render()}
@@ -139,6 +141,40 @@ function gestureCards(openable){return `<div class="grid">${GESTURES.map((g,i)=>
  <button class="gcard c${i%6+1}" onclick="${openable?`openGesture(${i})`:`this.classList.toggle('open')`}">
  <span class="emo">${g.emo}</span><b>${esc(g.name)}</b><span>${esc(g.desc)}</span>
  <span class="ans">${esc(g.ans)}<br><small>${esc(g.note)}</small></span></button>`).join("")}</div>`}
+
+function ytId(url){const u=String(url||"").trim();if(!u)return "";
+ let m=u.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+ if(m)return m[1];m=u.match(/^[A-Za-z0-9_-]{11}$/);return m?u:""}
+function ytStart(url){const m=String(url||"").match(/[?&#](?:t|start)=([^&#]+)/);if(!m)return 0;
+ const v=decodeURIComponent(m[1]);if(/^\d+$/.test(v))return +v;
+ const h=v.match(/(\d+)h/),mi=v.match(/(\d+)m/),se=v.match(/(\d+)s/);
+ return (h?+h[1]*3600:0)+(mi?+mi[1]*60:0)+(se?+se[1]:0)}
+function videoPreviewHtml(){const id=ytId(state.videoUrl);
+ if(!id)return `<div class="videoEmpty">尚未設定可播放的 YouTube 影片<br>老師按右上角「✏️ 設定影片」貼上連結</div>`;
+ const start=ytStart(state.videoUrl);
+ return `<div class="videoWrap"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${start?"&start="+start:""}" title="義式標配影片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}
+function pageVideo(){const valid=!!ytId(state.videoUrl);return `<section class="page on"><div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">先看影片：義式標配</h2>
+<button class="editbtn" onclick="toggleVideoEdit()">✏️ 設定影片</button></div>
+<p class="dim">播放前先問學生：他只是在比手勢，還是正在用一種語言說話？看完再一起找證據。</p>
+<div id="videoPreview">${videoPreviewHtml()}</div>
+<div id="videoEdit" ${videoEditing?"":"hidden"}>
+<label class="f">YouTube 影片連結（邊打邊保存到雲端）</label>
+<input id="videoUrlInput" type="url" inputmode="url" placeholder="貼上 YouTube 連結，例如 https://www.youtube.com/watch?v=..." value="${esc(state.videoUrl||"")}" oninput="editVideo(this.value)">
+<p class="dim small" id="videoMsg">${valid?"已辨識 YouTube 影片，可直接在上方播放。":"貼上 YouTube 連結後，上方會自動出現播放器。"}</p>
+<div class="row"><button class="editbtn" onclick="restoreVideo()">還原愛爾達影片</button>
+<button class="editbtn" onclick="clearVideo()">清除影片</button>
+${valid?`<a class="editbtn" style="text-decoration:none" href="${esc(state.videoUrl)}" target="_blank" rel="noopener">開啟原影片 ↗</a>`:""}</div></div>
+<div class="signbox"><h3>看完想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只看手勢，還能知道完整意思嗎？<br><b>手勢常常需要口語和情境；手語本身就能完整說話。</b></p></div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('start')">下一步：開場猜一猜 →</button></div>
+</div></section>`}
+function toggleVideoEdit(){videoEditing=!videoEditing;const box=$("videoEdit");if(box)box.hidden=!videoEditing;
+ if(videoEditing){const input=$("videoUrlInput");if(input){input.focus();input.setSelectionRange(input.value.length,input.value.length)}}}
+function refreshVideoPreview(){const box=$("videoPreview");if(box)box.innerHTML=videoPreviewHtml();
+ const msg=$("videoMsg");if(msg)msg.textContent=ytId(state.videoUrl)?"已辨識 YouTube 影片，可直接在上方播放。":"貼上 YouTube 連結後，上方會自動出現播放器。"}
+function editVideo(v){state.videoUrl=v;saveState();refreshVideoPreview()}
+function clearVideo(){state.videoUrl="";saveState();const input=$("videoUrlInput");if(input)input.value="";refreshVideoPreview()}
+function restoreVideo(){state.videoUrl=DEFAULT_VIDEO;saveState();const input=$("videoUrlInput");if(input)input.value=DEFAULT_VIDEO;refreshVideoPreview()}
 function pageStart(){return `<section class="page on"><div class="card">
 <h2>先猜猜看：他們在說什麼？</h2>
 <p class="dim">義大利人說話時，手常常一起「說話」。先看動作猜意思，再點卡片看答案。</p>
@@ -149,6 +185,7 @@ ${gestureCards(false)}
 function pageItaly(){return `<section class="page on"><div class="card">
 <h2>「義式標配」是什麼？</h2>
 <p class="dim">最有名的就是五指捏合、上下晃動。它的重點不是「有一個固定翻譯」，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。</p>
+<div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="setTab('video')">▶ 播放義式標配影片</button></div>
 ${gestureCards(true)}
 <div class="signbox"><h3>老師提醒</h3><p class="dim" style="margin:0">不要把義大利人想成「每個人都這樣」。手勢會因地區、年齡、場合不同；我們借它來觀察：<b>手可以幫忙表達，但幫忙不等於語言本身。</b></p></div>
 </div></section>`}
@@ -268,11 +305,14 @@ $("overlay").addEventListener("touchend",e=>{if(touchX===null||curTab!=="italy")
  if(dx<-45)openGesture((popI+1)%GESTURES.length);
  if(dx>45)openGesture((popI+GESTURES.length-1)%GESTURES.length)},{passive:true});
 function render(){$("tabs").innerHTML=tabsHtml();
- $("pages").innerHTML=curTab==="start"?pageStart():curTab==="italy"?pageItaly():
+ $("pages").innerHTML=curTab==="video"?pageVideo():curTab==="start"?pageStart():curTab==="italy"?pageItaly():
  curTab==="vs"?pageVs():curTab==="grammar"?pageGrammar():pageChallenge()}
 try{if(localStorage.getItem("gestureBig")==="1")document.body.classList.add("big")}catch(e){}
 render();
 fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
- if(d&&typeof d==="object"&&(d.ts||0)>=(state.ts||0)){state=Object.assign(state,d);localSet("gestureState",state);render()}
+ if(d&&typeof d==="object"&&(d.ts||0)>=(state.ts||0)){const keepVideo=videoEditing?state.videoUrl:null;
+  state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
+  if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
+  localSet("gestureState",state);if(!videoEditing)render()}
 }).catch(()=>{});
 </script></body></html>
