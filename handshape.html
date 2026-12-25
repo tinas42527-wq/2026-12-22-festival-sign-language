@@ -98,6 +98,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 .delta{font-size:13px;font-weight:900}.delta.up{color:#2e7d52}.delta.down{color:#c62828}.delta.same{color:#9a7285}
 @keyframes rankIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .resTable tr.me td{background:#e3f0fd;font-weight:900}
+.examScore{font-size:52px;font-weight:900;color:#d95f8e;text-align:center;margin:8px 0}.examNav{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0;flex-wrap:wrap}.examNav button{border:2px solid #f3c9dc;background:#fff;color:#a04a72;font-weight:900;border-radius:999px;padding:9px 20px;cursor:pointer}.examNav button:disabled{opacity:.4}.opt.sel{border-color:#5b93cf;background:#e3f0fd}
 @media(max-width:640px){.syncGrid{grid-template-columns:1fr}main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
@@ -106,7 +107,8 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 <div class="tabs">
 <button id="tabCards" class="on">手形卡</button>
 <button id="tabQuiz">手形猜猜看</button>
-<button id="tabSync">全班同步測驗</button>
+<button id="tabSync">全班搶答練習</button>
+<button id="tabExam">個人測驗（平時成績）</button>
 </div>
 <section class="panel" id="cardsPanel">
 <div class="filters">
@@ -171,6 +173,41 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 <div class="stuList" id="syncStudents"></div>
 <div id="syncControls"></div>
 <button class="syncBtn ghost" id="leaveRoomBtn">離開房間</button>
+</div>
+</section>
+<section class="panel" id="examPanel" hidden>
+<div id="examHome">
+<div class="syncGrid">
+<div class="syncBox"><h3>👩‍🏫 老師開考場</h3>
+<label>題型</label><select id="examMode">
+<option value="img">看圖，選名稱</option>
+<option value="name">看名稱，選圖</option>
+<option value="mixed">混合（兩種輪流）</option></select>
+<label>題數</label><select id="examCount">
+<option value="10">10 題</option><option value="15">15 題</option>
+<option value="20" selected>20 題</option><option value="30">30 題</option></select>
+<label>範圍</label><select id="examScope">
+<option value="all">全部 55 種</option>
+<option value="主">只考主手形 12 種</option>
+<option value="副">只考副手形 43 種</option></select>
+<button class="syncBtn" id="createExamBtn">建立考場</button>
+<button class="syncBtn ghost" id="resumeExamBtn" hidden>回到上次的考場</button>
+</div>
+<div class="syncBox"><h3>🙋 學生加入考試</h3>
+<label>考場代碼（4 位數字）</label><input id="examJoinCode" inputmode="numeric" maxlength="4" placeholder="例如 1234">
+<label>班級（數字）</label><input id="examJoinClass" inputmode="numeric" placeholder="例如 201">
+<label>座號（數字）</label><input id="examJoinSeat" inputmode="numeric" placeholder="例如 5">
+<label>姓名</label><input id="examJoinName" placeholder="你的名字">
+<button class="syncBtn blue" id="joinExamBtn">加入考試</button>
+</div>
+</div>
+<p class="src">個人測驗（平時成績用）：每位學生自己作答、自己交卷，沒有計時搶答、沒有排行榜。<br>滿分 100 分，交卷後自動算分；老師可即時看全班進度，並輸出每位學生的成績 CSV／PDF。</p>
+</div>
+<div id="examRoom" hidden>
+<div class="syncStat" id="examStat"></div>
+<div id="examBody"></div>
+<div id="examControls"></div>
+<button class="syncBtn ghost" id="leaveExamBtn">離開考場</button>
 </div>
 </section>
 <div id="msg"></div>
@@ -360,14 +397,17 @@ function setTab(which){
  $("tabCards").classList.toggle("on",which==="cards");
  $("tabQuiz").classList.toggle("on",which==="quiz");
  $("tabSync").classList.toggle("on",which==="sync");
+ $("tabExam").classList.toggle("on",which==="exam");
  $("cardsPanel").hidden=which!=="cards";
  $("quizPanel").hidden=which!=="quiz";
  $("syncPanel").hidden=which!=="sync";
+ $("examPanel").hidden=which!=="exam";
  if(which==="quiz"&&!quiz.length)startQuiz();
 }
 $("tabCards").onclick=()=>setTab("cards");
 $("tabQuiz").onclick=()=>setTab("quiz");
 $("tabSync").onclick=()=>setTab("sync");
+$("tabExam").onclick=()=>setTab("exam");
 $("modeImg").onclick=()=>{quizMode="img";$("modeImg").classList.add("on");$("modeName").classList.remove("on");startQuiz()};
 $("modeName").onclick=()=>{quizMode="name";$("modeName").classList.add("on");$("modeImg").classList.remove("on");startQuiz()};
 /* 全班同步測驗：雲端 handshapeClassQuiz/rooms/{代碼}，與其他教材分開 */
@@ -670,6 +710,208 @@ try{const lastRoom=localStorage.getItem("handshapeSyncTeacher");
    syncRole="teacher";syncCode=lastRoom;syncMe=null;enterRoom()}}}catch(e){}
 $("joinRoomBtn").onclick=joinRoom;
 $("leaveRoomBtn").onclick=leaveRoom;
+
+/* 個人測驗（平時成績）：雲端 handshapeExam/rooms/{代碼}，與搶答練習分開。
+   學生自己作答自己交卷，滿分 100，無計時、無排行榜。 */
+const EXAM="/handshapeExam/rooms/";
+let examRole=null,examCode="",examMe=null,examState=null,examStudents={},examAnswers={},examSubmitted={},examTimer=null,examBusy=false,examQi=0,examSig="";
+function examScoreOf(key){
+ const st=examState;if(!st||!st.questions)return{correct:0,total:0,score:0,answered:0};
+ const mine=examAnswers[key]||{};let correct=0,answered=0;
+ st.questions.forEach((q,qi)=>{const c=mine[qi];if(c){answered++;if(c===q.id)correct++}});
+ return{correct,total:st.questions.length,answered,score:st.questions.length?Math.round(correct/st.questions.length*100):0};
+}
+async function createExam(){
+ if(examBusy)return;examBusy=true;$("createExamBtn").disabled=true;setMsg("建立考場中…");
+ try{
+  let code="";
+  for(let t=0;t<20&&!code;t++){
+   const c=String(Math.floor(1000+Math.random()*9000));
+   const old=await cloudGet(EXAM+c);
+   if(!old||(Date.now()-(old.created||0)>12*3600*1000))code=c;
+  }
+  if(!code)throw new Error("nocode");
+  const qs=makeQuestions($("examMode").value,+$("examCount").value,$("examScope").value);
+  await cloudPut(EXAM+code,{created:Date.now(),status:"lobby",total:qs.length,
+   mode:$("examMode").value,scope:$("examScope").value,questions:qs,ts:Date.now()});
+  examRole="teacher";examCode=code;examMe=null;
+  try{localStorage.setItem("handshapeExamTeacher",code)}catch(e){}
+  enterExam();setMsg("考場建立好了，把代碼告訴全班");
+ }catch(e){setMsg("建立失敗，檢查網路再試一次")}
+ examBusy=false;$("createExamBtn").disabled=false;
+}
+async function joinExam(){
+ if(examBusy)return;
+ const code=$("examJoinCode").value.trim(),cls=$("examJoinClass").value.trim(),
+  seat=$("examJoinSeat").value.trim(),name=$("examJoinName").value.trim();
+ if(!/^\d{4}$/.test(code)){setMsg("考場代碼要 4 位數字");return}
+ if(!/^\d+$/.test(cls)){setMsg("班級請填數字");return}
+ if(!/^\d+$/.test(seat)){setMsg("座號請填數字");return}
+ if(!name){setMsg("請填姓名");return}
+ examBusy=true;$("joinExamBtn").disabled=true;setMsg("加入中…");
+ try{
+  const room=await cloudGet(EXAM+code);
+  if(!room){setMsg("找不到這個考場，代碼再確認一次");return}
+  const key="c"+(+cls)+"s"+(+seat);
+  let token="";try{token=localStorage.getItem("handshapeExamToken_"+code)||""}catch(e){}
+  const existed=await cloudGet(EXAM+code+"/students/"+key);
+  if(existed&&existed.token&&existed.token!==token){
+   setMsg("這個班級座號已經有人加入了，檢查一下");return}
+  if(!token){token=Math.random().toString(36).slice(2)+Date.now().toString(36);
+   try{localStorage.setItem("handshapeExamToken_"+code,token)}catch(e){}}
+  examMe={key,cls:+cls,seat:+seat,name,token};examQi=0;
+  await cloudPut(EXAM+code+"/students/"+key,{cls:+cls,seat:+seat,name,token,joined:Date.now()});
+  examRole="student";examCode=code;enterExam();setMsg("加入成功");
+ }catch(e){setMsg("加入失敗，檢查網路再試一次")}
+ finally{examBusy=false;$("joinExamBtn").disabled=false}
+}
+function enterExam(){
+ $("examHome").hidden=true;$("examRoom").hidden=false;examSig="";
+ pollExam();clearInterval(examTimer);examTimer=setInterval(pollExam,1500);
+}
+function leaveExam(){
+ clearInterval(examTimer);examTimer=null;examSig="";
+ examRole=null;examCode="";examMe=null;examState=null;examStudents={};examAnswers={};examSubmitted={};
+ $("examRoom").hidden=true;$("examHome").hidden=false;setMsg("");
+}
+async function pollExam(){
+ if(!examCode)return;
+ try{
+  const room=await cloudGet(EXAM+examCode);
+  if(!room){setMsg("考場不見了，請重新加入");leaveExam();return}
+  examState=room;examStudents=room.students||{};examAnswers=room.answers||{};examSubmitted=room.submitted||{};
+  renderExam();
+ }catch(e){}
+}
+function examRows(){
+ return Object.entries(examStudents).map(([key,s])=>{
+  const sc=examScoreOf(key),sub=examSubmitted[key];
+  return{key,cls:s.cls,seat:s.seat,name:s.name,...sc,submitted:!!sub,subTs:sub?sub.ts:0};
+ }).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
+}
+function renderExam(){
+ const st=examState;if(!st)return;
+ const sig=syncStable({role:examRole,code:examCode,me:examMe,qi:examQi,state:st,students:examStudents,answers:examAnswers,submitted:examSubmitted});
+ if(sig===examSig)return;examSig=sig;
+ const rows=examRows(),submittedCount=rows.filter(r=>r.submitted).length;
+ let head="",body="",ctrl="";
+ if(examRole==="teacher"){
+  head=`考場代碼<div class="roomCode">${examCode}</div>已加入 ${rows.length} 人・已交卷 ${submittedCount} 人・共 ${st.total} 題（滿分 100）`;
+  const statusText=st.status==="lobby"?"等學生加入，好了就按開始考試":st.status==="open"?"考試進行中（學生各自作答）":"考試已結束";
+  body=`<div class="syncStat">${statusText}</div>`
+   +(rows.length?`<table class="resTable"><tr><th>班級</th><th>座號</th><th>姓名</th><th>進度</th><th>交卷</th><th>分數</th></tr>`
+    +rows.map(r=>`<tr><td>${r.cls}</td><td>${r.seat}</td><td>${esc(r.name)}</td><td>${r.answered}/${r.total}</td><td>${r.submitted?"✓ 已交":"—"}</td><td>${r.submitted||st.status==="finished"?r.score:"—"}</td></tr>`).join("")+"</table>"
+    :'<div class="feedback">還沒有學生加入</div>');
+  ctrl=(st.status==="lobby"?`<button class="syncBtn" id="examStart" ${rows.length?"":"disabled"}>開始考試</button>`:"")
+   +(st.status==="open"?`<button class="syncBtn" id="examFinish">結束考試</button>`:"")
+   +`<button class="syncBtn blue" id="examCsv">📄 下載成績 CSV</button>`
+   +`<button class="syncBtn blue" id="examPdf">🖨 成績 PDF（列印）</button>`;
+ }else{
+  const mine=examScoreOf(examMe.key),sub=examSubmitted[examMe.key];
+  head=`${esc(examMe.name)}（${examMe.cls} 班 ${examMe.seat} 號）・考場 ${examCode}`;
+  if(st.status==="lobby"){
+   body='<div class="feedback">等老師開始考試…</div>';
+  }else if(sub||st.status==="finished"){
+   body=`<div class="syncStat">${sub?"已交卷":"考試已結束（未交卷，以已作答計分）"}</div>
+    <div class="examScore">${mine.score} 分</div>
+    <div class="syncStat">答對 ${mine.correct} / ${mine.total} 題</div>`
+    +st.questions.map((q,qi)=>{
+      const x=byId(q.id),c=(examAnswers[examMe.key]||{})[qi];
+      return `<div class="feedback" style="text-align:left">第 ${qi+1} 題：${c?(c===q.id?"✓ 答對":"✗ 答錯（你選「"+esc(byId(c)?byId(c).name:c)+"」）"):"未作答"}，答案「${esc(x.name)}」，例子詞：${esc(x.example)}</div>`;
+     }).join("");
+  }else{
+   if(examQi>=st.questions.length)examQi=st.questions.length-1;
+   const q=st.questions[examQi],x=byId(q.id),chosen=(examAnswers[examMe.key]||{})[examQi];
+   body=`<div class="syncStat">第 ${examQi+1} / ${st.total} 題・已作答 ${mine.answered} / ${st.total} 題</div>`
+    +(q.mode==="img"
+      ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img src="${x.qimg}" alt="手形題目"></div>`
+      :`<div class="prompt">「${esc(x.name)}」手形是哪一張？</div>`)
+    +`<div class="opts">`+q.opts.map(id=>{
+       const o=byId(id),cls="opt examOpt"+(chosen===id?" sel":"");
+       return q.mode==="img"
+        ?`<button class="${cls}" data-id="${id}">${esc(o.name)}</button>`
+        :`<button class="${cls}" data-id="${id}"><img src="${o.qimg}" alt="手形選項"></button>`;
+      }).join("")+"</div>"
+    +`<div class="examNav"><button id="examPrev" ${examQi===0?"disabled":""}>← 上一題</button>
+      <button id="examNext" ${examQi===st.total-1?"disabled":""}>下一題 →</button></div>`;
+   ctrl=`<button class="syncBtn" id="examSubmit">交卷（已作答 ${mine.answered}/${st.total}）</button>`;
+  }
+ }
+ $("examStat").innerHTML=head;
+ $("examBody").innerHTML=body;
+ $("examControls").innerHTML=ctrl;
+ document.querySelectorAll(".examOpt").forEach(b=>b.onclick=()=>examAnswer(b.dataset.id));
+ const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+ on("examStart",()=>examSet({status:"open",startedAt:Date.now()}));
+ on("examFinish",()=>{if(confirm("結束考試？還沒交卷的學生會以已作答計分。"))examSet({status:"finished"})});
+ on("examCsv",downloadExamCsv);
+ on("examPdf",printExamPdf);
+ on("examPrev",()=>{examQi=Math.max(0,examQi-1);examSig="";renderExam()});
+ on("examNext",()=>{examQi=Math.min(examState.total-1,examQi+1);examSig="";renderExam()});
+ on("examSubmit",submitExam);
+}
+async function examAnswer(choice){
+ if(examRole!=="student"||examState.status!=="open"||examSubmitted[examMe.key])return;
+ examAnswers[examMe.key]=examAnswers[examMe.key]||{};
+ examAnswers[examMe.key][examQi]=choice;examSig="";renderExam();
+ try{await cloudPut(EXAM+examCode+"/answers/"+examMe.key+"/"+examQi,choice)}
+ catch(e){setMsg("作答傳送失敗，檢查網路")}
+}
+async function submitExam(){
+ const mine=examScoreOf(examMe.key);
+ if(mine.answered<mine.total&&!confirm("還有 "+(mine.total-mine.answered)+" 題沒作答，確定交卷？"))return;
+ if(!confirm("交卷後不能再改答案，確定交卷？"))return;
+ const rec={ts:Date.now(),correct:mine.correct,total:mine.total,score:mine.score};
+ examSubmitted[examMe.key]=rec;examSig="";renderExam();
+ try{await cloudPut(EXAM+examCode+"/submitted/"+examMe.key,rec);setMsg("交卷成功")}
+ catch(e){setMsg("交卷傳送失敗，檢查網路再試")}
+}
+async function examSet(patch){
+ patch.ts=Date.now();Object.assign(examState,patch);examSig="";renderExam();
+ try{await cloudPatch(EXAM+examCode,patch)}catch(e){setMsg("傳送失敗，檢查網路再按一次")}
+}
+function examPerAnswers(key){
+ return examState.questions.map((q,qi)=>{
+  const c=(examAnswers[key]||{})[qi];
+  return c?(byId(c)?byId(c).name:c)+(c===q.id?"✓":"✗"):"未作答";
+ });
+}
+function downloadExamCsv(){
+ const st=examState,rows=examRows();
+ const head=["班級","座號","姓名","分數（滿分100）","答對","總題數","已作答","已交卷",
+  ...st.questions.map((q,i)=>"第"+(i+1)+"題（答案："+(byId(q.id)?byId(q.id).name:q.id)+"）")];
+ const csv="\ufeff"+[head,...rows.map(r=>[r.cls,r.seat,r.name,r.score,r.correct,r.total,r.answered,r.submitted?"是":"否",...examPerAnswers(r.key)])]
+  .map(line=>line.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ a.download="手形個人測驗_考場"+examCode+"_成績.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function printExamPdf(){
+ const rows=examRows(),w=window.open("","_blank");
+ if(!w){setMsg("瀏覽器擋住新視窗，請允許後再按一次");return}
+ const d=new Date();
+ w.document.write(`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>手形個人測驗成績</title>
+ <style>body{font-family:"Microsoft JhengHei",sans-serif;margin:32px;color:#333}h1{font-size:22px;text-align:center}
+ p{text-align:center;color:#666}table{width:100%;border-collapse:collapse;margin-top:16px}
+ th,td{border:1px solid #ccc;padding:8px;text-align:center}th{background:#fde3ef}
+ @media print{button{display:none}}</style></head><body>
+ <h1>台灣手語基本手形・個人測驗成績</h1>
+ <p>考場代碼 ${examCode}・共 ${examState.total} 題・滿分 100 分・${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</p>
+ <table><tr><th>班級</th><th>座號</th><th>姓名</th><th>分數</th><th>答對</th><th>已作答</th><th>交卷</th></tr>
+ ${rows.map(r=>`<tr><td>${r.cls}</td><td>${r.seat}</td><td>${esc(r.name)}</td><td>${r.score}</td><td>${r.correct}/${r.total}</td><td>${r.answered}/${r.total}</td><td>${r.submitted?"已交":"未交"}</td></tr>`).join("")}
+ </table><p>在列印視窗選「另存為 PDF」即可保存。</p>
+ <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+ w.document.close();
+}
+$("createExamBtn").onclick=createExam;
+try{const lastExam=localStorage.getItem("handshapeExamTeacher");
+ if(lastExam){const rb=$("resumeExamBtn");rb.hidden=false;rb.textContent="回到上次的考場（"+lastExam+"）";
+  rb.onclick=async()=>{const room=await cloudGet(EXAM+lastExam).catch(()=>null);
+   if(!room){setMsg("上次的考場已經不在了，請重新建立");rb.hidden=true;return}
+   examRole="teacher";examCode=lastExam;examMe=null;enterExam()}}}catch(e){}
+$("joinExamBtn").onclick=joinExam;
+$("leaveExamBtn").onclick=leaveExam;
 applyFilter();
 fetch(FB+"/handshapeEdits.json").then(r=>r.json()).then(d=>{
  if(d&&typeof d==="object"){Object.keys(d).forEach(k=>{if(d[k]&&(!edits[k]||(d[k].ts||0)>=(edits[k].ts||0)))edits[k]=d[k]});
