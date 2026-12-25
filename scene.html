@@ -91,8 +91,14 @@ body.hideZh .lineModal .bigZh{display:none}
 .popNav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;flex:0 0 auto}
 .popNav button{padding:12px 22px;border:none;border-radius:999px;background:#f6e3ec;color:#7a3b5c;font-size:17px;font-weight:900;cursor:pointer}
 .popNav .cnt{font-weight:800;color:#9a7285}
+.mLineEdit{display:grid;grid-template-columns:130px 1fr 1fr auto;gap:8px;margin:10px 0;align-items:end;background:#fdf3f8;border:2px solid #f6dbe8;border-radius:16px;padding:10px}
+.mLineEdit label{font-size:13px;font-weight:700;color:#9a5a7c;display:block;margin-bottom:4px}
+.mLineEdit input,.mLineEdit select{width:100%;padding:11px 12px;border:2px solid #f3c9dc;border-radius:12px;font-size:16.5px;outline:none;background:#fff;font-family:inherit}
+.mLineEdit .del{font-size:12.5px;padding:8px 10px;border-radius:999px;border:1px solid #e3c3d2;background:#fff;color:#9a7285;cursor:pointer;white-space:nowrap}
+#mSaveBtn{background:#d95f8e;color:#fff;border:none;font-size:15px;padding:9px 22px}
+#mMsg{text-align:center;color:#b04a7d;font-weight:800;min-height:24px;margin-top:8px}
 .viewScriptBtn{display:block;margin:14px auto 2px;padding:14px 34px;border:none;border-radius:999px;background:linear-gradient(135deg,#e58bb4,#d95f8e);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(217,95,142,.35)}
-@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.lineEdit{grid-template-columns:1fr 1fr}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(18dvh,150px)}.scriptModal .mHead{padding:12px 16px 2px}.scriptModal .mBody{padding:2px 14px 14px}.lineModal{padding:22px 18px 16px}.popNav button{padding:11px 16px;font-size:16px}}
+@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.lineEdit{grid-template-columns:1fr 1fr}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(18dvh,150px)}.scriptModal .mHead{padding:12px 16px 2px}.scriptModal .mBody{padding:2px 14px 14px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <img class="heroImg" id="heroImg" alt="生活情境手語短劇">
@@ -140,7 +146,7 @@ body.hideZh .lineModal .bigZh{display:none}
 <img class="mImg" id="mImg" alt="">
 <div class="mHead"><h2 id="mTitle"></h2><p class="mission" id="mMission"></p>
 <div class="roles" id="mRoles"></div>
-<div class="mTools"><button class="smallBtn" id="mHideZhBtn">隱藏中文</button><button class="smallBtn" id="mEditBtn">編輯劇本</button></div>
+<div class="mTools"><button class="smallBtn" id="mHideZhBtn">隱藏中文</button><button class="smallBtn" id="mEditBtn">✏️ 編輯對話</button><button class="smallBtn" id="mAddLineBtn" style="display:none">＋ 增加一句</button><button class="smallBtn" id="mSaveBtn" style="display:none">完成編輯</button></div><div id="mMsg"></div>
 <p class="mission" style="margin:8px 0 0;font-size:14.5px">點一句台詞，可以放大看、上一句／下一句。</p></div>
 <div class="mBody" id="mLines"></div>
 </div></div></div>
@@ -214,7 +220,7 @@ const DEFAULTS=[
 let scenes=JSON.parse(JSON.stringify(DEFAULTS));
 try{const s=JSON.parse(localStorage.getItem("sceneScenarios")||"null");
  if(s&&Array.isArray(s.items)&&s.items.length)scenes=s.items;}catch(e){}
-let cur=scenes[0].id, groupN=4, lastDraw=null, editing=false, lineIx=0;
+let cur=scenes[0].id, groupN=4, lastDraw=null, editing=false, modalEditing=false, lineIx=0;
 // tabs（分頁：一次只顯示一個部分）
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
@@ -261,7 +267,7 @@ function renderGrid(){
  $("scGrid").innerHTML=scenes.map(s=>`<button class="scard${s.id===cur?" sel":""}" data-id="${esc(s.id)}">
  <img src="${IMGS[s.img]||IMGS.school}" alt=""><div class="t">${esc(s.title)}</div>
  <div class="n">${esc(s.roles.join("・"))}｜${s.lines.length} 句</div></button>`).join("");
- document.querySelectorAll(".scard").forEach(c=>c.onclick=()=>{cur=c.dataset.id;editing=false;$("editor").classList.remove("on");renderGrid();renderScript();openScriptModal()});
+ document.querySelectorAll(".scard").forEach(c=>c.onclick=()=>{cur=c.dataset.id;editing=false;modalEditing=false;$("editor").classList.remove("on");renderGrid();renderScript();openScriptModal()});
 }
 function renderScript(){
  const s=sceneById(cur);
@@ -275,13 +281,33 @@ function renderScript(){
  $("mImg").src=IMGS[s.img]||IMGS.school;
  $("mTitle").textContent=s.title; $("mMission").textContent=s.mission;
  $("mRoles").innerHTML=$("scRoles").innerHTML;
- $("mLines").innerHTML=linesHtml;
- document.querySelectorAll("[data-line]").forEach(el=>el.onclick=()=>{if(editing)return;openLinePop(+el.dataset.line)});
+ if(modalEditing){renderModalEditor(s)}else{$("mLines").innerHTML=linesHtml}
+ document.querySelectorAll("[data-line]").forEach(el=>el.onclick=()=>{if(editing||modalEditing)return;openLinePop(+el.dataset.line)});
  syncHideZhBtns();
 }
 function syncHideZhBtns(){const t=document.body.classList.contains("hideZh")?"顯示中文":"隱藏中文";
  if($("hideZhBtn"))$("hideZhBtn").textContent=t; if($("mHideZhBtn"))$("mHideZhBtn").textContent=t}
-function openScriptModal(){renderScript();$("scriptOverlay").classList.add("on");$("mLines").scrollTop=0;document.body.style.overflow="hidden"}
+function renderModalEditor(s){
+ const roleOpts=sel=>s.roles.map((r,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(r)}</option>`).join("");
+ $("mLines").innerHTML=s.lines.map((l,i)=>`<div class="mLineEdit" data-i="${i}">
+  <div><label>角色</label><select class="mlRole">${roleOpts(l[0])}</select></div>
+  <div><label>手語語序</label><input class="mlGloss" value="${esc(l[1])}"></div>
+  <div><label>中文</label><input class="mlZh" value="${esc(l[2])}"></div>
+  <button class="del" type="button">刪除這一句</button></div>`).join("");
+ document.querySelectorAll("#mLines .del").forEach(b=>b.onclick=()=>{collectModalEditor();const s2=sceneById(cur);s2.lines.splice(+b.closest(".mLineEdit").dataset.i,1);renderScript()});
+}
+function collectModalEditor(){
+ const s=sceneById(cur);
+ const rows=[...document.querySelectorAll("#mLines .mLineEdit")];
+ if(rows.length)s.lines=rows.map(row=>[+row.querySelector(".mlRole").value,glossNorm(row.querySelector(".mlGloss").value),row.querySelector(".mlZh").value.trim()]);
+ return s;
+}
+function syncModalEditBtns(){
+ $("mEditBtn").textContent=modalEditing?"取消編輯":"✏️ 編輯對話";
+ $("mAddLineBtn").style.display=modalEditing?"":"none";
+ $("mSaveBtn").style.display=modalEditing?"":"none";
+}
+function openScriptModal(){renderScript();syncModalEditBtns();$("scriptOverlay").classList.add("on");$("mLines").scrollTop=0;document.body.style.overflow="hidden"}
 function closeScriptModal(){$("scriptOverlay").classList.remove("on");if(!$("lineOverlay").classList.contains("on"))document.body.style.overflow=""}
 function openLinePop(ix){const s=sceneById(cur);if(!s.lines.length)return;
  lineIx=((ix%s.lines.length)+s.lines.length)%s.lines.length;
@@ -299,10 +325,19 @@ $("lineClose").onclick=closeLinePop;
 $("scriptOverlay").addEventListener("click",e=>{if(e.target.id==="scriptOverlay")closeScriptModal()});
 $("lineOverlay").addEventListener("click",e=>{if(e.target.id==="lineOverlay")closeLinePop()});
 $("mHideZhBtn").onclick=()=>{document.body.classList.toggle("hideZh");syncHideZhBtns()};
-$("mEditBtn").onclick=()=>{closeScriptModal();
- document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==="script"));
- document.querySelectorAll(".panel").forEach(pn=>pn.classList.toggle("on",pn.id==="panel-script"));
- openEditor();$("editor").scrollIntoView({behavior:"smooth",block:"start"})};
+$("mEditBtn").onclick=()=>{
+ if(modalEditing){modalEditing=false;$("mMsg").textContent="";syncModalEditBtns();renderScript();return}
+ modalEditing=true;$("mMsg").textContent="直接改每一句，改完按「完成編輯」保存。";syncModalEditBtns();renderScript();
+ const f=document.querySelector("#mLines .mlGloss");if(f)f.focus()};
+$("mAddLineBtn").onclick=()=>{collectModalEditor();sceneById(cur).lines.push([0,"",""]);renderScript();
+ const rows=document.querySelectorAll("#mLines .mLineEdit");const last=rows[rows.length-1];
+ if(last){last.scrollIntoView({block:"center"});last.querySelector(".mlGloss").focus()}};
+$("mSaveBtn").onclick=()=>{const s=collectModalEditor();
+ s.lines=s.lines.filter(l=>l[1]);
+ if(!s.lines.length){$("mMsg").textContent="至少要有一句台詞";return}
+ modalEditing=false;syncModalEditBtns();persistScenes();renderGrid();renderScript();
+ if(lastDraw)showDraw(sceneById(lastDraw));
+ $("mMsg").textContent="已保存（雲端）"};
 document.addEventListener("keydown",e=>{
  if($("lineOverlay").classList.contains("on")){
   if(e.key==="Escape")closeLinePop();
@@ -382,7 +417,7 @@ function bindEditor(){
   persistScenes();renderGrid();renderScript();if(lastDraw)showDraw(sceneById(lastDraw))};
 }
 function openEditorKeep(){const y=window.scrollY;openEditor();window.scrollTo(0,y)}
-$("editBtn").onclick=()=>{editing?($("editor").classList.remove("on"),editing=false):openEditor()};
+$("editBtn").onclick=()=>{if(editing){$("editor").classList.remove("on");editing=false}else{openEditor();$("editor").scrollIntoView({behavior:"smooth",block:"start"});const f=$("edTitle");if(f)setTimeout(()=>f.focus(),350)}};
 // 拍攝清單
 const CHECKS=["全組 3–4 人都入鏡，每個人都有台詞","手機放腳架或桌上固定，橫式錄影","畫面看得到每個人的臉和雙手（手語空間完整）","光線夠亮，臉不要背光","先排練一次，台詞和表情都順","安靜的環境，開錄前喊「預備——開始」","錄完馬上看一次，檢查手有沒有被切掉","不滿意就重拍，選最好的一次交出"];
 $("checks").innerHTML=CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}"><span>${esc(c)}</span></label>`).join("");
@@ -406,7 +441,7 @@ $("tStart").onclick=()=>{
 $("tReset").onclick=()=>{clearInterval(timer);timer=null;remain=total;$("tStart").textContent="▶ 開始計時";clockText()};
 clockText();renderNames();renderGrid();renderScript();
 fetch(FB+"/sceneScenarios.json").then(r=>r.json()).then(d=>{
- if(d&&Array.isArray(d.items)&&d.items.length&&!editing){
+ if(d&&Array.isArray(d.items)&&d.items.length&&!editing&&!modalEditing){
   const localTs=(()=>{try{return JSON.parse(localStorage.getItem("sceneScenarios")||"{}").ts||0}catch(e){return 0}})();
   if((d.ts||0)>=localTs){scenes=d.items;if(!scenes.find(s=>s.id===cur))cur=scenes[0].id;
    try{localStorage.setItem("sceneScenarios",JSON.stringify(d))}catch(e){}

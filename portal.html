@@ -100,10 +100,10 @@ function render(){
 }
 function persist(note){
  localStorage.setItem("portalLinks",JSON.stringify(mine));
- $("msg").textContent="保存中…";
+ $("msg").textContent="保存中…";if($("mMsg"))$("mMsg").textContent="保存中…";
  fetch(FB+"/portalLinks.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(mine)})
-  .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"已保存（雲端）"})
-  .catch(()=>{$("msg").textContent="已保存（本機），雲端稍後再試"});
+  .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"已保存（雲端）";if($("mMsg"))$("mMsg").textContent=note||"已保存（雲端）"})
+  .catch(()=>{$("msg").textContent="已保存（本機），雲端稍後再試";if($("mMsg"))$("mMsg").textContent="已保存（本機），雲端稍後再試"});
 }
 function normUrl(u){u=u.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;return u}
 function startEdit(id){
