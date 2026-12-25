@@ -110,6 +110,37 @@ body.hideZh .lineModal .bigZh{display:none}
 .ovCard h3{margin:0 0 8px;color:#7a3b5c;font-size:20px}
 .ovCard p{margin:5px 0;font-size:15.5px;line-height:1.6;color:#6b4a5c}
 .ovCard a{display:inline-block;margin-top:10px;padding:9px 20px;border-radius:999px;background:#d95f8e;color:#fff;text-decoration:none;font-weight:900;font-size:15.5px}
+.ovActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ovPdfBtn{margin-top:10px;padding:9px 20px;border-radius:999px;border:2px solid #d95f8e;background:#fff;color:#b04a7d;font-weight:900;font-size:15.5px;cursor:pointer;font-family:inherit}
+#ovPdfBtn{background:#d95f8e;color:#fff;border-color:#d95f8e;font-size:15px;padding:10px 22px}
+#printArea{display:none}
+@media print{
+ @page{size:A4;margin:13mm}
+ html,body{background:#fff!important}
+ body{margin:0;color:#3d2b35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main,.modalOverlay{display:none!important}
+ #printArea{display:block!important;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+ .printCover{border-bottom:3px solid #d95f8e;padding-bottom:10px;margin-bottom:16px}
+ .printCover h1{font-size:25px;margin:0 0 4px;color:#7a3b5c}
+ .printCover p{font-size:13px;margin:0;color:#7d5a6b}
+ .printGroup{page-break-after:always;break-after:page}
+ .printGroup:last-child{page-break-after:auto;break-after:auto}
+ .printGroup h2{font-size:22px;margin:0 0 4px;color:#7a3b5c}
+ .printScenario{font-size:19px;font-weight:900;margin:10px 0 3px;color:#4a3440}
+ .printMission{font-size:13.5px;line-height:1.6;margin:0 0 12px;color:#6b4a5c}
+ .printMeta{font-size:13px;color:#7d5a6b;margin:0 0 10px}
+ table.printPeople{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px}
+ table.printPeople th,table.printPeople td{border:1px solid #e8c7d7;padding:7px 10px;text-align:left}
+ table.printPeople th{background:#fdf3f8;color:#7a3b5c}
+ .printLines{margin:0;padding:0;list-style:none}
+ .printLine{display:flex;gap:10px;align-items:flex-start;border:1px solid #f0d5e2;border-left:6px solid #d95f8e;border-radius:10px;padding:8px 11px;margin:0 0 7px;page-break-inside:avoid;break-inside:avoid}
+ .printLine .pNo{flex:0 0 24px;font-weight:900;color:#b04a7d;text-align:right}
+ .printLine .pWho{flex:0 0 118px;font-weight:900;color:#7a3b5c;line-height:1.45}
+ .printLine .pWho small{display:block;font-weight:700;color:#8a6a7a;font-size:12px}
+ .printLine .pGloss{font-size:16.5px;font-weight:800;line-height:1.5}
+ .printLine .pZh{font-size:13.5px;line-height:1.5;color:#6b4a5c;margin-top:1px}
+ .printEmpty{border:2px dashed #e8c7d7;border-radius:14px;padding:18px;font-size:15px;color:#7d5a6b;text-align:center}
+}
 @media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(10dvh,84px)}.scriptModal .mHead{padding:8px 14px 0}.scriptModal .mBody{padding:2px 12px 12px}.scriptModal .line .gl{font-size:19px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
@@ -151,11 +182,12 @@ body.hideZh .lineModal .bigZh{display:none}
 </section>
 
 <section class="panel" id="panel-overview">
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;color:#7a3b5c;flex:1" id="ovTitle">老師總覽</h2><button class="smallBtn" id="ovRefresh">🔄 重新整理</button></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;color:#7a3b5c;flex:1" id="ovTitle">老師總覽</h2><button class="smallBtn" id="ovRefresh">🔄 重新整理</button><button class="smallBtn" id="ovPdfBtn">📄 匯出本班全部 PDF</button></div>
 <div class="ovGrid" id="ovGrid"></div>
-<p class="count">學生用同一網址先選班級、再選自己的組別；不同班、不同組的情境、組員、角色和拍攝清單分開保存，互不影響。</p>
+<p class="count">學生用同一網址先選班級、再選自己的組別；不同班、不同組的情境、組員、角色和拍攝清單分開保存，互不影響。<br>匯出 PDF 會開啟列印視窗，請選「另存為 PDF」；每組各一頁起，含情境、組員、角色與完整對話。</p>
 </section>
 </main>
+<div id="printArea" aria-hidden="true"></div>
 <div class="modalOverlay" id="scriptOverlay" role="dialog" aria-modal="true" aria-label="情境劇本">
 <div class="modalWrap"><button class="modalX" id="scriptClose" aria-label="關閉">✕</button>
 <div class="scriptModal">
@@ -425,7 +457,77 @@ function renderOverview(){
   <p>🙋 組員（${g.groupN===3?3:4} 人）：${esc(memberTxt)}</p>
   <p>🎬 角色：${assignTxt}</p>
   <p>✅ 拍攝清單：${done} / ${typeof CHECKS!=="undefined"?CHECKS.length:8}</p>
-  <a href="scene.html?class=${cc}&group=${n}">開啟這組</a></div>`}).join("");
+  <div class="ovActions"><a href="scene.html?class=${cc}&group=${n}">開啟這組</a><button class="ovPdfBtn" data-pdf-group="${n}">📄 本組 PDF</button></div></div>`}).join("");
+ el.querySelectorAll("[data-pdf-group]").forEach(b=>b.onclick=()=>exportScenePdf([+b.dataset.pdfGroup]));
+}
+
+// 匯出 PDF：老師總覽本班全部組別／單組，列印樣式一組一頁起
+function printLineRole(s,idx,n){
+ const r=s.lines[idx][0]; if(n===4||r<3)return r;
+ const dIdx=s.lines.slice(0,idx+1).filter(l=>l[0]===3).length-1; return dIdx%3;
+}
+function groupPrintHtml(cc,n,g){
+ g=g||{};
+ const groupCount=g.groupN===3?3:4;
+ const sc=g.draw?scenes.find(s=>s.id===g.draw):null;
+ const names=Array.isArray(g.names)?g.names:[];
+ const memberName=i=>names[i]||("組員"+(i+1));
+ const assign=Array.isArray(g.assign)?g.assign:[];
+ const roleOfMember=i=>sc&&assign[i]!==undefined?sc.roles[assign[i]]||"":"尚未分配";
+ const memberOfRole=r=>{
+  const i=assign.indexOf(r); return i>=0&&i<groupCount?memberName(i):"";
+ };
+ const done=Array.isArray(g.checks)?g.checks.filter(Boolean).length:0;
+ const people=Array.from({length:groupCount},(_,i)=>
+  `<tr><td>${esc(memberName(i))}</td><td>${esc(sc?roleOfMember(i):"尚未抽情境")}</td></tr>`).join("");
+ let body="";
+ if(!sc){
+  body=`<div class="printEmpty">這一組尚未抽情境，請先抽情境、填組員並分配角色後再匯出。</div>`;
+ }else{
+  const lines=sc.lines.map((l,ix)=>{
+   const r=printLineRole(sc,ix,groupCount);
+   const who=memberOfRole(r);
+   return `<li class="printLine"><span class="pNo">${ix+1}</span><span class="pWho">${esc(sc.roles[r]||"")}${who?`<small>${esc(who)}</small>`:""}</span><span><span class="pGloss">${esc(glossNorm(l[1]))}</span><div class="pZh">${esc(l[2])}</div></span></li>`;
+  }).join("");
+  body=`<div class="printScenario">🎭 ${esc(sc.title)}</div><p class="printMission">${esc(sc.mission)}</p>
+  <table class="printPeople"><thead><tr><th>組員</th><th>角色</th></tr></thead><tbody>${people}</tbody></table>
+  <ol class="printLines">${lines}</ol>`;
+ }
+ return `<section class="printGroup"><h2>${esc(classLabel(cc))} ${esc(groupLabel(n,cc))}</h2>
+ <p class="printMeta">${groupCount} 人一組・拍攝清單 ${done} / ${typeof CHECKS!=="undefined"?CHECKS.length:8}</p>${body}</section>`;
+}
+function buildPrintHtml(cc,groupNums){
+ const classData=classesCloud["c"+cc]||{};
+ const groups=groupNums&&groupNums.length?groupNums:classRegistry.groups[cc];
+ return `<div class="printCover"><h1>生活情境手語短劇</h1><p>${esc(classLabel(cc))}・共 ${groups.length} 組・每組劇本與人員</p></div>`
+  +groups.map(n=>groupPrintHtml(cc,n,classData["g"+n]||{})).join("");
+}
+function refreshScenesForPrint(){
+ return fetch(FB+"/sceneScenarios.json").then(r=>r.json()).then(d=>{
+  if(d&&Array.isArray(d.items)&&d.items.length&&!modalEditing){
+   const localTs=(()=>{try{return JSON.parse(localStorage.getItem("sceneScenarios")||"{}").ts||0}catch(e){return 0}})();
+   if((d.ts||0)>=localTs){scenes=mergeSceneDefaults(d.items);
+    try{localStorage.setItem("sceneScenarios",JSON.stringify({items:scenes,ts:d.ts||Date.now()}))}catch(e){}}
+  }
+ }).catch(()=>{});
+}
+function exportScenePdf(groupNums){
+ const cc=currentClass();
+ const btn=$("ovPdfBtn"); const oldText=btn?btn.textContent:"";
+ if(btn){btn.disabled=true;btn.textContent="準備 PDF…"}
+ Promise.all([loadClassesCloud(),refreshScenesForPrint()]).catch(()=>{}).then(()=>{
+  ensureRegistryShape();
+  const groups=groupNums&&groupNums.length?groupNums:classRegistry.groups[cc].slice();
+  $("printArea").innerHTML=buildPrintHtml(cc,groups);
+  const oldTitle=document.title;
+  document.title=groups.length===1
+   ?`${classLabel(cc)}_${groupLabel(groups[0],cc)}_手語短劇`
+   :`${classLabel(cc)}_全部組別_手語短劇`;
+  const restore=()=>{document.title=oldTitle;window.removeEventListener("afterprint",restore)};
+  window.addEventListener("afterprint",restore);
+  if(btn){btn.disabled=false;btn.textContent=oldText}
+  setTimeout(()=>window.print(),60);
+ });
 }
 function migrateLegacyGroups(legacy){
  // 舊版 sceneGroups（只有組別）→ 第 1 班；只在第 1 班尚無雲端資料時搬，不覆蓋新資料
@@ -448,7 +550,7 @@ function migrateLegacyGroups(legacy){
 }
 function loadClassesCloud(){
  const getJson=u=>fetch(u).then(r=>r.json()).catch(()=>null);
- Promise.all([getJson(FB+"/sceneClasses.json"),getJson(FB+"/sceneGroups.json")]).then(([d,legacy])=>{
+ return Promise.all([getJson(FB+"/sceneClasses.json"),getJson(FB+"/sceneGroups.json")]).then(([d,legacy])=>{
   d=d||{}; classesCloud=d;
   const reg=d.registry;
   let registryDirty=false;
@@ -493,6 +595,7 @@ $("addGroupBtn").onclick=()=>{
  const inp=document.querySelector(`[data-alias="${next}"]`);if(inp)inp.focus()};
 $("aliasBtn").onclick=()=>{renderAliasEditor();$("aliasEditor").classList.toggle("on")};
 $("ovRefresh").onclick=loadClassesCloud;
+$("ovPdfBtn").onclick=()=>exportScenePdf();
 function rolesFor(s){return groupN===4?s.roles.slice(0,4):s.roles.slice(0,3)}
 function lineRole(s,idx){ // 3人時第4角色輪流分給前三人
  const r=s.lines[idx][0]; if(groupN===4||r<3)return r;
