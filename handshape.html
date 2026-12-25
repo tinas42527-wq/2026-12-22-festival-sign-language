@@ -7,15 +7,18 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 64px}
 .hero{border-radius:24px;padding:16px 16px 14px;margin-bottom:13px;text-align:center;background:linear-gradient(135deg,#f9c9dc,#fde3ef 40%,#fdf0d5 70%,#cfe6fb);box-shadow:0 14px 34px rgba(176,74,125,.18);border:2px solid #fff}
 h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 .sub{color:#8a556e;margin:0;font-size:15px;font-weight:600;line-height:1.6}
-.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
-.tabs button{padding:9px 18px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:15.5px;font-weight:800;color:#9a5a7c;cursor:pointer}
+.tabs{display:flex;gap:6px;justify-content:safe center;margin:10px 0;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:7px 14px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:14px;font-weight:800;color:#9a5a7c;cursor:pointer;white-space:nowrap;flex:0 0 auto;font-family:inherit}
 .tabs button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
 .panel{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(122,59,92,.12)}
-.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.filters button{padding:7px 14px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:14.5px;white-space:nowrap;font-family:inherit;font-weight:800;color:#9a5a7c;cursor:pointer}
-.filters button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
-.filters select,.filters input{padding:7px 12px;border:2px solid #f3c9dc;border-radius:999px;font-size:14.5px;min-height:38px;font-family:inherit;background:#fff;color:#5c3a4c;outline:none}
-.filters input{flex:1;min-width:140px}
+.filters{margin-bottom:12px}
+.filterRow{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding:2px 2px 6px;scrollbar-width:none}
+.filterRow::-webkit-scrollbar{display:none}
+.filterRow button{padding:6px 12px;border-radius:999px;border:2px solid #f3c9dc;background:#fff;font-size:13.5px;white-space:nowrap;font-family:inherit;font-weight:800;color:#9a5a7c;cursor:pointer;flex:0 0 auto}
+.filterRow button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
+.filterRow select{padding:6px 10px;border:2px solid #f3c9dc;border-radius:999px;font-size:13.5px;min-height:34px;font-family:inherit;background:#fff;color:#5c3a4c;outline:none;flex:0 0 auto;max-width:150px}
+.searchRow{display:flex;gap:8px;align-items:center;margin-top:2px}
+.searchRow input{flex:1;min-width:0;padding:7px 13px;border:2px solid #f3c9dc;border-radius:999px;font-size:14px;min-height:36px;font-family:inherit;background:#fff;color:#5c3a4c;outline:none}
 .count{color:#9a7285;font-weight:700;font-size:13.5px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .card{background:#fff;border:2px solid #fde3ef;border-radius:22px;padding:12px 10px 14px;text-align:center;cursor:pointer;box-shadow:0 6px 18px rgba(122,59,92,.08);transition:transform .15s,border-color .15s;position:relative}
@@ -116,7 +119,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 @keyframes rankIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .resTable tr.me td{background:#e3f0fd;font-weight:900}
 .examScore{font-size:52px;font-weight:900;color:#d95f8e;text-align:center;margin:8px 0}.examNav{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0;flex-wrap:wrap}.examNav button{border:2px solid #f3c9dc;background:#fff;color:#a04a72;font-weight:900;border-radius:999px;padding:9px 20px;cursor:pointer}.examNav button:disabled{opacity:.4}.opt.sel{border-color:#5b93cf;background:#e3f0fd}
-@media(max-width:640px){.syncGrid{grid-template-columns:1fr}main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:7px;margin:10px 0}.tabs button{padding:8px 15px;font-size:14.5px}.panel{padding:13px 11px}.filters{gap:6px}.filters button{padding:6px 12px;font-size:14px}.filters select,.filters input{padding:6px 11px;font-size:14px;min-height:36px}.filters input{min-width:120px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
+@media(max-width:640px){.syncGrid{grid-template-columns:1fr}main{padding:12px 10px 52px}.hero{padding:16px 12px 14px}.sub{font-size:14px}.tabs{gap:6px;margin:8px 0}.tabs button{padding:6px 12px;font-size:13.5px}.panel{padding:13px 11px}.filterRow button{padding:5px 11px;font-size:13px}.filterRow select{font-size:13px;min-height:32px}.searchRow input{font-size:13.5px;min-height:34px}.grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.opts{gap:10px}.bigcard{padding:12px 12px 12px;border-radius:22px}.bigcard img.main{height:min(44dvh,calc(94dvh - 320px));min-height:130px}.bigcard .nm{font-size:28px}.bigcard .ex{font-size:16px}.popnav button{padding:8px 16px;font-size:14.5px;min-height:42px}}
 </style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #e8b7cc;border-radius:999px;background:rgba(255,255,255,.92);color:#9b4d70;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(155,77,112,.08);position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>台灣手語基本手形</h1>
 <p class="sub">12 種主手形＋43 種副手形，共 55 種<br>點卡片看大圖，猜猜看練反應</p></div>
@@ -128,12 +131,16 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#7a3b5c}
 </div>
 <section class="panel" id="cardsPanel">
 <div class="filters">
+<div class="filterRow">
 <button data-kind="all" class="on">全部 55</button>
 <button data-kind="主">主手形 12</button>
 <button data-kind="副">副手形 43</button>
 <select id="famSel" aria-label="主手形家族"></select>
+</div>
+<div class="searchRow">
 <input id="q" type="search" placeholder="🔍 搜尋名稱或例子…" aria-label="搜尋">
 <span class="count" id="count"></span>
+</div>
 </div>
 <div class="grid" id="grid"></div>
 <p class="src">手形來源：手能生橋<br>整理、繪製：社團法人台灣手語研究發展協會<br>例子詞：手型研究論文表 3.1／3.2，老師可點卡片編輯</p>
