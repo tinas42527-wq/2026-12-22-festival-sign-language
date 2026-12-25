@@ -38,8 +38,6 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c}
 .scard .t{font-size:20px;font-weight:900;color:#7a3b5c;padding:12px 16px 2px}
 .scard .n{font-size:14.5px;color:#8a6a7a;padding:0 16px 14px;line-height:1.5}
 .scard.sel{border-color:#d95f8e}
-.scriptHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 6px}
-.scriptHead h2{margin:0;font-size:26px;color:#7a3b5c;flex:1}
 .smallBtn{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer;font-weight:700}
 .line{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:13px 16px;margin:10px 0;border-left:8px solid}
 .line .who{flex:0 0 auto;padding:5px 14px;border-radius:999px;font-weight:900;font-size:15px;margin-top:2px}
@@ -59,17 +57,6 @@ body.hideZh .line .zh{display:none}
 .tbtns button{padding:12px 26px;border-radius:999px;border:none;font-size:18px;font-weight:900;cursor:pointer}
 #tStart{background:#d95f8e;color:#fff}#tReset{background:#f6e3ec;color:#7a3b5c}
 .tip{background:#fdf6e3;border:2px solid #f3e2b3;border-radius:18px;padding:15px 18px;font-size:17px;line-height:1.75;margin:14px 0}
-.editor{display:none;margin-top:18px;border-top:2px dashed #f3c9dc;padding-top:16px}
-.editor.on{display:block}
-.editor h3{color:#7a3b5c;margin:6px 0 12px}
-.f label{font-size:14px;font-weight:700;color:#9a5a7c;display:block;margin:12px 0 4px}
-.f input,.f select{width:100%;padding:11px 13px;border:2px solid #f3c9dc;border-radius:13px;font-size:16.5px;outline:none;background:#fff;font-family:inherit}
-.lineEdit{display:grid;grid-template-columns:130px 1fr 1fr auto;gap:8px;margin:8px 0;align-items:end}
-.lineEdit .del{font-size:12.5px;padding:8px 10px;border-radius:999px;border:1px solid #e3c3d2;background:#fff;color:#9a7285;cursor:pointer;white-space:nowrap}
-.edBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.edBtns button{padding:12px 24px;border-radius:999px;border:none;font-size:16.5px;font-weight:900;cursor:pointer}
-#edSave{background:#d95f8e;color:#fff}.edSub{background:#f6e3ec;color:#7a3b5c}
-#msg{text-align:center;color:#b04a7d;font-weight:800;min-height:26px;margin-top:12px}
 .count{text-align:center;color:#9a7285;font-weight:700;margin-top:10px}
 .line{cursor:pointer}
 .modalOverlay{display:none;position:fixed;inset:0;z-index:110;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
@@ -121,7 +108,7 @@ body.hideZh .lineModal .bigZh{display:none}
 .ovCard h3{margin:0 0 8px;color:#7a3b5c;font-size:20px}
 .ovCard p{margin:5px 0;font-size:15.5px;line-height:1.6;color:#6b4a5c}
 .ovCard a{display:inline-block;margin-top:10px;padding:9px 20px;border-radius:999px;background:#d95f8e;color:#fff;text-decoration:none;font-weight:900;font-size:15.5px}
-@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.lineEdit{grid-template-columns:1fr 1fr}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(10dvh,84px)}.scriptModal .mHead{padding:8px 14px 0}.scriptModal .mBody{padding:2px 12px 12px}.scriptModal .line .gl{font-size:19px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
+@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(10dvh,84px)}.scriptModal .mHead{padding:8px 14px 0}.scriptModal .mBody{padding:2px 12px 12px}.scriptModal .line .gl{font-size:19px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <img class="heroImg" id="heroImg" alt="生活情境手語短劇">
@@ -149,14 +136,6 @@ body.hideZh .lineModal .bigZh{display:none}
 
 <section class="panel" id="panel-script">
 <div class="grid" id="scGrid"></div>
-<div class="scriptHead"><h2 id="scTitle"></h2>
-<button class="smallBtn" id="hideZhBtn">隱藏中文</button>
-<button class="smallBtn" id="editBtn">編輯劇本</button></div>
-<p class="mission" id="scMission"></p>
-<div class="roles" id="scRoles"></div>
-<div id="scLines"></div>
-<div class="editor f" id="editor"></div>
-<div id="msg"></div>
 </section>
 
 <section class="panel" id="panel-film">
@@ -254,7 +233,7 @@ const DEFAULTS=[
 let scenes=JSON.parse(JSON.stringify(DEFAULTS));
 try{const s=JSON.parse(localStorage.getItem("sceneScenarios")||"null");
  if(s&&Array.isArray(s.items)&&s.items.length)scenes=s.items;}catch(e){}
-let cur=scenes[0].id, groupN=4, lastDraw=null, editing=false, modalEditing=false, lineIx=0;
+let cur=scenes[0].id, groupN=4, lastDraw=null, modalEditing=false, lineIx=0;
 // 分組教室：?group=N 各組資料分開存雲端 sceneGroups/gN；無參數＝共用版（老師）
 const GROUP_ID=(()=>{const v=parseInt(new URLSearchParams(location.search).get("group"),10);return v>=1&&v<=20?v:null})();
 let memberNames=["","","",""], assignRoles=null, checkState=[];
@@ -353,7 +332,7 @@ function loadGroupsCloud(){
    const g=d["g"+GROUP_ID];
    if(g&&(g.ts||0)>localGroupTs){localGroupTs=g.ts||0;
     try{localStorage.setItem("sceneGroup_g"+GROUP_ID,JSON.stringify(g))}catch(e){}
-    if(!editing&&!modalEditing)applyGroupState(g)}
+    if(!modalEditing)applyGroupState(g)}
    else if(localGroupTs)saveGroupState();
   }
   renderGroupBar();renderOverview();
@@ -414,26 +393,23 @@ function renderGrid(){
  $("scGrid").innerHTML=scenes.map(s=>`<button class="scard${s.id===cur?" sel":""}" data-id="${esc(s.id)}">
  <img src="${IMGS[s.img]||IMGS.school}" alt=""><div class="t">${esc(s.title)}</div>
  <div class="n">${esc(s.roles.join("・"))}｜${s.lines.length} 句</div></button>`).join("");
- document.querySelectorAll(".scard").forEach(c=>c.onclick=()=>{cur=c.dataset.id;editing=false;modalEditing=false;$("editor").classList.remove("on");renderGrid();renderScript();openScriptModal()});
+ document.querySelectorAll(".scard").forEach(c=>c.onclick=()=>{cur=c.dataset.id;modalEditing=false;renderGrid();renderScript();openScriptModal()});
 }
 function renderScript(){
  const s=sceneById(cur);
- $("scTitle").textContent=s.title; $("scMission").textContent=s.mission;
- $("scRoles").innerHTML=rolesFor(s).map((r,i)=>`<span class="rolePill r${i}">${esc(r)}（${s.lines.filter((l,ix)=>lineRole(s,ix)===i).length} 句）</span>`).join("");
  const linesHtml=s.lines.map((l,ix)=>{const r=lineRole(s,ix);
   return `<div class="line L${r}" data-line="${ix}" title="點一下放大"><span class="who">${esc(s.roles[r])}</span>
   <div><div class="gl">${esc(glossNorm(l[1]))}</div><div class="zh">${esc(l[2])}</div></div></div>`}).join("");
- $("scLines").innerHTML=linesHtml;
- // 彈窗內容同步（點情境立即看台詞，不用滑到頁面最下方）
+ // 只在彈窗顯示劇本（卡片下方不再重複一份）
  $("mImg").src=IMGS[s.img]||IMGS.school;
  $("mTitle").textContent=s.title; $("mMission").textContent=s.mission;
- $("mRoles").innerHTML=$("scRoles").innerHTML;
+ $("mRoles").innerHTML=rolesFor(s).map((r,i)=>`<span class="rolePill r${i}">${esc(r)}（${s.lines.filter((l,ix)=>lineRole(s,ix)===i).length} 句）</span>`).join("");
  if(modalEditing){renderModalEditor(s)}else{$("mLines").innerHTML=linesHtml}
- document.querySelectorAll("[data-line]").forEach(el=>el.onclick=()=>{if(editing||modalEditing)return;openLinePop(+el.dataset.line)});
+ document.querySelectorAll("#mLines [data-line]").forEach(el=>el.onclick=()=>{if(modalEditing)return;openLinePop(+el.dataset.line)});
  syncHideZhBtns();
 }
 function syncHideZhBtns(){const t=document.body.classList.contains("hideZh")?"顯示中文":"隱藏中文";
- if($("hideZhBtn"))$("hideZhBtn").textContent=t; if($("mHideZhBtn"))$("mHideZhBtn").textContent=t}
+ if($("mHideZhBtn"))$("mHideZhBtn").textContent=t}
 function renderModalEditor(s){
  const roleOpts=sel=>s.roles.map((r,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(r)}</option>`).join("");
  $("mLines").innerHTML=s.lines.map((l,i)=>`<div class="mLineEdit" data-i="${i}">
@@ -497,74 +473,15 @@ $("lineOverlay").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX},
 $("lineOverlay").addEventListener("touchend",e=>{if(touchX===null)return;
  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
  if(Math.abs(dx)>45)openLinePop(lineIx+(dx<0?1:-1))},{passive:true});
-$("hideZhBtn").onclick=()=>{document.body.classList.toggle("hideZh");syncHideZhBtns()};
-// 編輯劇本（一題一組分開框框，雲端保存）
-function openEditor(){
- const s=sceneById(cur); editing=true;
- const roleOpts=sel=>s.roles.map((r,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(r)}</option>`).join("");
- $("editor").innerHTML=`<h3>編輯「${esc(s.title)}」</h3>
- <label>情境名稱</label><input id="edTitle" value="${esc(s.title)}">
- <label>任務說明</label><input id="edMission" value="${esc(s.mission)}">
- ${s.roles.map((r,i)=>`<label>角色 ${i+1}</label><input id="edRole${i}" value="${esc(r)}">`).join("")}
- <label>台詞（角色／手語語序／中文，一句一組）</label>
- <div id="edLines">${s.lines.map((l,i)=>lineEditHtml(l,i,roleOpts)).join("")}</div>
- <div class="edBtns"><button class="edSub" id="edAddLine">＋ 增加一句</button>
- <button class="edSub" id="edAddScene">＋ 新增情境</button>
- <button class="edSub" id="edDelScene">刪除這個情境</button>
- <button class="edSub" id="edRestore">還原預設劇本</button>
- <button id="edSave">完成編輯</button></div>`;
- $("editor").classList.add("on");
- bindEditor();
-}
-function lineEditHtml(l,i,roleOpts){
- return `<div class="lineEdit" data-i="${i}">
- <div><label>角色</label><select class="elRole">${roleOpts(l[0])}</select></div>
- <div><label>手語語序</label><input class="elGloss" value="${esc(l[1])}"></div>
- <div><label>中文</label><input class="elZh" value="${esc(l[2])}"></div>
- <button class="del">刪除這一句</button></div>`;
-}
-function collectEditor(){
- const s=sceneById(cur);
- s.title=$("edTitle").value.trim()||s.title;
- s.mission=$("edMission").value.trim();
- s.roles=s.roles.map((r,i)=>$("edRole"+i).value.trim()||r);
- s.lines=[...document.querySelectorAll("#edLines .lineEdit")].map(row=>[
-  +row.querySelector(".elRole").value,
-  glossNorm(row.querySelector(".elGloss").value),
-  row.querySelector(".elZh").value.trim()]).filter(l=>l[1]);
- return s;
-}
+// 保存劇本（編輯在彈窗內，雲端保存）
 function persistScenes(note){
  const payload={items:scenes,ts:Date.now()};
  try{localStorage.setItem("sceneScenarios",JSON.stringify(payload))}catch(e){}
- $("msg").textContent="保存中…";
+ $("mMsg").textContent="保存中…";
  fetch(FB+"/sceneScenarios.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-  .then(r=>{if(!r.ok)throw 0;$("msg").textContent=note||"已保存（雲端）"})
-  .catch(()=>{$("msg").textContent="已保存（本機），雲端稍後再試"});
+  .then(r=>{if(!r.ok)throw 0;$("mMsg").textContent=note||"已保存（雲端）"})
+  .catch(()=>{$("mMsg").textContent="已保存（本機），雲端稍後再試"});
 }
-function bindEditor(){
- document.querySelectorAll("#edLines .del").forEach(b=>b.onclick=()=>{collectEditor();b.closest(".lineEdit").remove();
-  const s=sceneById(cur);s.lines=s.lines;openEditorKeep()});
- $("edAddLine").onclick=()=>{collectEditor();sceneById(cur).lines.push([0,"",""]);openEditorKeep()};
- $("edAddScene").onclick=()=>{collectEditor();
-  const id="sc"+Date.now();
-  scenes.push({id,img:"school",title:"新情境",mission:"任務：",roles:["角色一","角色二","角色三","角色四"],
-   lines:[[0,"你好","你好。"],[1,"你好","你好。"],[2,"一起／練習","一起練習。"],[3,"好","好！"]]});
-  cur=id;persistScenes("已新增情境並保存（雲端）");renderGrid();renderScript();openEditor()};
- $("edDelScene").onclick=()=>{if(scenes.length<=1){$("msg").textContent="至少保留一個情境";return}
-  if(!confirm("刪除這個情境？"))return;
-  scenes=scenes.filter(s=>s.id!==cur);cur=scenes[0].id;lastDraw=null;assignRoles=null;
-  persistScenes("已刪除並保存（雲端）");renderGrid();renderScript();openEditor()};
- $("edRestore").onclick=()=>{if(!confirm("還原預設劇本？編輯過的內容會消失。"))return;
-  scenes=JSON.parse(JSON.stringify(DEFAULTS));cur=scenes[0].id;lastDraw=null;assignRoles=null;
-  persistScenes("已還原預設並保存（雲端）");renderGrid();renderScript();openEditor()};
- $("edSave").onclick=()=>{const s=collectEditor();
-  if(!s.lines.length){$("msg").textContent="至少要有一句台詞";return}
-  editing=false;$("editor").classList.remove("on");
-  persistScenes();renderGrid();renderScript();if(lastDraw)showDraw(sceneById(lastDraw),true)};
-}
-function openEditorKeep(){const y=window.scrollY;openEditor();window.scrollTo(0,y)}
-$("editBtn").onclick=()=>{if(editing){$("editor").classList.remove("on");editing=false}else{openEditor();$("editor").scrollIntoView({behavior:"smooth",block:"start"});const f=$("edTitle");if(f)setTimeout(()=>f.focus(),350)}};
 // 拍攝清單
 const CHECKS=["全組 3–4 人都入鏡，每個人都有台詞","手機放腳架或桌上固定，橫式錄影","畫面看得到每個人的臉和雙手（手語空間完整）","光線夠亮，臉不要背光","先排練一次，台詞和表情都順","安靜的環境，開錄前喊「預備——開始」","錄完馬上看一次，檢查手有沒有被切掉","不滿意就重拍，選最好的一次交出"];
 function renderChecks(){
@@ -593,13 +510,13 @@ $("tStart").onclick=()=>{
 $("tReset").onclick=()=>{clearInterval(timer);timer=null;remain=total;$("tStart").textContent="▶ 開始計時";clockText()};
 clockText();renderNames();renderGrid();renderScript();renderGroupBar();renderOverview();
 if(GROUP_ID){ // 學生組別：劇本共用唯讀，編輯與老師總覽只在共用版
- $("editBtn").style.display="none";$("mEditBtn").style.display="none";$("overviewTab").style.display="none";
+ $("mEditBtn").style.display="none";$("overviewTab").style.display="none";
  try{const g=JSON.parse(localStorage.getItem("sceneGroup_g"+GROUP_ID)||"null");
   if(g){localGroupTs=g.ts||0;applyGroupState(g)}}catch(e){}
 }
 loadGroupsCloud();
 fetch(FB+"/sceneScenarios.json").then(r=>r.json()).then(d=>{
- if(d&&Array.isArray(d.items)&&d.items.length&&!editing&&!modalEditing){
+ if(d&&Array.isArray(d.items)&&d.items.length&&!modalEditing){
   const localTs=(()=>{try{return JSON.parse(localStorage.getItem("sceneScenarios")||"{}").ts||0}catch(e){return 0}})();
   if((d.ts||0)>=localTs){scenes=d.items;if(!scenes.find(s=>s.id===cur))cur=scenes[0].id;
    try{localStorage.setItem("sceneScenarios",JSON.stringify(d))}catch(e){}
