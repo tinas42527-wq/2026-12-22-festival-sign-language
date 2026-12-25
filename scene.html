@@ -75,11 +75,18 @@ body.hideZh .line .zh{display:none}
 .modalOverlay{display:none;position:fixed;inset:0;z-index:110;background:rgba(43,26,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
 .modalOverlay.on{display:flex}
 .scriptModal{background:#fff;border-radius:26px;width:100%;max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(43,26,40,.45)}
-.scriptModal .mImg{width:100%;height:min(22dvh,190px);object-fit:cover;display:block;flex:0 0 auto}
-.scriptModal .mHead{padding:14px 20px 4px;flex:0 0 auto}
-.scriptModal .mHead h2{margin:0;font-size:clamp(24px,5vw,32px);color:#7a3b5c}
-.scriptModal .mTools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.scriptModal .mBody{padding:4px 20px 18px;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.scriptModal .mImg{width:100%;height:min(13dvh,110px);object-fit:cover;display:block;flex:0 0 auto}
+.scriptModal .mHead{padding:10px 18px 0;flex:0 0 auto}
+.scriptModal .mHead h2{margin:0;font-size:clamp(20px,4vw,26px);color:#7a3b5c}
+.scriptModal .mHead .mission{font-size:14.5px;line-height:1.45;margin:4px 0 0}
+.scriptModal .roles{flex-wrap:nowrap;overflow:hidden;gap:5px;margin-top:7px}
+.scriptModal .rolePill{padding:3px 9px;font-size:12.5px;white-space:nowrap}
+.scriptModal .smallBtn{font-size:12px;padding:4px 10px}
+.scriptModal .mTools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scriptModal .mBody{padding:2px 14px 12px;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.scriptModal .line{padding:9px 12px;margin:7px 0}
+.scriptModal .line .gl{font-size:20px}
+.scriptModal .line .zh{font-size:15px}
 .modalX{position:absolute;top:12px;right:12px;width:42px;height:42px;border:none;border-radius:999px;background:rgba(255,255,255,.92);color:#7a3b5c;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(43,26,40,.25);z-index:2}
 .modalWrap{position:relative;width:min(760px,94vw);max-height:94dvh;display:flex}
 .lineOverlay{z-index:120}
@@ -96,9 +103,9 @@ body.hideZh .lineModal .bigZh{display:none}
 .mLineEdit input,.mLineEdit select{width:100%;padding:11px 12px;border:2px solid #f3c9dc;border-radius:12px;font-size:16.5px;outline:none;background:#fff;font-family:inherit}
 .mLineEdit .del{font-size:12.5px;padding:8px 10px;border-radius:999px;border:1px solid #e3c3d2;background:#fff;color:#9a7285;cursor:pointer;white-space:nowrap}
 #mSaveBtn{background:#d95f8e;color:#fff;border:none;font-size:15px;padding:9px 22px}
-#mMsg{text-align:center;color:#b04a7d;font-weight:800;min-height:24px;margin-top:8px}
+#mMsg{text-align:center;color:#b04a7d;font-weight:800;font-size:13px;min-height:0;margin-top:2px}
 .viewScriptBtn{display:block;margin:14px auto 2px;padding:14px 34px;border:none;border-radius:999px;background:linear-gradient(135deg,#e58bb4,#d95f8e);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(217,95,142,.35)}
-@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.lineEdit{grid-template-columns:1fr 1fr}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(18dvh,150px)}.scriptModal .mHead{padding:12px 16px 2px}.scriptModal .mBody{padding:2px 14px 14px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
+@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 14px}.line .gl{font-size:20px}.lineEdit{grid-template-columns:1fr 1fr}.bigBtn{font-size:21px;padding:16px 34px}.scriptModal .mImg{height:min(10dvh,84px)}.scriptModal .mHead{padding:8px 14px 0}.scriptModal .mBody{padding:2px 12px 12px}.scriptModal .line .gl{font-size:19px}.lineModal{padding:22px 18px 16px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:11px 16px;font-size:16px}}
 </style></head><body><main>
 <a class="back" href="portal.html">← 回總入口</a>
 <img class="heroImg" id="heroImg" alt="生活情境手語短劇">
@@ -147,7 +154,7 @@ body.hideZh .lineModal .bigZh{display:none}
 <div class="mHead"><h2 id="mTitle"></h2><p class="mission" id="mMission"></p>
 <div class="roles" id="mRoles"></div>
 <div class="mTools"><button class="smallBtn" id="mHideZhBtn">隱藏中文</button><button class="smallBtn" id="mEditBtn">✏️ 編輯對話</button><button class="smallBtn" id="mAddLineBtn" style="display:none">＋ 增加一句</button><button class="smallBtn" id="mSaveBtn" style="display:none">完成編輯</button></div><div id="mMsg"></div>
-<p class="mission" style="margin:8px 0 0;font-size:14.5px">點一句台詞，可以放大看、上一句／下一句。</p></div>
+</div>
 <div class="mBody" id="mLines"></div>
 </div></div></div>
 <div class="modalOverlay lineOverlay" id="lineOverlay" role="dialog" aria-modal="true" aria-label="台詞">
