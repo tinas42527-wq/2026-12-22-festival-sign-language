@@ -29,20 +29,20 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#3e4377}
 .feedback{min-height:64px;text-align:center;font-size:18px;line-height:1.6;margin:16px 0 6px;font-weight:700}
 .next{display:block;margin:8px auto 0;padding:14px 38px;border:none;border-radius:999px;background:linear-gradient(135deg,#eee6fc,#cdb6ef);color:#333876;font-size:19px;font-weight:800;cursor:pointer}
 .next[hidden]{display:none}
-.grouph{grid-column:1/-1;text-align:center;color:#3e4377;margin:14px 0 2px;font-size:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{background:linear-gradient(150deg,#fefcff,#ece2fa);border-radius:24px;padding:0 0 18px;overflow:hidden;text-align:center;box-shadow:0 8px 24px rgba(62,67,119,.10);border:2px solid #f7f1fe}
-.card img{display:block;width:100%;max-width:none;aspect-ratio:440/600;height:auto;object-fit:cover;object-position:center 20%;border-radius:0}
-.card h3,.card .mean,.card p{padding-left:18px;padding-right:18px}.card .parts{padding-left:14px;padding-right:14px}.card .imgbar{padding-left:18px;padding-right:18px}.card textarea{width:calc(100% - 36px);margin:4px 18px}
-.card h3{margin:6px 0 4px;font-size:22px;color:#3e4377}
-.card .mean{font-weight:800;color:#704dad;margin-bottom:8px}
-.card p{margin:4px 0;font-size:15.5px;line-height:1.65;color:#4c5869;text-align:left}
+.grouph{grid-column:1/-1;text-align:center;color:#3e4377;margin:12px 0 0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+.card{background:linear-gradient(150deg,#fefcff,#ece2fa);border-radius:20px;padding:0 0 12px;overflow:hidden;text-align:center;box-shadow:0 8px 24px rgba(62,67,119,.10);border:2px solid #f7f1fe}
+.card img{display:block;width:100%;max-width:none;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 18%;border-radius:0}
+.card h3,.card .mean,.card p{padding-left:11px;padding-right:11px}.card .parts{padding-left:9px;padding-right:9px}.card .imgbar{padding-left:11px;padding-right:11px}.card textarea{width:calc(100% - 22px);margin:4px 11px}
+.card h3{margin:8px 0 2px;font-size:19px;color:#3e4377}
+.card .mean{font-weight:800;color:#704dad;margin-bottom:5px;font-size:15px}
+.card p{margin:3px 0;font-size:14px;line-height:1.55;color:#4c5869;text-align:left}
 .card .gloss{color:#6a4c9e;font-weight:800}
-.parts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
-.parts span{font-size:13.5px;font-weight:800;padding:4px 11px;border-radius:999px}
+.parts{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:7px 0 2px}
+.parts span{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px}
 .p-brow{background:linear-gradient(135deg,#f7f1fe,#e6dbfa);color:#6a4c9e}.p-mouth{background:linear-gradient(135deg,#f7f1fe,#e6dbfa);color:#6a4c9e}.p-sh{background:linear-gradient(135deg,#f7f1fe,#e6dbfa);color:#6a4c9e}
 .editbar{display:flex;justify-content:flex-end;margin-bottom:10px}
-.imgbar{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.imgbar button{font-size:12.5px;padding:6px 14px;border-radius:999px;border:1px solid #e2d4f7;background:linear-gradient(135deg,rgba(255,255,255,0.8),rgba(236,226,250,0.7));color:#55657c;cursor:pointer}
+.imgbar{display:flex;gap:8px;justify-content:flex-end;margin-top:7px}.imgbar button{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid #e2d4f7;background:linear-gradient(135deg,rgba(255,255,255,0.8),rgba(236,226,250,0.7));color:#55657c;cursor:pointer}
 .editbar button{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #e2d4f7;background:linear-gradient(135deg,rgba(255,255,255,0.8),rgba(236,226,250,0.7));color:#55657c;cursor:pointer}
 .card .videoWrap{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#9b7ed9,#9b7ed9);border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(62,67,119,.18)}
 .videoWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -60,6 +60,7 @@ input[type=url]:focus{border-color:#c9b3ec}
 textarea{width:100%;min-height:74px;border:2px solid #e2d4f7;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
 .card.clickable{cursor:pointer}.card.clickable:hover{border-color:#9b7ed9;box-shadow:0 12px 30px rgba(110,146,172,.20);transform:translateY(-3px)}
 .bigcard.cardpop{width:min(94vw,max(260px,calc(min(48dvh,calc(94dvh - 320px))*440/600)));padding:0 0 18px}.cardpop img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:440/600;object-fit:cover;object-position:center 20%;border-radius:0;box-shadow:none}.cardpop .exprname,.cardpop .exprmean,.cardpop .desc,.cardpop .gloss{padding-left:18px;padding-right:18px}.cardpop .parts{padding-left:14px;padding-right:14px}.cardpop .imgbar{padding-left:18px;padding-right:18px}.cardpop .popnav{padding-left:18px;padding-right:18px}
+.cardpop .parts span,.bigcard .parts span{font-size:13.5px;padding:4px 11px}
 .cardpop .desc{font-size:17px;line-height:1.65;color:#4c5869;margin:10px 0 2px}
 .cardpop .gloss{font-size:clamp(24px,5vw,34px);font-weight:900;color:#6a4c9e;margin:8px 0 2px}
 .popnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
@@ -108,17 +109,17 @@ textarea{width:100%;min-height:74px;border:2px solid #e2d4f7;border-radius:14px;
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 
 /* quiz one screen */
-body.quiz-on main{padding-top:8px;padding-bottom:10px}
+body.quiz-on main{padding:8px 10px 10px}
 body.quiz-on body.quiz-on .hero{padding:10px 16px 8px;margin-bottom:8px;border-radius:20px}
 body.quiz-on h1{font-size:clamp(24px,4vw,32px);margin:0}
 body.quiz-on .sub{display:none}
 body.quiz-on .tabs{margin:8px 0;gap:8px}
 body.quiz-on .tabs button{padding:8px 20px;font-size:16px}
-body.quiz-on .panel{padding:12px 16px;border-radius:20px}
+body.quiz-on .panel{padding:10px 12px;border-radius:20px}
 body.quiz-on .modes button{padding:7px 16px;font-size:15px}
 body.quiz-on .score{margin:7px 0 0;font-size:15px}
 body.quiz-on .prompt{font-size:clamp(19px,3.4vw,25px);line-height:1.4;margin:5px 0 10px}
-body.quiz-on .opts{grid-template-columns:repeat(4,1fr);gap:10px}body.quiz-on .opts:has(.opt>img){grid-template-columns:repeat(4,minmax(0,min(calc(min(36dvh,calc(100dvh - 470px))*440/600),calc((100% - 30px)/4))));justify-content:center}
+body.quiz-on .opts{grid-template-columns:repeat(4,1fr);gap:10px}
 body.quiz-on .opt{padding:8px;font-size:17px}
 body.quiz-on .opt:has(>img){padding:0!important}body.quiz-on .opt img{width:100%;max-width:none;height:100%;min-height:0}
 body.quiz-on .bigface{margin:0 0 8px}
@@ -128,21 +129,23 @@ body.quiz-on .next{padding:10px 34px;font-size:17px;margin-top:2px}
 body.quiz-on .next[hidden]{display:block;visibility:hidden}
 body.quiz-editing .hero{padding:18px}body.quiz-editing .sub{display:block}body.quiz-editing .opts,body.quiz-editing .prompt,body.quiz-editing .score,body.quiz-editing .modes,body.quiz-editing .bigface,body.quiz-editing .feedback,body.quiz-editing #nextBtn{display:none}
 @media(max-width:640px){
-body.quiz-on main{padding:6px 8px 8px}
-body.quiz-on .hero{padding:7px 10px 6px}
-body.quiz-on h1{font-size:23px}
-body.quiz-on .tabs button{padding:7px 13px;font-size:15px}
-body.quiz-on .panel{padding:9px 10px}
-body.quiz-on .modes{gap:6px}body.quiz-on .modes button{padding:6px 11px;font-size:14px}
-body.quiz-on .prompt{font-size:19px;margin:4px 0 7px}
-body.quiz-on .opts{grid-template-columns:1fr 1fr;gap:8px}body.quiz-on .opts:has(.opt>img){grid-template-columns:repeat(2,minmax(0,min(calc(min(23dvh,calc((100dvh - 385px)/2))*440/600),calc((100% - 8px)/2))));justify-content:center}
-body.quiz-on .opt{padding:6px;font-size:16px}
+body.quiz-on main{padding:4px 6px 8px}
+body.quiz-on .hero{padding:6px 10px 5px;margin-bottom:6px}
+body.quiz-on h1{font-size:22px}
+body.quiz-on .tabs{margin:6px 0}
+body.quiz-on .tabs button{padding:6px 12px;font-size:15px}
+body.quiz-on .panel{padding:8px}
+body.quiz-on .modes{gap:6px}body.quiz-on .modes button{padding:5px 11px;font-size:14px}
+body.quiz-on .score{margin:5px 0 0;font-size:14.5px}
+body.quiz-on .prompt{font-size:18.5px;line-height:1.35;margin:3px 0 6px}
+body.quiz-on .opts{grid-template-columns:repeat(2,1fr);gap:8px}
+body.quiz-on .opt{padding:10px 6px;font-size:17px}
 body.quiz-on .opt:has(>img){padding:0!important}body.quiz-on .opt img{width:100%;height:100%;min-height:0}
 body.quiz-on .bigface img{width:min(92vw,calc(min(29dvh,calc(100dvh - 455px))*440/600));height:auto;min-height:0}
-body.quiz-on .feedback{min-height:38px;font-size:15px;margin-top:6px}
+body.quiz-on .feedback{min-height:34px;font-size:15px;margin-top:5px}
 body.quiz-on .next{padding:9px 30px}
 }
-@media(max-width:640px){main{padding:14px 12px 56px}.panel{padding:16px 12px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:440/600;height:100%;object-fit:cover;object-position:center 20%}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:cover;object-position:center 20%}.tabs button{padding:11px 18px;font-size:16.5px}}
+@media(max-width:640px){main{padding:14px 8px 56px}.panel{padding:16px 12px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card h3{font-size:18px}.card p{font-size:13.5px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:440/600;height:100%;object-fit:cover;object-position:center 20%}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:cover;object-position:center 20%}.tabs button{padding:11px 18px;font-size:16.5px}}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #cards>.card:nth-child(4n+1),.method>div:nth-child(4n+1),.taskitem:nth-child(4n+1){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+2),.method>div:nth-child(4n+2),.taskitem:nth-child(4n+2){background:linear-gradient(150deg,#fefcff,#e2d4f7)}#cards>.card:nth-child(4n+3),.method>div:nth-child(4n+3),.taskitem:nth-child(4n+3){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+4),.method>div:nth-child(4n+4),.taskitem:nth-child(4n+4){background:linear-gradient(150deg,#fefcff,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+1),.modes>button:not(.on):nth-child(4n+1),.opts>.opt:not(.good):not(.bad):nth-child(4n+1){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+2),.modes>button:not(.on):nth-child(4n+2),.opts>.opt:not(.good):not(.bad):nth-child(4n+2){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+3),.modes>button:not(.on):nth-child(4n+3),.opts>.opt:not(.good):not(.bad):nth-child(4n+3){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+4),.modes>button:not(.on):nth-child(4n+4),.opts>.opt:not(.good):not(.bad):nth-child(4n+4){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}
@@ -164,7 +167,7 @@ body.quiz-on .next{padding:9px 30px}
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
 <button class="next" id="nextBtn" hidden>下一題</button>
-<div class="editbar" style="margin-top:14px"><button id="quizEditBtn">編輯測驗題目</button></div>
+<div class="editbar" style="margin-top:8px"><button id="quizEditBtn">編輯測驗題目</button></div>
 <div id="quizEditor" hidden>
 <p class="taskhint">一題一組：情境、手語語序、正確表情各填一個框。答案圖片可以選現有 20 種表情，也可以上傳自訂圖片。</p>
 <div id="quizItems"></div>
