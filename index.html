@@ -112,6 +112,40 @@ select{font:inherit;padding:8px;border:2px solid #c8ecd8;border-radius:10px}
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 /* 節日站卡：薄荷／藍／薰衣草／奶油／蜜桃五色系依站序輪替；站內詞彙/資訊同薄荷系，深淺交替 */
 .cards>.card:nth-child(5n+1){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.cards>.card:nth-child(5n+2){background:linear-gradient(150deg,#fcfeff,#e0eefa)}.cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#fefcff,#ece2fa)}.cards>.card:nth-child(5n+4){background:linear-gradient(150deg,#fffef8,#fdf3d7)}.cards>.card:nth-child(5n+5){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}.vocab>.vcard:nth-child(odd),.info>div:nth-child(odd){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.vocab>.vcard:nth-child(even),.info>div:nth-child(even){background:linear-gradient(150deg,#eefaf2,#cdeedd)}.secNav>button:not(.on):nth-child(odd),.roomPick>a:not(.on):nth-child(odd),.quiz .opt:nth-child(odd){background:linear-gradient(135deg,#eefaf2,#cdeedd)}.secNav>button:not(.on):nth-child(even),.roomPick>a:not(.on):nth-child(even),.quiz .opt:nth-child(even){background:linear-gradient(135deg,#fbfffc,#e0f5e9)}
+
+/* 浪漫清新漸層（2026-12-26，依總入口截圖）：列表頁薄荷→奶油→藍→薰衣草柔光；
+   進站後整站只用該站色系深淺（--st-* 由 render 依站序設定），不再整頁淡薄荷。 */
+body{--st-deep:#2f8f6e;--st-mid:#a9e8c6;--st-soft:#cdeedd;--st-pale:#eefaf2;--st-border:#9fdcc0;
+ background:linear-gradient(150deg,#dff6ea 0%,#fdf3d7 28%,#dff0fa 58%,#e9d7f2 100%);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 58% 42% at 10% 14%,rgba(169,232,198,.55),rgba(169,232,198,0) 72%),radial-gradient(ellipse 55% 44% at 52% 26%,rgba(174,205,243,.5),rgba(174,205,243,0) 74%),radial-gradient(ellipse 56% 46% at 90% 84%,rgba(205,182,239,.52),rgba(205,182,239,0) 74%),radial-gradient(ellipse 42% 34% at 84% 8%,rgba(253,227,170,.5),rgba(253,227,170,0) 72%)}
+body.stationView{background:linear-gradient(155deg,var(--st-soft) 0%,var(--st-pale) 42%,#ffffff 72%,var(--st-soft) 100%)}
+body.stationView::before{background:radial-gradient(ellipse 58% 42% at 10% 12%,var(--st-mid),transparent 72%),radial-gradient(ellipse 55% 46% at 92% 86%,var(--st-mid),transparent 74%);opacity:.42}
+.wrap{position:relative;z-index:1}
+h1{color:#333876;letter-spacing:.04em;text-shadow:0 2px 14px rgba(255,255,255,.8)}
+h2{color:#333876}.sub{color:#55657c;font-weight:700}
+.heroesWrap,.hero{border:2px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(112,77,173,.18)}
+.card{border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(62,67,119,.13)}
+.card b{color:#333876}.card .badge{box-shadow:0 4px 14px rgba(62,67,119,.22)}
+.cards>.card:nth-child(5n+1){background:linear-gradient(150deg,#eefaf2,#b7ecd0)}
+.cards>.card:nth-child(5n+2){background:linear-gradient(150deg,#eef6fe,#bcd8f6)}
+.cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#f7f1fe,#dccbf7)}
+.cards>.card:nth-child(5n+4){background:linear-gradient(150deg,#fff8e1,#fbe3a1)}
+.cards>.card:nth-child(5n+5){background:linear-gradient(150deg,#fff1e6,#ffd2b3)}
+.bar button{box-shadow:0 5px 16px rgba(62,67,119,.12)}
+.bar button.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0}
+body.stationView .secNav{background:linear-gradient(135deg,rgba(255,255,255,.94),var(--st-soft));border-color:var(--st-border);box-shadow:0 8px 22px rgba(62,67,119,.14)}
+body.stationView .secNav button{background:linear-gradient(135deg,#ffffff,var(--st-pale));border-color:var(--st-border);color:#55657c}
+body.stationView .secNav button.on,body.stationView .backBtn,body.stationView .roomPick a.on,body.stationView .roomBadge{background:linear-gradient(135deg,var(--st-pale),var(--st-mid));border-color:var(--st-border);color:#333876}
+body.stationView .info div,body.stationView .vocab>.vcard,body.stationView .quiz,body.stationView .editbox,body.stationView .task,body.stationView .vpop{background:linear-gradient(150deg,#ffffff,var(--st-soft));border-color:var(--st-border);box-shadow:0 8px 24px rgba(62,67,119,.10)}
+body.stationView .vocab>.vcard:nth-child(even),body.stationView .info>div:nth-child(even){background:linear-gradient(150deg,var(--st-pale),var(--st-mid))}
+body.stationView .vcard img,body.stationView .vcard .noimg,body.stationView .vpop img,body.stationView .vpop .noimg{background:linear-gradient(150deg,#ffffff,var(--st-pale))}
+body.stationView .info b,body.stationView .gloss .sep,body.stationView .expr,body.stationView .heroMeta .tag{color:var(--st-deep)}
+body.stationView button{border-color:var(--st-border)}
+body.stationView .quiz .opt{background:linear-gradient(135deg,#ffffff,var(--st-pale))}
+body.stationView .task{border-color:var(--st-mid)}
+body.stationView input,body.stationView textarea,body.stationView select{border-color:var(--st-border);background:linear-gradient(150deg,#ffffff,var(--st-pale))}
+body.stationView .vpopNav{background:linear-gradient(150deg,#ffffff,var(--st-soft));border-top-color:var(--st-border)}
 </style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -1069,9 +1103,11 @@ function buildQuiz(f){if(saved.quiz[f.id])return saved.quiz[f.id];
  {q:f.name+"會吃什麼？",gloss:"節日／吃／什麼？",...pick(seed+1,x=>x.food)},
  {q:f.name+"的祝賀語是哪一句？",gloss:"祝賀／話／哪一句？",...pick(seed+2,x=>x.greeting)}];}
 /* 站色：五色系依站序（薄荷/藍/薰衣草/奶油/蜜桃），徽章/選取/任務標籤共用 */
-const STATION_PALETTE=[["#3f9e7d","#e0f5e9"],["#4a7fb5","#e0eefa"],["#7a5fc0","#ece2fa"],["#b8933f","#fdf3d7"],["#d9825f","#ffe9d9"]];
-FESTIVALS.forEach((f,i)=>{const c=STATION_PALETTE[i%5];f.color=c[0];f.soft=c[1]});
-function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=saved.dlgSel[f.id],dlgCats=dlgCatsOf(f),quiz=buildQuiz(f);
+const STATION_PALETTE=[["#2f8f6e","#cdeedd","#a9e8c6","#eefaf2","#9fdcc0"],["#3f74ad","#d6e9fa","#aecdf3","#eef6fe","#a9cdf2"],["#704dad","#e6dbfa","#cdb6ef","#f7f1fe","#c9b3ec"],["#a87f2d","#fbe9b7","#f7dd8e","#fff8e1","#ecd28a"],["#c96f4a","#ffd9bf","#ffc9a3","#fff1e6","#ffb98a"]];
+FESTIVALS.forEach((f,i)=>{const c=STATION_PALETTE[i%5];f.color=c[0];f.soft=c[1];f.mid=c[2];f.pale=c[3];f.border=c[4]});
+function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
+ document.body.className=view==="station"?"stationView":"listView";
+ [["--st-deep",f.color],["--st-soft",f.soft],["--st-mid",f.mid],["--st-pale",f.pale],["--st-border",f.border]].forEach(([k,v])=>document.body.style.setProperty(k,v));const vocab=vocabOf(f),dlg=dlgDisplay(f),dlgSel=saved.dlgSel[f.id],dlgCats=dlgCatsOf(f),quiz=buildQuiz(f);
  const list=FESTIVALS.map(eff).filter(x=>filter==="all"||x.side===filter);
  let h=`<h1>${esc(saved.page.title)}</h1>
  <div class="roomRow">
@@ -1150,7 +1186,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  <div class="tabPane" data-pane="dialogue">
  <h2 id="sec-dialogue">祝賀對話</h2>
  <div class="bar" style="justify-content:flex-start">
-  <span class="pill" style="background:linear-gradient(135deg,#ffe8d6,#ffc9a3)">A 同學</span><span class="pill" style="background:linear-gradient(135deg,#d9ecfd,#aecdf3);color:#2f5b8a">B 同學</span>
+  <span class="pill" style="background:linear-gradient(135deg,${f.pale},${f.mid})">A 同學</span><span class="pill" style="background:linear-gradient(135deg,#ffffff,${f.soft});color:${f.color}">B 同學</span>
   <span>共 ${dlg.length} 句（A ${dlg.filter(x=>x.speaker==="A").length} 句、B ${dlg.filter(x=>x.speaker==="B").length} 句）</span>
   <button onclick="randomDlg()">🎲 隨機換一組</button>
   <button class="editBtn" onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
@@ -1166,8 +1202,8 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
   ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
  ${editingDlg?"":`<p class="note">點一句放大看，彈窗裡可直接切換上一句／下一句。</p>`}
  <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
-  return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`data-dlg-i="${i}" title="點一下放大看"`} style="background:${a?"linear-gradient(150deg,#fffaf5,#ffe9d9)":"linear-gradient(150deg,#fcfeff,#e0eefa)"};border-color:${a?"#7fc8a9":"#9fdcc0"}">
-   <span class="pill" style="background:${a?"linear-gradient(135deg,#ffe8d6,#ffc9a3)":"linear-gradient(135deg,#d9ecfd,#aecdf3)"};color:${a?"#333876":"#6a4c9e"}">${ln.speaker} 同學・${i+1}</span>
+  return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`data-dlg-i="${i}" title="點一下放大看"`} style="background:${a?`linear-gradient(150deg,${f.pale},${f.soft})`:"linear-gradient(150deg,#ffffff,"+f.pale+")"};border-color:${a?f.mid:f.border}">
+   <span class="pill" style="background:${a?`linear-gradient(135deg,${f.pale},${f.mid})`:"linear-gradient(135deg,#ffffff,"+f.soft+")"};color:${a?"#333876":f.color}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
     <input value="${esc(ln.zh)}" oninput="editDlg(${i},'zh',this.value)">
     <input value="${esc(ln.expr)}" oninput="editDlg(${i},'expr',this.value)">
@@ -1249,10 +1285,10 @@ function dlgPopHtml(f,dlg){
  if(dlgPop<0||dlgPop>=dlg.length)dlgPop=Math.max(0,Math.min(dlgPop,dlg.length-1));
  const i=dlgPop,ln=dlg[i],a=ln.speaker==="A";
  return`<div class="vpopOverlay" onclick="if(event.target===this)closeDlgPop()">
- <div class="vpop ${big?"big":""}" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?"linear-gradient(150deg,#fffaf5,#ffe9d9)":"linear-gradient(150deg,#fcfeff,#e0eefa)"};border-left:10px solid ${a?"#ffb98a":"#a9cdf2"}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
+ <div class="vpop ${big?"big":""}" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?`linear-gradient(150deg,${f.pale},${f.soft})`:"linear-gradient(150deg,#ffffff,"+f.pale+")"};border-left:10px solid ${a?f.mid:f.border}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
  <button type="button" class="vpopClose" onclick="closeDlgPop()" aria-label="關閉">✕</button>
  <div class="vpopFest">${esc(f.name)}・祝賀對話</div>
- <span class="pill" style="background:${a?"linear-gradient(135deg,#ffe8d6,#ffc9a3)":"linear-gradient(135deg,#d9ecfd,#aecdf3)"};color:${a?"#333876":"#6a4c9e"};font-size:19px;padding:6px 22px">${ln.speaker} 同學</span>
+ <span class="pill" style="background:${a?`linear-gradient(135deg,${f.pale},${f.mid})`:"linear-gradient(135deg,#ffffff,"+f.soft+")"};color:${a?"#333876":f.color};font-size:19px;padding:6px 22px">${ln.speaker} 同學</span>
  <div class="dgloss">${glossHtml(ln.gloss)}</div>
  ${hideZh?"":`<div class="zh" style="font-size:clamp(20px,3vw,26px)">${esc(ln.zh)}</div>`}
  <div class="dexpr">表情：${esc(ln.expr)}</div>
