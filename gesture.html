@@ -18,6 +18,7 @@ main{max-width:880px;margin:0 auto;padding:6px 12px 52px;font-size:15px}
 .tabs button .draghandle:active{cursor:grabbing}
 .tabs button .draghandle:focus-visible{outline:2px solid #5fb894;outline-offset:1px}
 .tabs button.dragging{opacity:.35;border-style:dashed}
+body.tabDragging{overflow:hidden;overscroll-behavior:none}
 .tabDragClone{position:fixed;z-index:220;pointer-events:none;margin:0;white-space:nowrap;border:1.5px solid #9fdcc0;background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876;border-radius:999px;padding:5px 11px;font-size:13px;line-height:1.35;font-weight:800;font-family:inherit;box-shadow:0 10px 24px rgba(62,67,119,.28);transform:rotate(-1.5deg)}
 section.page{display:none}section.page.on{display:block}
 .card{background:linear-gradient(135deg,rgba(255,255,255,0.94),rgba(224,245,233,0.84));border:2px solid #fff;border-radius:19px;padding:15px 16px;box-shadow:0 8px 20px rgba(62,67,119,.10);margin-bottom:12px}
@@ -248,11 +249,20 @@ function normGestureSeq(){const c=state.gestureCount;
 normGestureSeq();
 if(!state.texts||typeof state.texts!=="object")state.texts={};
 if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
+// Firebase 不接受鍵名含 . $ # [ ] /（例如 tab.video、vs.entryNext），存雲端前先編碼、讀回來再解碼
+function fbKey(k,enc){return enc?String(k).replace(/%/g,"%25").replace(/\./g,"%2E").replace(/\$/g,"%24").replace(/#/g,"%23").replace(/\[/g,"%5B").replace(/\]/g,"%5D").replace(/\//g,"%2F")
+ :String(k).replace(/%2E/gi,".").replace(/%24/g,"$").replace(/%23/g,"#").replace(/%5B/gi,"[").replace(/%5D/gi,"]").replace(/%2F/gi,"/").replace(/%25/g,"%")}
+function fbMap(v,enc){if(Array.isArray(v))return v.map(x=>fbMap(x,enc));
+ if(v&&typeof v==="object"){const o={};Object.keys(v).forEach(k=>{o[fbKey(k,enc)]=fbMap(v[k],enc)});return o}return v}
 function saveState(){state.ts=Date.now();localSet("gestureState",state);setSave("保存中…");
  clearTimeout(saveTimer);saveTimer=setTimeout(()=>{
-  fetch(FB+"/gestureState.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)})
-  .then(r=>{if(!r.ok)throw new Error(r.status);setSave("已保存（雲端）")})
-  .catch(()=>setSave("雲端保存失敗，已先存在這台裝置"))},700)}
+  const body=JSON.stringify(fbMap(state,true));
+  const put=()=>fetch(FB+"/gestureState.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:body})
+   .then(r=>{if(!r.ok)throw new Error(r.status)});
+  put().then(()=>setSave("已保存（雲端）"))
+  .catch(()=>new Promise(res=>setTimeout(res,1200)).then(put)
+   .then(()=>setSave("已保存（雲端）"))
+   .catch(()=>setSave("雲端保存失敗，已先存在這台裝置")))},700)}
 
 let editing=false;
 function texts(){if(!state.texts||typeof state.texts!=="object")state.texts={};return state.texts}
@@ -408,7 +418,22 @@ function restoreTabOrder(){state.tabOrder=TABS.map(t=>t[0]);saveState();render()
 function tabsHtml(){return orderedTabs().map(t=>`<button data-tab="${t[0]}" class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${editing?`<span class="draghandle" data-noedit tabindex="0" role="button" aria-label="拖拉調整「${t[1]}」的順序，也可用左右方向鍵移動" title="拖拉調整順序" onclick="event.stopPropagation()" onpointerdown="tabDragStart(event,'${t[0]}')" onkeydown="tabDragKey(event,'${t[0]}')">⠿</span>`:""}<span data-tk="!tab.${t[0]}" onclick="if(editing)event.stopPropagation()">${t[1]}</span></button>`).join("")+
  `<button data-noedit onclick="toggleBig()">${document.body.classList.contains("big")?"一般字體":"投影大字"}</button>`}
 let tabDrag=null;
+function tabDragCleanup(){if(!tabDrag)return null;const d=tabDrag;tabDrag=null;
+ clearInterval(d.timer);if(d.clone)d.clone.remove();
+ document.querySelectorAll(".tabDragClone").forEach(el=>el.remove());
+ if(d.btn)d.btn.classList.remove("dragging");
+ document.body.classList.remove("tabDragging");
+ window.removeEventListener("pointermove",tabDragMove);
+ window.removeEventListener("pointerup",tabDragEnd);
+ window.removeEventListener("pointercancel",tabDragEnd);
+ window.removeEventListener("touchmove",tabDragBlockScroll);
+ window.removeEventListener("blur",tabDragEnd);
+ document.removeEventListener("visibilitychange",tabDragVis);
+ return d}
+function tabDragBlockScroll(e){if(tabDrag)e.preventDefault()}
+function tabDragVis(){if(document.hidden)tabDragEnd()}
 function tabDragStart(e,id){if(!editing||(e.pointerType==="mouse"&&e.button>0))return;
+ tabDragCleanup();document.querySelectorAll(".tabDragClone").forEach(el=>el.remove());
  const btn=e.currentTarget.closest("button[data-tab]");if(!btn)return;
  e.preventDefault();e.stopPropagation();
  const rect=btn.getBoundingClientRect(),nav=$("tabs");
@@ -418,13 +443,20 @@ function tabDragStart(e,id){if(!editing||(e.pointerType==="mouse"&&e.button>0))r
  clone.style.width=rect.width+"px";clone.style.height=rect.height+"px";
  clone.style.left=rect.left+"px";clone.style.top=rect.top+"px";
  document.body.appendChild(clone);btn.classList.add("dragging");
- tabDrag={id:id,btn:btn,clone:clone,nav:nav,startX:e.clientX,left:rect.left,lastX:e.clientX,timer:null};
+ tabDrag={id:id,btn:btn,clone:clone,nav:nav,startX:e.clientX,left:rect.left,lastX:e.clientX,timer:null,pointerId:e.pointerId};
+ document.body.classList.add("tabDragging");
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(err){}
- e.currentTarget.addEventListener("pointermove",tabDragMove);
- e.currentTarget.addEventListener("pointerup",tabDragEnd,{once:true});
- e.currentTarget.addEventListener("pointercancel",tabDragEnd,{once:true});
+ // 結束事件掛在 window：手指滑出、通知打斷、切換 App 時也不會留下殘影
+ window.addEventListener("pointermove",tabDragMove,{passive:false});
+ window.addEventListener("pointerup",tabDragEnd);
+ window.addEventListener("pointercancel",tabDragEnd);
+ window.addEventListener("touchmove",tabDragBlockScroll,{passive:false});
+ window.addEventListener("blur",tabDragEnd);
+ document.addEventListener("visibilitychange",tabDragVis);
  tabDrag.timer=setInterval(tabDragAutoScroll,30)}
-function tabDragMove(e){if(!tabDrag)return;e.preventDefault();tabDrag.lastX=e.clientX;
+function tabDragMove(e){if(!tabDrag)return;
+ if(e.pointerId!==undefined&&tabDrag.pointerId!==undefined&&e.pointerId!==tabDrag.pointerId)return;
+ e.preventDefault();tabDrag.lastX=e.clientX;
  tabDrag.clone.style.left=(tabDrag.left+e.clientX-tabDrag.startX)+"px";tabDragPlace(e.clientX)}
 function tabDragPlace(x){const nav=tabDrag.nav,btn=tabDrag.btn;
  const others=[...nav.querySelectorAll("button[data-tab]")].filter(b=>b!==btn);
@@ -435,7 +467,9 @@ function tabDragPlace(x){const nav=tabDrag.nav,btn=tabDrag.btn;
 function tabDragAutoScroll(){if(!tabDrag)return;const r=tabDrag.nav.getBoundingClientRect(),x=tabDrag.lastX;
  let d=0;if(x<r.left+38)d=-8;else if(x>r.right-38)d=8;
  if(d){tabDrag.nav.scrollLeft+=d;tabDragPlace(x)}}
-function tabDragEnd(){if(!tabDrag)return;const d=tabDrag;tabDrag=null;clearInterval(d.timer);d.clone.remove();
+function tabDragEnd(e){if(!tabDrag)return;
+ if(e&&e.pointerId!==undefined&&tabDrag.pointerId!==undefined&&e.pointerId!==tabDrag.pointerId)return;
+ const d=tabDragCleanup();if(!d)return;
  const order=[...d.nav.querySelectorAll("button[data-tab]")].map(b=>b.dataset.tab);
  if(JSON.stringify(order)!==JSON.stringify(normTabOrder())){state.tabOrder=order;saveState()}
  render();
@@ -905,13 +939,13 @@ $("overlay").addEventListener("touchend",e=>{if(touchX===null)return;
  const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
  if(dx<-45)open((popI+1)%len);
  if(dx>45)open((popI+len-1)%len)},{passive:true});
-function render(){$("tabs").className="tabs"+(editing?" editing":"");$("tabs").innerHTML=tabsHtml();renderEditBar();
+function render(){if(tabDrag)tabDragCleanup();document.querySelectorAll(".tabDragClone").forEach(el=>el.remove());$("tabs").className="tabs"+(editing?" editing":"");$("tabs").innerHTML=tabsHtml();renderEditBar();
  $("pages").innerHTML=curTab==="video"?pageVideo():curTab==="start"?pageStart():
  curTab==="vs"?pageVs():curTab==="culture"?pageCulture():curTab==="brain"?pageBrain():curTab==="grammar"?pageGrammar():pageChallenge();
  prepStatic()}
 try{if(localStorage.getItem("gestureBig")==="1")document.body.classList.add("big")}catch(e){}
 render();
-fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
+fetch(FB+"/gestureState.json").then(r=>r.json()).then(raw=>{const d=fbMap(raw,false);
  if(d&&typeof d==="object"&&(d.ts||0)>=(state.ts||0)){const keepVideo=videoEditing?state.videoUrl:null;
   state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
   if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
