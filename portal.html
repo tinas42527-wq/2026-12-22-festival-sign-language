@@ -1,17 +1,29 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>手語教材總入口</title>
-<script>try{var s=localStorage.getItem("portalSeason");if(["spring","summer","autumn","winter"].indexOf(s)<0){var o=localStorage.getItem("portalAmbient");s=o==="leaves"?"autumn":"summer"}document.documentElement.dataset.ambient=s}catch(e){document.documentElement.dataset.ambient="summer"}</script>
+<script>try{var s=localStorage.getItem("portalSeason");if(["spring","summer","autumn","winter"].indexOf(s)<0){var o=localStorage.getItem("portalAmbient");s=o==="leaves"?"autumn":"summer"}document.documentElement.dataset.ambient=s}catch(e){document.documentElement.dataset.ambient="summer"}try{var k=localStorage.getItem("portalSky");document.documentElement.dataset.sky=["dawn","day","sunset","auto"].indexOf(k)>=0?k:"auto"}catch(e){document.documentElement.dataset.sky="auto"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(150deg,#f6d9e8 0%,#fde8d8 24%,#dff2f2 52%,#fde3c8 78%,#e9d7f2 100%);color:#4a3440;min-height:100vh;overflow-x:hidden}
 body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:0;will-change:transform,opacity}
-body::before{inset:-28%;background:radial-gradient(ellipse 52% 38% at 16% 14%,rgba(255,183,197,.72),rgba(255,183,197,0) 72%),radial-gradient(ellipse 58% 44% at 52% 42%,rgba(190,231,238,.78),rgba(190,231,238,0) 74%),radial-gradient(ellipse 54% 42% at 88% 86%,rgba(255,183,143,.72),rgba(255,183,143,0) 74%),linear-gradient(145deg,#f3d7ec 0%,#fde3d3 22%,#e3f4ec 48%,#d9edf7 63%,#fde0bd 84%,#ead9f2 100%);animation:skyDrift 76s ease-in-out infinite alternate}
-body::after{width:46vmax;height:46vmax;left:-14vmax;top:-20vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.78) 0%,rgba(255,205,170,.38) 38%,rgba(255,205,170,0) 72%);animation:sunGlow 76s ease-in-out infinite alternate}
-@keyframes skyDrift{0%{transform:translate3d(-2.5%,-1.5%,0) scale(1)}50%{transform:translate3d(0,0,0) scale(1.045)}100%{transform:translate3d(2.5%,1.5%,0) scale(1.07)}}
-@keyframes sunGlow{0%{transform:translate3d(0,18vh,0);opacity:.72}50%{transform:translate3d(38vw,-4vh,0);opacity:.92}100%{transform:translate3d(76vw,22vh,0);opacity:.76}}
+body::before{inset:0;background:radial-gradient(ellipse 55% 42% at 12% 18%,rgba(255,150,180,.85),rgba(255,150,180,0) 72%),radial-gradient(ellipse 55% 46% at 50% 30%,rgba(150,220,245,.85),rgba(150,220,245,0) 74%),radial-gradient(ellipse 55% 44% at 88% 82%,rgba(255,150,105,.88),rgba(255,150,105,0) 74%),linear-gradient(115deg,#f6a8c6 0%,#ffc9a3 16%,#ffe3ae 28%,#bde8d8 43%,#a8d8f5 55%,#c9c2f2 68%,#f7a8b8 82%,#ffb37e 92%,#c9a8e0 100%);background-size:300% 300%;background-position:0% 30%;animation:skyCycle 24s ease-in-out infinite alternate}
+body::after{width:52vmax;height:52vmax;left:-16vmax;top:-22vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,238,180,.95) 0%,rgba(255,190,140,.55) 38%,rgba(255,190,140,0) 72%);animation:sunGlow 24s ease-in-out infinite alternate}
+@keyframes skyCycle{0%{background-position:0% 30%}50%{background-position:50% 55%}100%{background-position:100% 80%}}
+@keyframes sunGlow{0%{transform:translate3d(0,20vh,0);opacity:.9}50%{transform:translate3d(38vw,-6vh,0);opacity:1}100%{transform:translate3d(78vw,24vh,0);opacity:.92}}
+html[data-sky="dawn"] body::before{animation:none;background-position:0% 30%}
+html[data-sky="day"] body::before{animation:none;background-position:50% 55%}
+html[data-sky="sunset"] body::before{animation:none;background-position:100% 80%}
+html[data-sky="dawn"] body::after{animation:none;transform:translate3d(0,20vh,0);opacity:.9}
+html[data-sky="day"] body::after{animation:none;transform:translate3d(38vw,-6vh,0);opacity:1}
+html[data-sky="sunset"] body::after{animation:none;transform:translate3d(78vw,24vh,0);opacity:.92}
+.skybtns{display:inline-flex;gap:4px;align-items:center;background:rgba(255,255,255,.55);border:1px solid #e3c3d2;border-radius:999px;padding:3px}
+.skybtns button{font-size:12px;padding:4px 8px;border-radius:999px;border:none;background:transparent;color:#9a7285;cursor:pointer;font-weight:700;white-space:nowrap;font-family:inherit}
+.skybtns button.on{background:#d95f8e;color:#fff;box-shadow:0 2px 8px rgba(217,95,142,.35)}
 main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:8px 16px 64px}
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 22px;margin-bottom:14px;text-align:center;background:linear-gradient(120deg,#f7bfd4 0%,#fde0cf 24%,#fdf0d5 42%,#cfe6fb 64%,#f6c9b8 84%,#e3d2f2 100%);background-size:240% 240%;animation:heroSky 58s ease-in-out infinite alternate;box-shadow:0 14px 34px rgba(176,74,125,.18);border:2px solid #fff}
-@keyframes heroSky{0%{background-position:0% 18%}50%{background-position:52% 52%}100%{background-position:100% 82%}}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 22px;margin-bottom:14px;text-align:center;background:linear-gradient(115deg,#f6a8c6 0%,#ffc9a3 18%,#ffe3ae 32%,#bde8d8 46%,#a8d8f5 58%,#c9c2f2 72%,#f7a8b8 86%,#ffb37e 100%);background-size:300% 300%;background-position:0% 30%;animation:heroSky 24s ease-in-out infinite alternate;box-shadow:0 14px 34px rgba(176,74,125,.18);border:2px solid #fff}
+@keyframes heroSky{0%{background-position:0% 30%}50%{background-position:50% 55%}100%{background-position:100% 80%}}
+html[data-sky="dawn"] .hero{animation:none;background-position:0% 30%}
+html[data-sky="day"] .hero{animation:none;background-position:50% 55%}
+html[data-sky="sunset"] .hero{animation:none;background-position:100% 80%}
 .hero .deco{position:absolute;inset:0;pointer-events:none;opacity:.55}
 .hero h1,.hero .sub{position:relative;z-index:1}
 h1{text-align:center;font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#7a3b5c;letter-spacing:.04em}
@@ -104,7 +116,7 @@ body.editing .pinbtn{display:block}
 <div class="hero"><svg class="deco" viewBox="0 0 880 180" preserveAspectRatio="none" aria-hidden="true"><circle cx="70" cy="34" r="46" fill="#fff" opacity=".45"/><circle cx="150" cy="150" r="30" fill="#f9c9dc" opacity=".7"/><circle cx="800" cy="30" r="54" fill="#fff" opacity=".4"/><circle cx="720" cy="155" r="26" fill="#b9d7f5" opacity=".8"/><path d="M250 42c6-10 24-8 24 4 0 10-12 16-24 26-12-10-24-16-24-26 0-12 18-14 24-4z" fill="#e58bb4" opacity=".65"/><path d="M640 118c5-8 20-7 20 3 0 8-10 13-20 21-10-8-20-13-20-21 0-10 15-11 20-3z" fill="#e58bb4" opacity=".55"/><path d="M420 150q14-16 28 0t28 0 28 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg><h1>手語教材總入口</h1>
 <p class="sub">全部網頁都在這裡，點卡片直接開啟</p></div>
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
-<div class="sechead"><h2>教材網頁</h2><div class="toolbar"><span id="sortHint" style="color:#9a7285;font-size:13px;font-weight:600">按住把手移動，📌 置頂，✕ 刪除</span><button type="button" class="toolbtn" id="restoreDeleted">還原刪除卡片</button><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="lockEdit">🔒 鎖定編輯</button><select class="toolbtn season" id="seasonSelect" aria-label="季節背景" title="季節背景"><option value="spring">🌸 春・櫻花</option><option value="summer">🫧 夏・泡泡</option><option value="autumn">🍂 秋・落葉</option><option value="winter">❄️ 冬・雪花</option></select><button type="button" class="toolbtn" id="editOrder">✏️ 編輯排序</button></div></div>
+<div class="sechead"><h2>教材網頁</h2><div class="toolbar"><span id="sortHint" style="color:#9a7285;font-size:13px;font-weight:600">按住把手移動，📌 置頂，✕ 刪除</span><button type="button" class="toolbtn" id="restoreDeleted">還原刪除卡片</button><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="lockEdit">🔒 鎖定編輯</button><span class="skybtns" role="group" aria-label="天空漸層"><button type="button" data-sky="dawn">🌅 清晨</button><button type="button" data-sky="day">☀️ 白天</button><button type="button" data-sky="sunset">🌇 夕陽</button><button type="button" data-sky="auto">🔄 自動</button></span><select class="toolbtn season" id="seasonSelect" aria-label="季節背景" title="季節背景"><option value="spring">🌸 春・櫻花</option><option value="summer">🫧 夏・泡泡</option><option value="autumn">🍂 秋・落葉</option><option value="winter">❄️ 冬・雪花</option></select><button type="button" class="toolbtn" id="editOrder">✏️ 編輯排序</button></div></div>
 <div id="pinnedWrap"><div class="pinhead">📌 常用置頂</div><div class="grid" id="pinned"></div></div>
 <div class="grid" id="fixed"></div>
 <div class="grid" id="mine"></div>
@@ -428,6 +440,10 @@ const SEASONS=["spring","summer","autumn","winter"];
 function applyAmbient(mode){if(!SEASONS.includes(mode))mode="summer";document.documentElement.dataset.ambient=mode;const s=$("seasonSelect");if(s)s.value=mode}
 applyAmbient(document.documentElement.dataset.ambient);
 $("seasonSelect").onchange=e=>{applyAmbient(e.target.value);try{localStorage.setItem("portalSeason",e.target.value);localStorage.removeItem("portalAmbient")}catch(err){}};
+const SKIES=["dawn","day","sunset","auto"];
+function applySky(mode){if(!SKIES.includes(mode))mode="auto";document.documentElement.dataset.sky=mode;document.querySelectorAll(".skybtns button").forEach(b=>{const on=b.dataset.sky===mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
+applySky(document.documentElement.dataset.sky);
+document.querySelectorAll(".skybtns button").forEach(b=>b.onclick=()=>{applySky(b.dataset.sky);try{localStorage.setItem("portalSky",b.dataset.sky)}catch(err){}});
 fetch(FB+"/portalLinks.json").then(r=>r.json()).then(d=>{
  if(Array.isArray(d)){const m={};d.concat(mine).forEach(x=>{if(x&&x.id&&(!m[x.id]||(x.ts||0)>=(m[x.id].ts||0)))m[x.id]=x});mine=Object.values(m);localStorage.setItem("portalLinks",JSON.stringify(mine));render()}
 }).catch(()=>{});
