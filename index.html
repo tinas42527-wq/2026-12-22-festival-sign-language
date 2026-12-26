@@ -101,11 +101,11 @@ select{font:inherit;padding:8px;border:2px solid #c8ecd8;border-radius:10px}
 .tabPane{display:none}.tabPane.on{display:block}
 .secNav{position:sticky;top:8px;z-index:50;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;margin:14px 0;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(224,245,233,.82));border:1.5px solid #c8ecd8;border-radius:999px;box-shadow:0 6px 18px rgba(110,146,172,.14);backdrop-filter:blur(6px)}
 .secNav::-webkit-scrollbar{display:none}
-.secNav button{flex:0 0 auto;padding:7px 14px;font-size:14.5px;white-space:nowrap;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#627187;border:1.5px solid #c8ecd8;box-shadow:none}
+.secNav button{flex:0 0 auto;padding:7px 14px;font-size:14px;white-space:nowrap;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#627187;border:1.5px solid #c8ecd8;box-shadow:none}
 .backBtn{margin:14px 0 0;padding:9px 18px;font-size:15px;font-weight:700}
 .secNav button.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0;color:#333876}
 #sec-list,#sec-intro,#sec-vocab,#sec-dialogue,#sec-quiz,#sec-task,#sec-stamp{scroll-margin-top:76px}
-@media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}}
+@media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}.bar.filterBar button{font-size:13.5px}}
 @media(max-width:640px){.roomRow{gap:5px;margin-top:10px}.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{height:34px;min-height:34px;padding:0 12px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero{aspect-ratio:4/3}.heroesWrap{aspect-ratio:4/3}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}.heroMeta .tag{font-size:17px}.heroBtns{gap:6px}.heroBtns button{padding:4px 10px}}
 .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 1.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.85}}
@@ -132,7 +132,7 @@ h2{color:#333876}.sub{color:#55657c;font-weight:700}
 .cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#eefaf2,#b7ecd0)}
 .cards>.card:nth-child(5n+4){background:linear-gradient(150deg,#fff8e1,#fbe3a1)}
 .cards>.card:nth-child(5n+5){background:linear-gradient(150deg,#fff1e6,#ffd2b3)}
-.bar button{box-shadow:0 5px 16px rgba(62,67,119,.12)}
+.bar button{box-shadow:0 5px 16px rgba(62,67,119,.12)}.bar.filterBar button{font-size:14px}
 .bar button.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0}
 body.stationView .secNav{background:linear-gradient(135deg,rgba(255,255,255,.94),var(--st-soft));border-color:var(--st-border);box-shadow:0 8px 22px rgba(62,67,119,.14)}
 body.stationView .secNav button{background:linear-gradient(135deg,#ffffff,var(--st-pale));border-color:var(--st-border);color:#55657c}
@@ -1120,7 +1120,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
  <p class="saveNote" id="saveNote">${esc(_saveNoteText)}</p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
  ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img decoding="async" src="${heroImgs[k]||IMGS[k]}" alt="${tt}" onload="fitHero(this)"></div>`).join("")}</div>
- <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
+ <div class="bar filterBar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
  <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" style="background:linear-gradient(150deg,${x.pale},${x.soft})${x.id===cur?";border-color:"+x.color:""}" onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img decoding="async" src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:linear-gradient(135deg,#ffffff,${x.soft||"#e0f5e9"});color:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
  ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>

@@ -8,7 +8,7 @@ main{max-width:880px;margin:0 auto;padding:8px 16px 64px}
 h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#3e4377}
 .sub{color:#596c86;margin:0;font-size:16.5px;font-weight:600}
 .tabs{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
-.tabs button{flex:0 0 auto;white-space:nowrap;padding:7px 13px;border-radius:999px;border:2px solid #e2d4f7;background:linear-gradient(135deg,#f7f1fe,#e6dbfa);font-size:15px;font-weight:800;color:#5f7595;cursor:pointer;font-family:inherit}
+.tabs button{flex:0 0 auto;white-space:nowrap;padding:7px 13px;border-radius:999px;border:2px solid #e2d4f7;background:linear-gradient(135deg,#f7f1fe,#e6dbfa);font-size:14px;font-weight:800;color:#5f7595;cursor:pointer;font-family:inherit}
 .tabs button.on{background:linear-gradient(135deg,#eee6fc,#cdb6ef);border-color:#c9b3ec;color:#333876}
 .panel{background:linear-gradient(135deg,rgba(255,255,255,0.88),rgba(236,226,250,0.78));border:2px solid #fff;border-radius:26px;padding:22px;box-shadow:0 10px 28px rgba(62,67,119,.12)}
 .modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -114,7 +114,7 @@ body.quiz-on body.quiz-on .hero{padding:10px 16px 8px;margin-bottom:8px;border-r
 body.quiz-on h1{font-size:clamp(24px,4vw,32px);margin:0}
 body.quiz-on .sub{display:none}
 body.quiz-on .tabs{margin:8px 0;gap:8px}
-body.quiz-on .tabs button{padding:7px 13px;font-size:15px}
+body.quiz-on .tabs button{padding:7px 13px;font-size:14px}
 body.quiz-on .panel{padding:12px 16px;border-radius:20px}
 body.quiz-on .modes button{padding:7px 16px;font-size:15px}
 body.quiz-on .score{margin:7px 0 0;font-size:15px}
@@ -132,7 +132,7 @@ body.quiz-editing .hero{padding:18px}body.quiz-editing .sub{display:block}body.q
 body.quiz-on main{padding:6px 8px 8px}
 body.quiz-on .hero{padding:7px 10px 6px}
 body.quiz-on h1{font-size:23px}
-body.quiz-on .tabs button{padding:7px 13px;font-size:15px}
+body.quiz-on .tabs button{padding:7px 13px;font-size:13.5px}
 body.quiz-on .panel{padding:9px 10px}
 body.quiz-on .modes{gap:6px}body.quiz-on .modes button{padding:6px 11px;font-size:14px}
 body.quiz-on .prompt{font-size:19px;margin:4px 0 7px}
@@ -143,7 +143,7 @@ body.quiz-on .bigface img{width:min(92vw,calc(min(29dvh,calc(100dvh - 455px))*44
 body.quiz-on .feedback{min-height:38px;font-size:15px;margin-top:6px}
 body.quiz-on .next{padding:9px 30px}
 }
-@media(max-width:640px){main{padding:14px 10px 56px}.panel{padding:14px 10px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:4/5;height:100%;object-fit:cover;object-position:center 20%}.grid{gap:10px}.card h3{font-size:19px}.card p{font-size:13.5px}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:cover;object-position:center 20%}.tabs button{padding:7px 13px;font-size:15px}}
+@media(max-width:640px){main{padding:14px 10px 56px}.panel{padding:14px 10px}.opts{gap:10px}.opt img{width:100%;aspect-ratio:4/5;height:100%;object-fit:cover;object-position:center 20%}.grid{gap:10px}.card h3{font-size:19px}.card p{font-size:13.5px}.bigface img{width:min(88vw,300px);aspect-ratio:440/600;height:auto;object-fit:cover;object-position:center 20%}.tabs button{padding:7px 13px;font-size:13.5px}}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #cards>.card:nth-child(4n+1),.method>div:nth-child(4n+1),.taskitem:nth-child(4n+1){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+2),.method>div:nth-child(4n+2),.taskitem:nth-child(4n+2){background:linear-gradient(150deg,#fefcff,#e2d4f7)}#cards>.card:nth-child(4n+3),.method>div:nth-child(4n+3),.taskitem:nth-child(4n+3){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+4),.method>div:nth-child(4n+4),.taskitem:nth-child(4n+4){background:linear-gradient(150deg,#fefcff,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+1),.modes>button:not(.on):nth-child(4n+1),.opts>.opt:not(.good):not(.bad):nth-child(4n+1){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+2),.modes>button:not(.on):nth-child(4n+2),.opts>.opt:not(.good):not(.bad):nth-child(4n+2){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+3),.modes>button:not(.on):nth-child(4n+3),.opts>.opt:not(.good):not(.bad):nth-child(4n+3){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+4),.modes>button:not(.on):nth-child(4n+4),.opts>.opt:not(.good):not(.bad):nth-child(4n+4){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}
