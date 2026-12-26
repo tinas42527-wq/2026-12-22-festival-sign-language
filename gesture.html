@@ -122,12 +122,9 @@ label.f{display:block;font-size:13px;font-weight:800;color:#1f6f57;margin:10px 0
 .pop.vsPop table{margin-top:9px;font-size:clamp(12.5px,3.45vw,15px);table-layout:fixed}
 .pop.vsPop th,.pop.vsPop td{padding:6px 8px;line-height:1.5}
 .pop.vsPop td:first-child{white-space:normal}
-.pop.vsPop .signbox{padding:9px 11px;margin-top:9px}
-.vsSignGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.pop.vsPop .gloss{font-size:clamp(14px,3.8vw,17px);line-height:1.5}
-.pop.vsPop .zh{font-size:clamp(12.5px,3.4vw,14.5px);line-height:1.5}
-.pop.vsPop .popnav{margin-top:10px}
-.pop.vsPop .popnav button{font-size:14px;padding:8px 12px}
+.pop.vsPop .popnav{margin-top:8px}
+.pop.vsPop .popnav button{font-size:13.5px;line-height:1.2;min-height:34px;padding:5px 10px}
+.pop.vsPop .popnav button:last-child{flex:1.45 1 0}
 .pop.vsSidePop{text-align:left;width:min(560px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;padding:15px}
 .pop.vsSidePop .vscol{padding:16px 18px;border-radius:17px}
 .pop.vsSidePop .vscol.gesture{background:linear-gradient(150deg,#fbfffc,#e7f7ee)}
@@ -509,10 +506,6 @@ function openVs(){popKind="vs";popRevealed=false;$("pop").className="pop vsPop";
 <tr><td>能造句嗎</td><td>只能表達片段態度</td><td>能完整造句、說故事</td></tr>
 <tr><td>表情作用</td><td>加強情緒</td><td>也是文法：疑問、否定、程度</td></tr>
 <tr><td>換國家</td><td>意思可能不同</td><td>各國手語也不同，要學習</td></tr></table>
-<div class="signbox"><div class="vsSignGrid">
-<div><div class="gloss">手勢／幫忙／說話</div><div class="zh">手勢是幫忙說話。</div></div>
-<div><div class="gloss">手語／語言／完整</div><div class="zh">手語是完整的語言。</div></div>
-</div></div>
 <div class="popnav"><button onclick="openVsSide('gesture')"><span data-tk="!vs.compareGesture">← 手勢</span></button><button onclick="openVsSide('sign')"><span data-tk="!vs.compareSign">手語 →</span></button><button onclick="closePop();setTab('culture')"><span data-tk="!vs:33">下一步：跨文化猜一猜 →</span></button></div>`;
  $("overlay").hidden=false;prepPop("vs")}
 function cultureBoard(){const cols=[[0.85,24.79],[26.5,23.5],[50.85,23.5],[75.21,24.36]];
