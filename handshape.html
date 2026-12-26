@@ -273,7 +273,7 @@ function applyFilter(){
  $("count").textContent=filtered.length+" 種";
  $("grid").innerHTML=filtered.map((x,i)=>`<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${esc(x.name)}手形">
   <span class="badge ${x.kind==="主"?"b-main":"b-sub"}">${x.kind}手形</span>
-  <img src="${x.img}" alt="${esc(x.name)}手形" loading="lazy">
+  <img decoding="async" src="${x.img}" alt="${esc(x.name)}手形" loading="lazy">
   <div class="nm">${esc(x.name)}</div><div class="ex">例：${esc(x.example)}</div></div>`).join("")
   ||'<p style="grid-column:1/-1;text-align:center;color:#9a7285;font-weight:700">找不到，換個搜尋字試試。</p>';
  document.querySelectorAll(".card").forEach(c=>{c.onclick=()=>openPop(+c.dataset.i);
@@ -290,7 +290,7 @@ function renderPop(){
  const x=filtered[popIdx];if(!x)return;
  $("popCount").textContent=(popIdx+1)+" / "+filtered.length;
  $("popBody").innerHTML=`
-  <img class="main" src="${x.img}" alt="${esc(x.name)}手形">
+  <img decoding="async" class="main" src="${x.img}" alt="${esc(x.name)}手形">
   <div class="nm">${esc(x.name)}</div>
   <div class="meta">${x.kind}手形・${esc(x.family)} 家族</div>
   <div class="ex">例子詞：${esc(x.example)}</div>
@@ -401,12 +401,12 @@ function showQ(){
  const opts=shuffle([x,...sameFam.concat(others).slice(0,3)]);
  if(quizMode==="img"){
   $("prompt").textContent="這是什麼手形？";
-  $("qimg").innerHTML=`<img src="${x.qimg}" alt="手形題目">`;
+  $("qimg").innerHTML=`<img decoding="async" src="${x.qimg}" alt="手形題目">`;
   $("opts").innerHTML=opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.name)}</button>`).join("");
  }else{
   $("prompt").innerHTML=`「${esc(x.name)}」手形是哪一張？`;
   $("qimg").innerHTML="";
-  $("opts").innerHTML=opts.map(o=>`<button class="opt" data-id="${o.id}"><img src="${o.qimg}" alt="手形選項"></button>`).join("");
+  $("opts").innerHTML=opts.map(o=>`<button class="opt" data-id="${o.id}"><img decoding="async" src="${o.qimg}" alt="手形選項"></button>`).join("");
  }
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,x));
  const b=$("nextBtn");b.textContent=qi===quiz.length-1?"看結果":"下一題";
@@ -735,7 +735,7 @@ function syncQuestionHtml(q,reveal){
   const dis=(syncRole!=="student"||reveal||mine)?"disabled":"";
   return q.mode==="img"
    ?`<button class="${cls}" data-id="${id}" ${dis}>${esc(o.name)}</button>`
-   :`<button class="${cls}" data-id="${id}" ${dis}><img src="${o.qimg}" alt="手形選項"></button>`;
+   :`<button class="${cls}" data-id="${id}" ${dis}><img decoding="async" src="${o.qimg}" alt="手形選項"></button>`;
  }).join("");
  let fb="";
  if(syncRole==="student"){
@@ -745,7 +745,7 @@ function syncQuestionHtml(q,reveal){
  }else if(reveal)fb=`答案：「${esc(x.name)}」，例子詞：${esc(x.example)}`;
  const timerHtml=`<div class="timerWrap"><div class="timerNum" id="syncTimerNum">${reveal?"已公布答案":Math.ceil(syncDurationMs()/1000)+" 秒"}</div><div class="timerTrack"><div class="timerBar" id="syncTimerBar"></div></div></div>`;
  return timerHtml+(q.mode==="img"
-   ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img src="${x.qimg}" alt="手形題目"></div>`
+   ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img decoding="async" src="${x.qimg}" alt="手形題目"></div>`
    :`<div class="prompt">「${esc(x.name)}」手形是哪一張？</div>`)
   +`<div class="opts">${optHtml}</div><div class="feedback" id="syncFeedback">${fb}</div>`;
 }
@@ -921,13 +921,13 @@ function renderExam(){
    const q=st.questions[examQi],x=byId(q.id),chosen=(examAnswers[examMe.key]||{})[examQi];
    body=`<div class="syncStat">第 ${examQi+1} / ${st.total} 題・已作答 ${mine.answered} / ${st.total} 題</div>`
     +(q.mode==="img"
-      ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img src="${x.qimg}" alt="手形題目"></div>`
+      ?`<div class="prompt">這是什麼手形？</div><div class="qimg"><img decoding="async" src="${x.qimg}" alt="手形題目"></div>`
       :`<div class="prompt">「${esc(x.name)}」手形是哪一張？</div>`)
     +`<div class="opts">`+q.opts.map(id=>{
        const o=byId(id),cls="opt examOpt"+(chosen===id?" sel":"");
        return q.mode==="img"
         ?`<button class="${cls}" data-id="${id}">${esc(o.name)}</button>`
-        :`<button class="${cls}" data-id="${id}"><img src="${o.qimg}" alt="手形選項"></button>`;
+        :`<button class="${cls}" data-id="${id}"><img decoding="async" src="${o.qimg}" alt="手形選項"></button>`;
       }).join("")+"</div>"
     +`<div class="examNav"><button id="examPrev" ${examQi===0?"disabled":""}>← 上一題</button>
       <button id="examNext" ${examQi===st.total-1?"disabled":""}>下一題 →</button></div>`;
