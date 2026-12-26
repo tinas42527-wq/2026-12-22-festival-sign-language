@@ -110,26 +110,26 @@ select{font:inherit;padding:8px;border:2px solid #c8ecd8;border-radius:10px}
 @media(max-width:640px){.hero{aspect-ratio:4/3}.heroesWrap{aspect-ratio:4/3}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.row .g{font-size:19px}.heroMeta .tag{font-size:17px}.heroBtns{gap:6px}.heroBtns button{padding:4px 10px}}
 .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 1.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.85}}
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
-/* 節日站卡：薄荷／藍／薰衣草／奶油／蜜桃五色系依站序輪替；站內詞彙/資訊同薄荷系，深淺交替 */
-.cards>.card:nth-child(5n+1){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.cards>.card:nth-child(5n+2){background:linear-gradient(150deg,#fcfeff,#e0eefa)}.cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#fefcff,#ece2fa)}.cards>.card:nth-child(5n+4){background:linear-gradient(150deg,#fffef8,#fdf3d7)}.cards>.card:nth-child(5n+5){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}.vocab>.vcard:nth-child(odd),.info>div:nth-child(odd){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.vocab>.vcard:nth-child(even),.info>div:nth-child(even){background:linear-gradient(150deg,#eefaf2,#cdeedd)}.secNav>button:not(.on):nth-child(odd),.roomPick>a:not(.on):nth-child(odd),.quiz .opt:nth-child(odd){background:linear-gradient(135deg,#eefaf2,#cdeedd)}.secNav>button:not(.on):nth-child(even),.roomPick>a:not(.on):nth-child(even),.quiz .opt:nth-child(even){background:linear-gradient(135deg,#fbfffc,#e0f5e9)}
+/* 節日站卡：一站一色系（卡底/徽章同站色，篩選後也不錯位）；站內全部元件同站色系深淺 */
+.cards>.card:nth-child(5n+1){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.cards>.card:nth-child(5n+2){background:linear-gradient(150deg,#fcfeff,#e0eefa)}.cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.cards>.card:nth-child(5n+4){background:linear-gradient(150deg,#fffef8,#fdf3d7)}.cards>.card:nth-child(5n+5){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}.vocab>.vcard:nth-child(odd),.info>div:nth-child(odd){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.vocab>.vcard:nth-child(even),.info>div:nth-child(even){background:linear-gradient(150deg,#eefaf2,#cdeedd)}.secNav>button:not(.on):nth-child(odd),.roomPick>a:not(.on):nth-child(odd),.quiz .opt:nth-child(odd){background:linear-gradient(135deg,#eefaf2,#cdeedd)}.secNav>button:not(.on):nth-child(even),.roomPick>a:not(.on):nth-child(even),.quiz .opt:nth-child(even){background:linear-gradient(135deg,#fbfffc,#e0f5e9)}
 
-/* 浪漫清新漸層（2026-12-26，依總入口截圖）：列表頁薄荷→奶油→藍→薰衣草柔光；
+/* 浪漫清新漸層（2026-12-26，依總入口截圖）：列表頁薄荷→奶油→藍→薄荷柔光（去薰衣草，避免紫綠同框）；
    進站後整站只用該站色系深淺（--st-* 由 render 依站序設定），不再整頁淡薄荷。 */
 body{--st-deep:#2f8f6e;--st-mid:#a9e8c6;--st-soft:#cdeedd;--st-pale:#eefaf2;--st-border:#9fdcc0;
- background:linear-gradient(150deg,#dff6ea 0%,#fdf3d7 28%,#dff0fa 58%,#e9d7f2 100%);min-height:100vh}
+ background:linear-gradient(150deg,#dff6ea 0%,#fdf3d7 28%,#dff0fa 58%,#cdeedd 100%);min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
- background:radial-gradient(ellipse 58% 42% at 10% 14%,rgba(169,232,198,.55),rgba(169,232,198,0) 72%),radial-gradient(ellipse 55% 44% at 52% 26%,rgba(174,205,243,.5),rgba(174,205,243,0) 74%),radial-gradient(ellipse 56% 46% at 90% 84%,rgba(205,182,239,.52),rgba(205,182,239,0) 74%),radial-gradient(ellipse 42% 34% at 84% 8%,rgba(253,227,170,.5),rgba(253,227,170,0) 72%)}
+ background:radial-gradient(ellipse 58% 42% at 10% 14%,rgba(169,232,198,.55),rgba(169,232,198,0) 72%),radial-gradient(ellipse 55% 44% at 52% 26%,rgba(174,205,243,.5),rgba(174,205,243,0) 74%),radial-gradient(ellipse 56% 46% at 90% 84%,rgba(159,220,192,.52),rgba(159,220,192,0) 74%),radial-gradient(ellipse 42% 34% at 84% 8%,rgba(253,227,170,.5),rgba(253,227,170,0) 72%)}
 body.stationView{background:linear-gradient(155deg,var(--st-soft) 0%,var(--st-pale) 42%,#ffffff 72%,var(--st-soft) 100%)}
 body.stationView::before{background:radial-gradient(ellipse 58% 42% at 10% 12%,var(--st-mid),transparent 72%),radial-gradient(ellipse 55% 46% at 92% 86%,var(--st-mid),transparent 74%);opacity:.42}
 .wrap{position:relative;z-index:1}
 h1{color:#333876;letter-spacing:.04em;text-shadow:0 2px 14px rgba(255,255,255,.8)}
 h2{color:#333876}.sub{color:#55657c;font-weight:700}
-.heroesWrap,.hero{border:2px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(112,77,173,.18)}
+.heroesWrap,.hero{border:2px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(62,67,119,.16)}
 .card{border:2px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(62,67,119,.13)}
 .card b{color:#333876}.card .badge{box-shadow:0 4px 14px rgba(62,67,119,.22)}
 .cards>.card:nth-child(5n+1){background:linear-gradient(150deg,#eefaf2,#b7ecd0)}
 .cards>.card:nth-child(5n+2){background:linear-gradient(150deg,#eef6fe,#bcd8f6)}
-.cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#f7f1fe,#dccbf7)}
+.cards>.card:nth-child(5n+3){background:linear-gradient(150deg,#eefaf2,#b7ecd0)}
 .cards>.card:nth-child(5n+4){background:linear-gradient(150deg,#fff8e1,#fbe3a1)}
 .cards>.card:nth-child(5n+5){background:linear-gradient(150deg,#fff1e6,#ffd2b3)}
 .bar button{box-shadow:0 5px 16px rgba(62,67,119,.12)}
@@ -141,12 +141,12 @@ body.stationView .info div,body.stationView .vocab>.vcard,body.stationView .quiz
 body.stationView .vocab>.vcard:nth-child(even),body.stationView .info>div:nth-child(even){background:linear-gradient(150deg,var(--st-pale),var(--st-mid))}
 body.stationView .vcard img,body.stationView .vcard .noimg,body.stationView .vpop img,body.stationView .vpop .noimg{background:linear-gradient(150deg,#ffffff,var(--st-pale))}
 body.stationView .info b,body.stationView .gloss .sep,body.stationView .expr,body.stationView .heroMeta .tag{color:var(--st-deep)}
-body.stationView button{border-color:var(--st-border)}
+body.stationView button{border-color:var(--st-border);background:linear-gradient(135deg,#ffffff,var(--st-pale))}body.stationView button.on,body.stationView .bar button.on{background:linear-gradient(135deg,var(--st-pale),var(--st-mid));border-color:var(--st-border);color:#333876}
 body.stationView .quiz .opt{background:linear-gradient(135deg,#ffffff,var(--st-pale))}
 body.stationView .task{border-color:var(--st-mid)}
 body.stationView input,body.stationView textarea,body.stationView select{border-color:var(--st-border);background:linear-gradient(150deg,#ffffff,var(--st-pale))}
 body.stationView .vpopNav{background:linear-gradient(150deg,#ffffff,var(--st-soft));border-top-color:var(--st-border)}
-</style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><div class="wrap" id="app"></div>
+</style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #9fdcc0;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,245,233,.86));color:#1f6f57;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(62,67,119,.10);position:relative;z-index:50">←回總入口</a><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 /* 教室分流 ?room=N：編輯狀態與三種圖片各教室獨立保存（雲端與本機鍵加 _roomN 後綴）；
@@ -359,7 +359,7 @@ const FESTIVALS= [
     greeting: "除夕團圓，歲歲平安！",
     introGloss: "除夕／家人／全部／回來／一起／吃飯／開心",
     introZh: "除夕全家人都回來，一起吃年夜飯，好開心。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("除夕", "除夕／晚上／家人／團圓", "除夕晚上家人團圓。"),
       v("紅包", "爺爺／紅包／給我／謝謝", "爺爺給我紅包，謝謝。"),
@@ -388,7 +388,7 @@ const FESTIVALS= [
     greeting: "新年快樂，恭喜發財！",
     introGloss: "春節／新年／開始／大家／祝福／互相",
     introZh: "春節是新年的開始，大家互相祝福。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("春節", "春節／放假／很多天", "春節放很多天假。"),
       v("新年快樂", "新年快樂／祝福／你", "祝福你新年快樂。"),
@@ -417,7 +417,7 @@ const FESTIVALS= [
     greeting: "元宵節快樂，團團圓圓！",
     introGloss: "元宵／月亮／圓／燈籠／漂亮／很多",
     introZh: "元宵節月亮圓圓的，燈籠很多很漂亮。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("元宵節", "元宵節／晚上／熱鬧", "元宵節晚上很熱鬧。"),
       v("湯圓", "湯圓／甜甜／好吃", "湯圓甜甜的很好吃。"),
@@ -446,7 +446,7 @@ const FESTIVALS= [
     greeting: "媽祖保佑，平安順利！",
     introGloss: "媽祖／遶境／神轎／大家／跟著／走／熱鬧",
     introZh: "媽祖遶境抬神轎，大家跟著隊伍走，好熱鬧。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("媽祖", "媽祖／保佑／大家／平安", "媽祖保佑大家平安。"),
       v("遶境", "農曆／三月／媽祖／遶境／熱鬧", "農曆三月媽祖遶境，好熱鬧。"),
@@ -475,7 +475,7 @@ const FESTIVALS= [
     greeting: "清明平安，慎終追遠！",
     introGloss: "清明／春天／掃墓／獻花／想念／祖先",
     introZh: "清明在春天，掃墓獻花，想念祖先。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("清明節", "清明節／春天／掃墓", "清明節在春天去掃墓。"),
       v("掃墓", "全家／一起／掃墓／整理", "全家一起掃墓整理。"),
@@ -504,7 +504,7 @@ const FESTIVALS= [
     greeting: "端午安康，平安健康！",
     introGloss: "端午／粽子／吃／龍舟／比賽／加油",
     introZh: "端午節吃粽子、看龍舟比賽，加油！",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("端午節", "端午節／天氣／熱", "端午節天氣很熱。"),
       v("粽子", "粽子／媽媽／包／好吃", "媽媽包的粽子很好吃。"),
@@ -533,7 +533,7 @@ const FESTIVALS= [
     greeting: "中元平安，慈悲感恩！",
     introGloss: "中元／普渡／拜拜／供品／祈求／平安",
     introZh: "中元普渡拜拜，準備供品，祈求平安。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("中元節", "中元節／農曆／七月／十五", "中元節是農曆七月十五。"),
       v("普渡", "普渡／拜拜／供品／很多", "普渡拜拜，供品很多。"),
@@ -562,7 +562,7 @@ const FESTIVALS= [
     greeting: "中秋快樂，月圓人團圓！",
     introGloss: "中秋／月亮／圓／家人／賞月／烤肉",
     introZh: "中秋月亮圓，家人一起賞月烤肉。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("中秋節", "中秋節／放假／回家", "中秋節放假回家。"),
       v("月亮", "月亮／圓圓／亮亮", "月亮圓圓亮亮的。"),
@@ -591,7 +591,7 @@ const FESTIVALS= [
     greeting: "重陽快樂，健康長壽！",
     introGloss: "重陽／登高／菊花／爺爺奶奶／健康／長壽",
     introZh: "重陽登高賞菊，祝福爺爺奶奶健康長壽。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("重陽節", "重陽節／農曆／九月／初九", "重陽節是農曆九月初九。"),
       v("登高", "山上／登高／風景／漂亮", "去山上登高，風景很漂亮。"),
@@ -620,7 +620,7 @@ const FESTIVALS= [
     greeting: "冬至快樂，團圓平安！",
     introGloss: "冬至／天氣／冷／湯圓／吃／身體／暖",
     introZh: "冬至天氣冷，吃湯圓身體暖暖的。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("冬至", "冬至／白天／短／晚上／長", "冬至白天短、晚上長。"),
       v("湯圓", "湯圓／紅色／白色／圓圓", "紅白湯圓圓圓的。"),
@@ -649,7 +649,7 @@ const FESTIVALS= [
     greeting: "情人節快樂，我愛你！",
     introGloss: "情人節／愛／表達／巧克力／送／喜歡的人",
     introZh: "情人節表達愛，把巧克力送給喜歡的人。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("情人節", "情人節／二月／十四日", "情人節是二月十四日。"),
       v("愛", "我／愛／你", "我愛你。"),
@@ -678,7 +678,7 @@ const FESTIVALS= [
     greeting: "復活節快樂，春天來了！",
     introGloss: "復活節／春天／彩蛋／找／小朋友／開心",
     introZh: "復活節在春天，小朋友找彩蛋很開心。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("復活節", "復活節／春天／來了", "復活節，春天來了。"),
       v("彩蛋", "彩蛋／顏色／很多／漂亮", "彩蛋顏色很多，很漂亮。"),
@@ -707,7 +707,7 @@ const FESTIVALS= [
     greeting: "萬聖節快樂，不給糖就搗蛋！",
     introGloss: "萬聖節／裝扮／南瓜燈／糖果／要",
     introZh: "萬聖節裝扮自己，提南瓜燈去要糖果。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("萬聖節", "萬聖節／十月／三十一日", "萬聖節是十月三十一日。"),
       v("南瓜燈", "南瓜燈／臉／笑／亮亮", "南瓜燈的臉笑著，亮亮的。"),
@@ -736,7 +736,7 @@ const FESTIVALS= [
     greeting: "感恩節快樂，謝謝你！",
     introGloss: "感恩節／謝謝／家人／朋友／一起／吃飯",
     introZh: "感恩節謝謝家人朋友，一起吃飯。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("感恩節", "感恩節／十一月／星期四", "感恩節在十一月的星期四。"),
       v("謝謝", "謝謝／你／幫助／我", "謝謝你幫助我。"),
@@ -765,7 +765,7 @@ const FESTIVALS= [
     greeting: "聖誕快樂，平安喜樂！",
     introGloss: "聖誕節／聖誕樹／禮物／大家／開心",
     introZh: "聖誕節有聖誕樹和禮物，大家很開心。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("聖誕節", "聖誕節／十二月／二十五日", "聖誕節是十二月二十五日。"),
       v("聖誕樹", "聖誕樹／燈／亮亮／漂亮", "聖誕樹的燈亮亮的，很漂亮。"),
@@ -794,7 +794,7 @@ const FESTIVALS= [
     greeting: "新年快樂，願望成真！",
     introGloss: "跨年／倒數／煙火／新年／願望",
     introZh: "跨年倒數看煙火，許下新年願望。",
-    color: "#55657c", soft: "#ece2fa",
+    color: "#55657c", soft: "#cdeedd",
     vocab: [
       v("跨年", "跨年／十二月／三十一日", "跨年是十二月三十一日。"),
       v("倒數", "倒數／十／九／八／一起", "倒數十、九、八，一起來。"),
@@ -852,7 +852,7 @@ if(!FESTIVALS.some(f=>f.id==="mazu"))FESTIVALS.push({id:"mazu",name:"媽祖遶�
  greeting:"媽祖保佑，平安順利！",
  introGloss:"媽祖／遶境／轎子／來／大家／拜拜／平安",
  introZh:"媽祖遶境，轎子來了，大家拜拜求平安。",
- color:"#7a5fc0",soft:"#ece2fa",
+ color:"#2f8f6e",soft:"#cdeedd",
  vocab:[v("媽祖","媽祖／保佑／大家／平安","媽祖保佑大家平安。"),
   v("遶境","媽祖／遶境／走／很遠","媽祖遶境走很遠。"),
   v("轎子","轎子／很多人／抬","很多人抬轎子。"),
@@ -1122,7 +1122,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
  ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img decoding="async" src="${heroImgs[k]||IMGS[k]}" alt="${tt}" onload="fitHero(this)"></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
- <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img decoding="async" src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:linear-gradient(135deg,#ffffff,${x.soft||"#e0f5e9"});color:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
+ <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" style="background:linear-gradient(150deg,${x.pale},${x.soft})${x.id===cur?";border-color:"+x.color:""}" onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img decoding="async" src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:linear-gradient(135deg,#ffffff,${x.soft||"#e0f5e9"});color:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
  ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>
  <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="backList()">回到節日列表</button></nav>
  <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img decoding="async" src="${heroOf(f)}" alt="${esc(f.name)}" onload="fitHero(this)"></div>
@@ -1382,7 +1382,7 @@ function restoreTask(){delete saved.taskCats;delete saved.taskTexts;task=null;ed
 function toggleSpeaker(i){const d=ensureDlg();d[i].speaker=d[i].speaker==="A"?"B":"A";persist();render();}
 function addDlg(){ensureDlg().push({speaker:"A",gloss:"新句子／手語",zh:"中文句子。",expr:"表情提示"});persist();render();}
 function delDlg(i){dlgPop=null;const d=ensureDlg();if(d.length>1)d.splice(i,1);persist();render();}
-function confetti(){const cols=["#c9b3ec","#f7e3a1","#a8e6b8","#a9cdf2","#cdb6ef","#f9c48f"];for(let i=0;i<80;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%cols.length];d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*.15)+"s";d.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}}
+function confetti(){const cols=["#9fdcc0","#a9e8c6","#7fd0ae","#a9cdf2","#cdeedd","#5fb894"];for(let i=0;i<80;i++){const d=document.createElement("div");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=cols[i%cols.length];d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*.15)+"s";d.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}}
 function submitQuiz(){quizDone=true;const f=eff(F()),q=buildQuiz(f);
  const score=quizAns.filter((a,i)=>a===q[i].answer).length;
  saved.quizBest[f.id]=Math.max(score,saved.quizBest[f.id]||0);persist();render();if(score===q.length)confetti();}
