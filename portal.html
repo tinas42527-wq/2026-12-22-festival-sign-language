@@ -79,6 +79,9 @@ body.dragging-lock{user-select:none;-webkit-user-select:none;overscroll-behavior
 .pwbox{width:min(360px,100%);background:#fff;border-radius:24px;padding:24px;box-shadow:0 22px 55px rgba(54,61,72,.28);text-align:center}
 .pwbox h3{margin:0 0 6px;color:#3e4377;font-size:22px}.pwbox p{margin:0 0 16px;color:#758397;font-size:14px}
 .pwbox input{width:100%;padding:13px 15px;border:2px solid #dbeece;border-radius:14px;font-size:18px;outline:none;text-align:center}
+.pwbox label{display:block;text-align:left;font-size:13.5px;font-weight:800;color:#3e4377;margin:12px 2px 5px}
+.pwbox textarea{width:100%;min-height:72px;resize:vertical;padding:11px 14px;border:2px solid #dbeece;border-radius:14px;font-size:16px;line-height:1.55;outline:none;font-family:inherit;color:#363d48}
+.pwbox textarea:focus,.pwbox input:focus{border-color:#94dcc4}
 .pwerr{display:none;color:#c0395f;font-weight:700;margin-top:10px}
 .pwrow{display:flex;gap:10px;margin-top:16px}.pwrow button{flex:1;padding:12px;border-radius:999px;border:none;font-size:16px;font-weight:800;cursor:pointer}
 #pwCancel{background:#e6f3ec;color:#3e4377}#pwOk{background:linear-gradient(135deg,#e4f6d8,#afeebf);color:#333876}
@@ -132,7 +135,7 @@ body.editing .skyseason{display:none}
 <div class="hero"><svg class="deco" viewBox="0 0 880 180" preserveAspectRatio="none" aria-hidden="true"><circle cx="70" cy="34" r="46" fill="#fff" opacity=".45"/><circle cx="150" cy="150" r="30" fill="#def3cf" opacity=".7"/><circle cx="800" cy="30" r="54" fill="#fff" opacity=".4"/><circle cx="720" cy="155" r="26" fill="#b9d7f5" opacity=".8"/><path d="M250 42c6-10 24-8 24 4 0 10-12 16-24 26-12-10-24-16-24-26 0-12 18-14 24-4z" fill="#e58bb4" opacity=".65"/><path d="M640 118c5-8 20-7 20 3 0 8-10 13-20 21-10-8-20-13-20-21 0-10 15-11 20-3z" fill="#e58bb4" opacity=".55"/><path d="M420 150q14-16 28 0t28 0 28 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg><h1>手語教材總入口</h1>
 <p class="sub">全部網頁都在這裡，點卡片直接開啟</p></div>
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
-<div class="sechead"><h2>教材網頁</h2><div class="toolbar"><button type="button" class="toolbtn skyseason" id="skySeasonBtn" aria-label="天空與季節背景" title="天空／季節" aria-haspopup="menu" aria-expanded="false"><span id="skySeasonLabel">🌅清晨・🫧夏</span><span class="caret">▼</span></button><button type="button" class="toolbtn" id="editOrder">✏️編輯排序</button><button type="button" class="toolbtn" id="lockEdit">🔒鎖定編輯</button></div></div><div class="editbar2" id="editBar"><p class="hint">按住把手移動，📌 置頂，✏️ 改名，✕ 刪除，都會自動保存</p><div class="row2"><button type="button" class="secondary" id="restoreDeleted">還原刪除卡片</button><button type="button" id="doneEdit">✓ 完成編輯</button><button type="button" class="secondary" id="resetOrder">還原預設順序</button></div></div>
+<div class="sechead"><h2>教材網頁</h2><div class="toolbar"><button type="button" class="toolbtn skyseason" id="skySeasonBtn" aria-label="天空與季節背景" title="天空／季節" aria-haspopup="menu" aria-expanded="false"><span id="skySeasonLabel">🌅清晨・🫧夏</span><span class="caret">▼</span></button><button type="button" class="toolbtn" id="editOrder">✏️編輯排序</button><button type="button" class="toolbtn" id="lockEdit">🔒鎖定編輯</button></div></div><div class="editbar2" id="editBar"><p class="hint">按住把手移動，📌 置頂，✏️ 改名稱與簡介，✕ 刪除，都會自動保存</p><div class="row2"><button type="button" class="secondary" id="restoreDeleted">還原刪除卡片</button><button type="button" id="doneEdit">✓ 完成編輯</button><button type="button" class="secondary" id="resetOrder">還原預設順序</button></div></div>
 <div class="skyseason-menu" id="skySeasonMenu" role="menu" aria-label="天空與季節背景"><div class="mgh">天空</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="sky" data-mode="dawn"><span class="chk">✓</span>🌅 清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="sky" data-mode="day"><span class="chk">✓</span>☀️ 白天</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="sky" data-mode="sunset"><span class="chk">✓</span>🌇 夕陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="sky" data-mode="auto"><span class="chk">✓</span>🔄 自動</button><div class="msep"></div><div class="mgh">季節</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="season" data-mode="spring"><span class="chk">✓</span>🌸 春・櫻花</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="season" data-mode="summer"><span class="chk">✓</span>🫧 夏・泡泡</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="season" data-mode="autumn"><span class="chk">✓</span>🍂 秋・落葉</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="season" data-mode="winter"><span class="chk">✓</span>❄️ 冬・雪花</button></div>
 <div id="pinnedWrap"><div class="pinhead">📌 常用置頂</div><div class="grid" id="pinned"></div></div>
 <div class="grid" id="fixed"></div>
@@ -146,8 +149,8 @@ body.editing .skyseason{display:none}
 </form>
 <div id="msg"></div>
 </main>
-<div class="pwmodal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle"><div class="pwbox"><h3 id="pwTitle">教師密碼</h3><p>觀看不用密碼；編輯排序、改名、置頂、刪除與加入網頁需要解鎖。</p><input id="pwInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div class="pwerr" id="pwErr">密碼不正確，請再試一次</div><div class="pwrow"><button type="button" id="pwCancel">取消</button><button type="button" id="pwOk">解鎖</button></div></div></div>
-<div class="pwmodal" id="rnModal" role="dialog" aria-modal="true" aria-labelledby="rnTitle"><div class="pwbox"><h3 id="rnTitle">改名</h3><p id="rnDefault"></p><input id="rnInput" maxlength="60" placeholder="請輸入新名稱" aria-label="新名稱"><div class="pwerr" id="rnErr">請輸入名稱</div><div class="pwrow"><button type="button" id="rnCancel">取消</button><button type="button" id="rnSave">儲存</button></div><button type="button" class="rnrestore" id="rnRestore">還原預設名稱</button></div></div>
+<div class="pwmodal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle"><div class="pwbox"><h3 id="pwTitle">教師密碼</h3><p>觀看不用密碼；編輯排序、名稱與簡介、置頂、刪除與加入網頁需要解鎖。</p><input id="pwInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div class="pwerr" id="pwErr">密碼不正確，請再試一次</div><div class="pwrow"><button type="button" id="pwCancel">取消</button><button type="button" id="pwOk">解鎖</button></div></div></div>
+<div class="pwmodal" id="rnModal" role="dialog" aria-modal="true" aria-labelledby="rnTitle"><div class="pwbox"><h3 id="rnTitle">編輯名稱與簡介</h3><p id="rnDefault"></p><label for="rnInput">名稱</label><input id="rnInput" maxlength="60" placeholder="請輸入新名稱" aria-label="新名稱"><label for="rnNote">內容簡介（可空白）</label><textarea id="rnNote" maxlength="120" placeholder="請輸入內容簡介" aria-label="內容簡介"></textarea><div class="pwerr" id="rnErr">請輸入名稱</div><div class="pwrow"><button type="button" id="rnCancel">取消</button><button type="button" id="rnSave">儲存</button></div><button type="button" class="rnrestore" id="rnRestore">還原預設名稱與簡介</button></div></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const FIXED=[
@@ -226,6 +229,9 @@ function lockTeacher(){
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function displayName(x){const e=portalNames[x.id];return e&&e.name?e.name:x.name}
 function hasCustomName(x){const e=portalNames[x.id];return !!(e&&e.name&&e.name!==x.name)}
+function displayNote(x){const e=portalNames[x.id];return e&&e.hasNote?String(e.note||""):(x.note||"")}
+function hasCustomNote(x){const e=portalNames[x.id];return !!(e&&e.hasNote&&String(e.note||"")!==(x.note||""))}
+function hasCustomMeta(x){return hasCustomName(x)||hasCustomNote(x)}
 function findCard(id){return FIXED.find(v=>v.id===id)||mine.find(v=>v.id===id)}
 function sortedCards(list){
  return list.map((x,i)=>[x,i]).sort((a,b)=>{
@@ -235,16 +241,16 @@ function sortedCards(list){
  }).map(v=>v[0]);
 }
 function card(x,i,custom){
- const q=$("q").value.trim(),dn=displayName(x);
- if(q&&!(dn+x.name+x.note+x.url).includes(q))return "";
- const ops=`<span class="ops"><button type="button" data-rename="${esc(x.id)}">✏️改名</button>${custom?`<button type="button" data-edit="${esc(x.id)}">編輯</button>`:""}</span>`;
+ const q=$("q").value.trim(),dn=displayName(x),dnote=displayNote(x);
+ if(q&&!(dn+x.name+dnote+(x.note||"")+x.url).includes(q))return "";
+ const ops=`<span class="ops"><button type="button" data-rename="${esc(x.id)}">✏️名稱・簡介</button>${custom?`<button type="button" data-edit="${esc(x.id)}">編輯</button>`:""}</span>`;
  const delbtn=`<button type="button" class="delbtn" data-delcard="${esc(x.id)}" aria-label="刪除${esc(dn)}" title="刪除卡片">✕</button>`;
  const pinned=portalPinned.includes(x.id);
  const pinbtn=`<button type="button" class="pinbtn${pinned?" on":""}" data-pincard="${esc(x.id)}" aria-label="${pinned?"取消置頂":"常用置頂"}${esc(dn)}" aria-pressed="${pinned}" title="${pinned?"取消置頂":"常用置頂"}">📌</button>`;
  const move=`<span class="move"><button type="button" class="handle" data-drag="${esc(x.id)}" aria-label="抓住移動" title="按住移動"><svg viewBox='0 0 64 64' aria-hidden='true'><g fill='#65a5d3'><circle cx='24' cy='18' r='4.5'/><circle cx='40' cy='18' r='4.5'/><circle cx='24' cy='32' r='4.5'/><circle cx='40' cy='32' r='4.5'/><circle cx='24' cy='46' r='4.5'/><circle cx='40' cy='46' r='4.5'/></g></svg></button></span>`;
  const bm=String(dn||"").match(/^(第\d+冊)(《.+》)$/);
  const title=bm?`<span class="tl">${esc(bm[1])}</span><span class="tl">${esc(bm[2])}</span>`:esc(dn);
- return `<a class="card ${custom?CLS[i%CLS.length]:(x.cls||CLS[i%CLS.length])}${bm?" book":""}" data-id="${esc(x.id)}" href="${esc(x.url)}"${x.blank?' target="_blank" rel="noopener noreferrer"':""} draggable="false">${delbtn}${pinbtn}${ops}${move}<span class="ico">${ICONS[x.icon]||ICONS.link}</span><span class="tx"><div class="t">${title}</div><div class="n">${esc(x.note||"")}</div></span><span class="go">›</span></a>`;
+ return `<a class="card ${custom?CLS[i%CLS.length]:(x.cls||CLS[i%CLS.length])}${bm?" book":""}" data-id="${esc(x.id)}" href="${esc(x.url)}"${x.blank?' target="_blank" rel="noopener noreferrer"':""} draggable="false">${delbtn}${pinbtn}${ops}${move}<span class="ico">${ICONS[x.icon]||ICONS.link}</span><span class="tx"><div class="t">${title}</div><div class="n">${esc(dnote)}</div></span><span class="go">›</span></a>`;
 }
 function render(){
  const visibleFixed=FIXED.filter(x=>!portalDeleted.includes(x.id));
@@ -389,7 +395,7 @@ function normUrl(u){u=u.trim();if(u&&!/^https?:\/\//i.test(u))u="https://"+u;ret
 function startEdit(id){
  if(!teacherUnlocked){requireTeacher(()=>startEdit(id));return}
  const x=mine.find(v=>v.id===id);if(!x)return;editId=id;
- $("fName").value=displayName(x);$("fUrl").value=x.url;$("fNote").value=x.note||"";
+ $("fName").value=displayName(x);$("fUrl").value=x.url;$("fNote").value=displayNote(x);
  $("form").classList.add("open");$("form").scrollIntoView({behavior:"smooth",block:"center"});$("fName").focus();
 }
 function saveDeleted(note){
@@ -414,34 +420,35 @@ function saveNames(note){
  if(note)$("msg").textContent="保存中…";
  fetch(FB+"/portalNames.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({names:portalNames,ts:portalNamesTs})})
   .then(r=>{if(!r.ok)throw 0;if(note)$("msg").textContent=note})
-  .catch(()=>{if(note)$("msg").textContent="名稱已保存（本機），雲端稍後再試"});
+  .catch(()=>{if(note)$("msg").textContent="名稱與簡介已保存（本機），雲端稍後再試"});
 }
-function setCardName(id,name,note){const ts=Date.now();portalNames[id]={name:name,ts:ts};portalNamesTs=ts;render();saveNames(note)}
+function setCardMeta(id,name,note,hasNote,msg){const ts=Date.now();portalNames[id]={name:name,note:note,hasNote:!!hasNote,ts:ts};portalNamesTs=ts;render();saveNames(msg)}
+function clearCardMeta(id,msg){setCardMeta(id,"","",false,msg)}
 function startRename(id){
  if(!teacherUnlocked){requireTeacher(()=>startRename(id));return}
  const x=findCard(id);if(!x)return;renameId=id;
- $("rnDefault").textContent="預設名稱："+x.name;
- $("rnInput").value=displayName(x);$("rnErr").style.display="none";
- $("rnRestore").disabled=!hasCustomName(x);
+ $("rnDefault").textContent="預設："+x.name+(x.note?"・"+x.note:"");
+ $("rnInput").value=displayName(x);$("rnNote").value=displayNote(x);$("rnErr").style.display="none";
+ $("rnRestore").disabled=!hasCustomMeta(x);
  $("rnModal").classList.add("open");setTimeout(()=>{$("rnInput").focus();$("rnInput").select()},50);
 }
 function closeRename(){$("rnModal").classList.remove("open");renameId=null}
 function submitRename(){
  const x=findCard(renameId);if(!x){closeRename();return}
- const name=$("rnInput").value.trim();
+ const name=$("rnInput").value.trim(),note=$("rnNote").value.trim();
  if(!name){$("rnErr").style.display="block";$("rnInput").focus();return}
- const id=x.id;closeRename();
- if(name===x.name){
-  if(hasCustomName(x))setCardName(id,"","已還原預設名稱「"+x.name+"」（雲端）");
-  else $("msg").textContent="名稱沒有變更";
+ const id=x.id,wasCustom=hasCustomMeta(x);closeRename();
+ if(name===x.name&&note===(x.note||"")){
+  if(wasCustom)clearCardMeta(id,"已還原預設名稱與簡介（雲端）");
+  else $("msg").textContent="名稱與簡介沒有變更";
   return;
  }
- setCardName(id,name,"已改名為「"+name+"」（雲端）");
+ setCardMeta(id,name===x.name?"":name,note,note!==(x.note||""),"已保存「"+name+"」名稱與簡介（雲端）");
 }
 function restoreRename(){
  const x=findCard(renameId);if(!x){closeRename();return}
  const id=x.id;closeRename();
- setCardName(id,"","已還原預設名稱「"+x.name+"」（雲端）");
+ clearCardMeta(id,"已還原預設名稱與簡介（雲端）");
 }
 function togglePin(id){
  if(!teacherUnlocked){requireTeacher(()=>togglePin(id));return}
@@ -465,7 +472,7 @@ function deleteCard(id){
  const x=mine.find(v=>v.id===id);if(!x)return;
  if(!confirm("刪除「"+displayName(x)+"」？"))return;
  mine=mine.filter(v=>v.id!==id);unpinDeleted(id);
- if(portalNames[id]&&portalNames[id].name){portalNames[id]={name:"",ts:Date.now()};portalNamesTs=portalNames[id].ts;saveNames()}
+ if(portalNames[id]&&(portalNames[id].name||portalNames[id].hasNote)){portalNames[id]={name:"",note:"",hasNote:false,ts:Date.now()};portalNamesTs=portalNames[id].ts;saveNames()}
  render();persist("已刪除並保存（雲端）");
 }
 function restoreDeletedCards(){
@@ -480,13 +487,13 @@ $("form").onsubmit=e=>{e.preventDefault();if(!teacherUnlocked){requireTeacher(()
  const name=$("fName").value.trim(),url=normUrl($("fUrl").value),note=$("fNote").value.trim();
  if(!name){$("msg").textContent="請輸入名稱";$("fName").focus();return}
  if(!url){$("msg").textContent="請輸入網址";$("fUrl").focus();return}
- if(editId){const x=mine.find(v=>v.id===editId);if(x){x.name=name;x.url=url;x.note=note;x.ts=Date.now();if(portalNames[editId]&&portalNames[editId].name){portalNames[editId]={name:"",ts:Date.now()};portalNamesTs=portalNames[editId].ts;saveNames()}}}
+ if(editId){const x=mine.find(v=>v.id===editId);if(x){x.name=name;x.url=url;x.note=note;x.ts=Date.now();if(portalNames[editId]&&(portalNames[editId].name||portalNames[editId].hasNote)){portalNames[editId]={name:"",note:"",hasNote:false,ts:Date.now()};portalNamesTs=portalNames[editId].ts;saveNames()}}}
  else mine.push({id:"p"+Date.now(),name,url,note,ts:Date.now()});
  editId=null;$("form").classList.remove("open");render();persist();
 };
 $("editOrder").onclick=()=>{
  if(!editMode&&!teacherUnlocked){requireTeacher(()=>$("editOrder").click());return}
- editMode=!editMode;document.body.classList.toggle("editing",editMode);$("editOrder").textContent=editMode?"✓ 完成編輯":"✏️編輯排序";$("editOrder").classList.toggle("on",editMode);$("msg").textContent=editMode?"按住把手移動，📌 置頂，✏️ 改名，✕ 刪除，都會自動保存":""};
+ editMode=!editMode;document.body.classList.toggle("editing",editMode);$("editOrder").textContent=editMode?"✓ 完成編輯":"✏️編輯排序";$("editOrder").classList.toggle("on",editMode);$("msg").textContent=editMode?"按住把手移動，📌 置頂，✏️ 改名稱與簡介，✕ 刪除，都會自動保存":""};
 $("doneEdit").onclick=()=>{if(editMode)$("editOrder").click()};
 $("restoreDeleted").onclick=restoreDeletedCards;
 $("resetOrder").onclick=()=>requireTeacher(()=>{portalOrder=[];portalOrderTs=Date.now();render();saveOrder("已還原預設順序（雲端）")});
@@ -562,7 +569,7 @@ fetch(FB+"/portalNames.json").then(r=>r.json()).then(d=>{
  Object.keys(d.names).forEach(id=>{
   const c=d.names[id];if(!c||typeof c!=="object")return;
   const l=portalNames[id];
-  if(!l||(c.ts||0)>(l.ts||0)){portalNames[id]={name:String(c.name||""),ts:c.ts||0};changed=true}
+  if(!l||(c.ts||0)>(l.ts||0)){portalNames[id]={name:String(c.name||""),note:String(c.note||""),hasNote:!!c.hasNote,ts:c.ts||0};changed=true}
   else if((l.ts||0)>(c.ts||0))localNewer=true;
  });
  Object.keys(portalNames).forEach(id=>{if(!(id in d.names))localNewer=true});
