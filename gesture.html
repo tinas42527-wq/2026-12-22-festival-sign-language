@@ -62,7 +62,7 @@ th{background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#3e4377}td:first-chi
 .line.a .who{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#3e4377}.line.b .who{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#6a4c9e}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
 .opt{border:2px solid #c8ecd8;background:linear-gradient(135deg,#eefaf2,#cdeedd);border-radius:14px;padding:11px 12px;font-size:15px;font-weight:800;color:#454e5a;cursor:pointer;line-height:1.5;text-align:left;font-family:inherit}
-.opt.right{background:linear-gradient(135deg,#f2fbf0,#d7f0dd);border-color:#7fc8a9}.opt.wrong{background:linear-gradient(135deg,#fff5f3,#fbdcd6);border-color:#e8a0a0}
+.opt.right{background:linear-gradient(135deg,#f2fbf0,#d7f0dd);border-color:#7fc8a9}.opt.wrong{background:linear-gradient(135deg,#fffaf0,#fde8c8);border-color:#e0b36a}
 .feedback{min-height:44px;margin-top:10px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:13px;padding:9px 12px;line-height:1.6;font-size:14.5px;font-weight:750;color:#3e4377}
 .caps{display:flex;flex-wrap:wrap;gap:7px;min-height:44px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border:2px dashed #c8ecd8;border-radius:14px;padding:9px;margin:10px 0}
 .cap{border:2px solid #aee3bb;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#3e4377;border-radius:999px;padding:6px 13px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
@@ -173,7 +173,7 @@ select.edinput{width:auto}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 .steps>div:nth-child(4n+1),.method>div:nth-child(4n+1){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.steps>div:nth-child(4n+2),.method>div:nth-child(4n+2){background:linear-gradient(150deg,#fbfffc,#c8ecd8)}.steps>div:nth-child(4n+3),.method>div:nth-child(4n+3){background:linear-gradient(150deg,#fbfffc,#e0f5e9)}.steps>div:nth-child(4n+4),.method>div:nth-child(4n+4){background:linear-gradient(150deg,#fbfffc,#c8ecd8)}.tabs>button:not(.on):nth-child(4n+1),.cap:not(.placed):nth-child(4n+1),.opt:not(.right):not(.wrong):nth-child(4n+1){background:linear-gradient(135deg,#eefaf2,#cdeedd)}.tabs>button:not(.on):nth-child(4n+2),.cap:not(.placed):nth-child(4n+2),.opt:not(.right):not(.wrong):nth-child(4n+2){background:linear-gradient(135deg,#eefaf2,#c8ecd8)}.tabs>button:not(.on):nth-child(4n+3),.cap:not(.placed):nth-child(4n+3),.opt:not(.right):not(.wrong):nth-child(4n+3){background:linear-gradient(135deg,#eefaf2,#cdeedd)}.tabs>button:not(.on):nth-child(4n+4),.cap:not(.placed):nth-child(4n+4),.opt:not(.right):not(.wrong):nth-child(4n+4){background:linear-gradient(135deg,#eefaf2,#c8ecd8)}
-</style></head><body><div class="topbar"><a href="portal.html" style="display:inline-flex;align-items:center;flex:0 0 auto;padding:5px 11px;border:1px solid #f3c6d8;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(253,232,240,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><div class="editbar" id="editBar"></div></div><main>
+</style></head><body><div class="topbar"><a href="portal.html" style="display:inline-flex;align-items:center;flex:0 0 auto;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><div class="editbar" id="editBar"></div></div><main>
 <div class="hero"><h1>手勢？手語？</h1></div>
 <div id="saveMsg" role="status"></div>
 <nav class="tabs" id="tabs"></nav>
@@ -185,7 +185,7 @@ select.edinput{width:auto}
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function confetti(){const colors=["#f6a8c6","#f7e3a1","#a8e6b8","#a9cdf2","#cdb6ef","#f9c48f"];
+function confetti(){const colors=["#c9b3ec","#f7e3a1","#a8e6b8","#a9cdf2","#cdb6ef","#f9c48f"];
  for(let i=0;i<42;i++){const d=document.createElement("div");d.className="confetti";
   d.style.left=(Math.random()*100)+"%";d.style.background=colors[i%colors.length];
   d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*0.15)+"s";

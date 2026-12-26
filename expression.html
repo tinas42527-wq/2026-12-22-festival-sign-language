@@ -24,7 +24,7 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#3e4377}
 .opt:hover{transform:translateY(-3px);border-color:#c9b3ec}
 .opt img{width:100%;max-width:240px;aspect-ratio:440/600;height:auto;object-fit:contain;object-position:center;border-radius:18px}
 .opt.good{border-color:#7fc8a9;background:linear-gradient(135deg,#f2fbf0,#d7f0dd)}
-.opt.bad{border-color:#e8a0a0;background:linear-gradient(135deg,#fff5f3,#fbdcd6)}
+.opt.bad{border-color:#e0b36a;background:linear-gradient(135deg,#fffaf0,#fde8c8)}
 .opt:disabled{cursor:default;transform:none}
 .feedback{min-height:64px;text-align:center;font-size:18px;line-height:1.6;margin:16px 0 6px;font-weight:700}
 .next{display:block;margin:8px auto 0;padding:14px 38px;border:none;border-radius:999px;background:linear-gradient(135deg,#eee6fc,#cdb6ef);color:#333876;font-size:19px;font-weight:800;cursor:pointer}
@@ -145,7 +145,7 @@ body.quiz-on .next{padding:9px 30px}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #cards>.card:nth-child(4n+1),.method>div:nth-child(4n+1),.taskitem:nth-child(4n+1){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+2),.method>div:nth-child(4n+2),.taskitem:nth-child(4n+2){background:linear-gradient(150deg,#fefcff,#e2d4f7)}#cards>.card:nth-child(4n+3),.method>div:nth-child(4n+3),.taskitem:nth-child(4n+3){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+4),.method>div:nth-child(4n+4),.taskitem:nth-child(4n+4){background:linear-gradient(150deg,#fefcff,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+1),.modes>button:not(.on):nth-child(4n+1),.opts>.opt:not(.good):not(.bad):nth-child(4n+1){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+2),.modes>button:not(.on):nth-child(4n+2),.opts>.opt:not(.good):not(.bad):nth-child(4n+2){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+3),.modes>button:not(.on):nth-child(4n+3),.opts>.opt:not(.good):not(.bad):nth-child(4n+3){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+4),.modes>button:not(.on):nth-child(4n+4),.opts>.opt:not(.good):not(.bad):nth-child(4n+4){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}
-</style></head><body class="quiz-on"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #f3c6d8;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(253,232,240,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><main>
+</style></head><body class="quiz-on"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴型、頭部、眼神、身體、肩膀，都是手語的一部分</p></div>
 <div class="tabs">
 <button id="tabQuiz" class="on">表情猜猜看</button>
@@ -349,7 +349,7 @@ function showQ(){
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,x));
 }
 function confetti(){
- const colors=["#cdb6ef","#cdb6ef","#f6a8c6","#a8e6b8","#c9b3ec","#f9c48f"];
+ const colors=["#cdb6ef","#cdb6ef","#c9b3ec","#a8e6b8","#c9b3ec","#f9c48f"];
  for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";
   d.style.left=Math.random()*100+"vw";d.style.background=colors[i%6];
   d.style.animationDuration=(0.9+Math.random()*0.6)+"s";d.style.animationDelay=(Math.random()*0.25)+"s";

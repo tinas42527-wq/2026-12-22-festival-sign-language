@@ -40,7 +40,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#3e4377}
 .opt{border:3px solid #c9dff5;background:linear-gradient(135deg,#eef6fe,#d6e9fa);border-radius:22px;padding:16px 12px;cursor:pointer;font-size:21px;font-weight:900;color:#3d4959;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s,border-color .15s;font-family:inherit}
 .opt:hover{transform:translateY(-3px);border-color:#a9cdf2}
 .opt img{width:100%;max-width:170px;aspect-ratio:260/320;object-fit:contain;object-position:center;border-radius:14px}
-.opt.good{border-color:#7fc8a9;background:linear-gradient(135deg,#f2fbf0,#d7f0dd)}.opt.bad{border-color:#e8a0a0;background:linear-gradient(135deg,#fff5f3,#fbdcd6)}
+.opt.good{border-color:#7fc8a9;background:linear-gradient(135deg,#f2fbf0,#d7f0dd)}.opt.bad{border-color:#e0b36a;background:linear-gradient(135deg,#fffaf0,#fde8c8)}
 .opt:disabled{cursor:default;transform:none}
 .feedback{min-height:58px;text-align:center;font-size:18px;line-height:1.6;margin:16px 0 6px;font-weight:700}
 .next{display:block;margin:8px auto 0;padding:11px 30px;border:none;border-radius:999px;background:linear-gradient(135deg,#d9ecfd,#aecdf3);color:#333876;font-size:16.5px;font-weight:900;cursor:pointer;font-family:inherit}
@@ -102,10 +102,10 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#3e4377}
 .resTable th{color:#5f7595}
 .timerWrap{max-width:560px;margin:8px auto 14px;text-align:center}
 .timerNum{font-size:30px;font-weight:900;color:#65a5d3;line-height:1.1}
-.timerNum.urgent{color:#e53935;animation:pulse .5s infinite alternate}
+.timerNum.urgent{color:#b45309;animation:pulse .5s infinite alternate}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
 .timerTrack{height:14px;background:linear-gradient(150deg,#fcfeff,#e0eefa);border-radius:999px;overflow:hidden;margin-top:6px}
-.timerBar{height:100%;width:100%;background:linear-gradient(90deg,#8fd8ae,#f9df8e,#f2a9a2);border-radius:999px;transition:width .2s linear}
+.timerBar{height:100%;width:100%;background:linear-gradient(90deg,#8fd8ae,#f9df8e,#eda25e);border-radius:999px;transition:width .2s linear}
 .board{max-width:640px;margin:18px auto 4px;background:linear-gradient(160deg,#fcfeff,#fff);border:2px solid #c9dff5;border-radius:20px;padding:14px}
 .board h3{margin:0 0 10px;text-align:center;color:#3e4377;font-size:21px}
 .rankRow{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;background:linear-gradient(150deg,#fcfeff,#e0eefa);border:2px solid #eef6fe;border-radius:16px;padding:9px 12px;margin:7px 0;animation:rankIn .55s both}
@@ -115,7 +115,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#3e4377}
 .rankNo{font-size:22px;font-weight:900;text-align:center;color:#3e4377}
 .rankName{font-weight:900;color:#3d4959}.rankSub{font-size:13px;color:#55657c;font-weight:700}
 .rankPts{font-size:20px;font-weight:900;color:#65a5d3;text-align:right}
-.delta{font-size:13px;font-weight:900}.delta.up{color:#2e7d52}.delta.down{color:#c62828}.delta.same{color:#55657c}
+.delta{font-size:13px;font-weight:900}.delta.up{color:#2e7d52}.delta.down{color:#9a6206}.delta.same{color:#55657c}
 @keyframes rankIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .resTable tr.me td{background:linear-gradient(135deg,#eef6fe,#d6e9fa);font-weight:900}
 .examScore{font-size:52px;font-weight:900;color:#65a5d3;text-align:center;margin:8px 0}.examNav{display:flex;gap:10px;justify-content:center;align-items:center;margin:14px 0;flex-wrap:wrap}.examNav button{border:2px solid #c9dff5;background:linear-gradient(135deg,#eef6fe,#d6e9fa);color:#6a4c9e;font-weight:900;border-radius:999px;padding:9px 20px;cursor:pointer}.examNav button:disabled{opacity:.4}.opt.sel{border-color:#a9cdf2;background:linear-gradient(135deg,#eef6fe,#d6e9fa)}
@@ -123,7 +123,7 @@ h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px;color:#3e4377}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #grid>.card:nth-child(4n+1),.rankRow:not(.top1):not(.top2):not(.top3):nth-child(4n+1){background:linear-gradient(150deg,#fcfeff,#e0eefa)}#grid>.card:nth-child(4n+2),.rankRow:not(.top1):not(.top2):not(.top3):nth-child(4n+2){background:linear-gradient(150deg,#fcfeff,#c9dff5)}#grid>.card:nth-child(4n+3),.rankRow:not(.top1):not(.top2):not(.top3):nth-child(4n+3){background:linear-gradient(150deg,#fcfeff,#e0eefa)}#grid>.card:nth-child(4n+4),.rankRow:not(.top1):not(.top2):not(.top3):nth-child(4n+4){background:linear-gradient(150deg,#fcfeff,#c9dff5)}.tabs>button:not(.on):nth-child(4n+1),.filterRow>button:not(.on):nth-child(4n+1),.modes>button:not(.on):nth-child(4n+1),.opts>.opt:not(.good):not(.bad):not(.sel):nth-child(4n+1),.stuList>span:not(.done):nth-child(4n+1){background:linear-gradient(135deg,#eef6fe,#d6e9fa)}.tabs>button:not(.on):nth-child(4n+2),.filterRow>button:not(.on):nth-child(4n+2),.modes>button:not(.on):nth-child(4n+2),.opts>.opt:not(.good):not(.bad):not(.sel):nth-child(4n+2),.stuList>span:not(.done):nth-child(4n+2){background:linear-gradient(135deg,#eef6fe,#c9dff5)}.tabs>button:not(.on):nth-child(4n+3),.filterRow>button:not(.on):nth-child(4n+3),.modes>button:not(.on):nth-child(4n+3),.opts>.opt:not(.good):not(.bad):not(.sel):nth-child(4n+3),.stuList>span:not(.done):nth-child(4n+3){background:linear-gradient(135deg,#eef6fe,#d6e9fa)}.tabs>button:not(.on):nth-child(4n+4),.filterRow>button:not(.on):nth-child(4n+4),.modes>button:not(.on):nth-child(4n+4),.opts>.opt:not(.good):not(.bad):not(.sel):nth-child(4n+4),.stuList>span:not(.done):nth-child(4n+4){background:linear-gradient(135deg,#eef6fe,#c9dff5)}
-</style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #f3c6d8;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(253,232,240,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><main>
+</style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>台灣手語基本手形</h1>
 <p class="sub">12 種主手形＋43 種副手形，共 55 種<br>點卡片看大圖，猜猜看練反應</p></div>
 <div class="tabs">
@@ -427,7 +427,7 @@ function answer(btn,x){
  $("nextBtn").hidden=false;
 }
 function confetti(){
- const colors=["#aecdf3","#aecdf3","#f6a8c6","#a8e6b8","#a9cdf2","#f9c48f"];
+ const colors=["#aecdf3","#aecdf3","#c9b3ec","#a8e6b8","#a9cdf2","#f9c48f"];
  for(let i=0;i<70;i++){const s=document.createElement("span");s.className="confetti";
   s.style.left=Math.random()*100+"vw";s.style.background=colors[i%colors.length];
   s.style.animationDuration=(0.9+Math.random()*0.6)+"s";s.style.animationDelay=(Math.random()*0.25)+"s";
