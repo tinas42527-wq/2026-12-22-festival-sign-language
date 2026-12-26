@@ -186,6 +186,21 @@ function saveState(){state.ts=Date.now();localSet("gestureState",state);setSave(
 
 let editing=false;
 function texts(){if(!state.texts||typeof state.texts!=="object")state.texts={};return state.texts}
+const OLD_START_INTRO="義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。先看動作猜意思，再點卡片彈出題目；想好後按一下「顯示答案」才會公布。彈窗裡可以按「上一個／下一個」或左右滑動，換題時答案會重新藏起來。";
+const START_INTRO_REMOVED="先看動作猜意思，再點卡片彈出題目；想好後按一下「顯示答案」才會公布。彈窗裡可以按「上一個／下一個」或左右滑動，換題時答案會重新藏起來。";
+function migrateStartIntro(){const t=texts();let changed=false;
+ ["start:1","start.intro"].forEach(k=>{const v=t[k];if(typeof v!=="string"||!v.includes(START_INTRO_REMOVED))return;
+  const cleaned=v.replace(START_INTRO_REMOVED,"").replace(/(<br\s*\/?>\s*)+$/i,"").trim();
+  // Exact old default (or only removed text): drop saved copy so new default shows.
+  // Teacher-edited text: keep their wording, remove only circled instruction.
+  if(v.trim()===OLD_START_INTRO)delete t[k];
+  else if(k==="start:1"&&typeof t["start.intro"]!=="string"&&cleaned){t["start.intro"]=cleaned;delete t[k]}
+  else if(k==="start.intro"&&cleaned)t[k]=cleaned;
+  else delete t[k];
+  changed=true});
+ if(changed){localSet("gestureState",state);saveState()}
+ return changed}
+migrateStartIntro();
 function eligibleEls(root){const out=[];if(!root)return out;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT);let el;
  while(el=walker.nextNode()){const tag=el.tagName;
@@ -216,7 +231,7 @@ function renderEditBar(){const bar=$("editBar");if(!bar)return;
    <button class="editbtn done" onclick="toggleEdit()">完成編輯</button>`
  :`<button class="editbtn" onclick="toggleEdit()">✏️ 編輯文字</button>`}
 function toggleEdit(){editing=!editing;if(!editing)saveState();render()}
-const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start:|gesturePop:|gesture\d+\.)/,
+const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start[.:]|gesturePop:|gesture\d+\.)/,
  vs:/^vs:/,culture:/^(culture:|culturePop:|culture\d+\.)/,
  brain:/^(brain:|brainPop:|brainInfo:|brain\.)/,
  grammar:/^(grammar:|linePop:|line\d+\.|paramPop:|paramInfo:|param\d+\.|param\.)/,
@@ -360,7 +375,7 @@ function clearVideo(){state.videoUrl="";saveState();const input=$("videoUrlInput
 function restoreVideo(){state.videoUrl=DEFAULT_VIDEO;saveState();const input=$("videoUrlInput");if(input)input.value=DEFAULT_VIDEO;refreshVideoPreview()}
 function pageStart(){return `<section class="page on"><div class="card">
 <h2>義式手勢猜一猜</h2>
-<p class="dim">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。先看動作猜意思，再點卡片彈出題目；想好後按一下「顯示答案」才會公布。彈窗裡可以按「上一個／下一個」或左右滑動，換題時答案會重新藏起來。</p>
+<p class="dim" data-tk="!start.intro">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。</p>
 <div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="openVideo()">▶ 大畫面播放義式標配影片</button></div>
 ${gestureCards(true)}
 <div class="signbox"><h3>想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
@@ -663,6 +678,7 @@ fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
   state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
   if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
   if(!state.texts||typeof state.texts!=="object")state.texts={};
+  migrateStartIntro();
   localSet("gestureState",state);if(!videoEditing&&!editing)render()}
 }).catch(()=>{});
 </script></body></html>
