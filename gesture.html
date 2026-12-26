@@ -13,6 +13,12 @@ main{max-width:880px;margin:0 auto;padding:6px 12px 52px;font-size:15px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;white-space:nowrap;border:1.5px solid #c8ecd8;background:linear-gradient(135deg,rgba(255,255,255,0.88),rgba(224,245,233,0.78));color:#1f6f57;border-radius:999px;padding:5px 11px;font-size:13px;line-height:1.35;font-weight:800;cursor:pointer;font-family:inherit}
 .tabs button.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0;color:#333876;box-shadow:0 5px 14px rgba(169,232,198,.24)}
+.tabs.editing button[data-tab]{border-style:dashed}
+.tabs button .draghandle{display:inline-block;margin-right:5px;padding:1px 3px;border-radius:6px;color:#5fb894;font-size:12px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tabs button .draghandle:active{cursor:grabbing}
+.tabs button .draghandle:focus-visible{outline:2px solid #5fb894;outline-offset:1px}
+.tabs button.dragging{opacity:.35;border-style:dashed}
+.tabDragClone{position:fixed;z-index:220;pointer-events:none;margin:0;white-space:nowrap;border:1.5px solid #9fdcc0;background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876;border-radius:999px;padding:5px 11px;font-size:13px;line-height:1.35;font-weight:800;font-family:inherit;box-shadow:0 10px 24px rgba(62,67,119,.28);transform:rotate(-1.5deg)}
 section.page{display:none}section.page.on{display:block}
 .card{background:linear-gradient(135deg,rgba(255,255,255,0.94),rgba(224,245,233,0.84));border:2px solid #fff;border-radius:19px;padding:15px 16px;box-shadow:0 8px 20px rgba(62,67,119,.10);margin-bottom:12px}
 h2{font-size:20px;color:#3e4377;margin:2px 0 8px;line-height:1.35;text-wrap:balance}h3{font-size:16.5px;color:#3e4377;margin:0 0 6px;line-height:1.4;text-wrap:balance}
@@ -232,7 +238,7 @@ function localGet(k,fb){try{const v=JSON.parse(localStorage.getItem(k)||"null");
 const DEFAULT_VIDEO="https://www.youtube.com/watch?v=dEECEpSWeJU";
 const DEFAULT_THINK="如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？\n手勢能加強情緒，卻很難說出完整故事。那手語呢？";
 const DEFAULT_REMINDER="手勢會因地區、年齡與場合不同，不要把義大利人想成「每個人都這樣」。手可以幫忙表達情緒與態度，但手勢不等於語言；手語有自己的詞彙與文法，能完整說話。";
-let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,gestureCount:5,gestureThink:DEFAULT_THINK,gestureReminder:DEFAULT_REMINDER,ts:0},localGet("gestureState",{}));
+let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,tabOrder:null,gestureCount:5,gestureThink:DEFAULT_THINK,gestureReminder:DEFAULT_REMINDER,ts:0},localGet("gestureState",{}));
 function normGestureSeq(){const c=state.gestureCount;
  const n=parseInt(c,10);state.gestureCount=(c==="all")?"all":Math.min(14,Math.max(1,isNaN(n)?5:n));
  if(typeof state.gestureThink!=="string"||!state.gestureThink.trim()){
@@ -296,7 +302,8 @@ function prepStatic(){prepScope(document.querySelector(".hero"),"hero");
 function prepPop(scope){prepScope($("pop"),scope)}
 function renderEditBar(){const bar=$("editBar");if(!bar)return;
  bar.innerHTML=editing
- ?`<span class="ednote">編輯中：點文字直接修改，邊打邊保存；點卡片空白處可開彈窗編輯答案</span>
+ ?`<span class="ednote">編輯中：點文字直接修改，邊打邊保存；拖分頁左邊的 ⠿ 可調整上課順序（自動雲端保存）；點卡片空白處可開彈窗編輯答案</span>
+   <button class="editbtn" onclick="restoreTabOrder()">還原分頁順序</button>
    <button class="editbtn" onclick="restoreTexts(false)">還原本頁預設</button>
    <button class="editbtn" onclick="restoreTexts(true)">還原全部文字</button>
    <button class="editbtn done" onclick="toggleEdit()">完成編輯</button>`
@@ -308,10 +315,11 @@ const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start[.:]|gesture
  grammar:/^(grammar:|linePop:|line\d+\.|paramPop:|paramInfo:|param\d+\.|param\.)/,
  challenge:/^challenge:/};
 function restoreTexts(all){
- if(!confirm(all?"還原全部文字為預設？影片連結、任務卡、測驗題目不會被清除。":"還原本頁文字為預設？"))return;
+ if(!confirm(all?"還原全部文字與分頁順序為預設？影片連結、任務卡、測驗題目不會被清除。":"還原本頁文字為預設？"))return;
  const re=all?null:(RESTORE_RE[curTab]||new RegExp("^"+curTab+":"));
  Object.keys(texts()).forEach(k=>{if(all||re.test(k))delete texts()[k]});
  if(all||curTab==="start"){state.gestureThink=DEFAULT_THINK;state.gestureReminder=DEFAULT_REMINDER}
+ if(all)state.tabOrder=TABS.map(t=>t[0]);
  saveState();closePop();render()}
 document.addEventListener("input",e=>{
  const el=e.target.closest&&e.target.closest("[contenteditable='true'][data-tkey]");
@@ -386,8 +394,61 @@ const DEFAULT_TASKS=[
 "方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。"];
 const TABS=[["video","影片導入"],["start","義式手勢猜一猜"],["vs","手勢 vs 手語"],["culture","跨文化猜一猜"],["brain","大腦證據"],["grammar","手語文法"],["challenge","挑戰任務"]];
 let curTab="video",videoEditing=false,reminderEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
-function tabsHtml(){return TABS.map(t=>`<button class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("")+
+function normTabOrder(){const ids=TABS.map(t=>t[0]),seen=new Set(),out=[];
+ if(Array.isArray(state.tabOrder))state.tabOrder.forEach(id=>{if(ids.includes(id)&&!seen.has(id)){seen.add(id);out.push(id)}});
+ ids.forEach(id=>{if(!seen.has(id))out.push(id)});state.tabOrder=out;return out}
+function orderedTabs(){const byId={};TABS.forEach(t=>byId[t[0]]=t);return normTabOrder().map(id=>byId[id])}
+function migrateTabLabels(){const t=texts();let changed=false;
+ // 舊版分頁名稱以位置保存（tabs:0…）；改為跟著分頁本身（tab.video…），拖拉排序後名稱不會錯位
+ TABS.forEach((tab,i)=>{const old="tabs:"+i,key="tab."+tab[0];
+  if(typeof t[old]==="string"){if(typeof t[key]!=="string")t[key]=t[old];delete t[old];changed=true}});
+ if(changed){localSet("gestureState",state);saveState()}return changed}
+normTabOrder();migrateTabLabels();
+function restoreTabOrder(){state.tabOrder=TABS.map(t=>t[0]);saveState();render()}
+function tabsHtml(){return orderedTabs().map(t=>`<button data-tab="${t[0]}" class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${editing?`<span class="draghandle" data-noedit tabindex="0" role="button" aria-label="拖拉調整「${t[1]}」的順序，也可用左右方向鍵移動" title="拖拉調整順序" onclick="event.stopPropagation()" onpointerdown="tabDragStart(event,'${t[0]}')" onkeydown="tabDragKey(event,'${t[0]}')">⠿</span>`:""}<span data-tk="!tab.${t[0]}" onclick="if(editing)event.stopPropagation()">${t[1]}</span></button>`).join("")+
  `<button data-noedit onclick="toggleBig()">${document.body.classList.contains("big")?"一般字體":"投影大字"}</button>`}
+let tabDrag=null;
+function tabDragStart(e,id){if(!editing||(e.pointerType==="mouse"&&e.button>0))return;
+ const btn=e.currentTarget.closest("button[data-tab]");if(!btn)return;
+ e.preventDefault();e.stopPropagation();
+ const rect=btn.getBoundingClientRect(),nav=$("tabs");
+ const clone=btn.cloneNode(true);clone.classList.add("tabDragClone");clone.classList.remove("dragging");
+ clone.removeAttribute("onclick");
+ clone.querySelectorAll("[contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));
+ clone.style.width=rect.width+"px";clone.style.height=rect.height+"px";
+ clone.style.left=rect.left+"px";clone.style.top=rect.top+"px";
+ document.body.appendChild(clone);btn.classList.add("dragging");
+ tabDrag={id:id,btn:btn,clone:clone,nav:nav,startX:e.clientX,left:rect.left,lastX:e.clientX,timer:null};
+ try{e.currentTarget.setPointerCapture(e.pointerId)}catch(err){}
+ e.currentTarget.addEventListener("pointermove",tabDragMove);
+ e.currentTarget.addEventListener("pointerup",tabDragEnd,{once:true});
+ e.currentTarget.addEventListener("pointercancel",tabDragEnd,{once:true});
+ tabDrag.timer=setInterval(tabDragAutoScroll,30)}
+function tabDragMove(e){if(!tabDrag)return;e.preventDefault();tabDrag.lastX=e.clientX;
+ tabDrag.clone.style.left=(tabDrag.left+e.clientX-tabDrag.startX)+"px";tabDragPlace(e.clientX)}
+function tabDragPlace(x){const nav=tabDrag.nav,btn=tabDrag.btn;
+ const others=[...nav.querySelectorAll("button[data-tab]")].filter(b=>b!==btn);
+ const before=others.find(b=>{const r=b.getBoundingClientRect();return x<r.left+r.width/2});
+ const proj=nav.querySelector("button[data-noedit]");
+ if(before){if(btn.nextElementSibling!==before)nav.insertBefore(btn,before)}
+ else if(proj&&btn.nextElementSibling!==proj)nav.insertBefore(btn,proj)}
+function tabDragAutoScroll(){if(!tabDrag)return;const r=tabDrag.nav.getBoundingClientRect(),x=tabDrag.lastX;
+ let d=0;if(x<r.left+38)d=-8;else if(x>r.right-38)d=8;
+ if(d){tabDrag.nav.scrollLeft+=d;tabDragPlace(x)}}
+function tabDragEnd(){if(!tabDrag)return;const d=tabDrag;tabDrag=null;clearInterval(d.timer);d.clone.remove();
+ const order=[...d.nav.querySelectorAll("button[data-tab]")].map(b=>b.dataset.tab);
+ if(JSON.stringify(order)!==JSON.stringify(normTabOrder())){state.tabOrder=order;saveState()}
+ render();
+ const nb=document.querySelector('#tabs button[data-tab="'+d.id+'"]');
+ if(nb)nb.scrollIntoView({block:"nearest",inline:"nearest"})}
+function tabDragKey(e,id){if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ e.preventDefault();e.stopPropagation();
+ const order=normTabOrder().slice(),i=order.indexOf(id),j=i+(e.key==="ArrowLeft"?-1:1);
+ if(j<0||j>=order.length)return;
+ const tmp=order[i];order[i]=order[j];order[j]=tmp;
+ state.tabOrder=order;saveState();render();
+ const h=document.querySelector('#tabs button[data-tab="'+id+'"] .draghandle');
+ if(h){h.focus();h.scrollIntoView({block:"nearest",inline:"nearest"})}}
 function toggleBig(){document.body.classList.toggle("big");try{localStorage.setItem("gestureBig",document.body.classList.contains("big")?"1":"0")}catch(e){}render()}
 function setTab(t){curTab=t;render();window.scrollTo({top:0,behavior:"smooth"})}
 function gestureCards(openable){return `<div class="grid">${GESTURES.map((g,i)=>`
@@ -844,7 +905,7 @@ $("overlay").addEventListener("touchend",e=>{if(touchX===null)return;
  const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
  if(dx<-45)open((popI+1)%len);
  if(dx>45)open((popI+len-1)%len)},{passive:true});
-function render(){$("tabs").innerHTML=tabsHtml();renderEditBar();
+function render(){$("tabs").className="tabs"+(editing?" editing":"");$("tabs").innerHTML=tabsHtml();renderEditBar();
  $("pages").innerHTML=curTab==="video"?pageVideo():curTab==="start"?pageStart():
  curTab==="vs"?pageVs():curTab==="culture"?pageCulture():curTab==="brain"?pageBrain():curTab==="grammar"?pageGrammar():pageChallenge();
  prepStatic()}
@@ -855,7 +916,7 @@ fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
   state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
   if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
   if(!state.texts||typeof state.texts!=="object")state.texts={};
-  normGestureSeq();migrateStartIntro();migrateVsEntry();
+  normGestureSeq();normTabOrder();migrateTabLabels();migrateStartIntro();migrateVsEntry();
   localSet("gestureState",state);if(!videoEditing&&!editing&&!reminderEditing)render()}
 }).catch(()=>{});
 </script></body></html>
