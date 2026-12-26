@@ -146,6 +146,30 @@ body.quiz-on .next{padding:9px 30px}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #cards>.card:nth-child(4n+1),.method>div:nth-child(4n+1),.taskitem:nth-child(4n+1){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+2),.method>div:nth-child(4n+2),.taskitem:nth-child(4n+2){background:linear-gradient(150deg,#fefcff,#e2d4f7)}#cards>.card:nth-child(4n+3),.method>div:nth-child(4n+3),.taskitem:nth-child(4n+3){background:linear-gradient(150deg,#fefcff,#ece2fa)}#cards>.card:nth-child(4n+4),.method>div:nth-child(4n+4),.taskitem:nth-child(4n+4){background:linear-gradient(150deg,#fefcff,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+1),.modes>button:not(.on):nth-child(4n+1),.opts>.opt:not(.good):not(.bad):nth-child(4n+1){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+2),.modes>button:not(.on):nth-child(4n+2),.opts>.opt:not(.good):not(.bad):nth-child(4n+2){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}.tabs>button:not(.on):nth-child(4n+3),.modes>button:not(.on):nth-child(4n+3),.opts>.opt:not(.good):not(.bad):nth-child(4n+3){background:linear-gradient(135deg,#f7f1fe,#e6dbfa)}.tabs>button:not(.on):nth-child(4n+4),.modes>button:not(.on):nth-child(4n+4),.opts>.opt:not(.good):not(.bad):nth-child(4n+4){background:linear-gradient(135deg,#f7f1fe,#e2d4f7)}
+
+/* popup one-screen compact nav */
+.overlay{padding:10px}
+.bigcard{max-height:calc(100dvh - 20px)}
+.bigcard.cardpop{width:min(96vw,560px);padding:0 0 12px}
+.bigcard img,.cardpop img{height:clamp(220px,42dvh,470px);aspect-ratio:auto;object-position:center 18%}
+.bigcard .titlerow{margin-top:8px;gap:1px 10px;padding:0 14px}
+.bigcard .exprname{font-size:clamp(24px,6vw,32px);line-height:1.25}
+.bigcard .exprmean{font-size:16px;line-height:1.35}
+.bigcard .parts,.cardpop .parts{margin:7px 0 2px;gap:5px;padding-left:12px;padding-right:12px}
+.bigcard .parts span{font-size:12px;padding:3px 8px}
+.cardpop .gloss{font-size:clamp(22px,5.5vw,30px);margin:5px 0 0;line-height:1.35}
+.cardpop .imgbar{margin-top:6px;padding-left:14px;padding-right:14px}
+.cardpop .imgbar button{font-size:12px;padding:5px 12px}
+.popnav{flex-wrap:nowrap;gap:8px;margin-top:9px;padding-left:14px;padding-right:14px}
+.popnav button{flex:0 0 auto;white-space:nowrap;padding:8px 16px;font-size:14px;line-height:1.2}
+.popnav .count{flex:1 1 auto;white-space:nowrap;text-align:center;font-size:14px}
+.bigcard .taskgloss{font-size:clamp(26px,6vw,36px);margin:8px 0 2px}
+.bigcard .taskzh{font-size:clamp(18px,4.5vw,23px)}
+.bigcard .perform{font-size:16px;padding:9px;margin:8px 14px}
+.bigcard .row{margin-top:9px;gap:9px;flex-wrap:nowrap}
+.bigcard .row button{white-space:nowrap;padding:9px 22px;font-size:15px}
+@media(max-width:640px){.bigcard.cardpop{padding:0 0 12px}.popnav button{padding:8px 15px;font-size:14px}}
+@media(max-height:700px){.bigcard img,.cardpop img{height:36dvh}.bigcard .exprname{font-size:23px}.cardpop .gloss{font-size:21px}}
 </style></head><body class="quiz-on"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><main>
 <div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴型、頭部、眼神、身體、肩膀，都是手語的一部分</p></div>
 <div class="tabs">
