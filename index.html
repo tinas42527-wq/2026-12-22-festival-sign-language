@@ -5,15 +5,15 @@
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:linear-gradient(160deg,#dcf7e8,#f4fdf7 48%,#cdeedd);color:#363d48}
 .wrap{max-width:1080px;margin:0 auto;padding:8px 16px 16px}
 h1{text-align:center;font-size:32px;margin:10px 0 2px;line-height:1.25}.sub{text-align:center;color:#5d6b80;margin:0 0 14px}
-.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroesWrap{aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);isolation:isolate;clip-path:inset(0 round 20px);line-height:0;font-size:0}.heroesWrap::before,.hero::before{content:"";position:absolute;inset:-28px;background-image:var(--hero);background-size:cover;background-position:center;filter:blur(24px) saturate(1.06) brightness(1.04);transform:scale(1.08);z-index:0}.heroes img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.heroesWrap{aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);isolation:isolate;clip-path:inset(0 round 20px);line-height:0;font-size:0}.heroesWrap::before,.hero::before{content:"";position:absolute;inset:-28px;background-image:var(--hero);background-size:cover;background-position:center;filter:blur(24px) saturate(1.06) brightness(1.04);transform:scale(1.08);z-index:0}.heroes img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
 button{font:inherit;cursor:pointer;border:2px solid #c8ecd8;background:linear-gradient(135deg,#eefaf2,#cdeedd);border-radius:999px;padding:8px 18px;font-weight:700;color:#586577}
 button.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876;border-color:#9fdcc0}
 .note{color:#5d6b80;font-size:14px;margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;appearance:none;-webkit-appearance:none;margin:0;border:2px solid #c8ecd8;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#fbfffc,#e0f5e9);padding:0;text-align:left;vertical-align:top}
-.card .cardImg{position:relative;z-index:0;flex:none;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(150deg,#fbfffc,#e0f5e9);margin:0;padding:0}
-.card .cardImg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;margin:0;padding:0;border:0;z-index:1}
+.card .cardImg{position:relative;z-index:0;flex:none;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(150deg,#fbfffc,#e0f5e9);margin:0;padding:0;isolation:isolate}.card .cardImg::before{content:"";position:absolute;inset:-28px;background-image:var(--hero);background-size:cover;background-position:center;filter:blur(24px) saturate(1.06) brightness(1.04);transform:scale(1.08);z-index:0}
+.card .cardImg>img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
 .card .badge{position:relative;z-index:3;align-self:flex-start;flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px 0 0 16px;border:3px solid #fff;border-radius:50%;color:#3e4377;font-size:24px;font-weight:900;box-shadow:0 2px 8px rgba(74,91,116,.25)}
 .card b{display:block;padding:6px 16px 0;font-size:20px}
 .card .meta{display:block;padding:2px 16px 14px;color:#5d6b80;font-size:14px}
@@ -26,28 +26,29 @@ button.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876;borde
 h2{margin:28px 0 10px;font-size:26px}
 .festHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.festHead h2{margin:0}.festHead button{flex:none}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.vcard{background:linear-gradient(150deg,#fbfffc,#e0f5e9);border:2px solid #c8ecd8;border-radius:18px;padding:14px}
-.vcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:12px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);margin:0;padding:0}
-.vcard .noimg{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#5d6b80;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:12px}
+.vcard{background:linear-gradient(150deg,#fbfffc,#e0f5e9);border:2px solid #c8ecd8;border-radius:18px;padding:0 0 14px;overflow:hidden}
+.vcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:0;background:linear-gradient(150deg,#fbfffc,#e0f5e9);margin:0;padding:0}
+.vcard .noimg{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#5d6b80;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:0}
+.vcard .vhead,.vcard .gloss,.vcard .zh,.vcard .vbtns{padding-left:14px;padding-right:14px}.vcard>input{width:calc(100% - 28px);margin:6px 14px 0}
 .vcard h3{margin:8px 0 4px;font-size:22px}.zh{color:#55657c}
 .vcard.clickable{cursor:pointer}.vcard.clickable:hover{border-color:#5fb894;box-shadow:0 6px 18px rgba(110,146,172,.16)}
 .vpopOverlay{position:fixed;inset:0;z-index:90;background:rgba(27,33,42,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 .vpop{position:relative;width:100%;max-width:760px;max-height:94dvh;overflow-y:auto;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border:2px solid #c8ecd8;border-radius:22px;padding:10px 12px 0;box-sizing:border-box;text-align:center;box-shadow:0 24px 70px rgba(27,33,42,.45)}
 .vpop .vpopFest{color:#55657c;font-size:14px;font-weight:700;letter-spacing:.1em}
 .vpop h3{margin:0 0 6px;font-size:44px;line-height:1.15;overflow-wrap:anywhere}
-.vpop img{display:block;width:100%;height:min(54dvh,calc(94dvh - 300px));max-height:min(54dvh,calc(94dvh - 300px));object-fit:contain;margin:0 auto;border-radius:14px;background:linear-gradient(150deg,#fbfffc,#e0f5e9)}
-.vpop .noimg{width:100%;height:min(54dvh,calc(94dvh - 300px));display:flex;align-items:center;justify-content:center;color:#5d6b80;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:14px;margin:0 auto}
+.vpop img{display:block;width:min(100%,calc(min(54dvh,calc(94dvh - 300px))*4/3));height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;margin:0 auto;border-radius:14px;background:linear-gradient(150deg,#fbfffc,#e0f5e9)}
+.vpop .noimg{width:min(100%,calc(min(54dvh,calc(94dvh - 300px))*4/3));aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#5d6b80;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:14px;margin:0 auto}
 .vpop .gloss{font-size:26px;margin-top:8px;overflow-wrap:anywhere}
 .vpop .zh{font-size:20px;margin-top:4px}
 .vpop.big h3{font-size:56px}.vpop.big .gloss{font-size:36px}.vpop.big .zh{font-size:26px}
-.vpop.big img,.vpop.big .noimg{height:min(42dvh,calc(94dvh - 390px));max-height:min(42dvh,calc(94dvh - 390px))}
+.vpop.big img,.vpop.big .noimg{width:min(100%,calc(min(42dvh,calc(94dvh - 390px))*4/3))}
 .vpopClose{position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1;background:linear-gradient(135deg,rgba(255,255,255,0.9),rgba(224,245,233,0.8))}
 .vpopBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
 .vpopBtns button{font-size:12.5px;font-weight:500;color:#55657c;background:linear-gradient(135deg,rgba(255,255,255,0.55),rgba(224,245,233,0.45));border:1px solid #c8ecd8;padding:4px 12px;min-height:32px;box-shadow:none}
 .vpopNav{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);padding:8px 0 10px;margin-top:8px;border-top:1.5px solid #c8ecd8}
 .vpopNav button{flex:1;min-height:48px;font-size:17px}
 .vpopNav span{flex:none;color:#5d6b80;font-weight:700;white-space:nowrap}
-@media(max-width:640px){.vpop{padding:10px 10px 0;border-radius:20px}.vpop h3{font-size:34px}.vpop img,.vpop .noimg{height:min(46dvh,calc(94dvh - 310px));max-height:min(46dvh,calc(94dvh - 310px))}.vpop .gloss{font-size:22px}.vpop .zh{font-size:18px}.vpop.big h3{font-size:42px}.vpop.big .gloss{font-size:28px}.vpop.big .zh{font-size:22px}.vpop.big img,.vpop.big .noimg{height:min(38dvh,calc(94dvh - 370px));max-height:min(38dvh,calc(94dvh - 370px))}.vpopNav button{min-height:46px;font-size:16px}}
+@media(max-width:640px){.vpop{padding:10px 10px 0;border-radius:20px}.vpop h3{font-size:34px}.vpop img,.vpop .noimg{width:min(100%,calc(min(46dvh,calc(94dvh - 310px))*4/3))}.vpop .gloss{font-size:22px}.vpop .zh{font-size:18px}.vpop.big h3{font-size:42px}.vpop.big .gloss{font-size:28px}.vpop.big .zh{font-size:22px}.vpop.big img,.vpop.big .noimg{width:min(100%,calc(min(38dvh,calc(94dvh - 370px))*4/3))}.vpopNav button{min-height:46px;font-size:16px}}
 .vhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px}
 .vhead h3{margin:0;min-width:0;overflow-wrap:anywhere}
 .vhead label{flex:none;margin:0}
@@ -1019,7 +1020,7 @@ const dlgDisplay=f=>{const sel=saved.dlgSel[f.id];
 const eff=f=>({...f,...(saved.info[f.id]||{})});
 const monthsText=f=>"一年之中常見月份："+f.months.map(m=>m+"月").join("、")+((f.date||"").startsWith("農曆")?"（農曆節日，國曆日期每年不同）":f.id==="dongzhi"?"（節氣）":"");
 const heroOf=f=>heroImgs[f.id]||IMGS[f.id];
-function fitHero(img){const r=img.naturalWidth/img.naturalHeight;if(!r)return;const box=img.parentElement;const cr=Math.max(.75,Math.min(2.1,r));box.style.aspectRatio=cr;if(cr<1.2){box.style.maxWidth="560px"}else{box.style.maxWidth="100%"}}
+function fitHero(img){const r=img.naturalWidth/img.naturalHeight;if(!r)return;const box=img.parentElement;const cr=Math.max(.75,Math.min(2.11,r));box.style.aspectRatio=cr;if(cr<1.2){box.style.maxWidth="560px"}else{box.style.maxWidth="100%"}}
 const DEFAULT_VIDEO_URL="https://www.youtube.com/watch?v=M7u9tmwQm54";
 const DEFAULT_VIDEOS={chuxi:42,chunjie:81,valentine:109,yuanxiao:135,duanwu:189,zhongqiu:216,christmas:243,newyear:25};
 const videoOf=f=>Object.prototype.hasOwnProperty.call(saved.video,f.id)?saved.video[f.id]

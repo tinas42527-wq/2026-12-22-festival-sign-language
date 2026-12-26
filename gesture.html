@@ -39,7 +39,7 @@ h2{font-size:20px;color:#3e4377;margin:2px 0 8px;line-height:1.35;text-wrap:bala
 .cultureHot:hover,.cultureHot:focus-visible{border-color:rgba(169,232,198,.75);background:linear-gradient(135deg,rgba(169,232,198,.20),rgba(224,245,233,.06));outline:none}
 .cultureHot .clabel{position:absolute;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,245,233,.86));color:#6a4f99;font-weight:900;font-size:clamp(13px,3.6vw,17px);padding:3px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(62,67,119,.15);white-space:nowrap;pointer-events:none}
 .cultureCap{text-align:center;color:#55657c;font-weight:800;font-size:13px;margin:6px 0 2px}
-.culturePopImg{display:block;width:min(150px,48vw);aspect-ratio:1/.92;object-fit:contain;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:18px;border:2px solid #e0f5e9;margin:8px auto 4px;box-shadow:0 10px 24px rgba(62,67,119,.14)}
+.culturePopImg{display:block;width:min(150px,48vw);height:auto;object-fit:contain;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:18px;border:2px solid #e0f5e9;margin:8px auto 4px;box-shadow:0 10px 24px rgba(62,67,119,.14)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
 .steps div{background:linear-gradient(150deg,#fbfffc,#e0f5e9);border:2px solid #e0f5e9;border-radius:14px;padding:10px 11px;line-height:1.55;font-size:14.5px}
 .steps b{display:block;color:#6a4f99;font-size:15px;margin-bottom:3px}
@@ -114,7 +114,7 @@ main{width:100%}
 .pop.brainPop{width:min(1180px,96vw,calc((94dvh - 218px)*2.023));max-width:none;padding:14px;overflow:hidden}
 .brainPopTitle{margin:2px 42px 8px 4px;text-align:left;font-size:17px;line-height:1.4;color:#3e4377}
 .brainStage{position:relative;width:100%;aspect-ratio:1044/516;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#fbfffc,#e0f5e9)}
-.brainStage img{display:block;width:100%;height:100%;object-fit:cover}
+.brainStage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .brainHot{position:absolute;top:20.5%;width:18.2%;height:77%;padding:0;border:3px solid transparent;background:transparent;cursor:pointer;font-family:inherit;transition:background .18s,border-color .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
 .brainHot.left{left:32.2%;border-radius:48% 42% 44% 50%/38% 34% 42% 42%}
 .brainHot.right{left:50.4%;border-radius:42% 48% 50% 44%/34% 38% 42% 42%}
@@ -132,7 +132,7 @@ main{width:100%}
 .paramPageHot:hover,.paramPageHot:focus-visible{border-color:var(--c);background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(224,245,233,.08));outline:none}
 .pop.paramPop{width:min(1180px,96vw,calc((94dvh - 272px)*1.978));max-width:none;padding:14px;overflow:hidden}
 .paramStage{position:relative;width:100%;aspect-ratio:1056/534;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#fbfffc,#e0f5e9)}
-.paramStage img{display:block;width:100%;height:100%;object-fit:cover}
+.paramStage img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .paramHot{position:absolute;padding:0;border:3px solid rgba(255,255,255,.35);border-radius:16px;background:transparent;cursor:pointer;font-family:inherit;transition:background .18s,border-color .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
 .paramHot span{position:absolute;left:6px;top:6px;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,245,233,.86));color:#3e4377;font-size:12.5px;font-weight:900;line-height:1.25;white-space:nowrap;box-shadow:0 3px 10px rgba(42,44,72,.22);pointer-events:none}
 .paramHot:hover,.paramHot:focus-visible,.paramHot.on{border-color:var(--c);background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(224,245,233,.08));box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 0 22px var(--c);outline:none}
