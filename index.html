@@ -8,7 +8,7 @@ h1{text-align:center;font-size:32px;margin:10px 0 2px;line-height:1.25}.sub{text
 .heroes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroesWrap{aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#fde8f0;isolation:isolate;clip-path:inset(0 round 20px);line-height:0;font-size:0}.heroesWrap::before,.hero::before{content:"";position:absolute;inset:-28px;background-image:var(--hero);background-size:cover;background-position:center;filter:blur(24px) saturate(1.06) brightness(1.04);transform:scale(1.08);z-index:0}.heroes img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:contain;object-position:center;display:block;margin:0;padding:0;border:0;z-index:1}
 .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
 button{font:inherit;cursor:pointer;border:2px solid #f0d7e4;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;color:#7a5568}
-button.on{background:#e58bb1;color:#fff;border-color:#e58bb1}
+button.on{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;border-color:#efa9c6}
 .note{color:#9a7b8a;font-size:14px;margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;appearance:none;-webkit-appearance:none;margin:0;border:2px solid #f3dbe7;border-radius:18px;overflow:hidden;background:#fff;padding:0;text-align:left;vertical-align:top}
@@ -56,7 +56,7 @@ h2{margin:28px 0 10px;font-size:26px}
 .vbtns button{padding:6px 14px;font-size:14px;white-space:nowrap}
 .row.clickable{cursor:pointer}.vpop .dgloss{font-size:clamp(30px,5.2vw,44px);font-weight:900;line-height:1.55;margin:18px 0 6px;overflow-wrap:anywhere}.vpop.big .dgloss{font-size:clamp(38px,6vw,56px)}.vpop .dexpr{color:#9a7b8a;margin-top:8px}@media(max-width:640px){.vpop .dgloss{font-size:30px}}
 .row{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin:10px 0;border-left:6px solid}
-.pill{flex:none;border-radius:999px;padding:4px 14px;font-weight:900;color:#fff}
+.pill{flex:none;border-radius:999px;padding:4px 14px;font-weight:900;color:#7a2f52}
 .row .g{font-size:22px;font-weight:900}.big .row .g{font-size:32px}.big .zh{font-size:20px}
 .expr{color:#b06a8f;font-size:14px;margin-top:2px}
 input,textarea{font:inherit;width:100%;padding:8px;border:2px solid #f0d7e4;border-radius:10px;margin:4px 0}
@@ -78,14 +78,14 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .roomPick .rpLabel{flex:0 0 auto;white-space:nowrap;font-size:13px;font-weight:700;color:#96707f;letter-spacing:.08em;margin-right:2px}
 .roomPick a{flex:0 0 auto;max-width:150px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #e8c9d8;color:#8a5f76;font-size:14px;font-weight:700;text-decoration:none;overflow:hidden}
 .roomPick a .rpName{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.roomPick a.on{background:#e58bb1;border-color:#e58bb1;color:#fff;box-shadow:0 8px 22px rgba(229,139,177,.4)}
+.roomPick a.on{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);border-color:#efa9c6;color:#7a2f52;box-shadow:0 6px 16px rgba(229,139,177,.28)}
 .roomPickNote{text-align:center;max-width:780px;margin:4px auto 0;font-size:12.5px;line-height:1.6;color:#a98293}
 .roomBtns{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:0;flex:0 0 auto}
 .roomNameBtn{display:block;margin:0;padding:5px 16px;font-size:13.5px}
 .roomNameBox{max-width:780px;margin:10px auto 0;text-align:left}
 .roomNameBox .rnGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .roomNameBox label{display:block;font-weight:700;color:#7a5568;font-size:14px}
-.roomBadge{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin:8px auto 0;padding:3px 14px;border-radius:999px;background:#e58bb1;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em}
+.roomBadge{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;margin:8px auto 0;padding:3px 14px;border-radius:999px;background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;font-size:13px;font-weight:700;letter-spacing:.08em}
 .roomBadgeWrap{text-align:center}
 
 /* 編輯/上傳/還原按鈕低調化（2026-12-23）：小字、淺邊框、弱色；
@@ -102,7 +102,7 @@ select{font:inherit;padding:8px;border:2px solid #f0d7e4;border-radius:10px}
 .secNav::-webkit-scrollbar{display:none}
 .secNav button{flex:0 0 auto;padding:7px 14px;font-size:14.5px;white-space:nowrap;background:#fff;color:#8a5f76;border:1.5px solid #eed3e0;box-shadow:none}
 .backBtn{margin:14px 0 0;padding:9px 18px;font-size:15px;font-weight:700}
-.secNav button.on{background:#e58bb1;border-color:#e58bb1;color:#fff}
+.secNav button.on{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);border-color:#efa9c6;color:#7a2f52}
 #sec-list,#sec-intro,#sec-vocab,#sec-dialogue,#sec-quiz,#sec-task,#sec-stamp{scroll-margin-top:76px}
 @media(max-width:640px){.secNav{top:4px;padding:6px;border-radius:18px}.secNav button{padding:6px 11px;font-size:13.5px}}
 @media(max-width:640px){.roomRow{gap:5px;margin-top:10px}.roomPick{gap:5px}.roomPick .rpLabel{display:none}.roomPick a{height:34px;min-height:34px;padding:0 12px;font-size:13.5px}.roomNameBox .rnGrid{grid-template-columns:repeat(2,1fr)}}
@@ -1078,7 +1078,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img decoding="async" src="${heroImgs[k]||IMGS[k]}" alt="${tt}" onload="fitHero(this)"></div>`).join("")}</div>
  <div class="bar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
- <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img decoding="async" src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
+ <div class="cards">${list.map(x=>`<button class="card ${x.id===cur?"sel":""}" ${x.id===cur?`style="border-color:${x.color}"`:""} onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img decoding="async" src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:${x.soft||"#fde8f0"};color:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>`:""}
  ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>
  <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="backList()">回到節日列表</button></nav>
  <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img decoding="async" src="${heroOf(f)}" alt="${esc(f.name)}" onload="fitHero(this)"></div>
@@ -1142,7 +1142,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  <div class="tabPane" data-pane="dialogue">
  <h2 id="sec-dialogue">祝賀對話</h2>
  <div class="bar" style="justify-content:flex-start">
-  <span class="pill" style="background:#b03a5f">A 同學</span><span class="pill" style="background:#2f6da3">B 同學</span>
+  <span class="pill" style="background:linear-gradient(135deg,#fbd3e3,#f4a9c7)">A 同學</span><span class="pill" style="background:linear-gradient(135deg,#d9ecfd,#aecdf3);color:#2f5b8a">B 同學</span>
   <span>共 ${dlg.length} 句（A ${dlg.filter(x=>x.speaker==="A").length} 句、B ${dlg.filter(x=>x.speaker==="B").length} 句）</span>
   <button onclick="randomDlg()">🎲 隨機換一組</button>
   <button class="editBtn" onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
@@ -1159,7 +1159,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  ${editingDlg?"":`<p class="note">點一句放大看，彈窗裡可直接切換上一句／下一句。</p>`}
  <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
   return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`data-dlg-i="${i}" title="點一下放大看"`} style="background:${a?"#fde8f0":"#e3f0fd"};border-color:${a?"#d95f8e":"#5b93cf"}">
-   <span class="pill" style="background:${a?"#b03a5f":"#2f6da3"}">${ln.speaker} 同學・${i+1}</span>
+   <span class="pill" style="background:${a?"linear-gradient(135deg,#fbd3e3,#f4a9c7)":"linear-gradient(135deg,#d9ecfd,#aecdf3)"};color:${a?"#7a2f52":"#2f5b8a"}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
     <input value="${esc(ln.zh)}" oninput="editDlg(${i},'zh',this.value)">
     <input value="${esc(ln.expr)}" oninput="editDlg(${i},'expr',this.value)">
@@ -1189,7 +1189,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F()),vocab
  </div>
  <div class="tabPane" data-pane="task">
  <h2 id="sec-task">抽一張任務卡</h2>
- <div class="task">${task?`<span class="pill" style="background:${f.color}">${esc(task.category)}</span>
+ <div class="task">${task?`<span class="pill" style="background:${f.soft||"#fde8f0"};border:1.5px solid ${f.color}">${esc(task.category)}</span>
    <p class="gloss" style="font-size:24px">${glossHtml(f.name+"／"+task.word+"／挑戰")}</p><p>${esc(effTaskText(task.category,f,task.word))}</p>`
   :`<p>九種任務隨機抽，抽到哪張就挑戰哪張，全部用手語完成。</p>`}
   <img decoding="async" class="taskImg" src="${taskImgs[f.id]||heroOf(f)}" alt="${esc(f.name)}任務圖片（看圖說故事）">
@@ -1241,10 +1241,10 @@ function dlgPopHtml(f,dlg){
  if(dlgPop<0||dlgPop>=dlg.length)dlgPop=Math.max(0,Math.min(dlgPop,dlg.length-1));
  const i=dlgPop,ln=dlg[i],a=ln.speaker==="A";
  return`<div class="vpopOverlay" onclick="if(event.target===this)closeDlgPop()">
- <div class="vpop ${big?"big":""}" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?"#fde8f0":"#e3f0fd"};border-left:10px solid ${a?"#d95f8e":"#5b93cf"}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
+ <div class="vpop ${big?"big":""}" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?"#fde8f0":"#e3f0fd"};border-left:10px solid ${a?"#efa9c6":"#a9cdf2"}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
  <button type="button" class="vpopClose" onclick="closeDlgPop()" aria-label="關閉">✕</button>
  <div class="vpopFest">${esc(f.name)}・祝賀對話</div>
- <span class="pill" style="background:${a?"#b03a5f":"#2f6da3"};font-size:19px;padding:6px 22px">${ln.speaker} 同學</span>
+ <span class="pill" style="background:${a?"linear-gradient(135deg,#fbd3e3,#f4a9c7)":"linear-gradient(135deg,#d9ecfd,#aecdf3)"};color:${a?"#7a2f52":"#2f5b8a"};font-size:19px;padding:6px 22px">${ln.speaker} 同學</span>
  <div class="dgloss">${glossHtml(ln.gloss)}</div>
  ${hideZh?"":`<div class="zh" style="font-size:clamp(20px,3vw,26px)">${esc(ln.zh)}</div>`}
  <div class="dexpr">表情：${esc(ln.expr)}</div>

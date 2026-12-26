@@ -13,14 +13,14 @@ main{max-width:920px;margin:0 auto;padding:8px 14px 70px}
 .tabs{display:flex;flex-wrap:nowrap;gap:6px;justify-content:safe center;margin:12px 0 14px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;white-space:nowrap;border:2px solid #e2d4f7;background:rgba(255,255,255,.85);color:#7a5aa8;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
-.tabs button.on{background:#9b7ed9;border-color:#9b7ed9;color:#fff;box-shadow:0 6px 16px rgba(155,126,217,.4)}
+.tabs button.on{background:linear-gradient(135deg,#e9defc,#cdb6ef);border-color:#c9b3ec;color:#5b4380;box-shadow:0 5px 14px rgba(155,126,217,.26)}
 section.page{display:none}section.page.on{display:block}
 .card{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:24px;padding:20px;box-shadow:0 10px 26px rgba(122,90,168,.12);margin-bottom:16px}
 h2{font-size:25px;color:#6d4f96;margin:4px 0 10px}h3{font-size:19px;color:#6d4f96;margin:0 0 8px}
 .dim{color:#857096;line-height:1.75}.small{font-size:13.5px}
-.btn{border:none;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:800;cursor:pointer;background:#d95f8e;color:#fff;box-shadow:0 6px 16px rgba(217,95,142,.35)}
-.btn.blue{background:#6aa8e8;box-shadow:0 6px 16px rgba(106,168,232,.35)}
-.btn.purple{background:#9b7ed9;box-shadow:0 6px 16px rgba(155,126,217,.35)}
+.btn{border:none;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;box-shadow:0 5px 14px rgba(217,95,142,.24)}
+.btn.blue{background:linear-gradient(135deg,#d9ecfd,#aecdf3);color:#2f5b8a;box-shadow:0 5px 14px rgba(106,168,232,.24)}
+.btn.purple{background:linear-gradient(135deg,#e9defc,#cdb6ef);color:#5b4380;box-shadow:0 5px 14px rgba(155,126,217,.26)}
 .btn.ghost{background:#f3ecff;color:#7a5aa8;box-shadow:none;border:2px solid #e2d4f7}
 .btn:disabled{opacity:.45;cursor:default}
 .editbtn{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid #ddd0f2;background:rgba(255,255,255,.75);color:#9a86b8;cursor:pointer;font-weight:700}
@@ -49,15 +49,15 @@ label.f{display:block;font-size:14px;font-weight:800;color:#7a5aa8;margin:12px 0
 .dlg{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .line{border-radius:16px;padding:13px 16px 13px 19px;position:relative;cursor:pointer;line-height:1.65}
 .line:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:16px 0 0 16px}
-.line.a{background:#fde8f0}.line.a:before{background:#d95f8e}
-.line.b{background:#e3f0fd}.line.b:before{background:#5b93cf}
+.line.a{background:#fde8f0}.line.a:before{background:#efa9c6}
+.line.b{background:#e3f0fd}.line.b:before{background:#a9cdf2}
 .who{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px;margin-bottom:5px}
 .line.a .who{background:#f3b8cf;color:#7a3b5c}.line.b .who{background:#b9d7f5;color:#2f5b8a}
 .line .gloss{font-size:20px}.line .zh{font-size:16px}
 .legend{display:flex;gap:8px;flex-wrap:wrap}
 .caps{display:flex;flex-wrap:wrap;gap:9px;min-height:54px;background:#f7f2ff;border:2px dashed #ddd0f2;border-radius:16px;padding:11px;margin:12px 0}
 .cap{border:2px solid #c9a7d8;background:#fff;color:#5b4380;border-radius:999px;padding:8px 16px;font-size:17px;font-weight:900;cursor:pointer}
-.cap.placed{background:#9b7ed9;color:#fff;border-color:#9b7ed9}
+.cap.placed{background:linear-gradient(135deg,#e9defc,#cdb6ef);color:#5b4380;border-color:#c9b3ec}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
 .opt{border:2px solid #e8dcf7;background:#fff;border-radius:16px;padding:15px;font-size:17px;font-weight:800;color:#5b4380;cursor:pointer;line-height:1.6;text-align:left}
 .opt.right{background:#e2f5e9;border-color:#7fc8a9}.opt.wrong{background:#fde8f0;border-color:#e58bb4}
@@ -70,7 +70,7 @@ label.f{display:block;font-size:14px;font-weight:800;color:#7a5aa8;margin:12px 0
 .taskbox{background:rgba(255,255,255,.85);border-radius:16px;padding:15px;min-height:92px;margin:12px 0;line-height:1.75;font-weight:800;font-size:18px}
 .gbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:14px 0}
 .gbtn{position:relative;border:2px solid #e2d4f7;background:#fff;color:#7a5aa8;border-radius:16px;padding:12px 4px;font-weight:900;font-size:16px;cursor:pointer}
-.gbtn.on{background:#9b7ed9;color:#fff;border-color:#9b7ed9}
+.gbtn.on{background:linear-gradient(135deg,#e9defc,#cdb6ef);color:#5b4380;border-color:#c9b3ec}
 .gbtn .filled{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#7fc8a9}
 .gbtn.on .filled{background:#fff}
 .recrow{display:grid;grid-template-columns:1.35fr 1fr 1.7fr 1fr;gap:9px;align-items:center;padding:11px 0;border-top:1px solid #f0e7fa}
@@ -884,11 +884,11 @@ function pageTasks(el){
   <div class="task" style="background:linear-gradient(135deg,#fdf6e0,#fdeef4)"><h3>表情猜猜看（表情文法）</h3>
    <p class="dim small" style="margin:0">抽卡者全程無聲，用指定表情＋手語比出句子；夥伴猜中文意思，猜中後交換。</p>
    <div class="taskbox">${taskCards.face?glossHtml(taskCards.face):"按「抽表情任務卡」開始"}</div>
-   <button class="btn" id="drawFace" style="background:#e0b84f;box-shadow:0 6px 16px rgba(224,184,79,.4)">抽表情任務卡</button></div>
+   <button class="btn" id="drawFace" style="background:linear-gradient(135deg,#fdf0c9,#f7d98b);color:#7a5a1e;box-shadow:0 5px 14px rgba(224,184,79,.28)">抽表情任務卡</button></div>
   <div class="task" style="background:linear-gradient(135deg,#e6f6ef,#f3ecff)"><h3>無聲指令卡（互動回應）</h3>
    <p class="dim small" style="margin:0">抽卡者用手語下指令，夥伴必須用手語回應或完成調整，全程不准出聲；完成後交換角色。</p>
    <div class="taskbox">${taskCards.cmd?esc(taskCards.cmd):"按「抽無聲指令卡」開始"}</div>
-   <button class="btn" id="drawCmd" style="background:#5db894;box-shadow:0 6px 16px rgba(93,184,148,.4)">抽無聲指令卡</button></div>
+   <button class="btn" id="drawCmd" style="background:linear-gradient(135deg,#dcf5e7,#a9dfc4);color:#2f6b4f;box-shadow:0 5px 14px rgba(93,184,148,.28)">抽無聲指令卡</button></div>
  </div>
  <div class="card" style="margin-top:16px"><h3>博覽會桌上點餐提示卡（第4週）</h3>
   <ol class="dim" style="line-height:2;font-size:17px;margin:8px 0">

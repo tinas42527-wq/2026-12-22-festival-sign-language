@@ -11,16 +11,16 @@ h1{font-size:clamp(24px,5vw,33px);margin:0 0 3px;letter-spacing:.02em;color:#7a3
 .tabs{display:flex;gap:6px;justify-content:flex-start;margin:10px 0 9px;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;white-space:nowrap;padding:7px 14px;border-radius:999px;border:1.5px solid #f3c9dc;background:#fff;font-size:14px;font-weight:800;color:#9a5a7c;cursor:pointer;font-family:inherit}
-.tabs button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
+.tabs button.on{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);border-color:#efa9c6;color:#7a2f52}
 .panel{display:none;background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:22px;padding:16px 18px;box-shadow:0 10px 28px rgba(122,59,92,.12)}
 .panel.on{display:block}
-.bigBtn{display:inline-block;margin:2px 0 12px 8px;padding:8px 22px;vertical-align:middle;border:none;border-radius:999px;background:linear-gradient(135deg,#e58bb4,#d95f8e);color:#fff;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(217,95,142,.28);font-family:inherit}
+.bigBtn{display:inline-block;margin:2px 0 12px 8px;padding:8px 22px;vertical-align:middle;border:none;border-radius:999px;background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(217,95,142,.22);font-family:inherit}
 .bigBtn:active{transform:scale(.97)}
 .seg{display:inline-flex;gap:6px;justify-content:center;margin:2px 0 12px;flex-wrap:wrap;vertical-align:middle}
 #panel-draw{text-align:center}#panel-draw .names,#panel-draw .assign,#panel-draw #drawOut{text-align:left}
 #assignBtn{font-size:13.5px!important;padding:7px 17px!important}
 .seg button{padding:7px 15px;border-radius:999px;border:1.5px solid #b9d7f5;background:#e3f0fd;font-size:14px;font-weight:800;color:#3f6d9e;cursor:pointer;font-family:inherit}
-.seg button.on{background:#5b93cf;border-color:#5b93cf;color:#fff}
+.seg button.on{background:linear-gradient(135deg,#d9ecfd,#aecdf3);border-color:#a9cdf2;color:#2f5b8a}
 .drawCard{border-radius:20px;overflow:hidden;border:2px solid #f6dbe8;background:#fff;box-shadow:0 10px 26px rgba(122,59,92,.14)}
 .drawCard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .drawCard .bd{padding:14px 17px}
@@ -39,17 +39,17 @@ h1{font-size:clamp(24px,5vw,33px);margin:0 0 3px;letter-spacing:.02em;color:#7a3
 .scard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .scard .t{font-size:17.5px;font-weight:900;color:#7a3b5c;padding:10px 14px 1px}
 .scard .n{font-size:13px;color:#8a6a7a;padding:0 14px 11px;line-height:1.5}
-.scard.sel{border-color:#d95f8e}
+.scard.sel{border-color:#efa9c6}
 .smallBtn{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.8);color:#9a7285;cursor:pointer;font-weight:700}
 .line{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:10px 14px;margin:8px 0;border-left:7px solid}
 .line .who{flex:0 0 auto;padding:4px 12px;border-radius:999px;font-weight:900;font-size:13.5px;margin-top:2px}
 .line .gl{font-size:20px;font-weight:800;line-height:1.5;word-break:break-word}
 .line .zh{font-size:15px;color:#7d5a6b;line-height:1.5;margin-top:2px}
 body.hideZh .line .zh{display:none}
-.L0{background:#fde8f0;border-color:#d95f8e}.L0 .who{background:#f3b8cf;color:#7a2447}
-.L1{background:#e3f0fd;border-color:#5b93cf}.L1 .who{background:#b9d7f5;color:#274b73}
-.L2{background:#e4f6ec;border-color:#4da97c}.L2 .who{background:#bfe8d2;color:#1f5c40}
-.L3{background:#efe9fd;border-color:#8b6fd6}.L3 .who{background:#ddd0f7;color:#4b3577}
+.L0{background:#fde8f0;border-color:#efa9c6}.L0 .who{background:#f3b8cf;color:#7a2447}
+.L1{background:#e3f0fd;border-color:#a9cdf2}.L1 .who{background:#b9d7f5;color:#274b73}
+.L2{background:#e4f6ec;border-color:#93d3ae}.L2 .who{background:#bfe8d2;color:#1f5c40}
+.L3{background:#efe9fd;border-color:#c9b3ec}.L3 .who{background:#ddd0f7;color:#4b3577}
 .check{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1.5px solid #f6dbe8;border-radius:16px;padding:11px 14px;margin:8px 0;font-size:16px;line-height:1.55;cursor:pointer}
 .check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#d95f8e}
 .check.done{opacity:.55}.check.done span{text-decoration:line-through}
@@ -57,7 +57,7 @@ body.hideZh .line .zh{display:none}
 #clock{font-size:clamp(44px,10vw,68px);font-weight:900;color:#7a3b5c;font-variant-numeric:tabular-nums;line-height:1.1}
 .tbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:9px}
 .tbtns button{padding:9px 22px;border-radius:999px;border:none;font-size:15.5px;font-family:inherit;font-weight:900;cursor:pointer}
-#tStart{background:#d95f8e;color:#fff}#tReset{background:#f6e3ec;color:#7a3b5c}
+#tStart{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52}#tReset{background:#f6e3ec;color:#7a3b5c}
 .tip{background:#fdf6e3;border:1.5px solid #f3e2b3;border-radius:16px;padding:11px 14px;font-size:15px;line-height:1.65;margin:0 0 11px}
 .count{text-align:center;color:#9a7285;font-weight:700;margin-top:10px}
 .line{cursor:pointer}
@@ -98,9 +98,9 @@ body.hideZh .lineModal .bigZh{display:none}
 .scriptTools .smallBtn{font-size:12.5px;padding:5px 13px}
 #mDeleteBtn{color:#b04a7d;border-color:#e8a8c4}
 .mLineEdit .del{font-size:12.5px;padding:8px 10px;border-radius:999px;border:1px solid #e3c3d2;background:#fff;color:#9a7285;cursor:pointer;white-space:nowrap}
-#mSaveBtn{background:#d95f8e;color:#fff;border:none;font-size:15px;padding:9px 22px}
+#mSaveBtn{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;border:none;font-size:15px;padding:9px 22px}
 #mMsg{text-align:center;color:#b04a7d;font-weight:800;font-size:13px;min-height:0;margin-top:2px}
-.viewScriptBtn{display:block;margin:11px auto 2px;padding:10px 27px;border:none;border-radius:999px;background:linear-gradient(135deg,#e58bb4,#d95f8e);color:#fff;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(217,95,142,.32);font-family:inherit}
+.viewScriptBtn{display:block;margin:11px auto 2px;padding:10px 27px;border:none;border-radius:999px;background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(217,95,142,.22);font-family:inherit}
 .groupBar{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:18px;padding:9px 12px;margin-top:9px;box-shadow:0 8px 22px rgba(122,59,92,.10)}
 .groupNow{font-size:14.5px;font-weight:900;color:#7a3b5c;margin-bottom:5px;text-align:center}
 .selectorRow{display:flex;align-items:center;gap:7px;margin-top:4px;min-width:0}
@@ -108,8 +108,8 @@ body.hideZh .lineModal .bigZh{display:none}
 .groupChips,.classChips{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;min-width:0;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .groupChips::-webkit-scrollbar,.classChips::-webkit-scrollbar{display:none}
 .groupChips button,.classChips button{flex:0 0 auto;white-space:nowrap;padding:5px 12px;border-radius:999px;border:1.5px solid #f3c9dc;background:#fff;font-size:13.5px;font-weight:800;color:#9a5a7c;cursor:pointer;font-family:inherit}
-.groupChips button.on,.classChips button.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
-.classChips button{border-color:#b9d7f5;color:#3f6d9e}.classChips button.on{background:#5b93cf;border-color:#5b93cf;color:#fff}
+.groupChips button.on,.classChips button.on{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);border-color:#efa9c6;color:#7a2f52}
+.classChips button{border-color:#b9d7f5;color:#3f6d9e}.classChips button.on{background:linear-gradient(135deg,#d9ecfd,#aecdf3);border-color:#a9cdf2;color:#2f5b8a}
 .groupTools{display:flex;gap:5px;justify-content:flex-start;align-items:center;flex-wrap:nowrap;overflow-x:auto;margin-top:4px;padding-bottom:2px;scrollbar-width:none}
 .groupTools::-webkit-scrollbar{display:none}
 .groupTools .smallBtn{flex:0 0 auto;white-space:nowrap;font-size:11.5px;padding:4px 10px;color:#a58394}
@@ -122,10 +122,10 @@ body.hideZh .lineModal .bigZh{display:none}
 .ovCard{background:#fff;border:1.5px solid #f6dbe8;border-radius:17px;padding:13px 15px;box-shadow:0 8px 20px rgba(122,59,92,.10)}
 .ovCard h3{margin:0 0 6px;color:#7a3b5c;font-size:17.5px}
 .ovCard p{margin:4px 0;font-size:14px;line-height:1.6;color:#6b4a5c}
-.ovCard a{display:inline-block;margin-top:8px;padding:7px 16px;border-radius:999px;background:#d95f8e;color:#fff;text-decoration:none;font-weight:900;font-size:13.5px}
+.ovCard a{display:inline-block;margin-top:8px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;text-decoration:none;font-weight:900;font-size:13.5px}
 .ovActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ovPdfBtn{margin-top:8px;padding:7px 16px;border-radius:999px;border:1.5px solid #d95f8e;background:#fff;color:#b04a7d;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit}
-#ovPdfBtn{background:#d95f8e;color:#fff;border-color:#d95f8e;font-size:13px;padding:7px 16px}
+#ovPdfBtn{background:linear-gradient(135deg,#fbd3e3,#f4a9c7);color:#7a2f52;border-color:#efa9c6;font-size:13px;padding:7px 16px}
 #printArea{display:none}
 @media print{
  @page{size:A4;margin:13mm}
@@ -146,7 +146,7 @@ body.hideZh .lineModal .bigZh{display:none}
  table.printPeople th,table.printPeople td{border:1px solid #e8c7d7;padding:7px 10px;text-align:left}
  table.printPeople th{background:#fdf3f8;color:#7a3b5c}
  .printLines{margin:0;padding:0;list-style:none}
- .printLine{display:flex;gap:10px;align-items:flex-start;border:1px solid #f0d5e2;border-left:6px solid #d95f8e;border-radius:10px;padding:8px 11px;margin:0 0 7px;page-break-inside:avoid;break-inside:avoid}
+ .printLine{display:flex;gap:10px;align-items:flex-start;border:1px solid #f0d5e2;border-left:6px solid #efa9c6;border-radius:10px;padding:8px 11px;margin:0 0 7px;page-break-inside:avoid;break-inside:avoid}
  .printLine .pNo{flex:0 0 24px;font-weight:900;color:#b04a7d;text-align:right}
  .printLine .pWho{flex:0 0 118px;font-weight:900;color:#7a3b5c;line-height:1.45}
  .printLine .pWho small{display:block;font-weight:700;color:#8a6a7a;font-size:12px}
