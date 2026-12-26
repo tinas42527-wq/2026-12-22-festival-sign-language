@@ -39,7 +39,9 @@ form .row{display:flex;gap:10px;margin-top:16px}
 form .row button{flex:1;padding:13px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;border:none}
 #save{background:#d95f8e;color:#fff}#cancel{background:#f6e3ec;color:#7a3b5c}
 #msg{text-align:center;color:#b04a7d;min-height:24px;margin-top:12px;font-weight:700}
-.toolbar{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;align-items:center}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 4px 12px}
+.sechead h2{margin:0;white-space:nowrap}
+.toolbar{display:flex;justify-content:flex-end;gap:8px;align-items:center;flex-wrap:wrap}
 .toolbtn{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid #e3c3d2;background:rgba(255,255,255,.75);color:#9a7285;cursor:pointer;font-weight:700}
 .toolbtn.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
 .move{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:5;touch-action:none}
@@ -62,8 +64,8 @@ body.dragging-lock{user-select:none;-webkit-user-select:none;overscroll-behavior
 <div class="hero"><svg class="deco" viewBox="0 0 880 180" preserveAspectRatio="none" aria-hidden="true"><circle cx="70" cy="34" r="46" fill="#fff" opacity=".45"/><circle cx="150" cy="150" r="30" fill="#f9c9dc" opacity=".7"/><circle cx="800" cy="30" r="54" fill="#fff" opacity=".4"/><circle cx="720" cy="155" r="26" fill="#b9d7f5" opacity=".8"/><path d="M250 42c6-10 24-8 24 4 0 10-12 16-24 26-12-10-24-16-24-26 0-12 18-14 24-4z" fill="#e58bb4" opacity=".65"/><path d="M640 118c5-8 20-7 20 3 0 8-10 13-20 21-10-8-20-13-20-21 0-10 15-11 20-3z" fill="#e58bb4" opacity=".55"/><path d="M420 150q14-16 28 0t28 0 28 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg><h1>手語教材總入口</h1>
 <p class="sub">全部網頁都在這裡，點卡片直接開啟</p></div>
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
-<div class="toolbar"><span id="sortHint" style="color:#9a7285;font-size:13px;font-weight:600">按住把手移動卡片</span><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="editOrder">✏️ 編輯排序</button></div>
-<h2>教材網頁</h2><div class="grid" id="fixed"></div>
+<div class="sechead"><h2>教材網頁</h2><div class="toolbar"><span id="sortHint" style="color:#9a7285;font-size:13px;font-weight:600">按住把手移動卡片</span><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="editOrder">✏️ 編輯排序</button></div></div>
+<div class="grid" id="fixed"></div>
 <h2>我加入的網頁</h2><div class="grid" id="mine"></div>
 <div class="empty" id="emptyMine">還沒有自己加入的網頁，按下面按鈕加入。</div>
 <button class="add" id="addBtn">＋ 加入網頁</button>
