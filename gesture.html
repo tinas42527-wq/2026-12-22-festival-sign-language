@@ -100,16 +100,15 @@ label.f{display:block;font-size:13px;font-weight:800;color:#1f6f57;margin:10px 0
 .popnav button{flex:1 1 0;min-width:0;border:2px solid #c8ecd8;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#1f6f57;border-radius:999px;padding:7px 5px;font-weight:900;font-size:clamp(12px,3.4vw,13.5px);line-height:1.3;white-space:nowrap;cursor:pointer;font-family:inherit}
 .popnav>span{flex:0 0 auto;align-self:center;white-space:nowrap}
 .popnav.three button:last-child{flex:1.3 1 0}
-.vsEntry{text-align:center;padding:22px 16px 18px}
-.vsEntry h2{font-size:clamp(22px,5vw,28px);margin-bottom:6px}
-.vsEntry .dim{margin:0 auto;max-width:560px}
-.vsEntryLabels{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 13px}
-.vsEntryLabels button{border:2px solid #fff;border-radius:999px;min-height:50px;padding:10px 24px;font-family:inherit;font-size:16.5px;font-weight:900;color:#1f6f57;background:linear-gradient(135deg,#fbfffc,#e0f5e9);box-shadow:0 5px 14px rgba(62,67,119,.10);cursor:pointer}
-.vsEntryLabels button:last-child{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876}
+.vsEntry{text-align:center;padding:24px 18px 20px;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(238,250,242,.88) 55%,rgba(220,247,232,.82))}
+.vsEntry h2{font-size:clamp(22px,5vw,28px);margin-bottom:7px}
+.vsEntry .dim{margin:0 auto;max-width:520px;line-height:1.65}
+.vsEntryLabels{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:20px auto 0}
+.vsEntryLabels button{border:2px solid #fff;border-radius:22px;min-height:92px;padding:16px 10px;font-family:inherit;font-size:clamp(16px,4.4vw,19px);font-weight:900;line-height:1.35;color:#1f6f57;background:linear-gradient(150deg,#ffffff,#e0f5e9);box-shadow:0 8px 20px rgba(62,67,119,.10);cursor:pointer}
+.vsEntryLabels button:last-child{background:linear-gradient(150deg,#eefaf2,#b9ecd2);color:#333876}
 .vsEntryLabels button:active{transform:scale(.98)}
-.vsOpenBtn{width:min(430px,100%);min-height:56px;border:none;border-radius:999px;padding:12px 20px;font-size:17.5px;font-weight:900;font-family:inherit;color:#333876;background:linear-gradient(135deg,#dcf7e8,#a9e8c6);box-shadow:0 9px 22px rgba(169,232,198,.35);cursor:pointer}
-.vsEntryHint{margin:10px 0 0;color:#55657c;font-size:13.5px;font-weight:750}
-.vsEntryNext{margin-top:16px;justify-content:center}
+.vsEntryHint{margin:14px 0 0;color:#718096;font-size:12.5px;font-weight:700}
+.vsEntryNext{margin-top:14px;justify-content:center}
 .pop.vsPop{text-align:left;width:min(860px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;padding:13px 15px 12px}
 .pop.vsPop h2{font-size:clamp(21px,4.6vw,27px);text-align:center;margin:0 38px 1px;line-height:1.3}
 .pop.vsPop .vsIntro{text-align:center;margin:0;font-size:clamp(13.5px,3.6vw,15px);line-height:1.45}
@@ -268,7 +267,8 @@ function migrateStartIntro(){const t=texts();let changed=false;
 migrateStartIntro();
 function migrateVsEntry(){const t=texts();let changed=false;
  if(t["vs.entryIntro"]==="看起來都在用手，差別其實很大。點開對照彈窗，兩邊並排、比較表一起看，一屏分清楚。"){delete t["vs.entryIntro"];changed=true}
- if(t["vs.entryOpen"]==="🔍 開啟對照彈窗"){delete t["vs.entryOpen"];changed=true}
+ if(t["vs.entryIntro"]==="看起來都在用手，差別其實很大。先分別點「手勢」「手語」看一邊，最後再開啟兩者比較，一屏分清楚。"){delete t["vs.entryIntro"];changed=true}
+ if(t["vs.entryOpen"]==="🔍 開啟對照彈窗"||t["vs.entryOpen"]==="🔍 開啟兩者比較視窗"){delete t["vs.entryOpen"];changed=true}
  if(changed){localSet("gestureState",state);saveState()}
  return changed}
 migrateVsEntry();
@@ -468,9 +468,8 @@ ${gestureCards(true)}
 </div></section>`}
 function pageVs(){return `<section class="page on"><div class="card vsEntry">
 <h2 data-tk="!vs.entryTitle">手勢 vs 手語</h2>
-<p class="dim" data-tk="!vs.entryIntro">看起來都在用手，差別其實很大。先分別點「手勢」「手語」看一邊，最後再開啟兩者比較，一屏分清楚。</p>
+<p class="dim" data-tk="!vs.entryIntro">看起來都在用手，差別其實很大。分別點「手勢」「手語」看一邊，彈窗裡還能開啟兩者比較，一屏分清楚。</p>
 <div class="vsEntryLabels"><button type="button" onclick="openVsSide('gesture')"><span data-tk="!vs.entryGesture">手勢 Gesture</span></button><button type="button" onclick="openVsSide('sign')"><span data-tk="!vs.entrySign">手語 Sign Language</span></button></div>
-<button class="vsOpenBtn" onclick="openVs()"><span data-tk="!vs.entryOpen">🔍 開啟兩者比較視窗</span></button>
 <p class="vsEntryHint" data-tk="!vs.entryHint">彈窗裡文字一樣可以編輯，邊打邊保存</p>
 <div class="row vsEntryNext"><button class="btn ghost" onclick="setTab('culture')" data-tk="!vs.entryNext">下一步：跨文化猜一猜 →</button></div>
 </div></section>`}
