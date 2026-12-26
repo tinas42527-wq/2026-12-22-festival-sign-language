@@ -3,10 +3,10 @@
 <title>手語教材總入口</title>
 <script>try{var s=localStorage.getItem("portalSeason");if(["spring","summer","autumn","winter"].indexOf(s)<0){var o=localStorage.getItem("portalAmbient");s=o==="leaves"?"autumn":"summer"}document.documentElement.dataset.ambient=s}catch(e){document.documentElement.dataset.ambient="summer"}try{var k=localStorage.getItem("portalSky");document.documentElement.dataset.sky=["dawn","day","sunset","auto"].indexOf(k)>=0?k:"auto"}catch(e){document.documentElement.dataset.sky="auto"}</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(150deg,#e2f5ec 0%,#fde8d8 24%,#dff2f2 52%,#fde3c8 78%,#e9d7f2 100%);color:#363d48;min-height:100vh;overflow-x:hidden}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(150deg,#e2f5ec 0%,#fdf3d7 30%,#dff0fa 58%,#e9d7f2 100%);color:#363d48;min-height:100vh;overflow-x:hidden}
 body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:0;will-change:transform,opacity}
-body::before{inset:0;background:radial-gradient(ellipse 55% 42% at 12% 18%,rgba(176,249,194,.5),rgba(158,247,180,0) 72%),radial-gradient(ellipse 55% 46% at 50% 30%,rgba(170,225,248,.5),rgba(150,220,245,0) 74%),radial-gradient(ellipse 55% 44% at 88% 82%,rgba(255,180,140,.52),rgba(255,150,105,0) 74%),linear-gradient(115deg,#d9f5e4 0%,#ffdcc4 16%,#fff0c9 28%,#cdeedd 43%,#c4e4f9 55%,#ddd6f7 68%,#dcf7e8 82%,#ffd2b0 92%,#e2d0f2 100%);background-size:300% 300%;background-position:0% 30%;animation:skyCycle 24s ease-in-out infinite alternate}
-body::after{width:52vmax;height:52vmax;left:-16vmax;top:-22vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,238,180,.95) 0%,rgba(255,190,140,.55) 38%,rgba(255,190,140,0) 72%);animation:sunGlow 24s ease-in-out infinite alternate}
+body::before{inset:0;background:radial-gradient(ellipse 55% 42% at 12% 18%,rgba(176,249,194,.5),rgba(158,247,180,0) 72%),radial-gradient(ellipse 55% 46% at 50% 30%,rgba(170,225,248,.5),rgba(150,220,245,0) 74%),radial-gradient(ellipse 55% 44% at 88% 82%,rgba(205,182,239,.5),rgba(205,182,239,0) 74%),linear-gradient(115deg,#d9f5e4 0%,#fdf3d7 18%,#cdeedd 34%,#c4e4f9 52%,#ddd6f7 70%,#e2d0f2 86%,#fdf3d7 100%);background-size:300% 300%;background-position:0% 30%;animation:skyCycle 24s ease-in-out infinite alternate}
+body::after{width:52vmax;height:52vmax;left:-16vmax;top:-22vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.95) 0%,rgba(253,227,170,.5) 38%,rgba(253,227,170,0) 72%);animation:sunGlow 24s ease-in-out infinite alternate}
 @keyframes skyCycle{0%{background-position:0% 30%}50%{background-position:50% 55%}100%{background-position:100% 80%}}
 @keyframes sunGlow{0%{transform:translate3d(0,20vh,0);opacity:.9}50%{transform:translate3d(38vw,-6vh,0);opacity:1}100%{transform:translate3d(78vw,24vh,0);opacity:.92}}
 html[data-sky="dawn"] body::before{animation:none;background-position:0% 30%}
@@ -16,7 +16,7 @@ html[data-sky="dawn"] body::after{animation:none;transform:translate3d(0,20vh,0)
 html[data-sky="day"] body::after{animation:none;transform:translate3d(38vw,-6vh,0);opacity:1}
 html[data-sky="sunset"] body::after{animation:none;transform:translate3d(78vw,24vh,0);opacity:.92}
 main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:8px 16px 64px}
-.hero{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 22px;margin-bottom:14px;text-align:center;background:linear-gradient(115deg,#d9f5e4 0%,#ffdcc4 18%,#fff0c9 32%,#cdeedd 46%,#c4e4f9 58%,#ddd6f7 72%,#dcf7e8 86%,#ffd2b0 100%);background-size:300% 300%;background-position:0% 30%;animation:heroSky 24s ease-in-out infinite alternate;box-shadow:0 14px 34px rgba(112,77,173,.18);border:2px solid #fff}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 22px;margin-bottom:14px;text-align:center;background:linear-gradient(115deg,#d9f5e4 0%,#fdf3d7 18%,#cdeedd 34%,#c4e4f9 52%,#ddd6f7 70%,#e2d0f2 86%,#fdf3d7 100%);background-size:300% 300%;background-position:0% 30%;animation:heroSky 24s ease-in-out infinite alternate;box-shadow:0 14px 34px rgba(112,77,173,.18);border:2px solid #fff}
 @keyframes heroSky{0%{background-position:0% 30%}50%{background-position:50% 55%}100%{background-position:100% 80%}}
 html[data-sky="dawn"] .hero{animation:none;background-position:0% 30%}
 html[data-sky="day"] .hero{animation:none;background-position:50% 55%}
