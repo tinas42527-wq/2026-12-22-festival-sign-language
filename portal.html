@@ -66,8 +66,7 @@ body.dragging-lock{user-select:none;-webkit-user-select:none;overscroll-behavior
 <input id="q" type="search" placeholder="🔍 搜尋網頁名稱…" aria-label="搜尋">
 <div class="sechead"><h2>教材網頁</h2><div class="toolbar"><span id="sortHint" style="color:#9a7285;font-size:13px;font-weight:600">按住把手移動卡片</span><button type="button" class="toolbtn" id="resetOrder">還原預設順序</button><button type="button" class="toolbtn" id="editOrder">✏️ 編輯排序</button></div></div>
 <div class="grid" id="fixed"></div>
-<h2>我加入的網頁</h2><div class="grid" id="mine"></div>
-<div class="empty" id="emptyMine">還沒有自己加入的網頁，按下面按鈕加入。</div>
+<div class="grid" id="mine"></div>
 <button class="add" id="addBtn">＋ 加入網頁</button>
 <form id="form">
 <label>名稱</label><input id="fName" placeholder="例如：第6冊狗狗朋友">
@@ -134,7 +133,6 @@ function card(x,i,custom){
 function render(){
  $("fixed").innerHTML=sortedCards(FIXED).map((x,i)=>card(x,i,false)).join("")||'<div class="empty">找不到符合的網頁</div>';
  $("mine").innerHTML=sortedCards(mine).map((x,i)=>card(x,i,true)).join("");
- $("emptyMine").style.display=mine.length?"none":"block";
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=e=>{e.preventDefault();startEdit(b.dataset.edit)});
  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=e=>{e.preventDefault();delLink(b.dataset.del)});
  document.querySelectorAll("[data-drag]").forEach(b=>{
