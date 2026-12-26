@@ -139,6 +139,20 @@ main{width:100%}
 .paramInfo p{margin:0;font-weight:700}
 .paramNav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px}
 .paramNav button{border:2px solid #f0d5e2;background:#fff7fa;color:#9b4d70;border-radius:999px;padding:8px 17px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}
+.seqbar{margin:14px 0 2px;padding:13px 15px;border:2px solid #f6e3ec;border-radius:18px;background:linear-gradient(135deg,#fff7fa,#eef6ff)}
+.seqbar .seqrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seqbar .seqlabel{font-weight:900;color:#7a3b5c;font-size:15px;margin-right:2px}
+.seqbar .seqpill{border:2px solid #f3c9dc;background:#fff;color:#9b4d70;border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.seqbar .seqpill.on{background:#d95f8e;border-color:#d95f8e;color:#fff}
+.seqbar input[type=number]{width:66px;padding:6px 9px;border:2px solid #f3c9dc;border-radius:999px;font-size:14.5px;font-weight:800;font-family:inherit;color:#7a3b5c;background:#fff;outline:none;text-align:center}
+.seqbar .sequnit{color:#9a7285;font-size:13.5px;font-weight:800}
+.seqbar .btn{padding:8px 18px;font-size:15px}
+.seqbar .seqedit{margin-left:auto}
+.seqbar textarea{margin-top:10px}
+.seqprog{height:9px;border-radius:99px;background:#f6e3ec;overflow:hidden;margin:4px 34px 2px}
+.seqprog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d95f8e,#5b93cf);transition:width .25s}
+.seqcount{display:inline-block;border-radius:999px;padding:4px 14px;background:#fdf0f6;color:#9b4d70;font-weight:900;font-size:14.5px}
+.popnav button:disabled{opacity:.38;cursor:default}
 .topbar{max-width:920px;margin:0 auto;padding:10px 14px 2px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .editbar{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0;flex-wrap:wrap;flex:1;min-width:0}
 .editbar .ednote{flex-basis:100%;text-align:right;color:#b08a9c;font-size:12.5px;font-weight:700;line-height:1.5}
@@ -175,7 +189,12 @@ function setSave(t){$("saveMsg").textContent=t}
 function localSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function localGet(k,fb){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??fb}catch(e){return fb}}
 const DEFAULT_VIDEO="https://www.youtube.com/watch?v=dEECEpSWeJU";
-let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,ts:0},localGet("gestureState",{}));
+const DEFAULT_REMINDER="手勢會因地區、年齡與場合不同，不要把義大利人想成「每個人都這樣」。手可以幫忙表達情緒與態度，但手勢不等於語言；手語有自己的詞彙與文法，能完整說話。";
+let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,gestureCount:5,gestureReminder:DEFAULT_REMINDER,ts:0},localGet("gestureState",{}));
+function normGestureSeq(){const c=state.gestureCount;
+ const n=parseInt(c,10);state.gestureCount=(c==="all")?"all":Math.min(14,Math.max(1,isNaN(n)?5:n));
+ if(typeof state.gestureReminder!=="string"||!state.gestureReminder.trim())state.gestureReminder=DEFAULT_REMINDER}
+normGestureSeq();
 if(!state.texts||typeof state.texts!=="object")state.texts={};
 if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
 function saveState(){state.ts=Date.now();localSet("gestureState",state);setSave("保存中…");
@@ -255,7 +274,7 @@ document.addEventListener("click",e=>{if(!editing)return;const t=e.target;
  if(t.closest("[contenteditable='true']"))return;
  const btn=t.closest("button,a,img,.line");if(!btn)return;
  const oc=btn.getAttribute("onclick")||"";
- if(/setTab|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit/.test(oc))return;
+ if(/setTab|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqFinal|toggleReminderEdit|restoreReminder/.test(oc))return;
  if(btn.classList.contains("brainImg")||btn.classList.contains("paramImg"))return;
  e.preventDefault();e.stopPropagation()},true);
 function quizData(){return Array.isArray(state.quiz)&&state.quiz.length?state.quiz:QUIZ}
@@ -313,7 +332,7 @@ const DEFAULT_TASKS=[
 "空間定位：左邊放「健康」、右邊放「錢」，打：健康（左）／錢（右）／比較。",
 "方向動詞：先打「告訴（我告訴他）」，再打「告訴（他告訴我）」，同學分辨。"];
 const TABS=[["video","影片導入"],["start","義式手勢猜一猜"],["vs","手勢 vs 手語"],["culture","跨文化猜一猜"],["brain","大腦證據"],["grammar","手語文法"],["challenge","挑戰任務"]];
-let curTab="video",videoEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
+let curTab="video",videoEditing=false,reminderEditing=false,quizI=0,quizScore=0,quizDone=false,orderI=0,placed=[],lastTask=-1;
 function tabsHtml(){return TABS.map(t=>`<button class="${curTab===t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("")+
  `<button data-noedit onclick="toggleBig()">${document.body.classList.contains("big")?"一般字體":"投影大字"}</button>`}
 function toggleBig(){document.body.classList.toggle("big");try{localStorage.setItem("gestureBig",document.body.classList.contains("big")?"1":"0")}catch(e){}render()}
@@ -377,6 +396,19 @@ function pageStart(){return `<section class="page on"><div class="card">
 <h2>義式手勢猜一猜</h2>
 <p class="dim" data-tk="!start.intro">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。</p>
 <div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="openVideo()">▶ 大畫面播放義式標配影片</button></div>
+<div class="seqbar" data-noedit>
+ <div class="seqrow"><span class="seqlabel">🎲 老師出題</span>
+ ${[3,5,8].map(n=>`<button class="seqpill ${state.gestureCount===n?"on":""}" onclick="setGestureCount(${n})">${n} 題</button>`).join("")}
+ <button class="seqpill ${state.gestureCount==="all"?"on":""}" onclick="setGestureCount('all')">全部</button>
+ <input type="number" min="1" max="${GESTURES.length}" value="${state.gestureCount==="all"?GESTURES.length:state.gestureCount}" aria-label="自訂題目數量" onchange="setGestureCount(this.value)"><span class="sequnit">題（共 ${GESTURES.length} 張）</span>
+ <button class="btn" onclick="startGestureSeq()">隨機出題 →</button>
+ <button class="editbtn seqedit" onclick="toggleReminderEdit()">✏️ 老師提醒</button></div>
+ <div id="reminderEdit" ${reminderEditing?"":"hidden"}>
+  <label class="f">猜完最後一題後，彈窗顯示的老師提醒（邊打邊保存到雲端）</label>
+  <textarea rows="3" oninput="state.gestureReminder=this.value;saveState()">${esc(state.gestureReminder)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="editbtn" onclick="restoreReminder()">還原預設提醒</button></div>
+ </div>
+</div>
 ${gestureCards(true)}
 <div class="signbox"><h3>想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
 <div class="signbox"><h3>老師提醒</h3><p class="dim" style="margin:0">不要把義大利人想成「每個人都這樣」。手勢會因地區、年齡、場合不同；我們借它來觀察：<b>手可以幫忙表達，但幫忙不等於語言本身。</b></p></div>
@@ -581,6 +613,48 @@ function openGesture(i,revealed=false){popI=i;popKind="gesture";popRevealed=reve
  <button onclick="openGesture((popI+1)%${GESTURES.length})">下一個 →</button></div>`;
  $("overlay").hidden=false;prepPop("gesturePop")}
 function revealGesture(){if(popKind==="gesture")openGesture(popI,true)}
+let seqDraw=[],seqPos=0;
+function setGestureCount(v){state.gestureCount=(v==="all")?"all":v;normGestureSeq();saveState();render()}
+function toggleReminderEdit(){reminderEditing=!reminderEditing;render();
+ if(reminderEditing){const t=document.querySelector("#reminderEdit textarea");if(t)t.focus()}}
+function restoreReminder(){state.gestureReminder=DEFAULT_REMINDER;saveState();render()}
+function startGestureSeq(){normGestureSeq();
+ const n=state.gestureCount==="all"?GESTURES.length:state.gestureCount;
+ const pool=GESTURES.map((g,i)=>i);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ seqDraw=pool.slice(0,n);openSeq(0)}
+function openSeq(pos,revealed=false){
+ if(!seqDraw.length){startGestureSeq();return}
+ if(pos>=seqDraw.length){seqFinal();return}
+ seqPos=Math.max(0,pos);popKind="gestureSeq";popRevealed=revealed;
+ const i=seqDraw[seqPos],g=GESTURES[i],last=seqPos===seqDraw.length-1;
+ const answerHtml=popRevealed
+  ?`<div class="signbox"><div class="gloss" style="font-size:22px" data-tk="!gesture${i}.ans">${esc(g.ans)}</div><p class="dim" data-tk="!gesture${i}.note">${esc(g.note)}</p></div>`
+  :`<div class="signbox"><p class="dim" style="margin:0 0 13px;font-size:18px;font-weight:800">🤔 想一想：這個手勢常見意思是什麼？</p>
+    <button class="btn" onclick="revealSeq()">顯示答案</button></div>`;
+ $("pop").className="pop";
+ $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉出題">×</button>
+ <span class="seqcount">第 ${seqPos+1} 題／共 ${seqDraw.length} 題</span>
+ <div class="seqprog"><i style="width:${Math.round((seqPos+1)/seqDraw.length*100)}%"></i></div>
+ <div class="emo" data-tk="!gesture${i}.emo">${g.emo}</div>
+ <h3 data-tk="!gesture${i}.name">${esc(g.name)}</h3><p class="dim" data-tk="!gesture${i}.desc">${esc(g.desc)}</p>
+ ${answerHtml}
+ <div class="popnav"><button onclick="seqStep(-1)" ${seqPos===0?"disabled":""}>← 上一題</button>
+ <span class="dim"><b>${seqPos+1} / ${seqDraw.length}</b></span>
+ <button onclick="seqStep(1)">${last?"看老師提醒 →":"下一題 →"}</button></div>`;
+ $("overlay").hidden=false;prepPop("gestureSeqPop")}
+function revealSeq(){if(popKind==="gestureSeq")openSeq(seqPos,true)}
+function seqStep(d){if(popKind==="gestureSeq")openSeq(seqPos+d);
+ else if(popKind==="gestureFinal"&&d<0)openSeq(seqDraw.length-1)}
+function seqFinal(){popKind="gestureFinal";popRevealed=false;normGestureSeq();
+ $("pop").className="pop";
+ $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉老師提醒">×</button>
+ <div class="emo">💡</div><h3>老師提醒</h3>
+ <div class="signbox"><p class="dim" style="margin:0;font-size:18px;font-weight:700;text-align:left">${esc(state.gestureReminder).replace(/\n/g,"<br>")}</p></div>
+ <div class="popnav"><button onclick="seqStep(-1)">← 回上一題</button>
+ <button onclick="startGestureSeq()">🎲 再抽一組</button>
+ <button onclick="closePop();setTab('vs')">下一步：手勢 vs 手語 →</button></div>`;
+ $("overlay").hidden=false;prepPop("gestureFinalPop")}
 function openCulture(i,revealed=false){popI=i;popKind="culture";popRevealed=revealed;$("pop").className="pop";const g=CULTURES[i];
  const answerHtml=popRevealed
   ?`<div class="signbox cultureAns"><div class="gloss" style="font-size:21px" data-tk="!culture${i}.ans">${esc(g.country)}：${esc(g.ans)}</div>
@@ -654,6 +728,9 @@ function openLine(i){popKind="line";$("pop").className="pop";const x=LINES[i];
 function closePop(){$("overlay").hidden=true;$("pop").innerHTML="";$("pop").className="pop";popKind="";popRevealed=false}
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
+ if(!$("overlay").hidden&&(popKind==="gestureSeq"||popKind==="gestureFinal")){
+  if(e.key==="ArrowRight"&&popKind==="gestureSeq")seqStep(1);
+  if(e.key==="ArrowLeft")seqStep(-1);return}
  if(!$("overlay").hidden&&(popKind==="gesture"||popKind==="culture"||popKind==="params")){
   const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
   const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
@@ -661,8 +738,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
   if(e.key==="ArrowLeft")open((popI+len-1)%len)}});
 let touchX=null;
 $("overlay").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX},{passive:true});
-$("overlay").addEventListener("touchend",e=>{if(touchX===null||(popKind!=="gesture"&&popKind!=="culture"&&popKind!=="params"))return;
+$("overlay").addEventListener("touchend",e=>{if(touchX===null)return;
  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
+ if(popKind==="gestureSeq"||popKind==="gestureFinal"){
+  if(dx<-45&&popKind==="gestureSeq")seqStep(1);
+  if(dx>45)seqStep(-1);return}
+ if(popKind!=="gesture"&&popKind!=="culture"&&popKind!=="params")return;
  const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
  const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
  if(dx<-45)open((popI+1)%len);
@@ -678,7 +759,7 @@ fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
   state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
   if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
   if(!state.texts||typeof state.texts!=="object")state.texts={};
-  migrateStartIntro();
-  localSet("gestureState",state);if(!videoEditing&&!editing)render()}
+  normGestureSeq();migrateStartIntro();
+  localSet("gestureState",state);if(!videoEditing&&!editing&&!reminderEditing)render()}
 }).catch(()=>{});
 </script></body></html>
