@@ -34,8 +34,8 @@ h1{font-size:clamp(30px,6vw,42px);margin:0 0 6px;color:#3e4377}
 .card{background:linear-gradient(150deg,#fefcff,#ece2fa);border-radius:22px;padding:0 0 14px;overflow:hidden;text-align:center;box-shadow:0 8px 24px rgba(62,67,119,.10);border:2px solid #f7f1fe;min-width:0}
 .card img{display:block;width:100%;max-width:none;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 20%;border-radius:0}
 .card h3,.card .mean,.card p{padding-left:12px;padding-right:12px}.card .parts{padding-left:8px;padding-right:8px}.card .imgbar{padding-left:12px;padding-right:12px}.card textarea,.card input{width:calc(100% - 20px);margin:3px 10px;padding:8px 9px;border:1.5px solid #e2d4f7;border-radius:11px;font-size:14.5px;font-family:inherit;background:linear-gradient(150deg,#ffffff,#f7f1fe);color:#363d48}.card textarea{min-height:86px}.card .flabel{display:block;text-align:left;font-size:12px;font-weight:800;color:#704dad;margin:7px 12px 0}.grouph input{width:min(92%,520px);padding:8px 12px;border:1.5px solid #e2d4f7;border-radius:12px;font-size:19px;font-weight:800;text-align:center;font-family:inherit;color:#3e4377}
-.card h3{margin:8px 0 3px;font-size:21px;color:#3e4377;line-height:1.3}
-.card .mean{font-weight:800;color:#704dad;margin-bottom:6px;font-size:15.5px;line-height:1.45}
+.card h3{margin:10px 0 4px;font-size:21px;color:#3e4377;line-height:1.35;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px}
+.card .mean{font-weight:800;color:#704dad;font-size:15.5px;line-height:1.45}
 .card p{margin:4px 0;font-size:14.5px;line-height:1.6;color:#4c5869;text-align:left}.card p.gloss{text-align:center;font-size:16px}
 .card .gloss{color:#6a4c9e;font-weight:800}
 .parts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
@@ -59,13 +59,12 @@ input[type=url]{width:100%;padding:12px 14px;border:2px solid #e2d4f7;border-rad
 input[type=url]:focus{border-color:#c9b3ec}
 textarea{width:100%;min-height:74px;border:2px solid #e2d4f7;border-radius:14px;padding:10px;font-size:15px;font-family:inherit}
 .card.clickable{cursor:pointer}.card.clickable:hover{border-color:#9b7ed9;box-shadow:0 12px 30px rgba(110,146,172,.20);transform:translateY(-3px)}
-.bigcard.cardpop{width:min(94vw,max(260px,calc(min(48dvh,calc(94dvh - 320px))*440/600)));padding:0 0 18px}.cardpop img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:440/600;object-fit:cover;object-position:center 20%;border-radius:0;box-shadow:none}.cardpop .exprname,.cardpop .exprmean,.cardpop .desc,.cardpop .gloss{padding-left:18px;padding-right:18px}.cardpop .parts{padding-left:14px;padding-right:14px}.cardpop .imgbar{padding-left:18px;padding-right:18px}.cardpop .popnav{padding-left:18px;padding-right:18px}
-.cardpop .desc{font-size:17px;line-height:1.65;color:#4c5869;margin:10px 0 2px}
+.bigcard.cardpop{width:min(96vw,560px);padding:0 0 18px}.cardpop img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:0;box-shadow:none}.cardpop .gloss{padding-left:18px;padding-right:18px}.cardpop .parts{padding-left:14px;padding-right:14px}.cardpop .imgbar{padding-left:18px;padding-right:18px}.cardpop .popnav{padding-left:18px;padding-right:18px}
 .cardpop .gloss{font-size:clamp(24px,5vw,34px);font-weight:900;color:#6a4c9e;margin:8px 0 2px}
 .popnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 .popnav button{padding:12px 26px;border:none;border-radius:999px;background:linear-gradient(135deg,#eee6fc,#cdb6ef);color:#333876;font-size:17px;font-weight:900;cursor:pointer}
 .popnav .count{font-weight:800;color:#55657c}
-@media(max-width:640px){.bigcard.cardpop{width:min(94vw,max(260px,calc(min(46dvh,calc(94dvh - 340px))*440/600)));padding:0 0 16px}.popnav button{padding:11px 20px}}
+@media(max-width:640px){.bigcard.cardpop{width:min(96vw,560px);padding:0 0 16px}.popnav button{padding:11px 20px}}
 #msg{text-align:center;color:#704dad;font-weight:700;min-height:24px;margin-top:10px}
 .taskintro{text-align:center;font-size:18px;line-height:1.7;font-weight:700;color:#4c5869;margin:4px 0 8px}
 .drawbtn{display:block;margin:14px auto 6px;padding:15px 44px;border:none;border-radius:999px;background:linear-gradient(135deg,#eee6fc,#cdb6ef);color:#333876;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(205,182,239,.24)}
@@ -92,10 +91,11 @@ textarea{width:100%;min-height:74px;border:2px solid #e2d4f7;border-radius:14px;
 .taskhint{font-size:14.5px;color:#55657c;line-height:1.7;margin:8px 0}
 .overlay{position:fixed;inset:0;background:rgba(27,33,42,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
 .overlay[hidden]{display:none}
-.bigcard{background:linear-gradient(150deg,#fefcff,#ece2fa);border-radius:28px;width:min(94vw,max(260px,calc(min(42dvh,calc(94dvh - 380px))*440/600)));max-height:94dvh;overflow:auto;padding:0 0 22px;text-align:center;box-shadow:0 24px 70px rgba(27,33,42,.45);position:relative}.bigcard .exprname,.bigcard .exprmean,.bigcard .taskgloss,.bigcard .taskzh{padding-left:18px;padding-right:18px}.bigcard .parts{padding-left:14px;padding-right:14px}.bigcard .perform{margin-left:18px;margin-right:18px}.bigcard .row{padding-left:18px;padding-right:18px}
+.bigcard{background:linear-gradient(150deg,#fefcff,#ece2fa);border-radius:28px;width:min(96vw,560px);max-height:94dvh;overflow:auto;padding:0 0 22px;text-align:center;box-shadow:0 24px 70px rgba(27,33,42,.45);position:relative}.bigcard .taskgloss,.bigcard .taskzh{padding-left:18px;padding-right:18px}.bigcard .parts{padding-left:14px;padding-right:14px}.bigcard .perform{margin-left:18px;margin-right:18px}.bigcard .row{padding-left:18px;padding-right:18px}
 .bigcard .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:linear-gradient(135deg,#f7f1fe,#e6dbfa);color:#6a4c9e;font-size:20px;font-weight:900;cursor:pointer}
-.bigcard img{display:block;width:100%;max-width:none;aspect-ratio:440/600;height:auto;object-fit:cover;object-position:center 20%;border-radius:0;box-shadow:none}
-.bigcard .exprname{font-size:clamp(28px,6vw,38px);font-weight:900;color:#3e4377;margin:12px 0 2px}
+.bigcard img{display:block;width:100%;max-width:none;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center 15%;border-radius:0;box-shadow:none}
+.bigcard .titlerow{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 14px;padding:0 18px;margin-top:12px}
+.bigcard .exprname{font-size:clamp(28px,6vw,38px);font-weight:900;color:#3e4377;margin:0}
 .bigcard .exprmean{font-size:18px;font-weight:800;color:#704dad}
 .bigcard .taskgloss{font-size:clamp(30px,7vw,44px);font-weight:900;color:#6a4c9e;line-height:1.45;margin:14px 0 4px;word-break:keep-all}
 .bigcard .taskzh{font-size:clamp(20px,4.5vw,26px);font-weight:700;color:#3d4959;margin:0 0 8px}
@@ -394,11 +394,10 @@ function cardHtml(x,i){
  const F=k=>esc(fieldOf(x,k));
  const inp=(k,label)=>`<label class="flabel">${label}</label><input data-card="${x.id}" data-field="${k}" value="${F(k)}">`;
  const body=editing?
-  inp("name","名稱")+inp("mean","意思")+inp("browT","眉毛")+inp("mouthT","嘴巴")+inp("shT","肩膀／頭部")+inp("gloss","手語語序")+
-  `<label class="flabel">說明</label><textarea data-card="${x.id}" data-field="desc">${esc(descOf(x))}</textarea>`
- :`<h3>${F("name")}</h3><div class="mean">${F("mean")}</div>
+  inp("name","名稱")+inp("mean","意思")+inp("browT","眉毛")+inp("mouthT","嘴巴")+inp("shT","肩膀／頭部")+inp("gloss","手語語序")
+ :`<h3>${F("name")}<span class="mean">${F("mean")}</span></h3>
  <div class="parts"><span class="p-brow">眉毛：${F("browT")}</span><span class="p-mouth">嘴巴：${F("mouthT")}</span><span class="p-sh">肩膀：${F("shT")}</span></div>
- <p class="gloss">${F("gloss")}</p><p>${esc(descOf(x))}</p>`;
+ <p class="gloss">${F("gloss")}</p>`;
  return `<div class="card ${editing?"":"clickable"}" ${editing?"":`onclick="openCardPop(${i})" title="點一下放大看"`}>${face(x)}${body}
  <div class="imgbar"><button type="button" onclick="event.stopPropagation();pickExprImage('${x.id}')">更換圖片</button>${imgCustom[x.id]&&imgCustom[x.id].img?`<button type="button" onclick="event.stopPropagation();restoreExprImage('${x.id}')">還原圖片</button>`:""}</div>
  </div>`}
@@ -410,9 +409,9 @@ let cardIdx=0;
 function renderCardPop(){
  const x=ALL[cardIdx];
  $("cardPopBody").innerHTML=face(x)+
-  `<div class="exprname">${esc(fieldOf(x,"name"))}</div><div class="exprmean">${esc(fieldOf(x,"mean"))}</div>`+
+  `<div class="titlerow"><span class="exprname">${esc(fieldOf(x,"name"))}</span><span class="exprmean">${esc(fieldOf(x,"mean"))}</span></div>`+
   `<div class="parts"><span class="p-brow">眉毛：${esc(fieldOf(x,"browT"))}</span><span class="p-mouth">嘴巴：${esc(fieldOf(x,"mouthT"))}</span><span class="p-sh">肩膀：${esc(fieldOf(x,"shT"))}</span></div>`+
-  `<div class="gloss">${esc(fieldOf(x,"gloss"))}</div><p class="desc">${esc(descOf(x))}</p>`+
+  `<div class="gloss">${esc(fieldOf(x,"gloss"))}</div>`+
   `<div class="imgbar" style="justify-content:center"><button type="button" onclick="pickExprImage('${x.id}')">更換圖片</button>${imgCustom[x.id]&&imgCustom[x.id].img?`<button type="button" onclick="restoreExprImage('${x.id}')">還原圖片</button>`:""}</div>`;
  $("cardCount").textContent=`第 ${cardIdx+1}／${ALL.length} 個`;
 }
@@ -642,7 +641,7 @@ function drawTask(){
  lastTaskKey=key;
  const x=ALL.find(v=>v.id===item.e)||ALL[Math.floor(Math.random()*ALL.length)];
  $("taskCardBody").innerHTML=face(x)+
-  `<div class="exprname">${esc(fieldOf(x,"name"))}</div><div class="exprmean">${esc(fieldOf(x,"mean"))}</div>`+
+  `<div class="titlerow"><span class="exprname">${esc(fieldOf(x,"name"))}</span><span class="exprmean">${esc(fieldOf(x,"mean"))}</span></div>`+
   `<div class="parts"><span class="p-brow">眉毛：${esc(fieldOf(x,"browT"))}</span><span class="p-mouth">嘴巴：${esc(fieldOf(x,"mouthT"))}</span><span class="p-sh">肩膀：${esc(fieldOf(x,"shT"))}</span></div>`+
   `<div class="taskgloss">${esc(item.g)}</div><p class="taskzh">${esc(item.z)}</p>`+
   `<div class="perform">上台任務：用「${esc(fieldOf(x,"name"))}」的表情，把這句手語打出來！</div>`;
