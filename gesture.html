@@ -104,8 +104,9 @@ label.f{display:block;font-size:13px;font-weight:800;color:#1f6f57;margin:10px 0
 .vsEntry h2{font-size:clamp(22px,5vw,28px);margin-bottom:6px}
 .vsEntry .dim{margin:0 auto;max-width:560px}
 .vsEntryLabels{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 13px}
-.vsEntryLabels span{border:2px solid #fff;border-radius:999px;padding:7px 16px;font-weight:900;color:#1f6f57;background:linear-gradient(135deg,#fbfffc,#e0f5e9);box-shadow:0 5px 14px rgba(62,67,119,.10)}
-.vsEntryLabels span:last-child{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876}
+.vsEntryLabels button{border:2px solid #fff;border-radius:999px;min-height:50px;padding:10px 24px;font-family:inherit;font-size:16.5px;font-weight:900;color:#1f6f57;background:linear-gradient(135deg,#fbfffc,#e0f5e9);box-shadow:0 5px 14px rgba(62,67,119,.10);cursor:pointer}
+.vsEntryLabels button:last-child{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);color:#333876}
+.vsEntryLabels button:active{transform:scale(.98)}
 .vsOpenBtn{width:min(430px,100%);min-height:56px;border:none;border-radius:999px;padding:12px 20px;font-size:17.5px;font-weight:900;font-family:inherit;color:#333876;background:linear-gradient(135deg,#dcf7e8,#a9e8c6);box-shadow:0 9px 22px rgba(169,232,198,.35);cursor:pointer}
 .vsEntryHint{margin:10px 0 0;color:#55657c;font-size:13.5px;font-weight:750}
 .vsEntryNext{margin-top:16px;justify-content:center}
@@ -127,6 +128,17 @@ label.f{display:block;font-size:13px;font-weight:800;color:#1f6f57;margin:10px 0
 .pop.vsPop .zh{font-size:clamp(12.5px,3.4vw,14.5px);line-height:1.5}
 .pop.vsPop .popnav{margin-top:10px}
 .pop.vsPop .popnav button{font-size:14px;padding:8px 12px}
+.pop.vsSidePop{text-align:left;width:min(560px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;padding:15px}
+.pop.vsSidePop .vscol{padding:16px 18px;border-radius:17px}
+.pop.vsSidePop .vscol.gesture{background:linear-gradient(150deg,#fbfffc,#e7f7ee)}
+.pop.vsSidePop .vscol.sign{background:linear-gradient(150deg,#eefaf2,#cdeedd);border-color:#c8ecd8}
+.pop.vsSidePop .vscol h3{font-size:clamp(22px,5.6vw,28px);text-align:center;margin:0 34px 8px;line-height:1.3}
+.pop.vsSidePop .vscol ul{margin:0;padding-left:22px;font-size:clamp(16px,4.4vw,19px);line-height:1.75;font-weight:650}
+.pop.vsSidePop .signbox{padding:12px 15px;margin-top:11px;text-align:center}
+.pop.vsSidePop .gloss{font-size:clamp(17px,4.6vw,21px);line-height:1.5}
+.pop.vsSidePop .zh{font-size:clamp(14px,3.8vw,16px);line-height:1.5}
+.pop.vsSidePop .popnav{margin-top:12px}
+.pop.vsSidePop .popnav button{font-size:14.5px;padding:9px 10px}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:120;pointer-events:none;animation:fall 1.15s ease-in forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
 body.big main{font-size:1.18em}body.big .gloss{font-size:21px}body.big .opt,body.big .cap{font-size:17px}
@@ -257,6 +269,12 @@ function migrateStartIntro(){const t=texts();let changed=false;
  if(changed){localSet("gestureState",state);saveState()}
  return changed}
 migrateStartIntro();
+function migrateVsEntry(){const t=texts();let changed=false;
+ if(t["vs.entryIntro"]==="看起來都在用手，差別其實很大。點開對照彈窗，兩邊並排、比較表一起看，一屏分清楚。"){delete t["vs.entryIntro"];changed=true}
+ if(t["vs.entryOpen"]==="🔍 開啟對照彈窗"){delete t["vs.entryOpen"];changed=true}
+ if(changed){localSet("gestureState",state);saveState()}
+ return changed}
+migrateVsEntry();
 function eligibleEls(root){const out=[];if(!root)return out;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT);let el;
  while(el=walker.nextNode()){const tag=el.tagName;
@@ -312,7 +330,7 @@ document.addEventListener("click",e=>{if(!editing)return;const t=e.target;
  if(t.closest("[contenteditable='true']"))return;
  const btn=t.closest("button,a,img,.line");if(!btn)return;
  const oc=btn.getAttribute("onclick")||"";
- if(/setTab|openVs|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqThink|seqFinal|toggleFinalEdit|restoreFinal|togglePopFinalEdit|restorePopFinal/.test(oc))return;
+ if(/setTab|openVs|openVsSide|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqThink|seqFinal|toggleFinalEdit|restoreFinal|togglePopFinalEdit|restorePopFinal/.test(oc))return;
  if(btn.classList.contains("brainImg")||btn.classList.contains("paramImg"))return;
  e.preventDefault();e.stopPropagation()},true);
 function quizData(){return Array.isArray(state.quiz)&&state.quiz.length?state.quiz:QUIZ}
@@ -453,12 +471,28 @@ ${gestureCards(true)}
 </div></section>`}
 function pageVs(){return `<section class="page on"><div class="card vsEntry">
 <h2 data-tk="!vs.entryTitle">手勢 vs 手語</h2>
-<p class="dim" data-tk="!vs.entryIntro">看起來都在用手，差別其實很大。點開對照彈窗，兩邊並排、比較表一起看，一屏分清楚。</p>
-<div class="vsEntryLabels"><span data-tk="!vs.entryGesture">手勢 Gesture</span><span data-tk="!vs.entrySign">手語 Sign Language</span></div>
-<button class="vsOpenBtn" onclick="openVs()"><span data-tk="!vs.entryOpen">🔍 開啟對照彈窗</span></button>
+<p class="dim" data-tk="!vs.entryIntro">看起來都在用手，差別其實很大。先分別點「手勢」「手語」看一邊，最後再開啟兩者比較，一屏分清楚。</p>
+<div class="vsEntryLabels"><button type="button" onclick="openVsSide('gesture')"><span data-tk="!vs.entryGesture">手勢 Gesture</span></button><button type="button" onclick="openVsSide('sign')"><span data-tk="!vs.entrySign">手語 Sign Language</span></button></div>
+<button class="vsOpenBtn" onclick="openVs()"><span data-tk="!vs.entryOpen">🔍 開啟兩者比較視窗</span></button>
 <p class="vsEntryHint" data-tk="!vs.entryHint">彈窗裡文字一樣可以編輯，邊打邊保存</p>
 <div class="row vsEntryNext"><button class="btn ghost" onclick="setTab('culture')" data-tk="!vs.entryNext">下一步：跨文化猜一猜 →</button></div>
 </div></section>`}
+function openVsSide(side){popKind="vsSide";popRevealed=false;$("pop").className="pop vsSidePop";
+ const gesture=side!=="sign";
+ $("pop").innerHTML=gesture
+ ?`<button class="x" onclick="closePop()" aria-label="關閉手勢視窗">×</button>
+<div class="vscol gesture"><h3 data-tk="!vs:2">手勢 Gesture</h3><ul>
+<li data-tk="!vs:3">通常<b>配合說話</b>出現</li><li data-tk="!vs:4">加強情緒、態度、強調</li>
+<li data-tk="!vs:5">意思很看情境與文化</li><li data-tk="!vs:6">很難組成完整句子</li><li data-tk="!vs:7">沒有一套完整文法</li></ul></div>
+<div class="signbox"><div class="gloss" data-tk="!vs:29">手勢／幫忙／說話</div><div class="zh" data-tk="!vs:30">手勢是幫忙說話。</div></div>
+<div class="popnav"><button onclick="openVsSide('sign')"><span data-tk="!vs.toSign">再看手語 →</span></button><button onclick="openVs()"><span data-tk="!vs.toCompare">開啟兩者比較</span></button></div>`
+ :`<button class="x" onclick="closePop()" aria-label="關閉手語視窗">×</button>
+<div class="vscol sign"><h3 data-tk="!vs:8">手語 Sign Language</h3><ul>
+<li data-tk="!vs:9">可以<b>獨立完整溝通</b></li><li data-tk="!vs:10">有固定詞彙與打法</li>
+<li data-tk="!vs:11">有語序、疑問、否定文法</li><li data-tk="!vs:12">能說過去、未來與抽象想法</li><li data-tk="!vs:13">是聾人社群的語言與文化</li></ul></div>
+<div class="signbox"><div class="gloss" data-tk="!vs:31">手語／語言／完整</div><div class="zh" data-tk="!vs:32">手語是完整的語言。</div></div>
+<div class="popnav"><button onclick="openVsSide('gesture')"><span data-tk="!vs.toGesture">← 回看手勢</span></button><button onclick="openVs()"><span data-tk="!vs.toCompare">開啟兩者比較</span></button></div>`;
+ $("overlay").hidden=false;prepPop("vs")}
 function openVs(){popKind="vs";popRevealed=false;$("pop").className="pop vsPop";
  $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉對照彈窗">×</button>
 <h2>手勢 vs 手語</h2><p class="dim vsIntro">看起來都在用手，差別其實很大。</p>
@@ -479,7 +513,7 @@ function openVs(){popKind="vs";popRevealed=false;$("pop").className="pop vsPop";
 <div><div class="gloss">手勢／幫忙／說話</div><div class="zh">手勢是幫忙說話。</div></div>
 <div><div class="gloss">手語／語言／完整</div><div class="zh">手語是完整的語言。</div></div>
 </div></div>
-<div class="popnav"><button onclick="closePop();setTab('culture')">下一步：跨文化猜一猜 →</button></div>`;
+<div class="popnav"><button onclick="openVsSide('gesture')"><span data-tk="!vs.compareGesture">← 手勢</span></button><button onclick="openVsSide('sign')"><span data-tk="!vs.compareSign">手語 →</span></button><button onclick="closePop();setTab('culture')"><span data-tk="!vs:33">下一步：跨文化猜一猜 →</span></button></div>`;
  $("overlay").hidden=false;prepPop("vs")}
 function cultureBoard(){const cols=[[0.85,24.79],[26.5,23.5],[50.85,23.5],[75.21,24.36]];
  const rows=[[0,34.96,27.65],[34.96,34.51,62.39],[69.47,30.53,93.58]];
@@ -829,7 +863,7 @@ fetch(FB+"/gestureState.json").then(r=>r.json()).then(d=>{
   state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
   if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
   if(!state.texts||typeof state.texts!=="object")state.texts={};
-  normGestureSeq();migrateStartIntro();
+  normGestureSeq();migrateStartIntro();migrateVsEntry();
   localSet("gestureState",state);if(!videoEditing&&!editing&&!reminderEditing)render()}
 }).catch(()=>{});
 </script></body></html>
