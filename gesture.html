@@ -250,7 +250,7 @@ function renderEditBar(){const bar=$("editBar");if(!bar)return;
    <button class="editbtn done" onclick="toggleEdit()">完成編輯</button>`
  :`<button class="editbtn" onclick="toggleEdit()">✏️ 編輯文字</button>`}
 function toggleEdit(){editing=!editing;if(!editing)saveState();render()}
-const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start[.:]|gesturePop:|gesture\d+\.)/,
+const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start[.:]|gesturePop:|gestureSeqPop:|gestureFinalPop:|gestureFinal\.|gesture\d+\.)/,
  vs:/^vs:/,culture:/^(culture:|culturePop:|culture\d+\.)/,
  brain:/^(brain:|brainPop:|brainInfo:|brain\.)/,
  grammar:/^(grammar:|linePop:|line\d+\.|paramPop:|paramInfo:|param\d+\.|param\.)/,
@@ -410,9 +410,7 @@ function pageStart(){return `<section class="page on"><div class="card">
  </div>
 </div>
 ${gestureCards(true)}
-<div class="signbox"><h3>想一想</h3><p class="dim" style="margin:0">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
-<div class="signbox"><h3>老師提醒</h3><p class="dim" style="margin:0">不要把義大利人想成「每個人都這樣」。手勢會因地區、年齡、場合不同；我們借它來觀察：<b>手可以幫忙表達，但幫忙不等於語言本身。</b></p></div>
-<div class="row" style="margin-top:16px"><button class="btn" onclick="setTab('vs')">下一步：手勢 vs 手語 →</button></div>
+<div class="row" style="margin-top:16px"><button class="btn" data-tk="!start.next" onclick="setTab('vs')">下一步：手勢 vs 手語 →</button></div>
 </div></section>`}
 function pageVs(){return `<section class="page on"><div class="card">
 <h2>手勢 vs 手語</h2><p class="dim">看起來都在用手，差別其實很大。</p>
@@ -649,8 +647,10 @@ function seqStep(d){if(popKind==="gestureSeq")openSeq(seqPos+d);
 function seqFinal(){popKind="gestureFinal";popRevealed=false;normGestureSeq();
  $("pop").className="pop";
  $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉老師提醒">×</button>
- <div class="emo">💡</div><h3>老師提醒</h3>
- <div class="signbox"><p class="dim" style="margin:0;font-size:18px;font-weight:700;text-align:left">${esc(state.gestureReminder).replace(/\n/g,"<br>")}</p></div>
+ <div class="emo" style="font-size:52px">💡</div>
+ <div class="signbox" style="text-align:left"><h3 data-tk="!gestureFinal.thinkTitle" style="font-size:22px;margin:0 0 6px">想一想</h3><p class="dim" data-tk="!gestureFinal.think" style="margin:0;font-size:17px">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
+ <h3 data-tk="!gestureFinal.title" style="font-size:24px">老師提醒</h3>
+ <div class="signbox"><p class="dim" style="margin:0;font-size:17px;font-weight:700;text-align:left">${esc(state.gestureReminder).replace(/\n/g,"<br>")}</p></div>
  <div class="popnav"><button onclick="seqStep(-1)">← 回上一題</button>
  <button onclick="startGestureSeq()">🎲 再抽一組</button>
  <button onclick="closePop();setTab('vs')">下一步：手勢 vs 手語 →</button></div>`;
