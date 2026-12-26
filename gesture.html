@@ -189,10 +189,14 @@ function setSave(t){$("saveMsg").textContent=t}
 function localSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function localGet(k,fb){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??fb}catch(e){return fb}}
 const DEFAULT_VIDEO="https://www.youtube.com/watch?v=dEECEpSWeJU";
+const DEFAULT_THINK="如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？\n手勢能加強情緒，卻很難說出完整故事。那手語呢？";
 const DEFAULT_REMINDER="手勢會因地區、年齡與場合不同，不要把義大利人想成「每個人都這樣」。手可以幫忙表達情緒與態度，但手勢不等於語言；手語有自己的詞彙與文法，能完整說話。";
-let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,gestureCount:5,gestureReminder:DEFAULT_REMINDER,ts:0},localGet("gestureState",{}));
+let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,gestureCount:5,gestureThink:DEFAULT_THINK,gestureReminder:DEFAULT_REMINDER,ts:0},localGet("gestureState",{}));
 function normGestureSeq(){const c=state.gestureCount;
  const n=parseInt(c,10);state.gestureCount=(c==="all")?"all":Math.min(14,Math.max(1,isNaN(n)?5:n));
+ if(typeof state.gestureThink!=="string"||!state.gestureThink.trim()){
+  const old=state.texts&&state.texts["gestureFinal.think"];
+  state.gestureThink=(typeof old==="string"&&old.trim())?old.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").trim():DEFAULT_THINK}
  if(typeof state.gestureReminder!=="string"||!state.gestureReminder.trim())state.gestureReminder=DEFAULT_REMINDER}
 normGestureSeq();
 if(!state.texts||typeof state.texts!=="object")state.texts={};
@@ -259,6 +263,7 @@ function restoreTexts(all){
  if(!confirm(all?"還原全部文字為預設？影片連結、任務卡、測驗題目不會被清除。":"還原本頁文字為預設？"))return;
  const re=all?null:(RESTORE_RE[curTab]||new RegExp("^"+curTab+":"));
  Object.keys(texts()).forEach(k=>{if(all||re.test(k))delete texts()[k]});
+ if(all||curTab==="start"){state.gestureThink=DEFAULT_THINK;state.gestureReminder=DEFAULT_REMINDER}
  saveState();closePop();render()}
 document.addEventListener("input",e=>{
  const el=e.target.closest&&e.target.closest("[contenteditable='true'][data-tkey]");
@@ -274,7 +279,7 @@ document.addEventListener("click",e=>{if(!editing)return;const t=e.target;
  if(t.closest("[contenteditable='true']"))return;
  const btn=t.closest("button,a,img,.line");if(!btn)return;
  const oc=btn.getAttribute("onclick")||"";
- if(/setTab|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqFinal|toggleReminderEdit|restoreReminder/.test(oc))return;
+ if(/setTab|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqThink|seqFinal|toggleFinalEdit|restoreFinal|togglePopFinalEdit|restorePopFinal/.test(oc))return;
  if(btn.classList.contains("brainImg")||btn.classList.contains("paramImg"))return;
  e.preventDefault();e.stopPropagation()},true);
 function quizData(){return Array.isArray(state.quiz)&&state.quiz.length?state.quiz:QUIZ}
@@ -402,11 +407,12 @@ function pageStart(){return `<section class="page on"><div class="card">
  <button class="seqpill ${state.gestureCount==="all"?"on":""}" onclick="setGestureCount('all')">全部</button>
  <input type="number" min="1" max="${GESTURES.length}" value="${state.gestureCount==="all"?GESTURES.length:state.gestureCount}" aria-label="自訂題目數量" onchange="setGestureCount(this.value)"><span class="sequnit">題（共 ${GESTURES.length} 張）</span>
  <button class="btn" onclick="startGestureSeq()">隨機出題 →</button>
- <button class="editbtn seqedit" onclick="toggleReminderEdit()">✏️ 老師提醒</button></div>
+ <button class="editbtn seqedit" onclick="toggleFinalEdit('think')">✏️ 想一想</button>
+ <button class="editbtn seqedit" onclick="toggleFinalEdit('reminder')">✏️ 老師提醒</button></div>
  <div id="reminderEdit" ${reminderEditing?"":"hidden"}>
-  <label class="f">猜完最後一題後，彈窗顯示的老師提醒（邊打邊保存到雲端）</label>
-  <textarea rows="3" oninput="state.gestureReminder=this.value;saveState()">${esc(state.gestureReminder)}</textarea>
-  <div class="row" style="margin-top:8px"><button class="editbtn" onclick="restoreReminder()">還原預設提醒</button></div>
+  <label class="f">${reminderEditing==="think"?"猜完最後一題後，第一個彈窗「想一想」（邊打邊保存到雲端）":"看完想一想後，第二個彈窗「老師提醒」（邊打邊保存到雲端）"}</label>
+  <textarea rows="3" oninput="state.${reminderEditing==="think"?"gestureThink":"gestureReminder"}=this.value;saveState()">${esc(reminderEditing==="think"?state.gestureThink:state.gestureReminder)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="editbtn" onclick="restoreFinal('${reminderEditing==="think"?"think":"reminder"}')">還原預設</button></div>
  </div>
 </div>
 ${gestureCards(true)}
@@ -613,17 +619,26 @@ function openGesture(i,revealed=false){popI=i;popKind="gesture";popRevealed=reve
 function revealGesture(){if(popKind==="gesture")openGesture(popI,true)}
 let seqDraw=[],seqPos=0;
 function setGestureCount(v){state.gestureCount=(v==="all")?"all":v;normGestureSeq();saveState();render()}
-function toggleReminderEdit(){reminderEditing=!reminderEditing;render();
+function toggleFinalEdit(kind){reminderEditing=reminderEditing===kind?false:kind;render();
  if(reminderEditing){const t=document.querySelector("#reminderEdit textarea");if(t)t.focus()}}
-function restoreReminder(){state.gestureReminder=DEFAULT_REMINDER;saveState();render()}
+function restoreFinal(kind){if(kind==="think")state.gestureThink=DEFAULT_THINK;else state.gestureReminder=DEFAULT_REMINDER;saveState();render()}
+let finalPopEdit=null;
+function togglePopFinalEdit(kind){finalPopEdit=finalPopEdit===kind?null:kind;if(kind==="think")seqThink();else seqFinal();
+ if(finalPopEdit){const t=document.querySelector("#pop textarea");if(t)t.focus()}}
+function restorePopFinal(kind){if(kind==="think")state.gestureThink=DEFAULT_THINK;else state.gestureReminder=DEFAULT_REMINDER;finalPopEdit=null;saveState();if(kind==="think")seqThink();else seqFinal()}
+function finalEditHtml(kind){const val=kind==="think"?state.gestureThink:state.gestureReminder;
+ if(finalPopEdit===kind)return `<div data-noedit><textarea rows="4" style="width:100%;box-sizing:border-box" oninput="state.${kind==="think"?"gestureThink":"gestureReminder"}=this.value;saveState()">${esc(val)}</textarea>
+ <div class="row" style="margin-top:8px;justify-content:center"><button class="editbtn" onclick="restorePopFinal('${kind}')">還原預設</button><button class="editbtn done" onclick="togglePopFinalEdit('${kind}')">完成編輯</button></div></div>`;
+ return `<div class="signbox"><p class="dim" style="margin:0;font-size:17px;font-weight:700;text-align:left">${esc(val).replace(/\n/g,"<br>")}</p></div>
+ <div data-noedit style="text-align:right;margin-top:6px"><button class="editbtn" onclick="togglePopFinalEdit('${kind}')">✏️ 編輯</button></div>`}
 function startGestureSeq(){normGestureSeq();
  const n=state.gestureCount==="all"?GESTURES.length:state.gestureCount;
  const pool=GESTURES.map((g,i)=>i);
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- seqDraw=pool.slice(0,n);openSeq(0)}
+ seqDraw=pool.slice(0,n);finalPopEdit=null;openSeq(0)}
 function openSeq(pos,revealed=false){
  if(!seqDraw.length){startGestureSeq();return}
- if(pos>=seqDraw.length){seqFinal();return}
+ if(pos>=seqDraw.length){seqThink();return}
  seqPos=Math.max(0,pos);popKind="gestureSeq";popRevealed=revealed;
  const i=seqDraw[seqPos],g=GESTURES[i],last=seqPos===seqDraw.length-1;
  const answerHtml=popRevealed
@@ -639,19 +654,29 @@ function openSeq(pos,revealed=false){
  ${answerHtml}
  <div class="popnav"><button onclick="seqStep(-1)" ${seqPos===0?"disabled":""}>← 上一題</button>
  <span class="dim"><b>${seqPos+1} / ${seqDraw.length}</b></span>
- <button onclick="seqStep(1)">${last?"看老師提醒 →":"下一題 →"}</button></div>`;
+ <button onclick="seqStep(1)">${last?"看想一想 →":"下一題 →"}</button></div>`;
  $("overlay").hidden=false;prepPop("gestureSeqPop")}
 function revealSeq(){if(popKind==="gestureSeq")openSeq(seqPos,true)}
-function seqStep(d){if(popKind==="gestureSeq")openSeq(seqPos+d);
- else if(popKind==="gestureFinal"&&d<0)openSeq(seqDraw.length-1)}
+function seqStep(d){
+ if(popKind==="gestureSeq")openSeq(seqPos+d);
+ else if(popKind==="gestureThink"){if(d>0)seqFinal();else if(d<0)openSeq(seqDraw.length-1)}
+ else if(popKind==="gestureFinal"&&d<0)seqThink()}
+function seqThink(){popKind="gestureThink";popRevealed=false;normGestureSeq();
+ $("pop").className="pop";
+ $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉想一想">×</button>
+ <div class="emo" style="font-size:52px">🤔</div>
+ <h3 data-tk="!gestureFinal.thinkTitle" style="font-size:24px">想一想</h3>
+ ${finalEditHtml("think")}
+ <div class="popnav"><button onclick="seqStep(-1)">← 回上一題</button>
+ <button onclick="seqStep(1)">看老師提醒 →</button></div>`;
+ $("overlay").hidden=false;prepPop("gestureThinkPop")}
 function seqFinal(){popKind="gestureFinal";popRevealed=false;normGestureSeq();
  $("pop").className="pop";
  $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉老師提醒">×</button>
  <div class="emo" style="font-size:52px">💡</div>
- <div class="signbox" style="text-align:left"><h3 data-tk="!gestureFinal.thinkTitle" style="font-size:22px;margin:0 0 6px">想一想</h3><p class="dim" data-tk="!gestureFinal.think" style="margin:0;font-size:17px">如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？<br><b>手勢能加強情緒，卻很難說出完整故事。</b>那手語呢？</p></div>
  <h3 data-tk="!gestureFinal.title" style="font-size:24px">老師提醒</h3>
- <div class="signbox"><p class="dim" style="margin:0;font-size:17px;font-weight:700;text-align:left">${esc(state.gestureReminder).replace(/\n/g,"<br>")}</p></div>
- <div class="popnav"><button onclick="seqStep(-1)">← 回上一題</button>
+ ${finalEditHtml("reminder")}
+ <div class="popnav"><button onclick="seqStep(-1)">← 回想一想</button>
  <button onclick="startGestureSeq()">🎲 再抽一組</button>
  <button onclick="closePop();setTab('vs')">下一步：手勢 vs 手語 →</button></div>`;
  $("overlay").hidden=false;prepPop("gestureFinalPop")}
@@ -725,11 +750,11 @@ function openLine(i){popKind="line";$("pop").className="pop";const x=LINES[i];
  <p class="dim" style="font-size:20px" data-tk="!line${i}.zh">${esc(x[1])}</p>
  <div class="signbox"><p class="dim" style="margin:0" data-tk="!line${i}.note">${esc(x[2])}</p></div>`;
  $("overlay").hidden=false;prepPop("linePop")}
-function closePop(){$("overlay").hidden=true;$("pop").innerHTML="";$("pop").className="pop";popKind="";popRevealed=false}
+function closePop(){$("overlay").hidden=true;$("pop").innerHTML="";$("pop").className="pop";popKind="";popRevealed=false;finalPopEdit=null}
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closePop()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
- if(!$("overlay").hidden&&(popKind==="gestureSeq"||popKind==="gestureFinal")){
-  if(e.key==="ArrowRight"&&popKind==="gestureSeq")seqStep(1);
+ if(!$("overlay").hidden&&(popKind==="gestureSeq"||popKind==="gestureThink"||popKind==="gestureFinal")){
+  if(e.key==="ArrowRight"&&popKind!=="gestureFinal")seqStep(1);
   if(e.key==="ArrowLeft")seqStep(-1);return}
  if(!$("overlay").hidden&&(popKind==="gesture"||popKind==="culture"||popKind==="params")){
   const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
@@ -740,8 +765,8 @@ let touchX=null;
 $("overlay").addEventListener("touchstart",e=>{touchX=e.touches[0].clientX},{passive:true});
 $("overlay").addEventListener("touchend",e=>{if(touchX===null)return;
  const dx=e.changedTouches[0].clientX-touchX;touchX=null;
- if(popKind==="gestureSeq"||popKind==="gestureFinal"){
-  if(dx<-45&&popKind==="gestureSeq")seqStep(1);
+ if(popKind==="gestureSeq"||popKind==="gestureThink"||popKind==="gestureFinal"){
+  if(dx<-45&&popKind!=="gestureFinal")seqStep(1);
   if(dx>45)seqStep(-1);return}
  if(popKind!=="gesture"&&popKind!=="culture"&&popKind!=="params")return;
  const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
