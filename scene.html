@@ -161,14 +161,14 @@ body.hideZh .lineModal .bigZh{display:none}
    單列橫向捲動；選中深色漸層＋白字＋✓（蜜桃頁用深蜜桃色系，不撞色） */
 .roomChips button,.classChips button,.groupChips button,.groupTools .smallBtn{box-sizing:border-box!important;height:32px!important;min-height:32px!important;padding:0 13px!important;margin:0!important;line-height:1!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-width:640px){.roomChips button,.classChips button,.groupChips button,.groupTools .smallBtn{height:30px!important;min-height:30px!important;padding:0 12px!important;font-size:13.5px!important}}
-.roomChips button,.classChips button:not(.on),.groupChips button:not(.on){background:rgba(255,255,255,.78)!important;border:1.5px solid #eccdb4!important;color:#6b5a4a!important;font-weight:600!important;box-shadow:none!important;position:relative}
-.roomChips button,.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:#ffffff!important;border-color:#e0aa7e!important;color:#333876!important}
-.roomChips button,.classChips button.on,.groupChips button.on{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;border:2px solid #6e3418!important;color:#ffffff!important;font-weight:900!important;box-shadow:0 5px 16px rgba(122,63,29,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;position:relative}
-.roomChips button,.classChips button.on::before,.groupChips button.on::before{content:"✓";flex:0 0 auto;margin-right:6px;font-size:14px;font-weight:900;line-height:1;color:#ffffff}
-.roomChips button,.classChips button.on:hover,.groupChips button.on:hover{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;color:#ffffff!important}
-.roomChips button,.classChips button:focus-visible,.groupChips button:focus-visible,.groupTools .smallBtn:focus-visible{outline:3px solid #a85a34!important;outline-offset:2px}
-.roomChips button,.classChips button::after,.groupChips button::after{content:"";position:absolute;inset:-7px -2px;border-radius:999px}
-@media(hover:none){.roomChips button,.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:rgba(255,255,255,.78)!important}}
+.roomChips button:not(.on),.classChips button:not(.on),.groupChips button:not(.on){background:rgba(255,255,255,.78)!important;border:1.5px solid #eccdb4!important;color:#6b5a4a!important;font-weight:600!important;box-shadow:none!important;position:relative}
+.roomChips button:not(.on):hover,.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:#ffffff!important;border-color:#e0aa7e!important;color:#333876!important}
+.roomChips button.on,.classChips button.on,.groupChips button.on{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;border:2px solid #6e3418!important;color:#ffffff!important;font-weight:900!important;box-shadow:0 5px 16px rgba(122,63,29,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;position:relative}
+.roomChips button.on::before,.classChips button.on::before,.groupChips button.on::before{content:"✓";flex:0 0 auto;margin-right:6px;font-size:14px;font-weight:900;line-height:1;color:#ffffff}
+.roomChips button.on:hover,.classChips button.on:hover,.groupChips button.on:hover{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;color:#ffffff!important}
+.roomChips button:focus-visible,.classChips button:focus-visible,.groupChips button:focus-visible,.groupTools .smallBtn:focus-visible{outline:3px solid #a85a34!important;outline-offset:2px}
+.roomChips button::after,.classChips button::after,.groupChips button::after{content:"";position:absolute;inset:-7px -2px;border-radius:999px}
+@media(hover:none){.roomChips button:not(.on):hover,.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:rgba(255,255,255,.78)!important}}
 .selectorRow{margin-top:6px}.groupTools{margin-top:6px;gap:6px}
 .groupTools .smallBtn[hidden]{display:none!important}
 .roomNote{grid-column:1/-1;color:#6f5a84;font-size:13.5px;line-height:1.65;margin:0}
