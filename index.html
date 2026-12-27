@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>東西方節日手語教材</title>
+<script>try{var b=JSON.parse(localStorage.getItem("festivalBg")||"{}");document.documentElement.dataset.bgpalette=["page","rainbow","mint","dream","sunset","ocean"].indexOf(b.palette)>=0?b.palette:"page";document.documentElement.dataset.bgdir=["auto","diag","diag2","horiz","vert"].indexOf(b.dir)>=0?b.dir:"diag"}catch(e){document.documentElement.dataset.bgpalette="page";document.documentElement.dataset.bgdir="diag"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:linear-gradient(160deg,#dcf7e8,#f4fdf7 48%,#cdeedd);color:#363d48}
 .wrap{max-width:1080px;margin:0 auto;padding:8px 16px 16px}
@@ -58,7 +59,7 @@ h2{margin:28px 0 10px;font-size:26px}
 .row.clickable{cursor:pointer}.vpop .dgloss{font-size:clamp(30px,5.2vw,44px);font-weight:900;line-height:1.55;margin:18px 0 6px;overflow-wrap:anywhere}.vpop.big .dgloss{font-size:clamp(38px,6vw,56px)}.vpop .dexpr{color:#5d6b80;margin-top:8px}@media(max-width:640px){.vpop .dgloss{font-size:30px}}
 .row{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px;margin:10px 0;border-left:6px solid}
 .pill{flex:none;border-radius:999px;padding:4px 14px;font-weight:900;color:#333876}
-.row .g{font-size:22px;font-weight:900}.big .row .g{font-size:32px}.big .zh{font-size:20px}
+.row .g{font-size:22px;font-weight:900}
 .expr{color:#4a7fa8;font-size:14px;margin-top:2px}
 input,textarea{font:inherit;width:100%;padding:8px;border:2px solid #c8ecd8;border-radius:10px;margin:4px 0}
 .quiz{background:linear-gradient(150deg,#fbfffc,#e0f5e9);border:2px solid #c8ecd8;border-radius:16px;padding:14px;margin:10px 0}
@@ -164,7 +165,57 @@ nav.roomPick{margin:0!important;padding:0!important;background:transparent!impor
 .roomNameBtn:hover{background:#ffffff!important;border-color:#9fc6b2!important;color:#333876!important}
 .roomPickNote{color:#93a0af}
 @media(max-width:640px){.roomRow{gap:5px;margin-top:12px}.roomPick,.roomBtns{gap:5px}.roomPick a,.roomNameBtn{height:30px!important;min-height:30px!important;padding:0 12px!important;font-size:13.5px!important}}
-</style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #9fdcc0;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,245,233,.86));color:#1f6f57;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(62,67,119,.10);position:relative;z-index:50">←回總入口</a><div class="wrap" id="app"></div>
+
+/* 背景漸層自選（2026-12-27，比照第7冊單元/butterfly 模板）：只做顏色＋方向、不加飄落效果；
+   預設「本頁色系」維持本頁原背景；保存在這台裝置 festivalBg，不進雲端、不分教室。 */
+html body{background:transparent!important}
+html{background:#ffffff}
+html[data-bgpalette] body::before{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;
+background:radial-gradient(ellipse 55% 42% at 12% 16%,var(--bgglow1),transparent 72%),radial-gradient(ellipse 55% 46% at 52% 28%,var(--bgglow2),transparent 74%),radial-gradient(ellipse 55% 44% at 88% 84%,var(--bgglow3),transparent 74%),linear-gradient(var(--bgdir,135deg),var(--bgg1) 0%,var(--bgg4) 22%,var(--bgg2) 45%,var(--bgg3) 68%,var(--bgg5) 86%,var(--bgg4) 100%)}
+html[data-bgpalette="page"] body::before{background:radial-gradient(ellipse 58% 42% at 10% 14%,rgba(169,232,198,.55),rgba(169,232,198,0) 72%),radial-gradient(ellipse 55% 44% at 52% 26%,rgba(174,205,243,.5),rgba(174,205,243,0) 74%),radial-gradient(ellipse 56% 46% at 90% 84%,rgba(159,220,192,.52),rgba(159,220,192,0) 74%),radial-gradient(ellipse 42% 34% at 84% 8%,rgba(253,227,170,.5),rgba(253,227,170,0) 72%),linear-gradient(var(--bgdir,150deg),#dff6ea 0%,#fdf3d7 28%,#dff0fa 58%,#cdeedd 100%)}
+/* 站內檢視：選「本頁色系」維持該站色系背景（方向跟著選），選其他色則由上方通用漸層覆蓋站色 */
+html[data-bgpalette] body::before{opacity:1}
+html[data-bgpalette="page"] body.stationView{background:linear-gradient(var(--bgdirstation,155deg),var(--st-soft) 0%,var(--st-pale) 42%,#ffffff 72%,var(--st-soft) 100%)!important}
+html[data-bgpalette="page"] body.stationView::before{background:radial-gradient(ellipse 58% 42% at 10% 12%,var(--st-mid),transparent 72%),radial-gradient(ellipse 55% 46% at 92% 86%,var(--st-mid),transparent 74%);opacity:.42}
+html[data-bgdir="diag"]{--bgdirstation:155deg}html[data-bgdir="diag2"]{--bgdirstation:225deg}html[data-bgdir="horiz"]{--bgdirstation:90deg}html[data-bgdir="vert"]{--bgdirstation:180deg}html[data-bgdir="auto"]{--bgdirstation:115deg}
+/* 刪除教室編輯列（改名框旁刪除鈕） */
+.roomNameBox .rnGrid{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.roomNameBox .rnRow{display:flex;gap:7px;align-items:flex-end}
+.roomNameBox .rnRow label{flex:1;min-width:0}
+.roomNameBox .rnRow input{height:40px;box-sizing:border-box}
+.roomNameBox .rnDelete{flex:0 0 auto;height:40px;padding:0 11px;border-radius:12px;border:1px solid #efc3cf;background:linear-gradient(135deg,#ffffff,#fdeef2);color:#9c3d55;font-family:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(156,61,85,.08)}
+.roomNameBox .rnDelete:hover{background:linear-gradient(135deg,#fff7f9,#fbdde6);color:#843047}
+.roomNameBox .rnDelete:disabled,.roomNameBox input:disabled{opacity:.55;cursor:wait}
+@media(max-width:640px){.roomNameBox .rnDelete{height:39px;padding:0 10px}.roomNameBox .rnRow input{height:39px}}
+html[data-bgdir="auto"] body::before{animation:pgBgFlow 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes pgBgFlow{0%{transform:translate3d(-2.5%,-1.5%,0)}50%{transform:translate3d(0,0,0)}100%{transform:translate3d(2.5%,1.5%,0)}}
+body{--bgub:#9fdcc0;--bgub2:#7fc8a9;--bgicon:#1f6f57;--bgg1:#dff6ea;--bgg2:#fdf3d7;--bgg3:#cdeedd;--bgg4:#dff0fa;--bgg5:#eefaf2;--bgglow1:rgba(169,232,198,.55);--bgglow2:rgba(174,205,243,.5);--bgglow3:rgba(159,220,192,.52)}
+html[data-bgpalette="rainbow"] body{--bgg1:#dff7e8;--bgg2:#e3f0fc;--bgg3:#fde8f1;--bgg4:#fdf3d7;--bgg5:#e9e2fb;--bgglow1:rgba(176,249,194,.55);--bgglow2:rgba(170,225,248,.55);--bgglow3:rgba(251,214,228,.55)}
+html[data-bgpalette="mint"] body{--bgg1:#dcf7e8;--bgg2:#fdf6da;--bgg3:#d9f2e4;--bgg4:#d3ecfb;--bgg5:#e6f7ee;--bgglow1:rgba(168,240,198,.6);--bgglow2:rgba(253,240,201,.55);--bgglow3:rgba(170,225,248,.5)}
+html[data-bgpalette="dream"] body{--bgg1:#e2ecfd;--bgg2:#e9e2fb;--bgg3:#fde8f1;--bgg4:#ddd6f7;--bgg5:#e3f0fc;--bgglow1:rgba(170,205,248,.55);--bgglow2:rgba(205,182,239,.55);--bgglow3:rgba(251,214,228,.5)}
+html[data-bgpalette="sunset"] body{--bgg1:#fdf3d7;--bgg2:#fdeeda;--bgg3:#fdeedd;--bgg4:#f3eafd;--bgg5:#fff6e3;--bgglow1:rgba(253,224,168,.6);--bgglow2:rgba(251,205,190,.5);--bgglow3:rgba(226,212,247,.5)}
+html[data-bgpalette="ocean"] body{--bgg1:#dcf7ec;--bgg2:#d9f0fb;--bgg3:#e2ecfd;--bgg4:#d9f2e4;--bgg5:#eef6ff;--bgglow1:rgba(168,240,214,.6);--bgglow2:rgba(150,220,245,.55);--bgglow3:rgba(190,215,250,.5)}
+html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="diag"]{--bgdir:150deg}html[data-bgdir="diag2"]{--bgdir:225deg}html[data-bgdir="horiz"]{--bgdir:90deg}html[data-bgdir="vert"]{--bgdir:180deg}html[data-bgdir="auto"]{--bgdir:115deg}
+.pg-topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:1080px;margin:10px auto 2px;padding:0 16px;box-sizing:border-box;z-index:1}
+.pg-topbar>a{margin:0!important}
+.pg-bgbtn{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:5px 11px;border-radius:999px;border:1px solid var(--bgub)!important;background:linear-gradient(120deg,#ffffff,#eefaf2 55%,#cdeedd)!important;color:#333876!important;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.35;cursor:pointer;box-shadow:0 3px 10px rgba(85,101,124,.10);white-space:nowrap;flex:0 0 auto}
+.pg-bgbtn .caret{font-size:9px;color:var(--bgicon)}
+.pg-bgmenu{position:fixed;z-index:1200;width:min(284px,calc(100vw - 24px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(135deg,rgba(255,255,255,.98),#eefaf2);border:2px solid var(--bgub);border-radius:20px;box-shadow:0 18px 44px rgba(62,67,119,.24);padding:10px;display:none;box-sizing:border-box}
+.pg-bgmenu.open{display:block}
+.pg-bgmenu .mgh{font-size:12px;font-weight:800;color:var(--bgicon);letter-spacing:.08em;margin:6px 8px 5px}
+.pg-bgmenu .mgh:first-child{margin-top:2px}
+.pg-bgmenu .mopt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent!important;border-radius:13px;padding:8px 10px;font-family:inherit;font-size:15px;font-weight:700;color:#4b586b!important;cursor:pointer;box-shadow:none!important;box-sizing:border-box}
+.pg-bgmenu .mopt:hover,.pg-bgmenu .mopt:focus-visible{background:linear-gradient(135deg,#eef6fe,#d6e9fa)!important;outline:none}
+.pg-bgmenu .mopt .chk{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--bgub);background:linear-gradient(135deg,#ffffff,#cdeedd);color:transparent;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.pg-bgmenu .mopt.sel{background:linear-gradient(135deg,#eefaf2,#fff3e2)!important;border-color:var(--bgub2);color:#343a85!important}
+.pg-bgmenu .mopt.sel .chk{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0;color:#333876}
+.pg-bgmenu .sw{flex:0 0 auto;width:38px;height:20px;border-radius:999px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(93,110,130,.15)}
+.pg-bgmenu .msep{height:1px;background:linear-gradient(90deg,var(--bgub),#d6e9fa,var(--bgub));margin:8px 4px 2px}
+.pg-bgmenu .mnote{margin:8px 8px 2px;font-size:12px;color:#93a0af;line-height:1.6}
+@media(prefers-reduced-motion:reduce){html[data-bgdir="auto"] body::before{animation:none!important}}
+@media(max-width:640px){.pg-topbar{padding:0 11px}.pg-bgbtn{font-size:12.5px;padding:5px 9px}}
+@media print{.pg-topbar,.pg-bgmenu{display:none!important}body::before{display:none!important}}
+</style></head><body><div class="pg-topbar"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #9fdcc0;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,245,233,.86));color:#1f6f57;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(62,67,119,.10);position:relative;z-index:50">←回總入口</a><button type="button" class="pg-bgbtn" id="bgBtn" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨背景</span><span class="caret">▼</span></button></div><div class="pg-bgmenu" id="bgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff6ea,#fdf3d7,#dff0fa,#cdeedd)"></span>🎨 本頁色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這一頁還是這個背景（保存在這台裝置）。</p></div><div class="wrap" id="app"></div>
 <script>
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 /* 教室分流 ?room=N：編輯狀態與三種圖片各教室獨立保存（雲端與本機鍵加 _roomN 後綴）；
@@ -175,6 +226,13 @@ const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const ROOM_FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ROOM_KEYS=["festivalState","festivalImages","festivalHeroImages","festivalTaskImages"];
 const RECOPY_KEYS=ROOM_KEYS.slice();
+/* 已刪除教室（tombstone 在 festivalRoomNames.deleted）：本機已知就立刻導回共用版，
+   且不初始化/不複製共用版，避免被刪教室復活；雲端 tombstone 由 loadRoomNames
+   在初始化與載入雲端資料之前確認（見頁尾 boot 順序）。 */
+const _roomDeletedLocal=(()=>{if(!ROOM)return false;try{
+ const d=JSON.parse(localStorage.getItem("festivalRoomNames")||"{}");
+ return !!(d&&d.deleted&&d.deleted[ROOM]);}catch(_){return false;}})();
+if(_roomDeletedLocal)location.replace("index.html");
 /* 本機既有使用快照（script 解析當下、任何載入器寫入本機之前擷取）：
    本教材已有本教室的本機資料或初始化標記＝這間教室已在使用中，
    之後未造訪過的鍵只能封印為空，絕不能再複製後來改過的共用版。 */
@@ -230,6 +288,7 @@ async function _sealRoomKey(url){
  await _roomSetInit(url);
  return{__empty:1};}
 async function roomCloudData(url,keepEmpty){
+ if(_roomDeletedLocal)return null;
  const out=d=>_isSentinel(d)?(keepEmpty?{__empty:1}:null):d;
  if(!ROOM||url.indexOf(ROOM_SUFFIX)<0){const r=await fetch(url);if(!r.ok)throw new Error(r.status);return out(await r.json());}
  const flightKey=url+(keepEmpty?"|keepEmpty":"");
@@ -262,7 +321,7 @@ async function roomCloudData(url,keepEmpty){
    之後共用版怎麼改都不會流進未造訪的單元。單鍵失敗不擋其他鍵，下次開啟再補；
    本機標記齊全時直接跳過掃描。不擋畫面載入，與頁面自己的載入器共用 in-flight。 */
 async function _initAllRoomKeys(){
- if(!ROOM)return;
+ if(!ROOM||_roomDeletedLocal)return;
  try{
   const allLocal=ROOM_KEYS.every(k=>{try{return !!localStorage.getItem(
    _roomInitMark(ROOM_FB+"/"+k+ROOM_SUFFIX+".json").local);}catch(_){return false;}});
@@ -279,7 +338,6 @@ async function _initAllRoomKeys(){
      await roomCloudData(url);
     }catch(_){}}));}
  }catch(_){}}
-_initAllRoomKeys();
 const LS_STATE="festivalState"+ROOM_SUFFIX,LS_IMGS="festivalImgs"+ROOM_SUFFIX,
  LS_HERO="festivalHeroImgs"+ROOM_SUFFIX,LS_TASK="festivalTaskImgs"+ROOM_SUFFIX;
 const cloudPath=(name,key)=>"/"+name+ROOM_SUFFIX+(key?"/"+encodeURIComponent(key):"")+".json";
@@ -288,17 +346,21 @@ const cloudPath=(name,key)=>"/"+name+ROOM_SUFFIX+(key?"/"+encodeURIComponent(key
    本機 localStorage 同鍵備份。舊資料沒有 rooms 時預設教室1～4，向後相容。
    老師可自己按「＋增加教室」加新教室，不必找人改程式。 */
 const LS_ROOM_NAMES="festivalRoomNames";
-let editingRoomNames=false;
-function sanitizeRooms(list,names){const set=new Set(["1","2","3","4"]);
+let editingRoomNames=false,deletingRoom="";
+function _cleanRoomDeleted(src){const out={};if(src&&typeof src==="object")Object.entries(src).forEach(([r,ts])=>{
+ if(/^[1-9][0-9]{0,2}$/.test(String(r)))out[String(r)]=Number(ts)||Date.now();});return out;}
+function sanitizeRooms(list,names,deleted,explicit){const set=new Set(explicit?[]:["1","2","3","4"]);
  (Array.isArray(list)?list:[]).concat(Object.keys(names||{})).forEach(r=>{
-  r=String(r);if(/^[1-9][0-9]{0,2}$/.test(r))set.add(r);});
- if(/^[1-9][0-9]{0,2}$/.test(ROOM))set.add(ROOM);
+  r=String(r);if(/^[1-9][0-9]{0,2}$/.test(r)&&!(deleted||{})[r])set.add(r);});
+ if(/^[1-9][0-9]{0,2}$/.test(ROOM)&&!(deleted||{})[ROOM])set.add(ROOM);
  return[...set].sort((a,b)=>Number(a)-Number(b)).slice(0,50);}
-let roomNames=(()=>{try{const d=JSON.parse(localStorage.getItem(LS_ROOM_NAMES)||"{}");
- const names=(d&&typeof d.names==="object"&&d.names)||{};
- return{names,rooms:sanitizeRooms(d&&d.rooms,names),ts:(d&&d.ts)||0};}
- catch(_){return{names:{},rooms:sanitizeRooms([],{}),ts:0};}})();
-const roomList=()=>roomNames.rooms||sanitizeRooms([],roomNames.names);
+function _normalizeRoomNames(d,explicit){const deleted=_cleanRoomDeleted(d&&d.deleted);
+ const names={};Object.entries((d&&d.names)||{}).forEach(([r,n])=>{
+  if(/^[1-9][0-9]{0,2}$/.test(String(r))&&!deleted[String(r)]&&String(n).trim())names[String(r)]=String(n).slice(0,20);});
+ return{names:names,rooms:sanitizeRooms(d&&d.rooms,names,deleted,explicit),deleted:deleted,ts:Number(d&&d.ts)||0};}
+let roomNames=(()=>{try{return _normalizeRoomNames(JSON.parse(localStorage.getItem(LS_ROOM_NAMES)||"{}"));}
+ catch(_){return _normalizeRoomNames({});}})();
+const roomList=()=>roomNames.rooms;
 function roomLabel(r){if(!r)return"共用版";
  const n=String((roomNames.names||{})[r]||"").trim();return n||("教室 "+r);}
 function updateRoomNameDisplay(){
@@ -307,42 +369,81 @@ function updateRoomNameDisplay(){
  const b=document.getElementById("roomBadge");
  if(b&&ROOM){const t=roomLabel(ROOM)+"（本教室獨立保存）";b.textContent=t;b.title=t;}}
 let roomNamesTimer=null;
-function persistRoomNames(){roomNames.rooms=roomList();roomNames.ts=Date.now();
- try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
- updateRoomNameDisplay();setSaveNote("教室清單保存中…");
+function _storeRoomNamesLocal(){try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}}
+function _putRoomNames(){return fetch(FB+"/festivalRoomNames.json",{method:"PUT",
+ headers:{"Content-Type":"application/json"},body:JSON.stringify(roomNames)})
+ .then(r=>{if(!r.ok)throw new Error(r.status);});}
+function persistRoomNames(){roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Date.now()}),true);
+ _storeRoomNamesLocal();updateRoomNameDisplay();setSaveNote("教室清單保存中…");
  clearTimeout(roomNamesTimer);
- roomNamesTimer=setTimeout(()=>{fetch(FB+"/festivalRoomNames.json",{method:"PUT",
-  headers:{"Content-Type":"application/json"},body:JSON.stringify(roomNames)})
+ roomNamesTimer=setTimeout(()=>{_putRoomNames()
   .then(()=>setSaveNote("教室清單已保存（雲端）"))
   .catch(()=>setSaveNote("教室清單已保存（本機），雲端稍後再試"));},600);}
-function editRoomName(r,val){roomNames.names=roomNames.names||{};
- if(String(val).trim())roomNames.names[r]=val;else delete roomNames.names[r];
+async function persistRoomNamesNow(){clearTimeout(roomNamesTimer);
+ roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Math.max(Date.now(),(roomNames.ts||0)+1)}),true);
+ _storeRoomNamesLocal();await _putRoomNames();}
+function editRoomName(r,val){if(deletingRoom)return;roomNames.names=roomNames.names||{};
+ if(String(val).trim())roomNames.names[r]=String(val).slice(0,20);else delete roomNames.names[r];
  persistRoomNames();}
 /* 自己增加教室：編號接續現有最大號（5、6…），存共用雲端，所有老師都看得到；
    加完直接打開名稱編輯，讓老師馬上取自己的代稱。新教室第一次開啟時，
-   既有的 roomCloudData 邏輯會自動複製共用版當起點。只加不刪，避免誤刪別人教室。 */
+   既有的 roomCloudData 邏輯會自動複製共用版當起點。刪除過的編號不重用
+   （tombstone 記在 festivalRoomNames.deleted，見 deleteRoom）。 */
 function addRoom(){const rooms=roomList();
  if(rooms.length>=50){setSaveNote("教室已達上限（50 間）");return;}
- const next=String(Math.max(...rooms.map(Number))+1);
+ const used=rooms.concat(Object.keys(roomNames.deleted||{}),Object.keys(roomNames.names||{})).map(Number).filter(Number.isFinite);
+ const next=String(Math.max(0,...used)+1);
  roomNames.rooms=[...rooms,next];editingRoomNames=true;
  persistRoomNames();render();
  setSaveNote("已增加"+roomLabel(next)+"，可以幫它取老師代稱，再點上方按鈕進入");
  const inp=document.querySelector('[data-room-name="'+next+'"]');
  if(inp){inp.scrollIntoView({block:"center"});inp.focus();}}
+/* 刪除教室（與增加/改名整合在同一編輯區）：共用版不可刪。
+   先把 tombstone 寫進共用雲端 festivalRoomNames.deleted（其他裝置載入時
+   會把被刪教室從清單移除、開到被刪教室導回共用版，編號不重用），
+   再清除該教室全部雲端鍵（節日文字/詞彙/對話/測驗/任務卡都在
+   festivalState，詞彙圖 festivalImages、主圖 festivalHeroImages、
+   任務圖 festivalTaskImages，各加 _roomN 後綴）與其 __init 初始化標記，
+   以及本機同後綴鍵；不動共用版（無後綴）與詞彙預設圖 festivalVocabDefaults。 */
+async function deleteRoom(r){if(!r||deletingRoom||roomNames.deleted[r])return;
+ if(!confirm("確定要刪除「"+roomLabel(r)+"」嗎？\n\n這間教室獨立編輯的節日文字、詞彙、對話、測驗、任務卡與圖片會一併清除，無法復原；其他教室與共用版不受影響，編號不會重用。"))return;
+ deletingRoom=r;render();setSaveNote("正在刪除"+roomLabel(r)+"…");
+ const before=JSON.parse(JSON.stringify(roomNames));
+ try{const names=Object.assign({},roomNames.names||{});delete names[r];
+  const deleted=Object.assign({},roomNames.deleted||{});deleted[r]=Date.now();
+  roomNames=_normalizeRoomNames({names:names,rooms:roomList().filter(x=>x!==r),deleted:deleted,ts:Date.now()},true);
+  await persistRoomNamesNow();
+  const suffix="_room"+r;
+  await Promise.all(ROOM_KEYS.flatMap(k=>[FB+"/"+k+suffix+".json",FB+"/"+k+suffix+"__init.json"])
+   .map(async url=>{const res=await fetch(url,{method:"DELETE"});if(!res.ok)throw new Error(url);}));
+  try{const localKeys=["festivalState","festivalImgs","festivalHeroImgs","festivalTaskImgs"].map(k=>k+suffix)
+    .concat(ROOM_KEYS.map(k=>"roomInit:"+FB+"/"+k+suffix));
+   Object.keys(localStorage).filter(x=>localKeys.includes(x)||(x.startsWith("festival")&&x.endsWith(suffix)))
+    .forEach(x=>localStorage.removeItem(x));}catch(_){}
+  deletingRoom="";
+  if(ROOM===r){location.replace("index.html");return;}
+  render();setSaveNote("已刪除教室，編號不會重用");
+ }catch(e){deletingRoom="";
+  if(roomNames.deleted[r]){render();setSaveNote("教室已刪除，但雲端資料清除未完成，請重新整理後確認");return;}
+  roomNames=before;_storeRoomNamesLocal();render();setSaveNote("刪除失敗，教室清單未變更，請檢查網路後再試一次");}}
 async function loadRoomNames(){try{const res=await fetch(FB+"/festivalRoomNames.json");
- if(!res.ok)return;const d=await res.json();
- if(!d||typeof d!=="object")return;
- const cloudNames=(typeof d.names==="object"&&d.names)||{};
- /* 教室清單取本機與雲端的聯集：別位老師剛加的教室不會被較新的名稱編輯蓋掉。 */
- const merged=sanitizeRooms([...(roomNames.rooms||[]),...(Array.isArray(d.rooms)?d.rooms:[])],
-  {...roomNames.names,...cloudNames});
- const namesNewer=(d.ts||0)>(roomNames.ts||0);
- const roomsChanged=merged.join(",")!==roomList().join(",");
- if(!namesNewer&&!roomsChanged)return;
- roomNames={names:namesNewer?cloudNames:roomNames.names,rooms:merged,
-  ts:Math.max(d.ts||0,roomNames.ts||0)};
- try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
- if(editingRoomNames)updateRoomNameDisplay();else render();}catch(_){}}
+ if(!res.ok)return false;const d=await res.json();
+ if(!d||typeof d!=="object")return false;
+ /* 教室清單取本機與雲端的聯集，刪除 tombstone 也取聯集：
+    別位老師剛加的教室不會被蓋掉，已刪除的教室也不會復活。 */
+ const local=_normalizeRoomNames(roomNames,true);
+ const deleted=Object.assign({},local.deleted);
+ Object.entries(_cleanRoomDeleted(d.deleted)).forEach(([r,ts])=>{deleted[r]=Math.max(deleted[r]||0,ts);});
+ const names=(d.ts||0)>local.ts?d.names:local.names;
+ const merged=_normalizeRoomNames({names:names,
+  rooms:[...(local.rooms||[]),...(Array.isArray(d.rooms)?d.rooms:[])],
+  deleted:deleted,ts:Math.max(d.ts||0,local.ts||0)},true);
+ const changed=JSON.stringify([merged.names,merged.rooms,merged.deleted])!==
+  JSON.stringify([local.names,local.rooms,local.deleted]);
+ roomNames=merged;_storeRoomNamesLocal();
+ if(ROOM&&deleted[ROOM]){location.replace("index.html");return true;}
+ if(changed){if(editingRoomNames)updateRoomNameDisplay();else render();}
+ return false;}catch(_){return false;}}
 
 /* 重新複製共用版（只在教室版顯示）：老師主動按下才把共用版編輯與三種圖片
    覆蓋回本教室。先全部讀取共用版，讀不到就中止、不動本教室；逐鍵寫入後
@@ -1011,7 +1112,7 @@ function loadVocabDefaults(id){
   .catch(()=>{/* 離線/失敗：不快取，下次點選再試 */})
   .finally(()=>{delete vocabDefaultsLoading[id];if(cur===id)render();});}
 let vocabPop=null,_vpopTouchX=null,dlgPop=null,_dpopTouchX=null;
-let cur="chuxi",view="list",filter="all",hideZh=false,big=false,editingVocab=false,editingDlg=false,editingDlgCats=false,editingInfo=false,editingVideo=false,editingQuiz=false,editingTask=false,quizAns=[null,null,null],quizDone=false,task=null;
+let cur="chuxi",view="list",filter="all",hideZh=false,editingVocab=false,editingDlg=false,editingDlgCats=false,editingInfo=false,editingVideo=false,editingQuiz=false,editingTask=false,quizAns=[null,null,null],quizDone=false,task=null;
 let saved=JSON.parse(localStorage.getItem(LS_STATE)||'{"vocab":{},"dialogue":{},"info":{},"quiz":{},"stamps":[],"quizBest":{},"page":{"title":"東西方節日手語教材"},"video":{},"ts":0}');
 let vocabImgs=JSON.parse(localStorage.getItem(LS_IMGS)||"{}");
 let heroImgs=JSON.parse(localStorage.getItem(LS_HERO)||"{}");
@@ -1130,11 +1231,11 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
  let h=`<h1>${esc(saved.page.title)}</h1>
  <div class="roomRow">
  <nav class="roomPick" aria-label="選擇教室"><span class="rpLabel">選擇教室</span>${["",...roomList()].map(r=>`<a data-room-pick="${r}" class="${ROOM===r?"on":""}" ${ROOM===r?'aria-current="true"':""} title="${esc(roomLabel(r))}" href="index.html${r?"?room="+r:""}"><span class="rpName">${esc(roomLabel(r))}</span></a>`).join("")}</nav>
- <div class="roomBtns"><button type="button" class="roomNameBtn" onclick="editingRoomNames=!editingRoomNames;render()">${editingRoomNames?"完成編輯":"✏️ 編輯教室名稱"}</button><button type="button" class="roomNameBtn" onclick="addRoom()">＋增加教室</button>${ROOM?`<button type="button" class="roomNameBtn" onclick="recopyShared(this)">重新複製共用版</button>`:""}</div>
+ <div class="roomBtns"><button type="button" class="roomNameBtn" onclick="editingRoomNames=!editingRoomNames;render()">${editingRoomNames?"完成編輯":"✏️ 編輯教室名稱／刪除"}</button><button type="button" class="roomNameBtn" onclick="addRoom()">＋增加教室</button>${ROOM?`<button type="button" class="roomNameBtn" onclick="recopyShared(this)">重新複製共用版</button>`:""}</div>
  </div>
  <p class="roomPickNote">每位老師各選一間教室，編輯與圖片各自保存、互不影響。教室不夠用，點「＋增加教室」自己加；想讓教室跟共用版一樣，在教室裡點「重新複製共用版」（會覆蓋本教室編輯）。</p>
- ${editingRoomNames?`<div class="editbox roomNameBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。教室不夠用，點「＋增加教室」自己加新的一間。</p>
- <div class="rnGrid">${roomList().map(r=>`<label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" oninput="editRoomName('${r}',this.value)"></label>`).join("")}</div></div>`:""}
+ ${editingRoomNames?`<div class="editbox roomNameBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。教室不夠用，點「＋增加教室」自己加新的一間。刪除教室會一併清除該教室的獨立編輯與圖片，無法復原；共用版不可刪除。</p>
+ <div class="rnGrid">${roomList().map(r=>`<div class="rnRow"><label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" ${deletingRoom?"disabled":""} oninput="editRoomName('${r}',this.value)"></label><button type="button" class="rnDelete" title="刪除${esc(roomLabel(r))}" aria-label="刪除${esc(roomLabel(r))}" ${deletingRoom?"disabled":""} onclick="deleteRoom('${r}')">${deletingRoom===r?"刪除中…":"🗑 刪除"}</button></div>`).join("")}</div></div>`:""}
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
  <p class="saveNote" id="saveNote">${esc(_saveNoteText)}</p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
  ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img decoding="async" src="${heroImgs[k]||IMGS[k]}" alt="${tt}" onload="fitHero(this)"></div>`).join("")}</div>
@@ -1182,7 +1283,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
  <div class="tabPane" data-pane="vocab">
  <h2 id="sec-vocab">詞彙卡</h2>
  <p class="note">點詞彙卡放大看，彈窗裡可直接切換上一個／下一個。</p>
- <div class="bar" style="justify-content:flex-start"><button onclick="big=!big;render()">${big?"一般字體":"投影大字"}</button><button class="editBtn" onclick="editingVocab=!editingVocab;vocabPop=null;render()">${editingVocab?"完成編輯":"✏️ 編輯詞彙"}</button>
+ <div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="editingVocab=!editingVocab;vocabPop=null;render()">${editingVocab?"完成編輯":"✏️ 編輯詞彙"}</button>
  ${saved.vocab[f.id]?`<button class="editBtn" onclick="restoreVocab()">還原預設詞彙</button>`:""}</div>
  <div class="vocab">${vocab.map((v,i)=>{const key=v.imgKey||f.id+"_"+v.word;
   const defs=vocabDefaultsCache[f.id]||{};
@@ -1209,7 +1310,6 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
   <button onclick="randomDlg()">🎲 隨機換一組</button>
   <button class="editBtn" onclick="editingDlgCats=!editingDlgCats;render()">${editingDlgCats?"完成編輯詞彙":"✏️ 編輯隨機詞彙"}</button>
   <button onclick="hideZh=!hideZh;render()">${hideZh?"顯示中文":"隱藏中文"}</button>
-  <button onclick="big=!big;render()">${big?"一般字體":"投影大字"}</button>
   <button class="editBtn" onclick="editingDlg=!editingDlg;dlgPop=null;render()">${editingDlg?"完成編輯":"✏️ 編輯劇本"}</button>
   ${(saved.dialogue[f.id]||dlgSel)?`<button class="editBtn" onclick="restoreDlg()">還原預設劇本</button>`:""}</div>
  ${dlgSel?`<p class="note">這一組：人物「${esc(dlgSel.person)}」・食物「${esc(dlgSel.food)}」・活動「${esc(dlgSel.activity)}」・祝賀「${esc(dlgSel.greeting)}」</p>`:""}
@@ -1219,7 +1319,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
    <button class="editBtn" onclick="addDlgCat('${k}')">＋新增${label}</button>`).join("")}
   ${saved.dlgCats[f.id]?`<div class="bar" style="justify-content:flex-start"><button class="editBtn" onclick="restoreDlgCats()">還原預設隨機詞彙</button></div>`:""}</div>`:""}
  ${editingDlg?"":`<p class="note">點一句放大看，彈窗裡可直接切換上一句／下一句。</p>`}
- <div class="${big?"big":""}">${dlg.map((ln,i)=>{const a=ln.speaker==="A";
+ <div>${dlg.map((ln,i)=>{const a=ln.speaker==="A";
   return`<div class="row ${editingDlg?"":"clickable"}" ${editingDlg?"":`data-dlg-i="${i}" title="點一下放大看"`} style="background:${a?`linear-gradient(150deg,${f.pale},${f.soft})`:"linear-gradient(150deg,#ffffff,"+f.pale+")"};border-color:${a?f.mid:f.border}">
    <span class="pill" style="background:${a?`linear-gradient(135deg,${f.pale},${f.mid})`:"linear-gradient(135deg,#ffffff,"+f.soft+")"};color:${a?"#333876":f.color}">${ln.speaker} 同學・${i+1}</span>
    <div style="flex:1">${editingDlg?`<input value="${esc(ln.gloss)}" oninput="editDlg(${i},'gloss',this.value)" placeholder="辭彙間用／隔開">
@@ -1279,7 +1379,7 @@ function vocabPopHtml(f,vocab){
  const defImg=defs[defWord]||defs[v.word]||"";
  const shownImg=vocabImgs[key]||defImg;
  return`<div class="vpopOverlay" onclick="if(event.target===this)closeVocabPop()">
- <div class="vpop ${big?"big":""}" role="dialog" aria-label="${esc(v.word)}詞彙卡" ontouchstart="_vpopTouchX=event.changedTouches[0].clientX" ontouchend="vpopSwipe(event)">
+ <div class="vpop big" role="dialog" aria-label="${esc(v.word)}詞彙卡" ontouchstart="_vpopTouchX=event.changedTouches[0].clientX" ontouchend="vpopSwipe(event)">
  <button type="button" class="vpopClose" onclick="closeVocabPop()" aria-label="關閉">✕</button>
  <div class="vpopFest">${esc(f.name)}・詞彙卡</div><h3>${esc(v.word)}</h3>
  ${shownImg?`<img decoding="async" src="${shownImg}" alt="${esc(v.word)}圖片">`:`<div class="noimg">${vocabDefaultsLoading[f.id]?"圖片載入中…":"尚無手語圖片"}</div>`}
@@ -1303,7 +1403,7 @@ function dlgPopHtml(f,dlg){
  if(dlgPop<0||dlgPop>=dlg.length)dlgPop=Math.max(0,Math.min(dlgPop,dlg.length-1));
  const i=dlgPop,ln=dlg[i],a=ln.speaker==="A";
  return`<div class="vpopOverlay" onclick="if(event.target===this)closeDlgPop()">
- <div class="vpop ${big?"big":""}" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?`linear-gradient(150deg,${f.pale},${f.soft})`:"linear-gradient(150deg,#ffffff,"+f.pale+")"};border-left:10px solid ${a?f.mid:f.border}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
+ <div class="vpop big" role="dialog" aria-label="對話第 ${i+1} 句" style="background:${a?`linear-gradient(150deg,${f.pale},${f.soft})`:"linear-gradient(150deg,#ffffff,"+f.pale+")"};border-left:10px solid ${a?f.mid:f.border}" ontouchstart="_dpopTouchX=event.changedTouches[0].clientX" ontouchend="dpopSwipe(event)">
  <button type="button" class="vpopClose" onclick="closeDlgPop()" aria-label="關閉">✕</button>
  <div class="vpopFest">${esc(f.name)}・祝賀對話</div>
  <span class="pill" style="background:${a?`linear-gradient(135deg,${f.pale},${f.mid})`:"linear-gradient(135deg,#ffffff,"+f.soft+")"};color:${a?"#333876":f.color};font-size:19px;padding:6px 22px">${ln.speaker} 同學</span>
@@ -1440,5 +1540,8 @@ function delTaskImg(){const key=F().id;delete taskImgs[key];delete taskImgs.__em
  localStorage.setItem(LS_TASK,JSON.stringify(taskImgs));render();setSaveNote("任務圖片已刪除");
  if(Object.keys(taskImgs).length===0)cloudPut(cloudPath("festivalTaskImages"),{__empty:1}).catch(()=>{});
  else cloudPut(cloudPath("festivalTaskImages",key),null).catch(()=>{});}
-loadVocabDefaults(cur);render();loadCloud();loadRoomNames();
-</script></body></html>
+loadVocabDefaults(cur);render();
+/* 先確認教室清單/tombstone（被刪教室導回共用版），再初始化教室鍵與載入雲端，
+   避免其他裝置打開已刪除教室時先複製共用版、讓資料復活。 */
+loadRoomNames().then(gone=>{if(!gone&&!_roomDeletedLocal){_initAllRoomKeys();loadCloud();}});
+</script><script>(function(){var PAL={page:"🎨本頁色系",rainbow:"🎨浪漫彩虹",mint:"🎨薄荷清晨",dream:"🎨藍紫夢境",sunset:"🎨奶油暖陽",ocean:"🎨綠藍清新"};var DIR={auto:"自動流動",diag:"左上→右下",diag2:"右上→左下",horiz:"左→右",vert:"上→下"};var btn=document.getElementById("bgBtn"),menu=document.getElementById("bgMenu"),label=document.getElementById("bgLabel");if(!btn||!menu)return;function sync(){var p=document.documentElement.dataset.bgpalette||"page",d=document.documentElement.dataset.bgdir||"diag";label.textContent=PAL[p]||PAL.page;btn.title="背景："+(PAL[p]||PAL.page)+"・"+(DIR[d]||DIR.diag);menu.querySelectorAll(".mopt").forEach(function(o){var on=o.dataset.kind==="palette"?o.dataset.mode===p:o.dataset.mode===d;o.classList.toggle("sel",on);o.setAttribute("aria-checked",on?"true":"false");});}function save(){try{localStorage.setItem("festivalBg",JSON.stringify({palette:document.documentElement.dataset.bgpalette,dir:document.documentElement.dataset.bgdir}));}catch(e){}}function close(){menu.classList.remove("open");btn.setAttribute("aria-expanded","false");}function open(){sync();menu.classList.add("open");btn.setAttribute("aria-expanded","true");var r=btn.getBoundingClientRect(),w=menu.offsetWidth;menu.style.top=(r.bottom+8)+"px";menu.style.left=Math.max(12,Math.min(r.right-w,window.innerWidth-w-12))+"px";}btn.onclick=function(e){e.stopPropagation();menu.classList.contains("open")?close():open();};menu.querySelectorAll(".mopt").forEach(function(o){o.onclick=function(){if(o.dataset.kind==="palette")document.documentElement.dataset.bgpalette=o.dataset.mode;else document.documentElement.dataset.bgdir=o.dataset.mode;save();sync();};});document.addEventListener("click",function(e){if(menu.classList.contains("open")&&!menu.contains(e.target)&&!btn.contains(e.target))close();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){close();btn.focus();}});window.addEventListener("scroll",function(){if(menu.classList.contains("open"))close();},{passive:true});window.addEventListener("resize",function(){if(menu.classList.contains("open"))close();});menu.addEventListener("scroll",function(e){e.stopPropagation();},{passive:true});sync();})();</script></body></html>
