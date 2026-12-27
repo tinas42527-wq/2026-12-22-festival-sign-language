@@ -102,12 +102,11 @@ body.hideZh .lineModal .bigZh{display:none}
 #mMsg{text-align:center;color:#a85a34;font-weight:800;font-size:13px;min-height:0;margin-top:2px}
 .viewScriptBtn{display:block;margin:11px auto 2px;padding:10px 27px;border:none;border-radius:999px;background:linear-gradient(135deg,#ffe8d6,#ffc9a3);color:#333876;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(255,201,163,.22);font-family:inherit}
 .groupBar{background:linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,233,217,0.82));border:2px solid #fff;border-radius:18px;padding:9px 12px;margin-top:9px;box-shadow:0 8px 22px rgba(62,67,119,.10)}
-.groupNow{font-size:14.5px;font-weight:900;color:#3e4377;margin-bottom:5px;text-align:center}
 .selectorRow{display:flex;align-items:center;gap:7px;margin-top:4px;min-width:0}
 .barLabel{flex:0 0 54px;font-size:12.5px;font-weight:900;color:#55657c;white-space:nowrap}
-.groupChips,.classChips{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;min-width:0;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.groupChips::-webkit-scrollbar,.classChips::-webkit-scrollbar{display:none}
-.groupChips button,.classChips button{flex:0 0 auto;white-space:nowrap;padding:5px 12px;border-radius:999px;border:1.5px solid #ffd9bf;background:linear-gradient(135deg,#fff1e6,#ffdec7);font-size:13.5px;font-weight:800;color:#5f7595;cursor:pointer;font-family:inherit}
+.roomChips,.groupChips,.classChips{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;min-width:0;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.roomChips::-webkit-scrollbar,.groupChips::-webkit-scrollbar,.classChips::-webkit-scrollbar{display:none}
+.roomChips button,.groupChips button,.classChips button{flex:0 0 auto;white-space:nowrap;padding:5px 12px;border-radius:999px;border:1.5px solid #ffd9bf;background:linear-gradient(135deg,#fff1e6,#ffdec7);font-size:13.5px;font-weight:800;color:#5f7595;cursor:pointer;font-family:inherit}
 .groupChips button.on,.classChips button.on{background:linear-gradient(135deg,#ffe8d6,#ffc9a3);border-color:#ffb98a;color:#333876}
 .classChips button{border-color:#ffd9bf;color:#a85a34}.classChips button.on{background:linear-gradient(135deg,#ffe8d6,#ffc9a3);border-color:#ffb98a;color:#a85a34}
 .groupTools{display:flex;gap:5px;justify-content:flex-start;align-items:center;flex-wrap:nowrap;overflow-x:auto;margin-top:4px;padding-bottom:2px;scrollbar-width:none}
@@ -154,23 +153,25 @@ body.hideZh .lineModal .bigZh{display:none}
  .printLine .pZh{font-size:13.5px;line-height:1.5;color:#4c5869;margin-top:1px}
  .printEmpty{border:2px dashed #ffd9bf;border-radius:14px;padding:18px;font-size:15px;color:#5d697a;text-align:center}
 }
-@media(max-width:640px){.mMetaEdit{grid-template-columns:1fr 1fr}main{padding:8px 10px 44px}.heroImg{width:min(100%,calc(min(28dvh,240px)*16/9));border-radius:19px}.panel{padding:14px 13px}.tabs button{font-size:13.5px;padding:7px 12px}.groupBar{padding:8px 10px}.groupNow{font-size:14px}.barLabel{font-size:12px;flex-basis:50px}.groupChips button,.classChips button{font-size:13px;padding:5px 11px}.line .gl{font-size:19px}.bigBtn{font-size:14.5px;padding:8px 19px;margin-left:6px}.seg button{font-size:13.5px;padding:7px 13px}.names{grid-template-columns:1fr 1fr}.scriptModal .mImg{width:min(100%,calc(min(18dvh,150px)*16/9))}.scriptModal .mHead{padding:8px 13px 0}.scriptModal .mBody{padding:2px 11px 11px}.scriptModal .line .gl{font-size:18.5px}.lineModal{padding:19px 17px 15px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:9px 15px;font-size:14.5px}}
+@media(max-width:640px){.mMetaEdit{grid-template-columns:1fr 1fr}main{padding:8px 10px 44px}.heroImg{width:min(100%,calc(min(28dvh,240px)*16/9));border-radius:19px}.panel{padding:14px 13px}.tabs button{font-size:13.5px;padding:7px 12px}.groupBar{padding:8px 10px}.barLabel{font-size:12px;flex-basis:50px}.roomChips button,.groupChips button,.classChips button{font-size:13px;padding:5px 11px}.line .gl{font-size:19px}.bigBtn{font-size:14.5px;padding:8px 19px;margin-left:6px}.seg button{font-size:13.5px;padding:7px 13px}.names{grid-template-columns:1fr 1fr}.scriptModal .mImg{width:min(100%,calc(min(18dvh,150px)*16/9))}.scriptModal .mHead{padding:8px 13px 0}.scriptModal .mBody{padding:2px 11px 11px}.scriptModal .line .gl{font-size:18.5px}.lineModal{padding:19px 17px 15px}.mLineEdit{grid-template-columns:1fr 1fr}.popNav button{padding:9px 15px;font-size:14.5px}}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #scGrid>.scard:nth-child(4n+1),.check:nth-child(4n+1),.ovCard:nth-child(4n+1){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}#scGrid>.scard:nth-child(4n+2),.check:nth-child(4n+2),.ovCard:nth-child(4n+2){background:linear-gradient(150deg,#fffaf5,#ffd9bf)}#scGrid>.scard:nth-child(4n+3),.check:nth-child(4n+3),.ovCard:nth-child(4n+3){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}#scGrid>.scard:nth-child(4n+4),.check:nth-child(4n+4),.ovCard:nth-child(4n+4){background:linear-gradient(150deg,#fffaf5,#ffd9bf)}.tabs>button:not(.on):nth-child(4n+1),.seg>button:not(.on):nth-child(4n+1),.groupChips>button:not(.on):nth-child(4n+1),.classChips>button:not(.on):nth-child(4n+1){background:linear-gradient(135deg,#fff1e6,#ffdec7)}.tabs>button:not(.on):nth-child(4n+2),.seg>button:not(.on):nth-child(4n+2),.groupChips>button:not(.on):nth-child(4n+2),.classChips>button:not(.on):nth-child(4n+2){background:linear-gradient(135deg,#fff1e6,#ffd9bf)}.tabs>button:not(.on):nth-child(4n+3),.seg>button:not(.on):nth-child(4n+3),.groupChips>button:not(.on):nth-child(4n+3),.classChips>button:not(.on):nth-child(4n+3){background:linear-gradient(135deg,#fff1e6,#ffdec7)}.tabs>button:not(.on):nth-child(4n+4),.seg>button:not(.on):nth-child(4n+4),.groupChips>button:not(.on):nth-child(4n+4),.classChips>button:not(.on):nth-child(4n+4){background:linear-gradient(135deg,#fff1e6,#ffd9bf)}
 /* 第7冊教室模板（2026-12-27）：班級/組別膠囊與增加/編輯/刪除同高同字級，
    單列橫向捲動；選中深色漸層＋白字＋✓（蜜桃頁用深蜜桃色系，不撞色） */
-.classChips button,.groupChips button,.groupTools .smallBtn{box-sizing:border-box!important;height:32px!important;min-height:32px!important;padding:0 13px!important;margin:0!important;line-height:1!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(max-width:640px){.classChips button,.groupChips button,.groupTools .smallBtn{height:30px!important;min-height:30px!important;padding:0 12px!important;font-size:13.5px!important}}
-.classChips button:not(.on),.groupChips button:not(.on){background:rgba(255,255,255,.78)!important;border:1.5px solid #eccdb4!important;color:#6b5a4a!important;font-weight:600!important;box-shadow:none!important;position:relative}
-.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:#ffffff!important;border-color:#e0aa7e!important;color:#333876!important}
-.classChips button.on,.groupChips button.on{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;border:2px solid #6e3418!important;color:#ffffff!important;font-weight:900!important;box-shadow:0 5px 16px rgba(122,63,29,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;position:relative}
-.classChips button.on::before,.groupChips button.on::before{content:"✓";flex:0 0 auto;margin-right:6px;font-size:14px;font-weight:900;line-height:1;color:#ffffff}
-.classChips button.on:hover,.groupChips button.on:hover{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;color:#ffffff!important}
-.classChips button:focus-visible,.groupChips button:focus-visible,.groupTools .smallBtn:focus-visible{outline:3px solid #a85a34!important;outline-offset:2px}
-.classChips button::after,.groupChips button::after{content:"";position:absolute;inset:-7px -2px;border-radius:999px}
-@media(hover:none){.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:rgba(255,255,255,.78)!important}}
+.roomChips button,.classChips button,.groupChips button,.groupTools .smallBtn{box-sizing:border-box!important;height:32px!important;min-height:32px!important;padding:0 13px!important;margin:0!important;line-height:1!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:640px){.roomChips button,.classChips button,.groupChips button,.groupTools .smallBtn{height:30px!important;min-height:30px!important;padding:0 12px!important;font-size:13.5px!important}}
+.roomChips button,.classChips button:not(.on),.groupChips button:not(.on){background:rgba(255,255,255,.78)!important;border:1.5px solid #eccdb4!important;color:#6b5a4a!important;font-weight:600!important;box-shadow:none!important;position:relative}
+.roomChips button,.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:#ffffff!important;border-color:#e0aa7e!important;color:#333876!important}
+.roomChips button,.classChips button.on,.groupChips button.on{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;border:2px solid #6e3418!important;color:#ffffff!important;font-weight:900!important;box-shadow:0 5px 16px rgba(122,63,29,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;position:relative}
+.roomChips button,.classChips button.on::before,.groupChips button.on::before{content:"✓";flex:0 0 auto;margin-right:6px;font-size:14px;font-weight:900;line-height:1;color:#ffffff}
+.roomChips button,.classChips button.on:hover,.groupChips button.on:hover{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;color:#ffffff!important}
+.roomChips button,.classChips button:focus-visible,.groupChips button:focus-visible,.groupTools .smallBtn:focus-visible{outline:3px solid #a85a34!important;outline-offset:2px}
+.roomChips button,.classChips button::after,.groupChips button::after{content:"";position:absolute;inset:-7px -2px;border-radius:999px}
+@media(hover:none){.roomChips button,.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:rgba(255,255,255,.78)!important}}
 .selectorRow{margin-top:6px}.groupTools{margin-top:6px;gap:6px}
+.groupTools .smallBtn[hidden]{display:none!important}
+.roomNote{grid-column:1/-1;color:#6f5a84;font-size:13.5px;line-height:1.65;margin:0}
 .aliasEditor .aliasRow{display:flex;gap:7px;align-items:flex-end}
 .aliasEditor .aliasRow .aliasField{flex:1;min-width:0}
 .aliasEditor .aliasRow input{height:40px;box-sizing:border-box}
@@ -182,7 +183,10 @@ body.hideZh .lineModal .bigZh{display:none}
 <img decoding="async" class="heroImg" id="heroImg" alt="生活情境手語短劇">
 <div class="titleCard"><h1>生活情境手語短劇</h1>
 <p class="sub">3–4 人一組・每個人都要入鏡打手語<br>手機放腳架或桌上，全組一起拍</p></div>
-<div class="groupBar"><div class="groupNow" id="groupNow"></div>
+<div class="groupBar">
+<div class="selectorRow"><div class="barLabel">👩‍🏫 教室</div><div class="roomChips" id="roomChips"></div></div>
+<div class="groupTools"><button class="smallBtn" id="addRoomBtn">＋ 增加教室</button><button class="smallBtn" id="editRoomsBtn">✏️ 編輯教室名稱／刪除</button><button class="smallBtn" id="recopyRoomBtn" hidden>重新複製共用版</button></div>
+<div class="aliasEditor" id="roomEditor"></div>
 <div class="selectorRow"><div class="barLabel">🏫 班級</div><div class="classChips" id="classChips"></div></div>
 <div class="selectorRow"><div class="barLabel">🙋 組別</div><div class="groupChips" id="groupChips"></div></div>
 <div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn" id="aliasBtn">✏️ 編輯班名／組名／刪除</button><span id="groupSaveMsg"></span></div>
@@ -220,7 +224,7 @@ body.hideZh .lineModal .bigZh{display:none}
 <section class="panel" id="panel-overview">
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0;color:#3e4377;flex:1" id="ovTitle">老師總覽</h2><button class="smallBtn" id="ovRefresh">🔄 重新整理</button><button class="smallBtn" id="ovPdfBtn">📄 匯出本班全部 PDF</button></div>
 <div class="ovGrid" id="ovGrid"></div>
-<p class="count" style="text-align:left;line-height:1.7">學生用同一網址先選班級、再選自己的組別；不同班、不同組的情境、組員、角色和拍攝清單分開保存，互不影響。<br>匯出 PDF 會開啟列印視窗，請選「另存為 PDF」；每組各一頁起，含情境、組員、角色與完整對話。</p>
+<p class="count" style="text-align:left;line-height:1.7">學生用同一網址先選教室、班級，再選自己的組別；不同教室、不同班、不同組的情境、組員、角色和拍攝清單分開保存，互不影響。<br>匯出 PDF 會開啟列印視窗，請選「另存為 PDF」；每組各一頁起，含情境、組員、角色與完整對話。</p>
 </section>
 </main>
 <div id="printArea" aria-hidden="true"></div>
@@ -442,15 +446,22 @@ function mergeSceneDefaults(items,deleted){
  DEFAULTS.forEach(d=>{if(!have.has(d.id)&&!del.has(d.id))out.push(JSON.parse(JSON.stringify(d)))});
  return out.length?out:JSON.parse(JSON.stringify(DEFAULTS));
 }
+const ROOM=(()=>{try{const r=new URLSearchParams(location.search).get("room")||"";return /^[1-9][0-9]{0,2}$/.test(r)?r:""}catch(e){return ""}})();
+const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
+const SCEN_KEY="sceneScenarios"+ROOM_SUFFIX;
+const CLASSES_KEY="sceneClasses"+ROOM_SUFFIX;
+const REGISTRY_LS="sceneClassRegistry"+ROOM_SUFFIX;
+function sceneUrl(cls,grp){const q=[];if(ROOM)q.push("room="+ROOM);if(cls)q.push("class="+cls);if(grp)q.push("group="+grp);return "scene.html"+(q.length?"?"+q.join("&"):"")}
 let scenes=JSON.parse(JSON.stringify(DEFAULTS));
-try{const s=JSON.parse(localStorage.getItem("sceneScenarios")||"null");
+try{const s=JSON.parse(localStorage.getItem(SCEN_KEY)||"null");
  if(s&&Array.isArray(s.items)&&s.items.length)scenes=mergeSceneDefaults(s.items,s.deleted);}catch(e){}
 let cur=scenes[0].id, groupN=4, lastDraw=null, modalEditing=false, lineIx=0, modalSnapshot=null, modalIsNew=false;
-// 分班分組：?class=N&group=M；各班各組資料分開存雲端 sceneClasses/cN/gM
-// 無 group＝該班老師版（總覽＋編輯劇本）；舊連結 ?group=M 視為第 1 班，舊 sceneGroups 資料遷移到第 1 班
+// 教室/班/組：?room=N&class=N&group=M；教室（老師）各自獨立，劇本與班級組別分開存
+// 共用版無 room（原 sceneScenarios/sceneClasses）；無 group＝本班第一組；舊連結 ?group=M 視為第 1 班
 const _params=new URLSearchParams(location.search);
 const CLASS_ID=(()=>{const v=parseInt(_params.get("class"),10);return v>=1&&v<=50?v:null})();
-const GROUP_ID=(()=>{const v=parseInt(_params.get("group"),10);return v>=1&&v<=20?v:null})();
+const GROUP_PARAM=(()=>{const v=parseInt(_params.get("group"),10);return v>=1&&v<=20?v:null})();
+let GROUP_ID=GROUP_PARAM||1;
 let memberNames=["","","",""], assignRoles=null, checkState=[];
 let classRegistry={classes:[1],classNames:{},groups:{1:[1,2,3,4]},groupNames:{1:{}},deletedClasses:{},deletedGroups:{},ts:0};
 let deletingKey="";
@@ -487,23 +498,25 @@ function ensureRegistryShape(){
 }
 function currentDeleted(){
  return !!(classRegistry.deletedClasses&&classRegistry.deletedClasses[currentClass()])
-  ||!!(GROUP_ID&&classRegistry.deletedGroups&&classRegistry.deletedGroups[currentClass()]
-      &&classRegistry.deletedGroups[currentClass()][GROUP_ID]);
+  ||!!(GROUP_PARAM&&classRegistry.deletedGroups&&classRegistry.deletedGroups[currentClass()]
+      &&classRegistry.deletedGroups[currentClass()][GROUP_PARAM]);
 }
 function redirectIfDeleted(){
  if(!currentDeleted())return false;
  const classGone=!!(classRegistry.deletedClasses&&classRegistry.deletedClasses[currentClass()]);
  ensureRegistryShape();
  const target=classGone?(classRegistry.classes[0]||1):currentClass();
- location.replace(`scene.html?class=${target}`);
+ const firstGroup=(classRegistry.groups[target]||[1])[0]||1;
+ location.replace(sceneUrl(target,firstGroup));
  return true;
 }
-try{const r=JSON.parse(localStorage.getItem("sceneClassRegistry")||"null");
+try{const r=JSON.parse(localStorage.getItem(REGISTRY_LS)||"null");
  if(r&&Array.isArray(r.classes)&&r.classes.length)classRegistry={classes:r.classes,classNames:r.classNames||{},groups:r.groups||{},groupNames:r.groupNames||{},deletedClasses:r.deletedClasses||{},deletedGroups:r.deletedGroups||{},ts:r.ts||0};
- else{const old=JSON.parse(localStorage.getItem("sceneGroupRegistry")||"null");
+ else if(!ROOM){const old=JSON.parse(localStorage.getItem("sceneGroupRegistry")||"null");
   if(old&&Array.isArray(old.groups)&&old.groups.length)
    classRegistry={classes:[1],classNames:{},groups:{1:old.groups},groupNames:{1:old.names||{}},deletedClasses:{},deletedGroups:{},ts:old.ts||0}}}catch(e){}
 ensureRegistryShape();
+if(!GROUP_PARAM)GROUP_ID=(classRegistry.groups[currentClass()]||[1])[0]||1;
 redirectIfDeleted();
 // tabs（分頁：一次只顯示一個部分）
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
@@ -515,22 +528,159 @@ $("heroImg").src=IMGS.school;
 function sceneById(id){return scenes.find(s=>s.id===id)||scenes[0]}
 function classLabel(n){const a=(classRegistry.classNames||{})[n];return a?`第 ${n} 班・${a}`:`第 ${n} 班`}
 function groupLabel(n,cls){cls=cls||currentClass();const a=((classRegistry.groupNames||{})[cls]||{})[n];return a?`第 ${n} 組・${a}`:`第 ${n} 組`}
+
+/* ---------- 教室分流（第7冊模板）：共用版＋教室 1-4，老師各選一間 ----------
+   劇本 sceneScenarios、班級組別 sceneClasses 雲端與本機都加 _roomN 後綴；
+   全新教室第一次開啟複製共用版一次並封印，之後共用版編輯不再流入；
+   已存在教室的空鍵只封印不複製。教室清單/代稱/刪除 tombstone 共用保存
+   sceneRoomNames，刪除與增加/改名整合、編號不重用、共用版不可刪。 */
+const LS_ROOM_NAMES="sceneRoomNames";
+let editingRoomNames=false,deletingRoom="",recopyingRoom=false,roomNamesTimer=null;
+function _cleanRoomDeleted(src){const out={};if(src&&typeof src==="object")Object.entries(src).forEach(([r,ts])=>{
+ if(/^[1-9][0-9]{0,2}$/.test(String(r)))out[String(r)]=Number(ts)||Date.now()});return out}
+function _sanitizeRooms(list,names,deleted,explicit){const set=new Set(explicit?[]:["1","2","3","4"]);
+ (Array.isArray(list)?list:[]).concat(Object.keys(names||{})).forEach(r=>{r=String(r);
+  if(/^[1-9][0-9]{0,2}$/.test(r)&&!deleted[r])set.add(r)});
+ if(ROOM&&!deleted[ROOM])set.add(ROOM);
+ return[...set].sort((a,b)=>Number(a)-Number(b)).slice(0,50)}
+function _normalizeRoomNames(d,explicit){const deleted=_cleanRoomDeleted(d&&d.deleted);
+ const names={};Object.entries((d&&d.names)||{}).forEach(([r,n])=>{
+  if(/^[1-9][0-9]{0,2}$/.test(String(r))&&!deleted[String(r)]&&String(n).trim())names[String(r)]=String(n).slice(0,20)});
+ return{names:names,rooms:_sanitizeRooms(d&&d.rooms,names,deleted,explicit),deleted:deleted,ts:Number(d&&d.ts)||0}}
+let roomNames=(()=>{try{return _normalizeRoomNames(JSON.parse(localStorage.getItem(LS_ROOM_NAMES)||"{}"))}
+ catch(e){return _normalizeRoomNames({})}})();
+if(ROOM&&roomNames.deleted[ROOM])location.replace("scene.html");
+const roomList=()=>roomNames.rooms;
+function roomLabel(r){if(!r)return"共用版";const n=String((roomNames.names||{})[r]||"").trim();return n||("教室 "+r)}
+function _storeRoomNamesLocal(){try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames))}catch(e){}}
+function _putRoomNames(){return fetch(FB+"/sceneRoomNames.json",{method:"PUT",
+ headers:{"Content-Type":"application/json"},body:JSON.stringify(roomNames)}).then(r=>{if(!r.ok)throw new Error(r.status)})}
+function persistRoomNames(){roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Date.now()}),true);
+ _storeRoomNamesLocal();updateRoomChipsText();$("groupSaveMsg").textContent="教室清單保存中…";
+ clearTimeout(roomNamesTimer);
+ roomNamesTimer=setTimeout(()=>_putRoomNames().then(()=>$("groupSaveMsg").textContent="教室清單已保存（雲端）")
+  .catch(()=>$("groupSaveMsg").textContent="教室清單已保存（本機），雲端稍後再試"),600)}
+async function persistRoomNamesNow(){clearTimeout(roomNamesTimer);
+ roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Math.max(Date.now(),(roomNames.ts||0)+1)}),true);
+ _storeRoomNamesLocal();await _putRoomNames()}
+function updateRoomChipsText(){document.querySelectorAll("[data-room]").forEach(b=>{
+ const t=roomLabel(b.dataset.room);b.title=t;
+ const sp=b.querySelector(".rpName");if(sp)sp.textContent=t})}
+function renderRoomBar(){const pick=$("roomChips");if(!pick)return;
+ pick.innerHTML=["",...roomList()].map(r=>`<button data-room="${r}" class="${ROOM===r?"on":""}"${ROOM===r?' aria-current="true"':""} title="${esc(roomLabel(r))}"><span class="rpName">${esc(roomLabel(r))}</span></button>`).join("");
+ pick.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.room===ROOM)return; /* 已在這間教室，不重載 */
+  location.href=b.dataset.room?`scene.html?room=${b.dataset.room}`:"scene.html"});
+ const cur=pick.querySelector("button.on");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
+ $("editRoomsBtn").textContent=editingRoomNames?"完成編輯":"✏️ 編輯教室名稱／刪除";
+ $("recopyRoomBtn").hidden=!ROOM;
+ const ed=$("roomEditor");
+ ed.classList.toggle("on",editingRoomNames);
+ ed.innerHTML=editingRoomNames?`<p class="roomNote">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存；刪除教室會一併清除該教室的劇本、班級與組別資料，無法復原；共用版不可刪除。</p>`
+  +roomList().map(r=>`<div class="aliasRow"><div class="aliasField"><label>教室 ${r}</label><input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20"${deletingRoom?" disabled":""}></div><button type="button" class="rn-delete" data-room-delete="${r}" title="刪除${esc(roomLabel(r))}" aria-label="刪除${esc(roomLabel(r))}"${deletingRoom?" disabled":""}>${deletingRoom===r?"刪除中…":"🗑 刪除"}</button></div>`).join(""):"";
+ ed.querySelectorAll("[data-room-name]").forEach(inp=>inp.oninput=()=>{
+  if(deletingRoom)return;roomNames.names=roomNames.names||{};
+  const v=inp.value.slice(0,20);
+  if(v.trim())roomNames.names[inp.dataset.roomName]=v;else delete roomNames.names[inp.dataset.roomName];
+  persistRoomNames()});
+ ed.querySelectorAll("[data-room-delete]").forEach(btn=>btn.onclick=()=>deleteRoom(btn.dataset.roomDelete))}
+function addRoom(){const rooms=roomList();
+ if(rooms.length>=50){$("groupSaveMsg").textContent="教室已達上限（50 間）";return}
+ const used=rooms.concat(Object.keys(roomNames.deleted||{}),Object.keys(roomNames.names||{})).map(Number).filter(Number.isFinite);
+ const next=String(Math.max(0,...used)+1);
+ roomNames.rooms=[...rooms,next];editingRoomNames=true;
+ persistRoomNames();renderRoomBar();
+ $("groupSaveMsg").textContent="已增加"+roomLabel(next)+"，可以幫它取老師代稱，再點上方按鈕進入";
+ const inp=document.querySelector('[data-room-name="'+next+'"]');
+ if(inp){inp.scrollIntoView({block:"center"});inp.focus()}}
+async function deleteRoom(r){if(!r||deletingRoom||roomNames.deleted[r])return;
+ if(!confirm("確定要刪除「"+roomLabel(r)+"」嗎？\n\n這間教室的劇本、班級與組別資料會一併清除，無法復原；其他教室與共用版不受影響，編號不會重用。"))return;
+ deletingRoom=r;renderRoomBar();$("groupSaveMsg").textContent="正在刪除"+roomLabel(r)+"…";
+ const before=JSON.parse(JSON.stringify(roomNames));
+ try{const names=Object.assign({},roomNames.names||{});delete names[r];
+  const deleted=Object.assign({},roomNames.deleted||{});deleted[r]=Date.now();
+  roomNames=_normalizeRoomNames({names:names,rooms:roomList().filter(x=>x!==r),deleted:deleted,ts:Date.now()},true);
+  await persistRoomNamesNow();
+  const suffix="_room"+r;
+  await Promise.all(["sceneScenarios","sceneClasses"].flatMap(k=>[FB+"/"+k+suffix+".json",FB+"/"+k+suffix+"__init.json"])
+   .map(async url=>{const res=await fetch(url,{method:"DELETE"});if(!res.ok)throw new Error(url)}));
+  try{Object.keys(localStorage).filter(x=>x.endsWith(suffix)||x.startsWith("sceneClass"+suffix+"_")||
+   (x.startsWith("roomInit:")&&x.includes(suffix))).forEach(x=>localStorage.removeItem(x))}catch(e){}
+  deletingRoom="";
+  if(ROOM===r){location.replace("scene.html");return}
+  renderRoomBar();$("groupSaveMsg").textContent="已刪除教室，編號不會重用";
+ }catch(e){deletingRoom="";
+  if(roomNames.deleted[r]){renderRoomBar();$("groupSaveMsg").textContent="教室已刪除，但雲端資料清除未完成，請重新整理後確認";return}
+  roomNames=before;_storeRoomNamesLocal();renderRoomBar();$("groupSaveMsg").textContent="刪除失敗，教室清單未變更，請檢查網路後再試一次"}}
+async function _roomPut(url,val){const r=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});if(!r.ok)throw new Error(r.status)}
+async function recopySharedRoom(){if(!ROOM||recopyingRoom)return;
+ if(!confirm("確定要重新複製共用版到「"+roomLabel(ROOM)+"」嗎？\n\n這會覆蓋本教室目前的劇本、班級與組別資料，改成和共用版一樣，無法復原。"))return;
+ recopyingRoom=true;const btn=$("recopyRoomBtn");btn.disabled=true;btn.textContent="複製中…";
+ $("groupSaveMsg").textContent="正在重新複製共用版…";
+ try{const data=[];
+  for(const k of ["sceneScenarios","sceneClasses"]){const res=await fetch(FB+"/"+k+".json");if(!res.ok)throw new Error(k);data.push([k,await res.json()])}
+  for(const [k,d] of data){await _roomPut(FB+"/"+k+ROOM_SUFFIX+".json",d==null?(k==="sceneScenarios"?{__empty:1}:{}):d);
+   await _roomPut(FB+"/"+k+ROOM_SUFFIX+"__init.json",{ts:Date.now()});
+   try{localStorage.setItem("roomInit:"+FB+"/"+k+ROOM_SUFFIX,"1")}catch(e){}}
+  try{Object.keys(localStorage).filter(x=>(x.endsWith(ROOM_SUFFIX)||x.startsWith("sceneClass"+ROOM_SUFFIX+"_"))&&!x.startsWith("roomInit:"))
+   .forEach(x=>localStorage.removeItem(x))}catch(e){}
+  $("groupSaveMsg").textContent="已重新複製共用版，重新整理中…";location.reload();
+ }catch(e){recopyingRoom=false;btn.disabled=false;btn.textContent="重新複製共用版";
+  $("groupSaveMsg").textContent="複製失敗，請檢查網路後再試一次"}}
+async function loadRoomNames(){try{const res=await fetch(FB+"/sceneRoomNames.json");
+ if(!res.ok)return;const d=await res.json();if(!d||typeof d!=="object")return;
+ const local=_normalizeRoomNames(roomNames,true);
+ const deleted=Object.assign({},local.deleted);
+ Object.entries(_cleanRoomDeleted(d.deleted)).forEach(([r,ts])=>{deleted[r]=Math.max(deleted[r]||0,ts)});
+ const names=(d.ts||0)>local.ts?d.names:local.names;
+ const merged=_normalizeRoomNames({names:names,
+  rooms:[...(local.rooms||[]),...(Array.isArray(d.rooms)?d.rooms:[])],
+  deleted:deleted,ts:Math.max(d.ts||0,local.ts||0)},true);
+ const changed=JSON.stringify([merged.names,merged.rooms,merged.deleted])!==
+  JSON.stringify([local.names,local.rooms,local.deleted]);
+ roomNames=merged;_storeRoomNamesLocal();
+ if(ROOM&&deleted[ROOM]){location.replace("scene.html");return}
+ if(changed&&!editingRoomNames)renderRoomBar();else updateRoomChipsText();
+ }catch(e){}}
+async function initRoomData(){if(!ROOM)return;
+ const keys=[SCEN_KEY,CLASSES_KEY],states=[];
+ let localExisting=false;
+ try{localExisting=Object.keys(localStorage).some(x=>x.endsWith(ROOM_SUFFIX)||x.startsWith("sceneClass"+ROOM_SUFFIX+"_")||
+  (x.startsWith("roomInit:")&&x.includes(ROOM_SUFFIX)))}catch(e){}
+ for(const k of keys){
+  try{const rs=await Promise.all([fetch(FB+"/"+k+".json?shallow=true"),fetch(FB+"/"+k+"__init.json?shallow=true")]);
+   if(!rs[0].ok||!rs[1].ok)return; /* 狀態不明不複製，避免覆蓋/外洩 */
+   const d=await rs[0].json(),mk=await rs[1].json();
+   states.push({k:k,hasData:!!d&&!(typeof d==="object"&&Object.keys(d).length===1&&d.__empty),hasMark:!!mk});
+  }catch(e){return}}
+ const existing=localExisting||states.some(s=>s.hasData||s.hasMark);
+ for(const st of states){
+  if(st.hasData||st.hasMark){try{localStorage.setItem("roomInit:"+FB+"/"+st.k,"1")}catch(e){}continue}
+  try{
+   if(!existing){const sharedKey=st.k.replace(ROOM_SUFFIX,"");
+    const res=await fetch(FB+"/"+sharedKey+".json");if(!res.ok)return;
+    const d=await res.json();
+    await _roomPut(FB+"/"+st.k+".json",d==null?(sharedKey==="sceneScenarios"?{__empty:1}:{}):d)}
+   await _roomPut(FB+"/"+st.k+"__init.json",{ts:Date.now()});
+   try{localStorage.setItem("roomInit:"+FB+"/"+st.k,"1")}catch(e){}
+  }catch(e){return}}}
+$("addRoomBtn").onclick=addRoom;
+$("editRoomsBtn").onclick=()=>{editingRoomNames=!editingRoomNames;renderRoomBar()};
+$("recopyRoomBtn").onclick=recopySharedRoom;
 function renderClassBar(){
- ensureRegistryShape();
+ ensureRegistryShape(); renderRoomBar();
  const cc=currentClass();
- $("groupNow").textContent=GROUP_ID?`${classLabel(cc)}・${groupLabel(GROUP_ID)}`:`${classLabel(cc)}・老師`;
  $("classChips").innerHTML=classRegistry.classes.map(n=>
   `<button data-c="${n}" class="${cc===n?"on":""}"${cc===n?' aria-current="true"':""}>${esc(classLabel(n))}</button>`).join("");
  document.querySelectorAll("#classChips button").forEach(b=>b.onclick=()=>{
-  if(+b.dataset.c===cc&&!GROUP_ID)return; /* 已在這班老師版，不重載 */
-  location.href=`scene.html?class=${b.dataset.c}`});
- const chips=[`<button data-g="" class="${GROUP_ID?"":"on"}"${GROUP_ID?"":' aria-current="true"'}>👩‍🏫 老師</button>`]
-  .concat(classRegistry.groups[cc].map(n=>`<button data-g="${n}" class="${GROUP_ID===n?"on":""}"${GROUP_ID===n?' aria-current="true"':""}>${esc(groupLabel(n))}</button>`));
- $("groupChips").innerHTML=chips.join("");
+  const c=+b.dataset.c;
+  if(c===cc)return; /* 已在這班，不重載 */
+  location.href=sceneUrl(c,(classRegistry.groups[c]||[1])[0]||1)});
+ $("groupChips").innerHTML=classRegistry.groups[cc].map(n=>`<button data-g="${n}" class="${GROUP_ID===n?"on":""}"${GROUP_ID===n?' aria-current="true"':""}>${esc(groupLabel(n))}</button>`).join("");
  document.querySelectorAll("#groupChips button").forEach(b=>b.onclick=()=>{
-  const g=b.dataset.g?+b.dataset.g:null;
-  if(g===GROUP_ID)return; /* 已在這組/老師版，不重載 */
-  location.href=g?`scene.html?class=${cc}&group=${g}`:`scene.html?class=${cc}`});
+  const g=+b.dataset.g;
+  if(g===GROUP_ID)return; /* 已在這組，不重載 */
+  location.href=sceneUrl(cc,g)});
 }
 function renderGroupBar(){renderClassBar()}
 function renderAliasEditor(){
@@ -554,18 +704,18 @@ function renderAliasEditor(){
 }
 function saveRegistry(){
  ensureRegistryShape(); classRegistry.ts=Date.now();
- try{localStorage.setItem("sceneClassRegistry",JSON.stringify(classRegistry))}catch(e){}
+ try{localStorage.setItem(REGISTRY_LS,JSON.stringify(classRegistry))}catch(e){}
  clearTimeout(registrySaveTimer);
  registrySaveTimer=setTimeout(()=>{
-  fetch(FB+"/sceneClasses/registry.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(classRegistry)})
+  fetch(FB+"/"+CLASSES_KEY+"/registry.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(classRegistry)})
    .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="班級組別已保存（雲端）"})
    .catch(()=>{$("groupSaveMsg").textContent="班級組別已保存（本機）"})},600);
 }
 function saveRegistryNow(){
  ensureRegistryShape(); classRegistry.ts=Math.max(Date.now(),(classRegistry.ts||0)+1);
- try{localStorage.setItem("sceneClassRegistry",JSON.stringify(classRegistry))}catch(e){}
+ try{localStorage.setItem(REGISTRY_LS,JSON.stringify(classRegistry))}catch(e){}
  clearTimeout(registrySaveTimer);
- return fetch(FB+"/sceneClasses/registry.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(classRegistry)})
+ return fetch(FB+"/"+CLASSES_KEY+"/registry.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(classRegistry)})
   .then(r=>{if(!r.ok)throw new Error(r.status);});
 }
 function clearLocalClassData(cc,groupOnly){
@@ -573,7 +723,7 @@ function clearLocalClassData(cc,groupOnly){
   const keys=[];
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)keys.push(k);}
   keys.forEach(k=>{
-   if(groupOnly?k===`sceneClass_c${cc}_g${groupOnly}`:k.startsWith(`sceneClass_c${cc}_g`))localStorage.removeItem(k);});
+   if(groupOnly?k===`sceneClass${ROOM_SUFFIX}_c${cc}_g${groupOnly}`:k.startsWith(`sceneClass${ROOM_SUFFIX}_c${cc}_g`))localStorage.removeItem(k);});
  }catch(e){}
 }
 async function deleteClass(n){
@@ -594,12 +744,12 @@ async function deleteClass(n){
  let registryOk=true,dataOk=true;
  try{await saveRegistryNow();}catch(e){registryOk=false;}
  try{
-  const r=await fetch(FB+`/sceneClasses/c${n}.json`,{method:"DELETE"});
+  const r=await fetch(FB+`/${CLASSES_KEY}/c${n}.json`,{method:"DELETE"});
   if(!r.ok)throw new Error(r.status);
  }catch(e){dataOk=false;}
  clearLocalClassData(n);
  deletingKey="";
- if(current){location.replace(`scene.html?class=${classRegistry.classes[0]||1}`);return;}
+ if(current){const t=classRegistry.classes[0]||1;location.replace(sceneUrl(t,(classRegistry.groups[t]||[1])[0]||1));return;}
  renderClassBar();renderAliasEditor();renderOverview();
  $("groupSaveMsg").textContent=registryOk&&dataOk?`已刪除「${label}」`
   :`已刪除「${label}」（本機已記下，雲端同步稍後再試；編號不會重用）`;
@@ -610,7 +760,7 @@ async function deleteGroup(n){
  if(classRegistry.groups[cc].length<=1){$("groupSaveMsg").textContent="每班至少要保留一組";return;}
  const label=`${classLabel(cc)} ${groupLabel(n)}`,current=GROUP_ID===n;
  const msg=`確定要刪除「${label}」嗎？\n\n這一組會從清單移除，它抽到的情境、組員名字、角色分配和拍攝清單也會一併刪除，無法復原。\n其他組別和其他班級不受影響；刪除的組別編號不會再重用。`
-  +(current?"\n\n你目前正在這一組，刪除後會回到老師版。":"");
+  +(current?"\n\n你目前正在這一組，刪除後會回到本班第一組。":"");
  if(!confirm(msg))return;
  deletingKey="g"+n; clearTimeout(registrySaveTimer); renderAliasEditor();
  $("groupSaveMsg").textContent=`正在刪除「${label}」…`;
@@ -623,12 +773,12 @@ async function deleteGroup(n){
  let registryOk=true,dataOk=true;
  try{await saveRegistryNow();}catch(e){registryOk=false;}
  try{
-  const r=await fetch(FB+`/sceneClasses/c${cc}/g${n}.json`,{method:"DELETE"});
+  const r=await fetch(FB+`/${CLASSES_KEY}/c${cc}/g${n}.json`,{method:"DELETE"});
   if(!r.ok)throw new Error(r.status);
  }catch(e){dataOk=false;}
  clearLocalClassData(cc,n);
  deletingKey="";
- if(current){location.replace(`scene.html?class=${cc}`);return;}
+ if(current){location.replace(sceneUrl(cc,(classRegistry.groups[cc]||[1])[0]||1));return;}
  renderClassBar();renderAliasEditor();renderOverview();
  $("groupSaveMsg").textContent=registryOk&&dataOk?`已刪除「${label}」`
   :`已刪除「${label}」（本機已記下，雲端同步稍後再試；編號不會重用）`;
@@ -636,15 +786,15 @@ async function deleteGroup(n){
 function collectNames(){for(let i=0;i<groupN;i++){const el=$("nm"+i);if(el)memberNames[i]=el.value}}
 function groupPayload(){collectNames();return{draw:lastDraw,groupN:groupN,names:memberNames.slice(0,4),assign:assignRoles,checks:checkState,ts:Date.now()}}
 function saveGroupState(){
- if(!GROUP_ID||currentDeleted())return;
+ if(currentDeleted())return;
  const payload=groupPayload(); localGroupTs=payload.ts;
  const cc=currentClass();
- try{localStorage.setItem(`sceneClass_c${cc}_g${GROUP_ID}`,JSON.stringify(payload))}catch(e){}
+ try{localStorage.setItem(`sceneClass${ROOM_SUFFIX}_c${cc}_g${GROUP_ID}`,JSON.stringify(payload))}catch(e){}
  classesCloud["c"+cc]=classesCloud["c"+cc]||{}; classesCloud["c"+cc]["g"+GROUP_ID]=payload;
  $("groupSaveMsg").textContent="保存中…";
  clearTimeout(groupSaveTimer);
  groupSaveTimer=setTimeout(()=>{
-  fetch(FB+`/sceneClasses/c${cc}/g${GROUP_ID}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  fetch(FB+`/${CLASSES_KEY}/c${cc}/g${GROUP_ID}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
    .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="本組已保存（雲端）"})
    .catch(()=>{$("groupSaveMsg").textContent="本組已保存（本機），雲端稍後再試"})},600);
 }
@@ -678,7 +828,7 @@ function renderOverview(){
   <p>🙋 組員（${g.groupN===3?3:4} 人）：${esc(memberTxt)}</p>
   <p>🎬 角色：${assignTxt}</p>
   <p>✅ 拍攝清單：${done} / ${typeof CHECKS!=="undefined"?CHECKS.length:8}</p>
-  <div class="ovActions"><a href="scene.html?class=${cc}&group=${n}">開啟這組</a><button class="ovPdfBtn" data-pdf-group="${n}">📄 本組 PDF</button></div></div>`}).join("");
+  <div class="ovActions"><a href="${sceneUrl(cc,n)}">開啟這組</a><button class="ovPdfBtn" data-pdf-group="${n}">📄 本組 PDF</button></div></div>`}).join("");
  el.querySelectorAll("[data-pdf-group]").forEach(b=>b.onclick=()=>exportScenePdf([+b.dataset.pdfGroup]));
 }
 
@@ -724,11 +874,11 @@ function buildPrintHtml(cc,groupNums){
   +groups.map(n=>groupPrintHtml(cc,n,classData["g"+n]||{})).join("");
 }
 function refreshScenesForPrint(){
- return fetch(FB+"/sceneScenarios.json").then(r=>r.json()).then(d=>{
+ return fetch(FB+"/"+SCEN_KEY+".json").then(r=>r.json()).then(d=>{
   if(d&&Array.isArray(d.items)&&d.items.length&&!modalEditing){
-   const localTs=(()=>{try{return JSON.parse(localStorage.getItem("sceneScenarios")||"{}").ts||0}catch(e){return 0}})();
+   const localTs=(()=>{try{return JSON.parse(localStorage.getItem(SCEN_KEY)||"{}").ts||0}catch(e){return 0}})();
    if((d.ts||0)>=localTs){scenes=mergeSceneDefaults(d.items,d.deleted);
-    try{localStorage.setItem("sceneScenarios",JSON.stringify({items:scenes,deleted:sceneDeletedIds,ts:d.ts||Date.now()}))}catch(e){}}
+    try{localStorage.setItem(SCEN_KEY,JSON.stringify({items:scenes,deleted:sceneDeletedIds,ts:d.ts||Date.now()}))}catch(e){}}
   }
  }).catch(()=>{});
 }
@@ -772,7 +922,7 @@ function migrateLegacyGroups(legacy){
 }
 function loadClassesCloud(){
  const getJson=u=>fetch(u).then(r=>r.json()).catch(()=>null);
- return Promise.all([getJson(FB+"/sceneClasses.json"),getJson(FB+"/sceneGroups.json")]).then(([d,legacy])=>{
+ return Promise.all([getJson(FB+"/"+CLASSES_KEY+".json"),ROOM?Promise.resolve(null):getJson(FB+"/sceneGroups.json")]).then(([d,legacy])=>{
   d=d||{}; classesCloud=d;
   const reg=d.registry;
   let registryDirty=false;
@@ -800,19 +950,19 @@ function loadClassesCloud(){
     deletedClasses:deletedClasses,deletedGroups:deletedGroups,
     ts:Math.max(reg.ts||0,classRegistry.ts||0)};
    if(!newer)registryDirty=true;
-   try{localStorage.setItem("sceneClassRegistry",JSON.stringify(classRegistry))}catch(e){}
+   try{localStorage.setItem(REGISTRY_LS,JSON.stringify(classRegistry))}catch(e){}
   }else registryDirty=true;
   const before=JSON.stringify([classRegistry.classes,classRegistry.groups]);
   ensureRegistryShape();
   if(JSON.stringify([classRegistry.classes,classRegistry.groups])!==before)registryDirty=true;
-  migrateLegacyGroups(legacy);
+  if(!ROOM)migrateLegacyGroups(legacy);
   if(registryDirty&&!migratedLegacy)saveRegistry();
   if(redirectIfDeleted())return;
-  if(GROUP_ID){
-   const cc=currentClass();
+  {const cc=currentClass();
+   if(!GROUP_PARAM&&!(classRegistry.groups[cc]||[]).includes(GROUP_ID))GROUP_ID=(classRegistry.groups[cc]||[1])[0]||1;
    const g=(classesCloud["c"+cc]||{})["g"+GROUP_ID];
    if(g&&(g.ts||0)>localGroupTs){localGroupTs=g.ts||0;
-    try{localStorage.setItem(`sceneClass_c${cc}_g${GROUP_ID}`,JSON.stringify(g))}catch(e){}
+    try{localStorage.setItem(`sceneClass${ROOM_SUFFIX}_c${cc}_g${GROUP_ID}`,JSON.stringify(g))}catch(e){}
     if(!modalEditing)applyGroupState(g)}
    else if(localGroupTs)saveGroupState();
   }
@@ -1018,9 +1168,9 @@ $("lineOverlay").addEventListener("touchend",e=>{if(touchX===null)return;
 // 保存劇本（編輯在彈窗內，雲端保存）
 function persistScenes(note){
  const payload={items:scenes,deleted:sceneDeletedIds,ts:Date.now()};
- try{localStorage.setItem("sceneScenarios",JSON.stringify(payload))}catch(e){}
+ try{localStorage.setItem(SCEN_KEY,JSON.stringify(payload))}catch(e){}
  $("mMsg").textContent="保存中…";
- fetch(FB+"/sceneScenarios.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+ fetch(FB+"/"+SCEN_KEY+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
   .then(r=>{if(!r.ok)throw 0;$("mMsg").textContent=note||"已保存（雲端）"})
   .catch(()=>{$("mMsg").textContent="已保存（本機），雲端稍後再試"});
 }
@@ -1051,18 +1201,16 @@ $("tStart").onclick=()=>{
    $("clock").textContent="⏰ 時間到！"}},1000)};
 $("tReset").onclick=()=>{clearInterval(timer);timer=null;remain=total;$("tStart").textContent="▶ 開始計時";clockText()};
 clockText();renderNames();renderGrid();renderScript();renderClassBar();renderOverview();
-if(GROUP_ID){ // 學生組別：劇本共用唯讀，編輯與老師總覽只在老師版
- $("mEditBtn").style.display="none";$("overviewTab").style.display="none";$("scriptTools").style.display="none";
- try{let g=JSON.parse(localStorage.getItem(`sceneClass_c${currentClass()}_g${GROUP_ID}`)||"null");
-  if(!g&&currentClass()===1)g=JSON.parse(localStorage.getItem("sceneGroup_g"+GROUP_ID)||"null");
-  if(g){localGroupTs=g.ts||0;applyGroupState(g)}}catch(e){}
-}
-loadClassesCloud();
-fetch(FB+"/sceneScenarios.json").then(r=>r.json()).then(d=>{
+try{let g=JSON.parse(localStorage.getItem(`sceneClass${ROOM_SUFFIX}_c${currentClass()}_g${GROUP_ID}`)||"null");
+ if(!g&&!ROOM&&currentClass()===1)g=JSON.parse(localStorage.getItem("sceneGroup_g"+GROUP_ID)||"null");
+ if(g){localGroupTs=g.ts||0;applyGroupState(g)}}catch(e){}
+loadRoomNames();
+initRoomData().then(()=>{loadClassesCloud();loadScenariosCloud()});
+function loadScenariosCloud(){fetch(FB+"/"+SCEN_KEY+".json").then(r=>r.json()).then(d=>{
  if(d&&Array.isArray(d.items)&&d.items.length&&!modalEditing){
-  const localTs=(()=>{try{return JSON.parse(localStorage.getItem("sceneScenarios")||"{}").ts||0}catch(e){return 0}})();
+  const localTs=(()=>{try{return JSON.parse(localStorage.getItem(SCEN_KEY)||"{}").ts||0}catch(e){return 0}})();
   if((d.ts||0)>=localTs){scenes=mergeSceneDefaults(d.items,d.deleted);if(!scenes.find(s=>s.id===cur))cur=scenes[0].id;
-   try{localStorage.setItem("sceneScenarios",JSON.stringify({items:scenes,deleted:sceneDeletedIds,ts:d.ts||Date.now()}))}catch(e){}
+   try{localStorage.setItem(SCEN_KEY,JSON.stringify({items:scenes,deleted:sceneDeletedIds,ts:d.ts||Date.now()}))}catch(e){}
    renderGrid();renderScript();if(lastDraw)showDraw(sceneById(lastDraw),true)}}
-}).catch(()=>{});
+}).catch(()=>{})}
 </script></body></html>
