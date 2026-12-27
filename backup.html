@@ -193,7 +193,7 @@ const CATS=[
 {id:"book8",label:"第8冊《去餐廳吃飯》",desc:"共用版＋所有教室：課文、詞彙、句型、練習、劇本、任務卡",def:true,registry:"book8RoomNames",patterns:[/^book8RoomNames$/,new RegExp("^book8(unit[1-5](Lesson|Patterns|Vocab|Examples|Images|Slots|Order|Script)|Mission(Deck|Script))"+ROOM+"$")]},
 {id:"book9",label:"第9冊《狗狗生病了》",desc:"共用版＋所有教室：課文、詞彙、句型、練習、劇本、任務卡",def:true,registry:"book9RoomNames",patterns:[/^book9RoomNames$/,new RegExp("^book9(unit[1-5](Lesson|Patterns|Vocab|Examples|Images|Slots|Order|Script)|Mission(Deck|Script))"+ROOM+"$")]},
 {id:"book10",label:"第10冊《妹妹過生日》",desc:"共用版＋所有教室：課文、詞彙、句型、練習、劇本、任務卡",def:true,registry:"book10RoomNames",patterns:[/^book10RoomNames$/,new RegExp("^book10(unit[1-5](Lesson|Patterns|Vocab|Examples|Images|Slots|Order|Script)|Mission(Deck|Script))"+ROOM+"$")]},
-{id:"learning",label:"學生自學網站",desc:"書櫃、共用詞彙圖庫、圖片配對（第7–10冊詞彙圖也用這個圖庫）",def:true,patterns:[/^(bookshelf|imagesIndex|images|imgAssign)$/]},
+{id:"learning",label:"學生自學網站",desc:"書櫃、含雲端詞彙圖庫（圖片與索引）、圖片配對（第7–10冊詞彙圖也用這個圖庫）",def:true,patterns:[/^(bookshelf|imagesIndex|images|imgAssign)$/]},
 {id:"handquiz",label:"基本手形測驗房間與成績",desc:"全班搶答與個人測驗的房間、學生與成績",warn:"含學生姓名、班級座號與成績",def:false,adv:true,registry:"handshapeRoomNames",patterns:[new RegExp("^handshape(ClassQuiz|Exam)"+ROOM+"$")]},
 {id:"games",label:"遊戲老師資料",desc:"三款遊戲共用的班級、學生、組別與成績（需填同步碼）",warn:"含學生姓名與成績",def:false,adv:true,special:"games",patterns:[]},
 {id:"local",label:"本機偏好",desc:"這台裝置的背景、天空與季節選擇",def:false,adv:true,special:"local",patterns:[]}
