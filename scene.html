@@ -216,17 +216,57 @@ html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="d
 @media(prefers-reduced-motion:reduce){html[data-bgdir="auto"] body::before{animation:none!important}}
 @media(max-width:640px){.pg-topbar{padding:0 11px}.pg-bgbtn{font-size:12.5px;padding:5px 9px}}
 @media print{.pg-topbar,.pg-bgmenu{display:none!important}body::before{display:none!important}}
-</style></head><body><div class="pg-topbar"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #ffb98a;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,233,217,.86));color:#a85a34;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(62,67,119,.10);position:relative;z-index:50">←回總入口</a><button type="button" class="pg-bgbtn" id="bgBtn" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨背景</span><span class="caret">▼</span></button></div><div class="pg-bgmenu" id="bgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#ffe9d9,#fffaf5,#ffdec7)"></span>🎨 本頁色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這一頁還是這個背景（保存在這台裝置）。</p></div><main>
-<img decoding="async" class="heroImg" id="heroImg" alt="生活情境手語短劇">
+</style><style id="opt20261227">
+:root{--ctl-h:34px;--ctl-fs:14px;--opt-deep:#a85a34}
+@media(max-width:640px){:root{--ctl-h:32px;--ctl-fs:13.5px}}
+@media(max-width:380px){:root{--ctl-h:32px;--ctl-fs:12.5px}}
+.editBtn,.editbtn,.smallBtn,.btn,.toolbtn,.pg-bgbtn,.bf-bgbtn,.roomNameBtn,.exRoomBtn,.hsRoomBtn,.bfRoomBtn,.gtRoomBtn,.syncBtn,.chip,.seqpill,.backBtn,.bigBtn,.drawbtn,.next,.secondary,.add,.rnrestore,.ovPdfBtn,.viewScriptBtn,.qupload,.qclear,.delcard,.rnDelete,.exRnDelete,.hsRnDelete,.bfRnDelete,.gtRnDelete,.rn-delete,.tabs button,.secNav button,.filterBar button,.bar button,.editbar button,.editbar2 button,.toolbar button,.groupTools button,.mTools button,.popnav button,.paramNav button,.vpopBtns button,.heroBtns button,.seg button,.modes button,.roomPick a,.exRoomPick a,.hsRoomPick a,.bfRoomPick a,.gtRoomPick a,.roomChips a,.roomChips button,.classChips a,.classChips button,.groupChips a,.groupChips button,.pg-topbar>a,.bf-topbar>a,.editbar a button,.bar a button{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;font-size:var(--ctl-fs)!important;line-height:1!important;display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;white-space:nowrap;border-width:1px}
+button.edit-switch{display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
+button.edit-switch .es-lab{flex:0 0 auto}
+button.edit-switch .es-track{flex:0 0 auto;width:36px;height:20px;border-radius:999px;background:linear-gradient(135deg,#e3e6f2,#c9cede);position:relative;transition:background .18s;box-shadow:inset 0 1px 3px rgba(51,56,118,.25)}
+button.edit-switch .es-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(51,56,118,.35);transition:transform .18s}
+button.edit-switch[aria-checked="true"]{background:linear-gradient(135deg,var(--st-deep,var(--opt-deep)),color-mix(in srgb,var(--st-deep,var(--opt-deep)) 62%,#333876))!important;color:#fff!important;border-color:var(--st-deep,var(--opt-deep))!important;font-weight:800}
+button.edit-switch[aria-checked="true"] .es-track{background:rgba(255,255,255,.34);box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
+button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(16px)}
+button.edit-switch .es-state{flex:0 0 auto;font-weight:800;color:#8a90a8}
+button.edit-switch[aria-checked="true"] .es-state{color:#fff}
+@media(max-width:640px){button.edit-switch{gap:5px!important}button.edit-switch .es-track{width:32px;height:18px}button.edit-switch .es-knob{width:14px;height:14px}button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(14px)}}
+@media(max-width:380px){button.edit-switch{gap:4px!important}button.edit-switch .es-track{width:28px;height:16px}button.edit-switch .es-knob{width:12px;height:12px}button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(12px)}}
+.tabs button.on,.secNav button.on,.filterBar button.on,.chip.on,.seqpill.on,.seg button.on,.modes button.on,.roomPick a.on,.exRoomPick a.on,.hsRoomPick a.on,.bfRoomPick a.on,.gtRoomPick a.on,.roomChips .on,.classChips .on,.groupChips .on{background:linear-gradient(135deg,var(--st-deep,var(--opt-deep)),color-mix(in srgb,var(--st-deep,var(--opt-deep)) 62%,#333876))!important;color:#fff!important;border-color:var(--st-deep,var(--opt-deep))!important;font-weight:900!important}
+.tabs button.on::before,.secNav button.on::before,.filterBar button.on::before,.chip.on::before,.seqpill.on::before,.seg button.on::before,.modes button.on::before,.exRoomPick a.on::before,.hsRoomPick a.on::before,.bfRoomPick a.on::before,.gtRoomPick a.on::before{content:"✓ "}
+input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}
+button.x,button.close,button.modalX,button.vpopClose,button.delbtn,button.pinbtn,button.handle{width:var(--ctl-h)!important;height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;box-sizing:border-box!important;padding:0!important;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+.groupTools,.roomBtns,.exRoomBtns,.hsRoomBtns,.bfRoomBtns,.gtRoomBtns{flex-wrap:wrap}
+.rnDelete,.exRnDelete,.hsRnDelete,.bfRnDelete,.gtRnDelete,.rn-delete{background:linear-gradient(135deg,#fffdf5,#f7ead2)!important}
+.roomRow,.exRoomRow,.hsRoomRow,.bfRoomRow,.gtRoomRow,.roomPick,.exRoomPick,.hsRoomPick,.bfRoomPick,.gtRoomPick,.tabs,.secNav{scrollbar-width:none}
+.toolbar{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.groupTools button.smallBtn,.roomChips button,.classChips button,.groupChips button{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;font-size:var(--ctl-fs)!important}
+.sechead{flex-wrap:wrap}
+.skyseason{max-width:none!important}
+</style>
+<style id="optPerf">
+.cards .card,.scard{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.vocab .vcard{content-visibility:auto;contain-intrinsic-size:auto 180px}
+</style><script>
+function esHtml(label,on){return '<span class="es-lab">'+label+'</span><span class="es-track" aria-hidden="true"><span class="es-knob"></span></span><span class="es-state">'+(on?"開":"關")+"</span>"}
+function esAttrs(label,on,note){var t=label+"開關，目前"+(on?"編輯中":"未編輯")+(note?"；"+note:"");
+ return 'role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+t+'" title="'+t+'"'}
+function syncEditSwitch(btn,label,on,note){if(!btn)return;btn.classList.add("edit-switch");
+ btn.setAttribute("role","switch");btn.setAttribute("aria-checked",on?"true":"false");
+ var t=label+"開關，目前"+(on?"編輯中":"未編輯")+(note?"；"+note:"");
+ btn.setAttribute("aria-label",t);btn.title=t;btn.innerHTML=esHtml(label,on)}
+</script></head><body><div class="pg-topbar"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #ffb98a;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,233,217,.86));color:#a85a34;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(62,67,119,.10);position:relative;z-index:50">←回總入口</a><button type="button" class="pg-bgbtn" id="bgBtn" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨背景</span><span class="caret">▼</span></button></div><div class="pg-bgmenu" id="bgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#ffe9d9,#fffaf5,#ffdec7)"></span>🎨 本頁色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這一頁還是這個背景（保存在這台裝置）。</p></div><main>
+<img loading="eager" fetchpriority="high" decoding="async" class="heroImg" id="heroImg" alt="生活情境手語短劇">
 <div class="titleCard"><h1>生活情境手語短劇</h1>
 <p class="sub">3–4 人一組・每個人都要入鏡打手語<br>手機放腳架或桌上，全組一起拍</p></div>
 <div class="groupBar">
 <div class="selectorRow"><div class="barLabel">👩‍🏫 教室</div><div class="roomChips" id="roomChips"></div></div>
-<div class="groupTools"><button class="smallBtn" id="addRoomBtn">＋ 增加教室</button><button class="smallBtn" id="editRoomsBtn">✏️ 編輯教室名稱／刪除</button><button class="smallBtn" id="recopyRoomBtn" hidden>重新複製共用版</button></div>
+<div class="groupTools"><button class="smallBtn" id="addRoomBtn">＋ 增加教室</button><button class="smallBtn" id="editRoomsBtn" class="edit-switch" role="switch" aria-checked="false">編輯教室名稱／刪除</button><button class="smallBtn" id="recopyRoomBtn" hidden>重新複製共用版</button></div>
 <div class="aliasEditor" id="roomEditor"></div>
 <div class="selectorRow"><div class="barLabel">🏫 班級</div><div class="classChips" id="classChips"></div></div>
 <div class="selectorRow"><div class="barLabel">🙋 組別</div><div class="groupChips" id="groupChips"></div></div>
-<div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn" id="aliasBtn">✏️ 編輯班名／組名／刪除</button><span id="groupSaveMsg"></span></div>
+<div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn edit-switch" id="aliasBtn" role="switch" aria-checked="false">編輯班名／組名／刪除</button><span id="groupSaveMsg"></span></div>
 <div class="aliasEditor" id="aliasEditor"></div></div>
 <div class="tabs">
 <button data-tab="draw" class="on">🎲 抽情境</button>
@@ -271,7 +311,7 @@ html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="d
 <img decoding="async" class="mImg" id="mImg" alt="">
 <div class="mHead"><h2 id="mTitle"></h2><p class="mission" id="mMission"></p>
 <div class="roles" id="mRoles"></div>
-<div class="mTools"><button class="smallBtn" id="mHideZhBtn">隱藏中文</button><button class="smallBtn" id="mEditBtn">✏️ 編輯劇本</button><button class="smallBtn" id="mAddLineBtn" style="display:none">＋ 增加一句</button><button class="smallBtn" id="mSaveBtn" style="display:none">完成編輯</button><button class="smallBtn" id="mDeleteBtn" style="display:none">🗑 刪除這個情境</button></div><div id="mMsg"></div>
+<div class="mTools"><button class="smallBtn" id="mHideZhBtn">隱藏中文</button><button class="smallBtn edit-switch" id="mEditBtn" role="switch" aria-checked="false">編輯劇本</button><button class="smallBtn" id="mAddLineBtn" style="display:none">＋ 增加一句</button><button class="smallBtn" id="mSaveBtn" style="display:none">完成編輯</button><button class="smallBtn" id="mDeleteBtn" style="display:none">🗑 刪除這個情境</button></div><div id="mMsg"></div>
 </div>
 <div class="mBody" id="mLines"></div>
 </div></div></div>
@@ -595,7 +635,7 @@ function _putRoomNames(){return fetch(FB+"/sceneRoomNames.json",{method:"PUT",
 function persistRoomNames(){roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Date.now()}),true);
  _storeRoomNamesLocal();updateRoomChipsText();$("groupSaveMsg").textContent="教室清單保存中…";
  clearTimeout(roomNamesTimer);
- roomNamesTimer=setTimeout(()=>_putRoomNames().then(()=>$("groupSaveMsg").textContent="教室清單已保存（雲端）")
+ roomNamesTimer=setTimeout(()=>_putRoomNames().then(()=>$("groupSaveMsg").textContent="✓ 已保存")
   .catch(()=>$("groupSaveMsg").textContent="教室清單已保存（本機），雲端稍後再試"),600)}
 async function persistRoomNamesNow(){clearTimeout(roomNamesTimer);
  roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Math.max(Date.now(),(roomNames.ts||0)+1)}),true);
@@ -609,7 +649,7 @@ function renderRoomBar(){const pick=$("roomChips");if(!pick)return;
   if(b.dataset.room===ROOM)return; /* 已在這間教室，不重載 */
   location.href=b.dataset.room?`scene.html?room=${b.dataset.room}`:"scene.html"});
  const cur=pick.querySelector("button.on");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
- $("editRoomsBtn").textContent=editingRoomNames?"完成編輯":"✏️ 編輯教室名稱／刪除";
+ syncEditSwitch($("editRoomsBtn"),"編輯教室名稱／刪除",editingRoomNames,"關閉時完成編輯（邊打邊保存）");
  $("recopyRoomBtn").hidden=!ROOM;
  const ed=$("roomEditor");
  ed.classList.toggle("on",editingRoomNames);
@@ -745,7 +785,7 @@ function saveRegistry(){
  clearTimeout(registrySaveTimer);
  registrySaveTimer=setTimeout(()=>{
   fetch(FB+"/"+CLASSES_KEY+"/registry.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(classRegistry)})
-   .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="班級組別已保存（雲端）"})
+   .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="✓ 已保存"})
    .catch(()=>{$("groupSaveMsg").textContent="班級組別已保存（本機）"})},600);
 }
 function saveRegistryNow(){
@@ -832,7 +872,7 @@ function saveGroupState(){
  clearTimeout(groupSaveTimer);
  groupSaveTimer=setTimeout(()=>{
   fetch(FB+`/${CLASSES_KEY}/c${cc}/g${GROUP_ID}.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-   .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="本組已保存（雲端）"})
+   .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="✓ 已保存"})
    .catch(()=>{$("groupSaveMsg").textContent="本組已保存（本機），雲端稍後再試"})},600);
 }
 function applyGroupState(st){
@@ -1015,7 +1055,7 @@ $("addClassBtn").onclick=()=>{
  classRegistry.classes.push(next);
  classRegistry.groups[next]=[1,2,3,4]; classRegistry.groupNames[next]={};
  saveRegistry();renderClassBar();renderAliasEditor();renderOverview();
- $("aliasEditor").classList.add("on");
+ $("aliasEditor").classList.add("on");syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",true,"關閉時完成編輯（邊打邊保存）");
  $("groupSaveMsg").textContent=`已增加${classLabel(next)}，點上方班級進入`;
  const inp=document.querySelector(`[data-class-alias="${next}"]`);if(inp)inp.focus()};
 $("addGroupBtn").onclick=()=>{
@@ -1026,9 +1066,10 @@ $("addGroupBtn").onclick=()=>{
  const next=Math.max(0,...usedG)+1;
  if(next>20){$("groupSaveMsg").textContent="組別編號已用完（每班最多 20 組，刪除的編號不重用）";return}
  classRegistry.groups[cc].push(next);saveRegistry();renderClassBar();renderAliasEditor();renderOverview();
- $("aliasEditor").classList.add("on");
+ $("aliasEditor").classList.add("on");syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",true,"關閉時完成編輯（邊打邊保存）");
  const inp=document.querySelector(`[data-alias="${next}"]`);if(inp)inp.focus()};
-$("aliasBtn").onclick=()=>{renderAliasEditor();$("aliasEditor").classList.toggle("on")};
+$("aliasBtn").onclick=()=>{renderAliasEditor();$("aliasEditor").classList.toggle("on");syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",$("aliasEditor").classList.contains("on"),"關閉時完成編輯（邊打邊保存）")};
+syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",false,"關閉時完成編輯（邊打邊保存）");syncModalEditBtns();
 $("ovRefresh").onclick=loadClassesCloud;
 $("ovPdfBtn").onclick=()=>exportScenePdf();
 function rolesFor(s){return groupN===4?s.roles.slice(0,4):s.roles.slice(0,3)}
@@ -1074,11 +1115,17 @@ $("assignBtn").onclick=()=>{
  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
  assignRoles=idx; renderAssign(); saveGroupState();
 };
+let sceneCardLimit=12,_sceneIO=null;/* 第6加快：情境卡分批渲染，先12張，捲近自動補，內容不變 */
 function renderGrid(){
- $("scGrid").innerHTML=scenes.map(s=>`<button class="scard${s.id===cur?" sel":""}" data-id="${esc(s.id)}">
- <img decoding="async" src="${IMGS[s.img]||IMGS.school}" alt=""><div class="t">${esc(s.title)}</div>
- <div class="n">${esc(s.roles.join("・"))}｜${s.lines.length} 句</div></button>`).join("");
+ $("scGrid").innerHTML=scenes.slice(0,sceneCardLimit).map((s,si)=>`<button class="scard${s.id===cur?" sel":""}" data-id="${esc(s.id)}">
+ <img loading="${si<4?"eager":"lazy"}" decoding="async" src="${IMGS[s.img]||IMGS.school}" alt=""><div class="t">${esc(s.title)}</div>
+ <div class="n">${esc(s.roles.join("・"))}｜${s.lines.length} 句</div></button>`).join("")
+ +(scenes.length>sceneCardLimit?`<div id="sceneSentinel" style="grid-column:1/-1;text-align:center;padding:12px"><button type="button" class="smallBtn" onclick="sceneCardLimit=999;renderGrid()">顯示全部 ${scenes.length} 個情境</button></div>`:"");
  document.querySelectorAll(".scard").forEach(c=>c.onclick=()=>{cur=c.dataset.id;modalEditing=false;renderGrid();renderScript();openScriptModal()});
+ if(_sceneIO)_sceneIO.disconnect();
+ const _sent=$("sceneSentinel");
+ if(_sent&&window.IntersectionObserver){_sceneIO=new IntersectionObserver(es=>{
+  if(es.some(e=>e.isIntersecting)){_sceneIO.disconnect();sceneCardLimit+=12;renderGrid()}},{rootMargin:"120px"});_sceneIO.observe(_sent)}
 }
 function renderScript(){
  const s=sceneById(cur);
@@ -1120,7 +1167,7 @@ function collectModalEditor(){
  return s;
 }
 function syncModalEditBtns(){
- $("mEditBtn").textContent=modalEditing?"取消編輯":"✏️ 編輯對話";
+ syncEditSwitch($("mEditBtn"),"編輯劇本",modalEditing,"關閉時取消編輯不保存，按完成編輯才保存");
  $("mAddLineBtn").style.display=modalEditing?"":"none";
  $("mSaveBtn").style.display=modalEditing?"":"none";
  $("mDeleteBtn").style.display=modalEditing?"":"none";
@@ -1161,7 +1208,7 @@ $("mSaveBtn").onclick=()=>{const s=collectModalEditor();
  if(!s.lines.length){$("mMsg").textContent="至少要有一句台詞";return}
  modalEditing=false;modalSnapshot=null;modalIsNew=false;syncModalEditBtns();persistScenes();renderGrid();renderScript();
  if(lastDraw)showDraw(sceneById(lastDraw),true);
- $("mMsg").textContent="已保存（雲端）"};
+ $("mMsg").textContent="✓ 已保存"};
 $("mDeleteBtn").onclick=()=>{
  if(scenes.length<=1){$("mMsg").textContent="至少要保留一個情境";return}
  const s=sceneById(cur);
@@ -1208,7 +1255,7 @@ function persistScenes(note){
  try{localStorage.setItem(SCEN_KEY,JSON.stringify(payload))}catch(e){}
  $("mMsg").textContent="保存中…";
  fetch(FB+"/"+SCEN_KEY+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-  .then(r=>{if(!r.ok)throw 0;$("mMsg").textContent=note||"已保存（雲端）"})
+  .then(r=>{if(!r.ok)throw 0;$("mMsg").textContent=note||"✓ 已保存"})
   .catch(()=>{$("mMsg").textContent="已保存（本機），雲端稍後再試"});
 }
 // 拍攝清單

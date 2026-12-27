@@ -239,10 +239,46 @@ html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="d
 @media(prefers-reduced-motion:reduce){html[data-bgdir="auto"] body::before{animation:none!important}}
 @media(max-width:640px){.pg-topbar{padding:0 11px}.pg-bgbtn{font-size:12.5px;padding:5px 9px}}
 @media print{.pg-topbar,.pg-bgmenu{display:none!important}body::before{display:none!important}}
-</style></head><body class="quiz-on"><div class="pg-topbar"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><button type="button" class="pg-bgbtn" id="bgBtn" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨背景</span><span class="caret">▼</span></button></div><div class="pg-bgmenu" id="bgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#ece2fa,#fbf8ff,#e2d4f7)"></span>🎨 本頁色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這一頁還是這個背景（保存在這台裝置）。</p></div><main>
+</style><style id="opt20261227">
+:root{--ctl-h:34px;--ctl-fs:14px;--opt-deep:#6a4c9e}
+@media(max-width:640px){:root{--ctl-h:32px;--ctl-fs:13.5px}}
+@media(max-width:380px){:root{--ctl-h:32px;--ctl-fs:12.5px}}
+.editBtn,.editbtn,.smallBtn,.btn,.toolbtn,.pg-bgbtn,.bf-bgbtn,.roomNameBtn,.exRoomBtn,.hsRoomBtn,.bfRoomBtn,.gtRoomBtn,.syncBtn,.chip,.seqpill,.backBtn,.bigBtn,.drawbtn,.next,.secondary,.add,.rnrestore,.ovPdfBtn,.viewScriptBtn,.qupload,.qclear,.delcard,.rnDelete,.exRnDelete,.hsRnDelete,.bfRnDelete,.gtRnDelete,.rn-delete,.tabs button,.secNav button,.filterBar button,.bar button,.editbar button,.editbar2 button,.toolbar button,.groupTools button,.mTools button,.popnav button,.paramNav button,.vpopBtns button,.heroBtns button,.seg button,.modes button,.roomPick a,.exRoomPick a,.hsRoomPick a,.bfRoomPick a,.gtRoomPick a,.roomChips a,.roomChips button,.classChips a,.classChips button,.groupChips a,.groupChips button,.pg-topbar>a,.bf-topbar>a,.editbar a button,.bar a button{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;font-size:var(--ctl-fs)!important;line-height:1!important;display:inline-flex;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;white-space:nowrap;border-width:1px}
+button.edit-switch{display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important}
+button.edit-switch .es-lab{flex:0 0 auto}
+button.edit-switch .es-track{flex:0 0 auto;width:36px;height:20px;border-radius:999px;background:linear-gradient(135deg,#e3e6f2,#c9cede);position:relative;transition:background .18s;box-shadow:inset 0 1px 3px rgba(51,56,118,.25)}
+button.edit-switch .es-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(51,56,118,.35);transition:transform .18s}
+button.edit-switch[aria-checked="true"]{background:linear-gradient(135deg,var(--st-deep,var(--opt-deep)),color-mix(in srgb,var(--st-deep,var(--opt-deep)) 62%,#333876))!important;color:#fff!important;border-color:var(--st-deep,var(--opt-deep))!important;font-weight:800}
+button.edit-switch[aria-checked="true"] .es-track{background:rgba(255,255,255,.34);box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
+button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(16px)}
+button.edit-switch .es-state{flex:0 0 auto;font-weight:800;color:#8a90a8}
+button.edit-switch[aria-checked="true"] .es-state{color:#fff}
+@media(max-width:640px){button.edit-switch{gap:5px!important}button.edit-switch .es-track{width:32px;height:18px}button.edit-switch .es-knob{width:14px;height:14px}button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(14px)}}
+@media(max-width:380px){button.edit-switch{gap:4px!important}button.edit-switch .es-track{width:28px;height:16px}button.edit-switch .es-knob{width:12px;height:12px}button.edit-switch[aria-checked="true"] .es-knob{transform:translateX(12px)}}
+.tabs button.on,.secNav button.on,.filterBar button.on,.chip.on,.seqpill.on,.seg button.on,.modes button.on,.roomPick a.on,.exRoomPick a.on,.hsRoomPick a.on,.bfRoomPick a.on,.gtRoomPick a.on,.roomChips .on,.classChips .on,.groupChips .on{background:linear-gradient(135deg,var(--st-deep,var(--opt-deep)),color-mix(in srgb,var(--st-deep,var(--opt-deep)) 62%,#333876))!important;color:#fff!important;border-color:var(--st-deep,var(--opt-deep))!important;font-weight:900!important}
+.tabs button.on::before,.secNav button.on::before,.filterBar button.on::before,.chip.on::before,.seqpill.on::before,.seg button.on::before,.modes button.on::before,.exRoomPick a.on::before,.hsRoomPick a.on::before,.bfRoomPick a.on::before,.gtRoomPick a.on::before{content:"✓ "}
+input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}
+button.x,button.close,button.modalX,button.vpopClose,button.delbtn,button.pinbtn,button.handle{width:var(--ctl-h)!important;height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;box-sizing:border-box!important;padding:0!important;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+.groupTools,.roomBtns,.exRoomBtns,.hsRoomBtns,.bfRoomBtns,.gtRoomBtns{flex-wrap:wrap}
+.rnDelete,.exRnDelete,.hsRnDelete,.bfRnDelete,.gtRnDelete,.rn-delete{background:linear-gradient(135deg,#fffdf5,#f7ead2)!important}
+.roomRow,.exRoomRow,.hsRoomRow,.bfRoomRow,.gtRoomRow,.roomPick,.exRoomPick,.hsRoomPick,.bfRoomPick,.gtRoomPick,.tabs,.secNav{scrollbar-width:none}
+.toolbar{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.groupTools button.smallBtn,.roomChips button,.classChips button,.groupChips button{height:var(--ctl-h)!important;min-height:var(--ctl-h)!important;font-size:var(--ctl-fs)!important}
+.sechead{flex-wrap:wrap}
+.skyseason{max-width:none!important}
+</style><script>
+function esHtml(label,on){return '<span class="es-lab">'+label+'</span><span class="es-track" aria-hidden="true"><span class="es-knob"></span></span><span class="es-state">'+(on?"開":"關")+"</span>"}
+function esAttrs(label,on,note){var t=label+"開關，目前"+(on?"編輯中":"未編輯")+(note?"；"+note:"");
+ return 'role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+t+'" title="'+t+'"'}
+function syncEditSwitch(btn,label,on,note){if(!btn)return;btn.classList.add("edit-switch");
+ btn.setAttribute("role","switch");btn.setAttribute("aria-checked",on?"true":"false");
+ var t=label+"開關，目前"+(on?"編輯中":"未編輯")+(note?"；"+note:"");
+ btn.setAttribute("aria-label",t);btn.title=t;btn.innerHTML=esHtml(label,on)}
+</script></head><body class="quiz-on"><div class="pg-topbar"><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #c9b3ec;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(236,226,250,.86));color:#6a4c9e;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(106,79,153,.08);position:relative;z-index:50">←回總入口</a><button type="button" class="pg-bgbtn" id="bgBtn" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨背景</span><span class="caret">▼</span></button></div><div class="pg-bgmenu" id="bgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#ece2fa,#fbf8ff,#e2d4f7)"></span>🎨 本頁色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這一頁還是這個背景（保存在這台裝置）。</p></div><main>
 <div class="hero"><h1>手語表情練習</h1><p class="sub">眉毛、嘴型、頭部、眼神、身體、肩膀，都是手語的一部分</p></div>
 <div class="exRoomBar"><div class="exRoomRow"><nav class="exRoomPick" id="exRoomPick" aria-label="選擇教室"></nav>
-<div class="exRoomBtns"><button type="button" class="exRoomBtn" id="exAddRoom">＋增加教室</button><button type="button" class="exRoomBtn" id="exEditRooms">✏️ 編輯教室名稱／刪除</button><button type="button" class="exRoomBtn" id="exRecopy" hidden>重新複製共用版</button></div></div>
+<div class="exRoomBtns"><button type="button" class="exRoomBtn" id="exAddRoom">＋增加教室</button><button type="button" class="exRoomBtn" id="exEditRooms" class="edit-switch" role="switch" aria-checked="false">編輯教室名稱／刪除</button><button type="button" class="exRoomBtn" id="exRecopy" hidden>重新複製共用版</button></div></div>
 <p class="exRoomNote">每位老師各選一間教室，對照卡文字與刪卡、更換圖片、測驗題目、任務句子各自保存、互不影響。教室不夠用，點「＋增加教室」自己加；想讓教室跟共用版一樣，在教室裡點「重新複製共用版」（會覆蓋本教室資料）。</p>
 <div class="exRoomMsg" id="exRoomMsg" role="status" aria-live="polite"></div>
 <div id="exRoomEditor"></div></div>
@@ -262,7 +298,7 @@ html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="d
 <div class="opts" id="opts"></div>
 <div class="feedback" id="feedback"></div>
 <button class="next" id="nextBtn" hidden>下一題</button>
-<div class="editbar" style="margin-top:14px"><button id="quizEditBtn">編輯測驗題目</button></div>
+<div class="editbar" style="margin-top:14px"><button id="quizEditBtn" class="edit-switch" role="switch" aria-checked="false">編輯測驗題目</button></div>
 <div id="quizEditor" hidden>
 <p class="taskhint">一題一組：情境、手語語序、正確表情各填一個框。答案圖片可以選現有 20 種表情，也可以上傳自訂圖片。</p>
 <div id="quizItems"></div>
@@ -275,7 +311,7 @@ html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="d
 <div class="facestrip" id="faceStrip"></div>
 <button class="drawbtn" id="drawBtn">🎲 隨機抽一張</button>
 <div class="taskcount" id="taskCount"></div>
-<div class="editbar" style="margin-top:16px"><button id="taskEditBtn">編輯任務句子</button></div>
+<div class="editbar" style="margin-top:16px"><button id="taskEditBtn" class="edit-switch" role="switch" aria-checked="false">編輯任務句子</button></div>
 <div id="taskEditor" hidden>
 <p class="taskhint">一題一組：手語語序、中文、表情名稱各填一個框，不會搞亂。</p>
 <div id="taskItems"></div>
@@ -285,7 +321,7 @@ html[data-bgdir="diag"]{--bgdir:135deg}html[data-bgpalette="page"][data-bgdir="d
 <div id="taskMsg" style="text-align:center;color:#704dad;font-weight:700;min-height:24px"></div>
 </section>
 <section id="cardsPanel" hidden>
-<div class="editbar" style="gap:8px;flex-wrap:wrap"><button id="restoreDeletedCardsBtn" hidden>還原刪除卡片</button><button id="restoreCardsBtn" hidden>還原預設文字</button><button id="editBtn">編輯對照文字</button></div>
+<div class="editbar" style="gap:8px;flex-wrap:wrap"><button id="restoreDeletedCardsBtn" hidden>還原刪除卡片</button><button id="restoreCardsBtn" hidden>還原預設文字</button><button id="editBtn" class="edit-switch" role="switch" aria-checked="false">編輯對照文字</button></div>
 <div class="grid" id="cards"></div>
 <div id="msg"></div>
 </section>
@@ -441,7 +477,7 @@ function _putRoomNames(){return fetch(FB+"/expressionRoomNames.json",{method:"PU
 function persistRoomNames(){roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Date.now()}),true);
  _storeRoomNamesLocal();updateRoomNameDisplay();setRoomMsg("教室清單保存中…");
  clearTimeout(roomNamesTimer);
- roomNamesTimer=setTimeout(()=>_putRoomNames().then(()=>setRoomMsg("教室清單已保存（雲端）"))
+ roomNamesTimer=setTimeout(()=>_putRoomNames().then(()=>setRoomMsg("✓ 已保存"))
   .catch(()=>setRoomMsg("教室清單已保存（本機），雲端稍後再試")),600)}
 async function persistRoomNamesNow(){clearTimeout(roomNamesTimer);
  roomNames=_normalizeRoomNames(Object.assign({},roomNames,{ts:Math.max(Date.now(),(roomNames.ts||0)+1)}),true);
@@ -453,7 +489,7 @@ function renderRoomBar(){const pick=$("exRoomPick");if(!pick)return;
  pick.innerHTML=["",...roomList()].map(r=>`<a data-room-pick="${r}" class="${ROOM===r?"on":""}" ${ROOM===r?'aria-current="true"':""} title="${esc(roomLabel(r))}" href="expression.html${r?"?room="+r:""}"><span class="rpName">${esc(roomLabel(r))}</span></a>`).join("");
  pick.querySelectorAll("[data-room-pick]").forEach(a=>a.onclick=e=>{if(a.getAttribute("data-room-pick")===ROOM)e.preventDefault()});
  const cur=pick.querySelector("a.on");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
- $("exEditRooms").textContent=editingRoomNames?"完成編輯":"✏️ 編輯教室名稱／刪除";
+ syncEditSwitch($("exEditRooms"),"編輯教室名稱／刪除",editingRoomNames,"關閉時完成編輯（邊打邊保存）");
  $("exRecopy").hidden=!ROOM;
  const ed=$("exRoomEditor");
  ed.innerHTML=editingRoomNames?`<div class="exRoomEditorBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。刪除教室會一併清除該教室的對照卡文字與刪卡、更換圖片、測驗題目與任務句子，無法復原；共用版不可刪除。</p>
@@ -604,7 +640,7 @@ function saveExprImages(doneMsg){
  try{localStorage.setItem(roomKey("expressionImages"),JSON.stringify(imgCustom))}
  catch(e){try{localStorage.removeItem(roomKey("expressionImages"));localStorage.setItem(roomKey("expressionImages"),JSON.stringify(imgCustom))}catch(e2){localOk=false}}
  gatedRoomPut("expressionImages",imgCustom)
-  .then(()=>{toast(doneMsg+(localOk?"（雲端）":"（雲端；本機空間不足）"))})
+  .then(()=>{toast(localOk?"✓ 已保存":"✓ 已保存（本機空間不足）")})
   .catch(()=>toast(doneMsg+"，但雲端保存失敗，請檢查網路後再換一次"));
 }
 function refreshExprImages(){
@@ -786,7 +822,7 @@ function saveCards(msg){
  try{localStorage.setItem(roomKey("expressionDesc"),JSON.stringify(custom))}catch(e){}
  $("msg").textContent="保存中…";
  gatedRoomPut("expressionDesc",custom)
-  .then(()=>{$("msg").textContent=msg||"已保存（雲端）"})
+  .then(()=>{$("msg").textContent=msg||"✓ 已保存"})
   .catch(()=>{$("msg").textContent="已保存（本機），雲端稍後再試"});
 }
 function collectCardEdits(){
@@ -825,9 +861,9 @@ $("restoreCardsBtn").onclick=()=>{
  custom={__deletedTs:Date.now()};saveCards("已還原預設文字（雲端）");refreshAfterCardChange();
 };
 $("editBtn").onclick=()=>{
- if(editing){custom=collectCardEdits();saveCards("已保存（雲端）")}
+ if(editing){custom=collectCardEdits();saveCards("✓ 已保存")}
  editing=!editing;
- $("editBtn").textContent=editing?"完成編輯":"編輯對照文字";
+ syncEditSwitch($("editBtn"),"編輯對照文字",editing,"關閉時保存");
  $("restoreCardsBtn").hidden=!editing;
  renderCards();
 };
@@ -932,7 +968,7 @@ function saveQuiz(msg){
  try{localStorage.setItem(roomKey("expressionQuiz"),JSON.stringify(payload))}catch(e){}
  $("quizMsg").textContent="保存中…";
  gatedRoomPut("expressionQuiz",payload)
-  .then(()=>{$("quizMsg").textContent=msg||"已保存（雲端）"})
+  .then(()=>{$("quizMsg").textContent=msg||"✓ 已保存"})
   .catch(()=>{$("quizMsg").textContent="已保存（本機），雲端稍後再試"});
 }
 $("quizAddBtn").onclick=()=>{
@@ -943,15 +979,15 @@ $("quizEditBtn").onclick=()=>{
  quizEditing=!quizEditing;
  $("quizEditor").hidden=!quizEditing;
  document.body.classList.toggle("quiz-editing",quizEditing);
- $("quizEditBtn").textContent=quizEditing?"收起編輯":"編輯測驗題目";
+ syncEditSwitch($("quizEditBtn"),"編輯測驗題目",quizEditing,"關閉時收起不保存，按完成編輯才保存");
  if(quizEditing)renderQuizEditor();
 };
 $("quizSaveBtn").onclick=()=>{
  const parsed=collectQuizEditor().filter(t=>t.scene&&t.gloss);
  if(!parsed.length){$("quizMsg").textContent="至少要有一題情境和手語語序喔";return}
- quizList=parsed;saveQuiz("測驗題目已保存（雲端）");
+ quizList=parsed;saveQuiz("✓ 已保存");
  quizEditing=false;$("quizEditor").hidden=true;document.body.classList.remove("quiz-editing");
- $("quizEditBtn").textContent="編輯測驗題目";startQuiz();
+ syncEditSwitch($("quizEditBtn"),"編輯測驗題目",false,"關閉時收起不保存，按完成編輯才保存");startQuiz();
 };
 $("quizRestoreBtn").onclick=()=>{
  quizList=QUIZ_DEFAULT.slice();saveQuiz("已還原預設題目（雲端）");
@@ -998,7 +1034,7 @@ function saveTasks(msg){
  try{localStorage.setItem(roomKey("expressionTaskCards"),JSON.stringify(payload))}catch(e){}
  $("taskMsg").textContent="保存中…";
  gatedRoomPut("expressionTaskCards",payload)
-  .then(()=>{$("taskMsg").textContent=msg||"已保存（雲端）"})
+  .then(()=>{$("taskMsg").textContent=msg||"✓ 已保存"})
   .catch(()=>{$("taskMsg").textContent="已保存（本機），雲端稍後再試"});
  taskCountText();
 }
@@ -1051,14 +1087,14 @@ $("taskAddBtn").onclick=()=>{
 $("taskEditBtn").onclick=()=>{
  taskEditing=!taskEditing;
  $("taskEditor").hidden=!taskEditing;
- $("taskEditBtn").textContent=taskEditing?"收起編輯":"編輯任務句子";
+ syncEditSwitch($("taskEditBtn"),"編輯任務句子",taskEditing,"關閉時收起不保存，按完成編輯才保存");
  if(taskEditing)renderTaskEditor();
 };
 $("taskSaveBtn").onclick=()=>{
  const parsed=collectTaskEditor().filter(t=>t.g);
  if(!parsed.length){$("taskMsg").textContent="至少要有一句手語語序喔";return}
- taskList=parsed;saveTasks("任務句子已保存（雲端）");
- taskEditing=false;$("taskEditor").hidden=true;$("taskEditBtn").textContent="編輯任務句子";
+ taskList=parsed;saveTasks("✓ 已保存");
+ taskEditing=false;$("taskEditor").hidden=true;syncEditSwitch($("taskEditBtn"),"編輯任務句子",false,"關閉時收起不保存，按完成編輯才保存");
 };
 $("taskRestoreBtn").onclick=()=>{
  taskList=TASK_DEFAULT.slice();saveTasks("已還原預設句子（雲端）");
@@ -1071,6 +1107,7 @@ gatedRoomData("expressionTaskCards").then(d=>{
 }).catch(()=>{});
 taskCountText();
 renderCards();startQuiz();
+syncEditSwitch($("editBtn"),"編輯對照文字",false,"關閉時保存");syncEditSwitch($("quizEditBtn"),"編輯測驗題目",false,"關閉時收起不保存，按完成編輯才保存");syncEditSwitch($("taskEditBtn"),"編輯任務句子",false,"關閉時收起不保存，按完成編輯才保存");
 gatedRoomData("expressionDesc").then(d=>{
  if(d&&typeof d==="object"){
   const localDel=deletedMap(),localTs=custom.__deletedTs||0,cloudTs=d.__deletedTs||0;
