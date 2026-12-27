@@ -49,15 +49,15 @@ h2{font-size:20px;color:#3e4377;margin:2px 0 8px;line-height:1.35;text-wrap:bala
 .cultureImgTools{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:2px 0 0;flex-wrap:wrap}
 .cultureImgTools #cultureImgMsg{margin-right:auto;font-size:12px;color:#7a8aa0;text-align:left;line-height:1.4}
 .cultureCell:hover,.cultureCell:focus-visible{border-color:#7fc8a9;background:linear-gradient(150deg,#ffffff,#e0f5e9);outline:none}
-.cultureNote{padding:9px 12px;margin-top:8px}
-.cultureNote .gloss{font-size:15.5px;line-height:1.5}
-.cultureNote .zh{font-size:13.5px;line-height:1.55}
-.cultureNote p.dim{font-size:13.5px;line-height:1.6}
-.cultureNote h3{font-size:15px;margin-bottom:3px}
+.cultureFinal{text-align:left}
+.cultureFinal .gloss{font-size:clamp(18px,5vw,24px);line-height:1.5;text-align:center;white-space:nowrap}
+.cultureFinal .zh{font-size:15.5px;line-height:1.6;text-align:center;margin-top:2px}
+.cultureFinal p.dim{font-size:14.5px;line-height:1.65;margin:10px 0 0}
+.cultureDiscussQ{font-size:19px;font-weight:800;line-height:1.65;color:#3e4377;margin:0;text-align:left}
+.cultureDiscussA{font-size:17px;font-weight:800;line-height:1.65;color:#1f6f57;margin:0;text-align:left}
 @media(max-width:640px){.cultureBoard{gap:6px}.cultureCell{padding:4px 4px 4px;border-radius:12px}.cultureCell .clabel{font-size:13px;margin-top:4px}}
 .cultureHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
 .cultureHead h2{margin:0;line-height:1.3;white-space:nowrap;font-size:clamp(16px,4.6vw,20px)}
-.cultureHead .btn{flex:0 0 auto;white-space:nowrap}
 .culturePopImg{display:block;width:min(230px,64vw);max-height:30dvh;height:auto;object-fit:contain;background:linear-gradient(150deg,#fbfffc,#e0f5e9);border-radius:18px;border:2px solid #e0f5e9;margin:8px auto 4px;box-shadow:0 10px 24px rgba(62,67,119,.14)}
 @media(min-width:641px){.culturePopImg{width:min(280px,50vw);max-height:34dvh}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
@@ -590,7 +590,7 @@ const DEFAULT_VIDEO="https://www.youtube.com/watch?v=dEECEpSWeJU";
 const DEFAULT_THINK="如果把聲音關掉，只剩這些手勢，你能知道他昨天去了哪裡、明天要做什麼嗎？\n手勢能加強情緒，卻很難說出完整故事。那手語呢？";
 const DEFAULT_REMINDER="手勢會因地區、年齡與場合不同，不要把義大利人想成「每個人都這樣」。手可以幫忙表達情緒與態度，但手勢不等於語言；手語有自己的詞彙與文法，能完整說話。";
 const CULTURE_IDS=["afghanistan","korea","usa","global","brazil","indonesia","greece","vietnam","spain","italy","pakistan","philippines"];
-let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,tabOrder:null,gestureCount:5,gestureThink:DEFAULT_THINK,gestureReminder:DEFAULT_REMINDER,cultureImages:{},ts:0},localGet("gestureState",{}));
+let state=Object.assign({note:"",tasks:null,videoUrl:DEFAULT_VIDEO,texts:{},quiz:null,order:null,tabOrder:null,gestureCount:5,cultureCount:5,gestureThink:DEFAULT_THINK,gestureReminder:DEFAULT_REMINDER,cultureImages:{},ts:0},localGet("gestureState",{}));
 /* 跨文化自助換圖：cultureImages 以格子 id 為鍵存在 gestureState 內，
    隨教室分流（gestureState_roomN）各自獨立；備份頁整包 gestureState 已涵蓋。 */
 function normCultureImages(){if(!state.cultureImages||typeof state.cultureImages!=="object"||Array.isArray(state.cultureImages))state.cultureImages={};
@@ -605,6 +605,9 @@ function normGestureSeq(){const c=state.gestureCount;
   state.gestureThink=(typeof old==="string"&&old.trim())?old.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").trim():DEFAULT_THINK}
  if(typeof state.gestureReminder!=="string"||!state.gestureReminder.trim())state.gestureReminder=DEFAULT_REMINDER}
 normGestureSeq();
+function normCultureSeq(){const c=state.cultureCount;
+ const n=parseInt(c,10);state.cultureCount=(c==="all")?"all":Math.min(CULTURE_IDS.length,Math.max(1,isNaN(n)?5:n))}
+normCultureSeq();
 if(!state.texts||typeof state.texts!=="object")state.texts={};
 if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
 // Firebase 不接受鍵名含 . $ # [ ] /（例如 tab.video、vs.entryNext），存雲端前先編碼、讀回來再解碼
@@ -661,6 +664,24 @@ function migrateCultureIntro(){const t=texts();let changed=false;
  if(changed){localSet("gestureState",state);saveState()}
  return changed}
 migrateCultureIntro();
+/* 課堂討論改出題流程彈窗（2026-12-27）：舊 culture.discuss 把問題與答案
+   存在同一段（<br><b>答案</b>），拆成 culture.discuss（問題）與
+   culture.discussAns（答案），老師自訂文字保留；等於預設的段落刪除，
+   讓新預設顯示。下方重複卡已刪，文字只在彈窗出現。 */
+const CULTURE_DISCUSS_Q="如果手勢不能國際通用，為什麼手語也不能只靠「猜」？";
+const CULTURE_DISCUSS_A="因為每一種手語都有自己的詞彙與文法，需要學習與尊重。";
+function migrateCultureDiscuss(){const t=texts();let changed=false;
+ const v=t["culture.discuss"];
+ if(typeof v==="string"&&/<br\s*\/?>/i.test(v)){
+  const parts=v.split(/<br\s*\/?>/i);
+  const q=parts[0].trim(),a=parts.slice(1).join("<br>").trim();
+  const aText=a.replace(/<[^>]+>/g,"").trim();
+  if(q===CULTURE_DISCUSS_Q)delete t["culture.discuss"];else t["culture.discuss"]=q;
+  if(aText&&aText!==CULTURE_DISCUSS_A&&typeof t["culture.discussAns"]!=="string")t["culture.discussAns"]=a;
+  changed=true}
+ if(changed){localSet("gestureState",state);saveState()}
+ return changed}
+migrateCultureDiscuss();
 function eligibleEls(root){const out=[];if(!root)return out;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT);let el;
  while(el=walker.nextNode()){const tag=el.tagName;
@@ -693,7 +714,7 @@ function renderEditBar(){const bar=$("editBar");if(!bar)return;
  :`<button type="button" class="editbtn edit-switch" ${esAttrs("編輯文字",false,"關閉時完成編輯（邊打邊保存）")} onclick="toggleEdit()">${esHtml("編輯文字",false)}</button>`}
 function toggleEdit(){editing=!editing;if(!editing){videoEditing=false;videoAnswerShown=false;reminderEditing=false;saveState()}render()}
 const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start[.:]|gesturePop:|gestureSeqPop:|gestureFinalPop:|gestureFinal\.|gesture\d+\.)/,
- vs:/^vs[:.]/,culture:/^(culture:|culturePop:|culture\d+\.)/,
+ vs:/^vs[:.]/,culture:/^(culture[:.]|culturePop:|culture\d+\.)/,
  brain:/^(brain:|brainPop:|brainInfo:|brain\.)/,
  grammar:/^(grammar:|linePop:|line\d+\.|paramPop:|paramInfo:|param\d+\.|param\.)/,
  challenge:/^challenge:/};
@@ -718,7 +739,7 @@ document.addEventListener("click",e=>{if(!editing)return;const t=e.target;
  if(t.closest("[contenteditable='true']"))return;
  const btn=t.closest("button,a,img,.line");if(!btn)return;
  const oc=btn.getAttribute("onclick")||"";
- if(/setTab|openVs|openVsSide|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqThink|seqFinal|toggleFinalEdit|restoreFinal|togglePopFinalEdit|restorePopFinal|pickCultureImage|restoreCultureImage/.test(oc))return;
+ if(/setTab|openVs|openVsSide|openGesture|openCulture|openBrain|openParams|openLine|reveal|showBrainSide|showParam|closePop|toggleVideoEdit|toggleTaskEdit|toggleQuizEdit|toggleOrderEdit|setGestureCount|startGestureSeq|seqStep|seqThink|seqFinal|setCultureCount|startCultureSeq|cultureSeqStep|revealCultureDiscuss|toggleFinalEdit|restoreFinal|togglePopFinalEdit|restorePopFinal|pickCultureImage|restoreCultureImage/.test(oc))return;
  if(btn.classList.contains("brainImg")||btn.classList.contains("paramImg"))return;
  e.preventDefault();e.stopPropagation()},true);
 function quizData(){return Array.isArray(state.quiz)&&state.quiz.length?state.quiz:QUIZ}
@@ -976,12 +997,15 @@ function cultureBoard(){
  return `<div class="cultureBoard" role="group" aria-label="各國手勢，點任一格猜意思">${CULTURES.map((g,i)=>
   `<button type="button" class="cultureCell" aria-label="${esc(g.country)}：${esc(g.name)}，點開猜一猜" onclick="openCulture(${i})"><span class="cultureCellImgWrap"><img decoding="async" class="cultureCellImg" src="${cultureImgSrc(i)}" alt="${esc(g.country)}手勢"></span><span class="clabel" data-tk="!culture${i}.country">${esc(g.country)}</span></button>`).join("")}</div>`}
 function pageCulture(){return `<section class="page on"><div class="card">
-<div class="cultureHead"><h2 data-tk="!culture.title">各國手勢意義大不同</h2><button class="btn blue" data-tk="!culture.random" onclick="openCulture(Math.floor(Math.random()*${CULTURES.length}))">🎲 隨機抽一國挑戰</button></div>
+<div class="cultureHead"><h2 data-tk="!culture.title">各國手勢意義大不同</h2></div>
+<div class="seqbar" data-noedit>
+ <div class="seqrow"><span class="seqlabel">🎲 老師出題</span>
+ ${[3,5,8].map(n=>`<button class="seqpill ${state.cultureCount===n?"on":""}" onclick="setCultureCount(${n})">${n} 題</button>`).join("")}
+ <button class="seqpill ${state.cultureCount==="all"?"on":""}" onclick="setCultureCount('all')">全部</button></div>
+ <div class="seqrow"><span class="seqcustom"><input type="number" min="1" max="${CULTURES.length}" value="${state.cultureCount==="all"?CULTURES.length:state.cultureCount}" aria-label="自訂題目數量" onchange="setCultureCount(this.value)"><span class="sequnit">題（共 ${CULTURES.length} 格）</span></span>
+ <button class="btn seqgo" onclick="startCultureSeq()">隨機出題 →</button></div>
+</div>
 ${cultureBoard()}
-<div class="signbox cultureNote"><div class="gloss" data-tk="!culture.gloss">手勢／文化／不同／意思／不同</div>
-<div class="zh" data-tk="!culture.zh">手勢會因文化不同，意思也不同。</div>
-<p class="dim" style="margin:6px 0 0" data-tk="!culture.reminder">文化提醒：這些是<b>部分地區、部分情境</b>可能出現的理解，不代表每個當地人都這樣想；年齡、世代與關係也會影響。不確定時，先觀察、開口詢問，不要急著模仿。</p></div>
-<div class="signbox cultureNote"><h3 data-tk="!culture.discussTitle">課堂討論</h3><p class="dim" style="margin:0" data-tk="!culture.discuss">如果手勢不能國際通用，為什麼手語也不能只靠「猜」？<br><b>因為每一種手語都有自己的詞彙與文法，需要學習與尊重。</b></p></div>
 <div class="row" style="margin-top:10px"><button class="btn" data-tk="!culture.next" onclick="setTab('brain')">下一步：大腦證據 →</button></div>
 </div></section>`}
 function pageBrain(){return `<section class="page on"><div class="card">
@@ -1207,21 +1231,77 @@ function seqFinal(){popKind="gestureFinal";popRevealed=false;normGestureSeq();
  <button onclick="startGestureSeq()">🎲 再抽一組</button>
  <button onclick="closePop();setTab('vs')">手勢 vs 手語 →</button></div>`;
  $("overlay").hidden=false;prepPop("gestureFinalPop")}
-function openCulture(i,revealed=false){popI=i;popKind="culture";popRevealed=revealed;$("pop").className="pop";const g=CULTURES[i];
- const answerHtml=popRevealed
+function culturePopHtml(i,revealed,navHtml,progressHtml){const g=CULTURES[i];
+ const answerHtml=revealed
   ?`<div class="signbox cultureAns"><div class="gloss" style="font-size:21px" data-tk="!culture${i}.ans">${esc(g.country)}：${esc(g.ans)}</div>
     <p class="dim" data-tk="!culture${i}.tw"><b>${esc(g.tw)}</b></p><p class="dim" data-tk="!culture${i}.note">文化提醒：${esc(g.note)}</p></div>`
   :`<div class="signbox"><p class="dim" style="margin:0 0 13px;font-size:18px;font-weight:800">先猜猜看：在${esc(g.country)}，這個手勢可能是什麼意思？</p>
     <button class="btn" onclick="revealCulture()">顯示答案</button></div>`;
- $("pop").innerHTML=`<button class="x" onclick="closePop()">×</button><img decoding="async" class="culturePopImg" src="${cultureImgSrc(i)}" alt="${esc(g.country)}手勢照片">
+ return `<button class="x" onclick="closePop()" aria-label="關閉彈窗">×</button>${progressHtml||""}<img decoding="async" class="culturePopImg" src="${cultureImgSrc(i)}" alt="${esc(g.country)}手勢照片">
  <div class="cultureImgTools" data-noedit><span id="cultureImgMsg" aria-live="polite"></span>${state.cultureImages[CULTURE_IDS[i]]?`<button type="button" class="editbtn" onclick="restoreCultureImage(${i})">還原原圖</button>`:""}<button type="button" class="editbtn" onclick="pickCultureImage(${i})">更換圖片</button><input type="file" id="cultureImgInput" accept="image/*" hidden onchange="handleCultureImage(this,${i})"></div>
  <span class="country" data-tk="!culture${i}.country">${esc(g.country)}</span><h3 data-tk="!culture${i}.name">${esc(g.name)}</h3><p class="dim" data-tk="!culture${i}.desc">${esc(g.desc)}</p>
  ${answerHtml}
- <div class="popnav"><button onclick="openCulture((popI+${CULTURES.length}-1)%${CULTURES.length})">← 上一個</button>
+ ${navHtml}`}
+function openCulture(i,revealed=false){popI=i;popKind="culture";popRevealed=revealed;$("pop").className="pop";
+ const nav=`<div class="popnav"><button onclick="openCulture((popI+${CULTURES.length}-1)%${CULTURES.length})">← 上一個</button>
  <span class="dim"><b>${i+1} / ${CULTURES.length}</b></span>
  <button onclick="openCulture((popI+1)%${CULTURES.length})">下一個 →</button></div>`;
+ $("pop").innerHTML=culturePopHtml(i,revealed,nav,"");
  $("overlay").hidden=false;prepPop("culturePop")}
-function revealCulture(){if(popKind==="culture")openCulture(popI,true)}
+let cultureDraw=[],culturePos=0,cultureDiscussRevealed=false;
+function setCultureCount(v){state.cultureCount=(v==="all")?"all":v;normCultureSeq();saveState();render()}
+function startCultureSeq(){normCultureSeq();
+ const n=state.cultureCount==="all"?CULTURES.length:state.cultureCount;
+ const pool=CULTURES.map((g,i)=>i);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ cultureDraw=pool.slice(0,n);openCultureSeq(0)}
+function openCultureSeq(pos,revealed=false){
+ if(!cultureDraw.length){startCultureSeq();return}
+ if(pos>=cultureDraw.length){openCultureDiscuss(false);return}
+ culturePos=Math.max(0,pos);popKind="cultureSeq";popRevealed=revealed;
+ const i=cultureDraw[culturePos];popI=i;const last=culturePos===cultureDraw.length-1;
+ const progress=`<span class="seqcount">第 ${culturePos+1} 題／共 ${cultureDraw.length} 題</span>
+ <div class="seqprog"><i style="width:${Math.round((culturePos+1)/cultureDraw.length*100)}%"></i></div>`;
+ const nav=`<div class="popnav"><button onclick="cultureSeqStep(-1)" ${culturePos===0?"disabled":""}>← 上一題</button>
+ <span class="dim"><b>${culturePos+1} / ${cultureDraw.length}</b></span>
+ <button onclick="cultureSeqStep(1)">${last?"課堂討論 →":"下一題 →"}</button></div>`;
+ $("pop").className="pop";
+ $("pop").innerHTML=culturePopHtml(i,revealed,nav,progress);
+ $("overlay").hidden=false;prepPop("culturePop")}
+function openCultureDiscuss(revealed=false){popKind="cultureDiscuss";cultureDiscussRevealed=revealed;popRevealed=revealed;
+ $("pop").className="pop";
+ $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉課堂討論">×</button>
+ <div class="emo" style="font-size:52px">💬</div>
+ <h3 data-tk="!culture.discussTitle" style="font-size:20px">課堂討論</h3>
+ <div class="signbox"><p class="cultureDiscussQ" data-tk="!culture.discuss">如果手勢不能國際通用，為什麼手語也不能只靠「猜」？</p></div>
+ ${revealed?`<div class="signbox"><p class="cultureDiscussA" data-tk="!culture.discussAns">因為每一種手語都有自己的詞彙與文法，需要學習與尊重。</p></div>`
+  :`<div style="margin-top:12px"><button class="btn" onclick="revealCultureDiscuss()">顯示答案</button></div>`}
+ <div class="popnav"><button onclick="cultureSeqStep(-1)">← 回上一題</button>
+ <button onclick="cultureSeqStep(1)" ${revealed?"":"disabled"}>看總結 →</button></div>`;
+ $("overlay").hidden=false;prepPop("culturePop")}
+function revealCultureDiscuss(){if(popKind==="cultureDiscuss")openCultureDiscuss(true)}
+function openCultureSummary(){popKind="cultureSummary";popRevealed=false;
+ $("pop").className="pop";
+ $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉總結">×</button>
+ <div class="emo" style="font-size:52px">💡</div>
+ <h3 data-tk="!culture.summaryTitle" style="font-size:20px">總結</h3>
+ <div class="signbox cultureFinal"><div class="gloss" data-tk="!culture.gloss">手勢／文化／不同／意思／不同</div>
+ <div class="zh" data-tk="!culture.zh">手勢會因文化不同，意思也不同。</div>
+ <p class="dim" data-tk="!culture.reminder">文化提醒：這些是<b>部分地區、部分情境</b>可能出現的理解，不代表每個當地人都這樣想；年齡、世代與關係也會影響。不確定時，先觀察、開口詢問，不要急著模仿。</p></div>
+ <div class="popnav three"><button onclick="cultureSeqStep(-1)">← 回討論</button>
+ <button onclick="startCultureSeq()">🎲 再抽一組</button>
+ <button onclick="closePop()">完成 ✓</button></div>`;
+ $("overlay").hidden=false;prepPop("culturePop")}
+function cultureSeqStep(d){
+ if(popKind==="cultureSeq")openCultureSeq(culturePos+d);
+ else if(popKind==="cultureDiscuss"){if(d>0){if(cultureDiscussRevealed)openCultureSummary()}else if(d<0)openCultureSeq(cultureDraw.length-1)}
+ else if(popKind==="cultureSummary"&&d<0)openCultureDiscuss(true)}
+function revealCulture(){
+ if(popKind==="cultureSeq")openCultureSeq(culturePos,true);
+ else if(popKind==="culture")openCulture(popI,true)}
+function reopenCultureCurrent(i){
+ if(popKind==="cultureSeq")openCultureSeq(culturePos,popRevealed);
+ else openCulture(i,popRevealed)}
 function pickCultureImage(i){if(!confirm("換圖提醒：請選沒有答案文字的圖片，學生才不會先看到答案。\n\n確定要選圖嗎？"))return;
  const inp=$("cultureImgInput");if(inp)inp.click()}
 function compressCultureImage(file){return new Promise((resolve,reject)=>{
@@ -1250,12 +1330,12 @@ async function handleCultureImage(input,i){const file=input.files&&input.files[0
  if(msg)msg.textContent="圖片處理中…";
  try{const out=await compressCultureImage(file);
   normCultureImages();state.cultureImages[CULTURE_IDS[i]]=out.dataUrl;
-  localSet("gestureState",state);saveState();render();openCulture(i,popRevealed);
+  localSet("gestureState",state);saveState();render();reopenCultureCurrent(i);
   const m2=$("cultureImgMsg");if(m2)m2.textContent="✓ 已換圖（約"+Math.max(1,Math.round(out.size/1024))+"KB），保存中…";
  }catch(e){const m2=$("cultureImgMsg");
   if(m2)m2.textContent="換圖失敗：無法讀取這張圖片，請換 JPG／PNG／WebP 再試。原圖未改變。"}}
 function restoreCultureImage(i){normCultureImages();delete state.cultureImages[CULTURE_IDS[i]];
- localSet("gestureState",state);saveState();render();openCulture(i,popRevealed);
+ localSet("gestureState",state);saveState();render();reopenCultureCurrent(i);
  const m=$("cultureImgMsg");if(m)m.textContent="✓ 已還原原圖，保存中…"}
 function openBrain(){popKind="brain";$("pop").className="pop brainPop";
  $("pop").innerHTML=`<button class="x" onclick="closePop()" aria-label="關閉大圖">×</button>
@@ -1319,6 +1399,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();
  if(!$("overlay").hidden&&(popKind==="gestureSeq"||popKind==="gestureThink"||popKind==="gestureFinal")){
   if(e.key==="ArrowRight"&&popKind!=="gestureFinal")seqStep(1);
   if(e.key==="ArrowLeft")seqStep(-1);return}
+ if(!$("overlay").hidden&&(popKind==="cultureSeq"||popKind==="cultureDiscuss"||popKind==="cultureSummary")){
+  if(e.key==="ArrowRight"&&popKind!=="cultureSummary")cultureSeqStep(1);
+  if(e.key==="ArrowLeft")cultureSeqStep(-1);return}
  if(!$("overlay").hidden&&(popKind==="gesture"||popKind==="culture"||popKind==="params")){
   const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
   const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
@@ -1331,6 +1414,9 @@ $("overlay").addEventListener("touchend",e=>{if(touchX===null)return;
  if(popKind==="gestureSeq"||popKind==="gestureThink"||popKind==="gestureFinal"){
   if(dx<-45&&popKind!=="gestureFinal")seqStep(1);
   if(dx>45)seqStep(-1);return}
+ if(popKind==="cultureSeq"||popKind==="cultureDiscuss"||popKind==="cultureSummary"){
+  if(dx<-45&&popKind!=="cultureSummary")cultureSeqStep(1);
+  if(dx>45)cultureSeqStep(-1);return}
  if(popKind!=="gesture"&&popKind!=="culture"&&popKind!=="params")return;
  const len=popKind==="gesture"?GESTURES.length:popKind==="culture"?CULTURES.length:PARAMS.length;
  const open=popKind==="gesture"?openGesture:popKind==="culture"?openCulture:openParams;
@@ -1347,7 +1433,7 @@ function applyGestureCloud(raw){const d=fbMap(raw,false);
   state=Object.assign(state,d);if(keepVideo!==null)state.videoUrl=keepVideo;
   if(typeof state.videoUrl!=="string")state.videoUrl=DEFAULT_VIDEO;
   if(!state.texts||typeof state.texts!=="object")state.texts={};
-  normGestureSeq();normCultureImages();normTabOrder();migrateTabLabels();migrateStartIntro();migrateVsEntry();migrateCultureIntro();
+  normGestureSeq();normCultureSeq();normCultureImages();normTabOrder();migrateTabLabels();migrateStartIntro();migrateVsEntry();migrateCultureIntro();migrateCultureDiscuss();
   localSet("gestureState",state);if(!videoEditing&&!editing&&!reminderEditing)render()}}
 /* 教室版先等教室清單確認本教室沒被刪除，才初始化/複製與載入；
    載入失敗重試幾次，期間編輯先存本機、不寫雲端教室鍵。 */
