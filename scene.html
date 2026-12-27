@@ -180,6 +180,26 @@ body.hideZh .lineModal .bigZh{display:none}
 .aliasEditor .rn-delete:hover{background:linear-gradient(135deg,#fff7f9,#fbdde6);color:#843047}
 .aliasEditor .rn-delete:disabled,.aliasEditor input:disabled{opacity:.55;cursor:wait}
 @media(max-width:640px){.aliasEditor .rn-delete{height:39px;padding:0 10px}.aliasEditor .aliasRow input{height:39px}}
+/* 簡潔三列（2026-12-27）：教室/班級/組別各一列，標籤＋橫捲膠囊＋列尾＋/✏️圖示膠囊，
+   取代原本6列；編輯區展開才顯示改名/刪除/重新複製。 */
+.groupBar{padding:7px 10px}
+.groupBar>.selectorRow{margin-top:4px;gap:6px}
+.groupBar>.selectorRow:first-child{margin-top:0}
+.groupBar .barLabel{flex:0 0 34px;font-size:12.5px;text-align:center}
+.roomChips,.classChips,.groupChips{flex:1 1 auto;padding:0 1px;
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);
+ mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+.selectorRow .iconBtn{flex:0 0 auto;width:38px;padding:0!important;border-radius:999px;
+ border:1.5px solid #eccdb4;background:rgba(255,255,255,.78);color:#a85a34;
+ font-weight:900;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.selectorRow .iconBtn:hover{background:#fff;border-color:#e0aa7e}
+.selectorRow .iconBtn:focus-visible{outline:3px solid #a85a34;outline-offset:2px}
+.selectorRow .iconSwitch{width:auto;padding:0 9px!important;gap:4px!important}
+#recopyRoomBtn{margin-top:8px}
+#groupSaveMsg{display:block;margin-top:6px}
+#groupSaveMsg:empty{display:none}
+@media(max-width:640px){.groupBar{padding:7px 9px}.groupBar .barLabel{flex-basis:32px;font-size:12px}
+ .selectorRow .iconBtn{width:36px}.selectorRow .iconSwitch{width:auto;padding:0 8px!important}}
 
 /* 背景漸層自選（2026-12-27，比照第7冊單元/butterfly 模板）：只做顏色＋方向、不加飄落效果；
    預設「本頁色系」維持本頁原背景；保存在這台裝置 sceneBg，不進雲端、不分教室。 */
@@ -261,13 +281,13 @@ function syncEditSwitch(btn,label,on,note){if(!btn)return;btn.classList.add("edi
 <div class="titleCard"><h1>生活情境手語短劇</h1>
 <p class="sub">3–4 人一組・每個人都要入鏡打手語<br>手機放腳架或桌上，全組一起拍</p></div>
 <div class="groupBar">
-<div class="selectorRow"><div class="barLabel">👩‍🏫 教室</div><div class="roomChips" id="roomChips"><button class="on" aria-current="true" onclick="location.href='scene.html'"><span class="rpName">共用版</span></button><button onclick="location.href='scene.html?room=1'"><span class="rpName">教室 1</span></button><button onclick="location.href='scene.html?room=2'"><span class="rpName">教室 2</span></button><button onclick="location.href='scene.html?room=3'"><span class="rpName">教室 3</span></button><button onclick="location.href='scene.html?room=4'"><span class="rpName">教室 4</span></button></div></div>
-<div class="groupTools"><button class="smallBtn" id="addRoomBtn">＋ 增加教室</button><button class="smallBtn" id="editRoomsBtn" class="edit-switch" role="switch" aria-checked="false">編輯教室名稱／刪除</button><button class="smallBtn" id="recopyRoomBtn" hidden>重新複製共用版</button></div>
+<div class="selectorRow"><div class="barLabel">教室</div><div class="roomChips" id="roomChips"><button class="on" aria-current="true" onclick="location.href='scene.html'"><span class="rpName">共用版</span></button><button onclick="location.href='scene.html?room=1'"><span class="rpName">教室 1</span></button><button onclick="location.href='scene.html?room=2'"><span class="rpName">教室 2</span></button><button onclick="location.href='scene.html?room=3'"><span class="rpName">教室 3</span></button><button onclick="location.href='scene.html?room=4'"><span class="rpName">教室 4</span></button></div><button type="button" class="smallBtn iconBtn" id="addRoomBtn" aria-label="增加教室" title="增加教室">＋</button><button type="button" class="smallBtn iconBtn iconSwitch edit-switch" id="editRoomsBtn" role="switch" aria-checked="false" aria-label="編輯教室名稱／刪除開關，目前未編輯" title="編輯教室名稱／刪除">✏️</button></div>
 <div class="aliasEditor" id="roomEditor"></div>
-<div class="selectorRow"><div class="barLabel">🏫 班級</div><div class="classChips" id="classChips"><button class="on" aria-current="true">第 1 班</button></div></div>
-<div class="selectorRow"><div class="barLabel">🙋 組別</div><div class="groupChips" id="groupChips"><button class="on" aria-current="true">第 1 組</button><button onclick="location.href='scene.html?class=1&amp;group=2'">第 2 組</button><button onclick="location.href='scene.html?class=1&amp;group=3'">第 3 組</button><button onclick="location.href='scene.html?class=1&amp;group=4'">第 4 組</button></div></div>
-<div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn edit-switch" id="aliasBtn" role="switch" aria-checked="false">編輯班名／組名／刪除</button><span id="groupSaveMsg"></span></div>
-<div class="aliasEditor" id="aliasEditor"></div></div>
+<button type="button" class="smallBtn" id="recopyRoomBtn" hidden>重新複製共用版</button>
+<div class="selectorRow"><div class="barLabel">班級</div><div class="classChips" id="classChips"><button class="on" aria-current="true">第 1 班</button></div><button type="button" class="smallBtn iconBtn" id="addClassBtn" aria-label="增加班級" title="增加班級">＋</button><button type="button" class="smallBtn iconBtn iconSwitch edit-switch" id="aliasBtn" role="switch" aria-checked="false" aria-label="編輯班名／組名／刪除開關，目前未編輯" title="編輯班名／組名／刪除">✏️</button></div>
+<div class="selectorRow"><div class="barLabel">組別</div><div class="groupChips" id="groupChips"><button class="on" aria-current="true">第 1 組</button><button onclick="location.href='scene.html?class=1&amp;group=2'">第 2 組</button><button onclick="location.href='scene.html?class=1&amp;group=3'">第 3 組</button><button onclick="location.href='scene.html?class=1&amp;group=4'">第 4 組</button></div><button type="button" class="smallBtn iconBtn" id="addGroupBtn" aria-label="增加組別" title="增加組別">＋</button><button type="button" class="smallBtn iconBtn iconSwitch edit-switch" id="aliasBtn2" role="switch" aria-checked="false" aria-label="編輯班名／組名／刪除開關，目前未編輯" title="編輯班名／組名／刪除">✏️</button></div>
+<div class="aliasEditor" id="aliasEditor"></div>
+<div id="groupSaveMsg" role="status"></div></div>
 <div class="tabs">
 <button data-tab="draw" class="on">🎲 抽情境</button>
 <button data-tab="script">🎭 情境劇本</button>
@@ -656,14 +676,29 @@ async function persistRoomNamesNow(){clearTimeout(roomNamesTimer);
 function updateRoomChipsText(){document.querySelectorAll("[data-room]").forEach(b=>{
  const t=roomLabel(b.dataset.room);b.title=t;
  const sp=b.querySelector(".rpName");if(sp)sp.textContent=t})}
+function syncIconSwitch(btn,label,on){if(!btn)return;btn.classList.add("edit-switch");
+ btn.setAttribute("role","switch");btn.setAttribute("aria-checked",on?"true":"false");
+ const t=label+"開關，目前"+(on?"編輯中":"未編輯")+"；關閉時完成編輯（邊打邊保存）";
+ btn.setAttribute("aria-label",t);btn.title=t;
+ btn.innerHTML='✏️<span class="es-track" aria-hidden="true"><span class="es-knob"></span></span>'}
+function syncAliasSwitches(on){syncIconSwitch($("aliasBtn"),"編輯班名／組名／刪除",on);
+ syncIconSwitch($("aliasBtn2"),"編輯班名／組名／刪除",on)}
+/* ✓成功訊息短暫顯示後自動收起，選擇區維持三列簡潔；錯誤/提醒訊息保留 */
+(()=>{const m=$("groupSaveMsg");if(!m||!window.MutationObserver)return;let t=0;
+ new MutationObserver(()=>{clearTimeout(t);const v=m.textContent;
+  if(v&&v.startsWith("✓"))t=setTimeout(()=>{if(m.textContent===v)m.textContent=""},2500)}).observe(m,{childList:true,characterData:true,subtree:true})})();
+function scrollChipIntoView(box){if(!box)return;const cur=box.querySelector("button.on");if(!cur)return;
+ const l=cur.offsetLeft,r=l+cur.offsetWidth;
+ if(l<box.scrollLeft)box.scrollLeft=Math.max(0,l-4);
+ else if(r>box.scrollLeft+box.clientWidth)box.scrollLeft=r-box.clientWidth+26}
 function renderRoomBar(){const pick=$("roomChips");if(!pick)return;
  pick.innerHTML=["",...roomList()].map(r=>`<button data-room="${r}" class="${ROOM===r?"on":""}"${ROOM===r?' aria-current="true"':""} title="${esc(roomLabel(r))}"><span class="rpName">${esc(roomLabel(r))}</span></button>`).join("");
  pick.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>{
   if(b.dataset.room===ROOM)return; /* 已在這間教室，不重載 */
   location.href=b.dataset.room?`scene.html?room=${b.dataset.room}`:"scene.html"});
- const cur=pick.querySelector("button.on");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
- syncEditSwitch($("editRoomsBtn"),"編輯教室名稱／刪除",editingRoomNames,"關閉時完成編輯（邊打邊保存）");
- $("recopyRoomBtn").hidden=!ROOM;
+ scrollChipIntoView(pick);
+ syncIconSwitch($("editRoomsBtn"),"編輯教室名稱／刪除",editingRoomNames);
+ $("recopyRoomBtn").hidden=!ROOM||!editingRoomNames;
  const ed=$("roomEditor");
  ed.classList.toggle("on",editingRoomNames);
  ed.innerHTML=editingRoomNames?`<p class="roomNote">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存；刪除教室會一併清除該教室的劇本、班級與組別資料，無法復原；共用版不可刪除。</p>`
@@ -771,6 +806,7 @@ function renderClassBar(){
   const g=+b.dataset.g;
   if(g===GROUP_ID)return; /* 已在這組，不重載 */
   location.href=sceneUrl(cc,g)});
+ scrollChipIntoView($("classChips"));scrollChipIntoView($("groupChips"));
 }
 function renderGroupBar(){renderClassBar()}
 function renderAliasEditor(){
@@ -1074,7 +1110,7 @@ $("addClassBtn").onclick=()=>{
  classRegistry.classes.push(next);
  classRegistry.groups[next]=[1,2,3,4]; classRegistry.groupNames[next]={};
  saveRegistry();renderClassBar();renderAliasEditor();renderOverview();
- $("aliasEditor").classList.add("on");syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",true,"關閉時完成編輯（邊打邊保存）");
+ $("aliasEditor").classList.add("on");syncAliasSwitches(true);
  $("groupSaveMsg").textContent=`已增加${classLabel(next)}，點上方班級進入`;
  const inp=document.querySelector(`[data-class-alias="${next}"]`);if(inp)inp.focus()};
 $("addGroupBtn").onclick=()=>{
@@ -1085,10 +1121,11 @@ $("addGroupBtn").onclick=()=>{
  const next=Math.max(0,...usedG)+1;
  if(next>20){$("groupSaveMsg").textContent="組別編號已用完（每班最多 20 組，刪除的編號不重用）";return}
  classRegistry.groups[cc].push(next);saveRegistry();renderClassBar();renderAliasEditor();renderOverview();
- $("aliasEditor").classList.add("on");syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",true,"關閉時完成編輯（邊打邊保存）");
+ $("aliasEditor").classList.add("on");syncAliasSwitches(true);
  const inp=document.querySelector(`[data-alias="${next}"]`);if(inp)inp.focus()};
-$("aliasBtn").onclick=()=>{renderAliasEditor();$("aliasEditor").classList.toggle("on");syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",$("aliasEditor").classList.contains("on"),"關閉時完成編輯（邊打邊保存）")};
-syncEditSwitch($("aliasBtn"),"編輯班名／組名／刪除",false,"關閉時完成編輯（邊打邊保存）");syncModalEditBtns();
+const toggleAliasEditor=()=>{renderAliasEditor();$("aliasEditor").classList.toggle("on");syncAliasSwitches($("aliasEditor").classList.contains("on"))};
+$("aliasBtn").onclick=toggleAliasEditor;$("aliasBtn2").onclick=toggleAliasEditor;
+syncAliasSwitches(false);syncModalEditBtns();
 $("ovRefresh").onclick=loadClassesCloud;
 $("ovPdfBtn").onclick=()=>exportScenePdf();
 function rolesFor(s){return groupN===4?s.roles.slice(0,4):s.roles.slice(0,3)}
