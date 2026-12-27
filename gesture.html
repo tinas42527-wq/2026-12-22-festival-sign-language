@@ -194,16 +194,22 @@ main{width:100%}
 .paramNav{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:stretch;gap:7px;margin-top:9px}
 .paramNav button{flex:1 1 0;min-width:0;border:2px solid #c8ecd8;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#1f6f57;border-radius:999px;padding:7px 5px;font-weight:900;font-size:clamp(12px,3.4vw,13.5px);line-height:1.3;white-space:nowrap;cursor:pointer;font-family:inherit}
 .paramNav>span{flex:0 0 auto;align-self:center;white-space:nowrap}
-.seqbar{margin:11px 0 2px;padding:10px 12px;border:2px solid #e0f5e9;border-radius:15px;background:linear-gradient(135deg,#fbfffc,#eefaf2)}
-.seqbar .seqrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seqbar .seqlabel{font-weight:900;color:#3e4377;font-size:14px;margin-right:2px}
-.seqbar .seqpill{border:1.5px solid #c8ecd8;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#1f6f57;border-radius:999px;padding:5px 11px;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}
-.seqbar .seqpill.on{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0;color:#333876}
-.seqbar input[type=number]{width:66px;padding:6px 9px;border:2px solid #c8ecd8;border-radius:999px;font-size:14.5px;font-weight:800;font-family:inherit;color:#3e4377;background:linear-gradient(150deg,#ffffff,#e0f5e9);outline:none;text-align:center}
-.seqbar .sequnit{color:#55657c;font-size:13.5px;font-weight:800}
-.seqbar .btn{padding:7px 14px;font-size:14px}
-.seqbar .seqedit{margin-left:auto}
+.startHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.startHead h2{margin:0}
+.startHead .startVideoBtn{flex:0 0 auto;white-space:nowrap}
+.startIntro{margin:6px 0 0;font-size:14.5px;line-height:1.6}
+.seqbar{margin:12px 0 0;padding-top:11px;border-top:1.5px dashed #c8ecd8}
+.seqbar .seqrow{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
+.seqbar .seqrow+.seqrow{margin-top:8px}
+.seqbar .seqlabel{font-weight:900;color:#3e4377;font-size:14px;margin-right:2px;white-space:nowrap}
+.seqbar .seqpill{flex:1 1 0;min-width:0;border:1.5px solid #c8ecd8;background:linear-gradient(135deg,#eefaf2,#cdeedd);color:#1f6f57;border-radius:999px;padding:0 4px;font-weight:900;cursor:pointer;font-family:inherit}
+.seqbar .seqcustom{display:flex;align-items:center;gap:6px;min-width:0}
+.seqbar input[type=number]{width:64px;height:var(--ctl-h);box-sizing:border-box;padding:0 6px;border:1.5px solid #c8ecd8;border-radius:999px;font-size:14px;font-weight:800;font-family:inherit;color:#3e4377;background:linear-gradient(150deg,#ffffff,#e0f5e9);outline:none;text-align:center}
+.seqbar .sequnit{color:#55657c;font-size:12.5px;font-weight:800;white-space:nowrap}
+.seqbar .seqgo{margin-left:auto;flex:0 0 auto}
+.seqbar .seqedits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .seqbar textarea{margin-top:10px}
+@media(max-width:380px){.seqbar .seqlabel{font-size:13px}.seqbar .sequnit{font-size:11.5px}.seqbar input[type=number]{width:56px}.startIntro{font-size:14px}.startHead h2{font-size:17px;white-space:nowrap}.startHead .startVideoBtn{padding-left:9px;padding-right:9px}}
 .seqprog{height:9px;border-radius:99px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);overflow:hidden;margin:4px 34px 2px}
 .seqprog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a9e8c6,#a9e8c6);transition:width .25s}
 .seqcount{display:inline-block;border-radius:999px;padding:3px 11px;background:linear-gradient(150deg,#fbfffc,#e0f5e9);color:#1f6f57;font-weight:900;font-size:13.5px}
@@ -652,7 +658,7 @@ function renderEditBar(){const bar=$("editBar");if(!bar)return;
    <button class="editbtn" onclick="restoreTexts(true)">還原全部文字</button>
    <button type="button" class="editbtn edit-switch" ${esAttrs("編輯文字",true,"關閉時完成編輯（邊打邊保存）")} onclick="toggleEdit()">${esHtml("編輯文字",true)}</button>`
  :`<button type="button" class="editbtn edit-switch" ${esAttrs("編輯文字",false,"關閉時完成編輯（邊打邊保存）")} onclick="toggleEdit()">${esHtml("編輯文字",false)}</button>`}
-function toggleEdit(){editing=!editing;if(!editing){videoEditing=false;videoAnswerShown=false;saveState()}render()}
+function toggleEdit(){editing=!editing;if(!editing){videoEditing=false;videoAnswerShown=false;reminderEditing=false;saveState()}render()}
 const RESTORE_RE={video:/^(video:|videoPop:|video\.)/,start:/^(start[.:]|gesturePop:|gestureSeqPop:|gestureFinalPop:|gestureFinal\.|gesture\d+\.)/,
  vs:/^vs[:.]/,culture:/^(culture:|culturePop:|culture\d+\.)/,
  brain:/^(brain:|brainPop:|brainInfo:|brain\.)/,
@@ -873,18 +879,17 @@ function editVideo(v){state.videoUrl=v;saveState();refreshVideoPreview()}
 function clearVideo(){state.videoUrl="";saveState();const input=$("videoUrlInput");if(input)input.value="";refreshVideoPreview()}
 function restoreVideo(){state.videoUrl=DEFAULT_VIDEO;saveState();const input=$("videoUrlInput");if(input)input.value=DEFAULT_VIDEO;refreshVideoPreview()}
 function pageStart(){return `<section class="page on"><div class="card">
-<h2>義式手勢猜一猜</h2>
-<p class="dim" data-tk="!start.intro">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。</p>
-<div class="row" style="margin:12px 0 2px"><button class="btn blue" onclick="openVideo()">▶ 大畫面播放義式標配影片</button></div>
+<div class="startHead"><h2>義式手勢猜一猜</h2><button class="btn blue startVideoBtn" onclick="openVideo()">▶ 義式標配影片</button></div>
+<p class="dim startIntro" data-tk="!start.intro">義大利人說話時，手常常一起「說話」。最有名的「義式標配」是五指捏合、上下晃動——重點不是固定翻譯，而是<b>配合口語、表情與情境</b>，把疑問、不耐或強調放大。</p>
 <div class="seqbar" data-noedit>
  <div class="seqrow"><span class="seqlabel">🎲 老師出題</span>
  ${[3,5,8].map(n=>`<button class="seqpill ${state.gestureCount===n?"on":""}" onclick="setGestureCount(${n})">${n} 題</button>`).join("")}
- <button class="seqpill ${state.gestureCount==="all"?"on":""}" onclick="setGestureCount('all')">全部</button>
- <input type="number" min="1" max="${GESTURES.length}" value="${state.gestureCount==="all"?GESTURES.length:state.gestureCount}" aria-label="自訂題目數量" onchange="setGestureCount(this.value)"><span class="sequnit">題（共 ${GESTURES.length} 張）</span>
- <button class="btn" onclick="startGestureSeq()">隨機出題 →</button>
- <button type="button" class="editbtn seqedit edit-switch" ${esAttrs("編輯想一想",reminderEditing==="think","關閉時完成編輯（邊打邊保存）")} onclick="toggleFinalEdit('think')">${esHtml("編輯想一想",reminderEditing==="think")}</button>
- <button type="button" class="editbtn seqedit edit-switch" ${esAttrs("編輯老師提醒",reminderEditing==="reminder","關閉時完成編輯（邊打邊保存）")} onclick="toggleFinalEdit('reminder')">${esHtml("編輯老師提醒",reminderEditing==="reminder")}</button></div>
- <div id="reminderEdit" ${reminderEditing?"":"hidden"}>
+ <button class="seqpill ${state.gestureCount==="all"?"on":""}" onclick="setGestureCount('all')">全部</button></div>
+ <div class="seqrow"><span class="seqcustom"><input type="number" min="1" max="${GESTURES.length}" value="${state.gestureCount==="all"?GESTURES.length:state.gestureCount}" aria-label="自訂題目數量" onchange="setGestureCount(this.value)"><span class="sequnit">題（共 ${GESTURES.length} 張）</span></span>
+ <button class="btn seqgo" onclick="startGestureSeq()">隨機出題 →</button></div>
+ ${editing?`<div class="seqedits"><button type="button" class="editbtn edit-switch" ${esAttrs("編輯想一想",reminderEditing==="think","關閉時完成編輯（邊打邊保存）")} onclick="toggleFinalEdit('think')">${esHtml("編輯想一想",reminderEditing==="think")}</button>
+ <button type="button" class="editbtn edit-switch" ${esAttrs("編輯老師提醒",reminderEditing==="reminder","關閉時完成編輯（邊打邊保存）")} onclick="toggleFinalEdit('reminder')">${esHtml("編輯老師提醒",reminderEditing==="reminder")}</button></div>`:""}
+ <div id="reminderEdit" ${editing&&reminderEditing?"":"hidden"}>
   <label class="f">${reminderEditing==="think"?"猜完最後一題後，第一個彈窗「想一想」（邊打邊保存到雲端）":"看完想一想後，第二個彈窗「老師提醒」（邊打邊保存到雲端）"}</label>
   <textarea rows="3" oninput="state.${reminderEditing==="think"?"gestureThink":"gestureReminder"}=this.value;saveState()">${esc(reminderEditing==="think"?state.gestureThink:state.gestureReminder)}</textarea>
   <div class="row" style="margin-top:8px"><button class="editbtn" onclick="restoreFinal('${reminderEditing==="think"?"think":"reminder"}')">還原預設</button></div>
