@@ -158,6 +158,26 @@ body.hideZh .lineModal .bigZh{display:none}
 
 /* 單一色系：重複元件同色系深淺交替（選取／答對答錯狀態不變） */
 #scGrid>.scard:nth-child(4n+1),.check:nth-child(4n+1),.ovCard:nth-child(4n+1){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}#scGrid>.scard:nth-child(4n+2),.check:nth-child(4n+2),.ovCard:nth-child(4n+2){background:linear-gradient(150deg,#fffaf5,#ffd9bf)}#scGrid>.scard:nth-child(4n+3),.check:nth-child(4n+3),.ovCard:nth-child(4n+3){background:linear-gradient(150deg,#fffaf5,#ffe9d9)}#scGrid>.scard:nth-child(4n+4),.check:nth-child(4n+4),.ovCard:nth-child(4n+4){background:linear-gradient(150deg,#fffaf5,#ffd9bf)}.tabs>button:not(.on):nth-child(4n+1),.seg>button:not(.on):nth-child(4n+1),.groupChips>button:not(.on):nth-child(4n+1),.classChips>button:not(.on):nth-child(4n+1){background:linear-gradient(135deg,#fff1e6,#ffdec7)}.tabs>button:not(.on):nth-child(4n+2),.seg>button:not(.on):nth-child(4n+2),.groupChips>button:not(.on):nth-child(4n+2),.classChips>button:not(.on):nth-child(4n+2){background:linear-gradient(135deg,#fff1e6,#ffd9bf)}.tabs>button:not(.on):nth-child(4n+3),.seg>button:not(.on):nth-child(4n+3),.groupChips>button:not(.on):nth-child(4n+3),.classChips>button:not(.on):nth-child(4n+3){background:linear-gradient(135deg,#fff1e6,#ffdec7)}.tabs>button:not(.on):nth-child(4n+4),.seg>button:not(.on):nth-child(4n+4),.groupChips>button:not(.on):nth-child(4n+4),.classChips>button:not(.on):nth-child(4n+4){background:linear-gradient(135deg,#fff1e6,#ffd9bf)}
+/* 第7冊教室模板（2026-12-27）：班級/組別膠囊與增加/編輯/刪除同高同字級，
+   單列橫向捲動；選中深色漸層＋白字＋✓（蜜桃頁用深蜜桃色系，不撞色） */
+.classChips button,.groupChips button,.groupTools .smallBtn{box-sizing:border-box!important;height:32px!important;min-height:32px!important;padding:0 13px!important;margin:0!important;line-height:1!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:640px){.classChips button,.groupChips button,.groupTools .smallBtn{height:30px!important;min-height:30px!important;padding:0 12px!important;font-size:13.5px!important}}
+.classChips button:not(.on),.groupChips button:not(.on){background:rgba(255,255,255,.78)!important;border:1.5px solid #eccdb4!important;color:#6b5a4a!important;font-weight:600!important;box-shadow:none!important;position:relative}
+.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:#ffffff!important;border-color:#e0aa7e!important;color:#333876!important}
+.classChips button.on,.groupChips button.on{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;border:2px solid #6e3418!important;color:#ffffff!important;font-weight:900!important;box-shadow:0 5px 16px rgba(122,63,29,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;position:relative}
+.classChips button.on::before,.groupChips button.on::before{content:"✓";flex:0 0 auto;margin-right:6px;font-size:14px;font-weight:900;line-height:1;color:#ffffff}
+.classChips button.on:hover,.groupChips button.on:hover{background:linear-gradient(120deg,#8a3f16 0%,#a85a34 55%,#7a3f1d 100%)!important;color:#ffffff!important}
+.classChips button:focus-visible,.groupChips button:focus-visible,.groupTools .smallBtn:focus-visible{outline:3px solid #a85a34!important;outline-offset:2px}
+.classChips button::after,.groupChips button::after{content:"";position:absolute;inset:-7px -2px;border-radius:999px}
+@media(hover:none){.classChips button:not(.on):hover,.groupChips button:not(.on):hover{background:rgba(255,255,255,.78)!important}}
+.selectorRow{margin-top:6px}.groupTools{margin-top:6px;gap:6px}
+.aliasEditor .aliasRow{display:flex;gap:7px;align-items:flex-end}
+.aliasEditor .aliasRow .aliasField{flex:1;min-width:0}
+.aliasEditor .aliasRow input{height:40px;box-sizing:border-box}
+.aliasEditor .rn-delete{flex:0 0 auto;height:40px;padding:0 11px;border-radius:12px;border:1px solid #efc3cf;background:linear-gradient(135deg,#ffffff,#fdeef2);color:#9c3d55;font-family:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(156,61,85,.08)}
+.aliasEditor .rn-delete:hover{background:linear-gradient(135deg,#fff7f9,#fbdde6);color:#843047}
+.aliasEditor .rn-delete:disabled,.aliasEditor input:disabled{opacity:.55;cursor:wait}
+@media(max-width:640px){.aliasEditor .rn-delete{height:39px;padding:0 10px}.aliasEditor .aliasRow input{height:39px}}
 </style></head><body><a href="portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #ffb98a;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,233,217,.86));color:#a85a34;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:0 3px 10px rgba(62,67,119,.10);position:relative;z-index:50">←回總入口</a><main>
 <img decoding="async" class="heroImg" id="heroImg" alt="生活情境手語短劇">
 <div class="titleCard"><h1>生活情境手語短劇</h1>
@@ -165,7 +185,7 @@ body.hideZh .lineModal .bigZh{display:none}
 <div class="groupBar"><div class="groupNow" id="groupNow"></div>
 <div class="selectorRow"><div class="barLabel">🏫 班級</div><div class="classChips" id="classChips"></div></div>
 <div class="selectorRow"><div class="barLabel">🙋 組別</div><div class="groupChips" id="groupChips"></div></div>
-<div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn" id="aliasBtn">✏️ 編輯班名／組名</button><span id="groupSaveMsg"></span></div>
+<div class="groupTools"><button class="smallBtn" id="addClassBtn">＋ 增加班級</button><button class="smallBtn" id="addGroupBtn">＋ 增加組別</button><button class="smallBtn" id="aliasBtn">✏️ 編輯班名／組名／刪除</button><span id="groupSaveMsg"></span></div>
 <div class="aliasEditor" id="aliasEditor"></div></div>
 <div class="tabs">
 <button data-tab="draw" class="on">🎲 抽情境</button>
@@ -432,30 +452,59 @@ const _params=new URLSearchParams(location.search);
 const CLASS_ID=(()=>{const v=parseInt(_params.get("class"),10);return v>=1&&v<=50?v:null})();
 const GROUP_ID=(()=>{const v=parseInt(_params.get("group"),10);return v>=1&&v<=20?v:null})();
 let memberNames=["","","",""], assignRoles=null, checkState=[];
-let classRegistry={classes:[1],classNames:{},groups:{1:[1,2,3,4]},groupNames:{1:{}},ts:0};
+let classRegistry={classes:[1],classNames:{},groups:{1:[1,2,3,4]},groupNames:{1:{}},deletedClasses:{},deletedGroups:{},ts:0};
+let deletingKey="";
 let classesCloud={}, localGroupTs=0, migratedLegacy=false;
 let groupSaveTimer=null, registrySaveTimer=null;
 function currentClass(){return CLASS_ID||1}
+function cleanTombstones(src,max){
+ const out={};
+ if(src&&typeof src==="object"&&!Array.isArray(src))Object.entries(src).forEach(([k,ts])=>{
+  const n=Number(k); if(Number.isInteger(n)&&n>=1&&n<=max)out[n]=Number(ts)||Date.now();});
+ return out;
+}
 function ensureRegistryShape(){
  const uniq=a=>[...new Set((a||[]).map(Number).filter(n=>n>=1))].sort((x,y)=>x-y);
- classRegistry.classes=uniq(classRegistry.classes).filter(n=>n<=50);
+ classRegistry.deletedClasses=cleanTombstones(classRegistry.deletedClasses,50);
+ classRegistry.deletedGroups=(classRegistry.deletedGroups&&typeof classRegistry.deletedGroups==="object"&&!Array.isArray(classRegistry.deletedGroups))?classRegistry.deletedGroups:{};
+ Object.keys(classRegistry.deletedGroups).forEach(c=>{
+  classRegistry.deletedGroups[c]=cleanTombstones(classRegistry.deletedGroups[c],20);});
+ classRegistry.classes=uniq(classRegistry.classes).filter(n=>n<=50&&!classRegistry.deletedClasses[n]);
  if(!classRegistry.classes.length)classRegistry.classes=[1];
  classRegistry.classNames=classRegistry.classNames||{};
+ Object.keys(classRegistry.classNames).forEach(c=>{if(classRegistry.deletedClasses[c])delete classRegistry.classNames[c];});
  classRegistry.groups=classRegistry.groups||{}; classRegistry.groupNames=classRegistry.groupNames||{};
- if(CLASS_ID&&!classRegistry.classes.includes(CLASS_ID))classRegistry.classes.push(CLASS_ID),classRegistry.classes.sort((x,y)=>x-y);
+ if(CLASS_ID&&!classRegistry.deletedClasses[CLASS_ID]&&!classRegistry.classes.includes(CLASS_ID))classRegistry.classes.push(CLASS_ID),classRegistry.classes.sort((x,y)=>x-y);
  classRegistry.classes.forEach(c=>{
-  classRegistry.groups[c]=uniq(classRegistry.groups[c]).filter(n=>n<=20);
-  if(!classRegistry.groups[c].length)classRegistry.groups[c]=[1,2,3,4];
-  classRegistry.groupNames[c]=classRegistry.groupNames[c]||{}});
+  const delG=classRegistry.deletedGroups[c]||{};
+  classRegistry.groups[c]=uniq(classRegistry.groups[c]).filter(n=>n<=20&&!delG[n]);
+  if(!classRegistry.groups[c].length)classRegistry.groups[c]=[1,2,3,4].filter(n=>!delG[n]);
+  if(!classRegistry.groups[c].length)classRegistry.groups[c]=[1];
+  classRegistry.groupNames[c]=classRegistry.groupNames[c]||{};
+  Object.keys(classRegistry.groupNames[c]).forEach(g=>{if(delG[g])delete classRegistry.groupNames[c][g];});});
  const cc=currentClass();
- if(GROUP_ID&&!classRegistry.groups[cc].includes(GROUP_ID))classRegistry.groups[cc].push(GROUP_ID),classRegistry.groups[cc].sort((x,y)=>x-y);
+ if(GROUP_ID&&classRegistry.groups[cc]&&!((classRegistry.deletedGroups[cc]||{})[GROUP_ID])&&!classRegistry.groups[cc].includes(GROUP_ID))classRegistry.groups[cc].push(GROUP_ID),classRegistry.groups[cc].sort((x,y)=>x-y);
+}
+function currentDeleted(){
+ return !!(classRegistry.deletedClasses&&classRegistry.deletedClasses[currentClass()])
+  ||!!(GROUP_ID&&classRegistry.deletedGroups&&classRegistry.deletedGroups[currentClass()]
+      &&classRegistry.deletedGroups[currentClass()][GROUP_ID]);
+}
+function redirectIfDeleted(){
+ if(!currentDeleted())return false;
+ const classGone=!!(classRegistry.deletedClasses&&classRegistry.deletedClasses[currentClass()]);
+ ensureRegistryShape();
+ const target=classGone?(classRegistry.classes[0]||1):currentClass();
+ location.replace(`scene.html?class=${target}`);
+ return true;
 }
 try{const r=JSON.parse(localStorage.getItem("sceneClassRegistry")||"null");
- if(r&&Array.isArray(r.classes)&&r.classes.length)classRegistry={classes:r.classes,classNames:r.classNames||{},groups:r.groups||{},groupNames:r.groupNames||{},ts:r.ts||0};
+ if(r&&Array.isArray(r.classes)&&r.classes.length)classRegistry={classes:r.classes,classNames:r.classNames||{},groups:r.groups||{},groupNames:r.groupNames||{},deletedClasses:r.deletedClasses||{},deletedGroups:r.deletedGroups||{},ts:r.ts||0};
  else{const old=JSON.parse(localStorage.getItem("sceneGroupRegistry")||"null");
   if(old&&Array.isArray(old.groups)&&old.groups.length)
-   classRegistry={classes:[1],classNames:{},groups:{1:old.groups},groupNames:{1:old.names||{}},ts:old.ts||0}}}catch(e){}
+   classRegistry={classes:[1],classNames:{},groups:{1:old.groups},groupNames:{1:old.names||{}},deletedClasses:{},deletedGroups:{},ts:old.ts||0}}}catch(e){}
 ensureRegistryShape();
+redirectIfDeleted();
 // tabs（分頁：一次只顯示一個部分）
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
@@ -471,23 +520,28 @@ function renderClassBar(){
  const cc=currentClass();
  $("groupNow").textContent=GROUP_ID?`${classLabel(cc)}・${groupLabel(GROUP_ID)}`:`${classLabel(cc)}・老師`;
  $("classChips").innerHTML=classRegistry.classes.map(n=>
-  `<button data-c="${n}" class="${cc===n?"on":""}">${esc(classLabel(n))}</button>`).join("");
+  `<button data-c="${n}" class="${cc===n?"on":""}"${cc===n?' aria-current="true"':""}>${esc(classLabel(n))}</button>`).join("");
  document.querySelectorAll("#classChips button").forEach(b=>b.onclick=()=>{
+  if(+b.dataset.c===cc&&!GROUP_ID)return; /* 已在這班老師版，不重載 */
   location.href=`scene.html?class=${b.dataset.c}`});
- const chips=[`<button data-g="" class="${GROUP_ID?"":"on"}">👩‍🏫 老師</button>`]
-  .concat(classRegistry.groups[cc].map(n=>`<button data-g="${n}" class="${GROUP_ID===n?"on":""}">${esc(groupLabel(n))}</button>`));
+ const chips=[`<button data-g="" class="${GROUP_ID?"":"on"}"${GROUP_ID?"":' aria-current="true"'}>👩‍🏫 老師</button>`]
+  .concat(classRegistry.groups[cc].map(n=>`<button data-g="${n}" class="${GROUP_ID===n?"on":""}"${GROUP_ID===n?' aria-current="true"':""}>${esc(groupLabel(n))}</button>`));
  $("groupChips").innerHTML=chips.join("");
  document.querySelectorAll("#groupChips button").forEach(b=>b.onclick=()=>{
-  location.href=b.dataset.g?`scene.html?class=${cc}&group=${b.dataset.g}`:`scene.html?class=${cc}`});
+  const g=b.dataset.g?+b.dataset.g:null;
+  if(g===GROUP_ID)return; /* 已在這組/老師版，不重載 */
+  location.href=g?`scene.html?class=${cc}&group=${g}`:`scene.html?class=${cc}`});
 }
 function renderGroupBar(){renderClassBar()}
 function renderAliasEditor(){
  ensureRegistryShape(); const cc=currentClass();
  $("aliasEditor").innerHTML=
   classRegistry.classes.map(n=>
-   `<div><label>第 ${n} 班班名</label><input data-class-alias="${n}" value="${esc((classRegistry.classNames||{})[n]||"")}" placeholder="例如：201" maxlength="20"></div>`).join("")
+   `<div class="aliasRow"><div class="aliasField"><label>第 ${n} 班班名</label><input data-class-alias="${n}" value="${esc((classRegistry.classNames||{})[n]||"")}" placeholder="例如：201" maxlength="20"${deletingKey?" disabled":""}></div><button type="button" class="rn-delete" data-delete-class="${n}" title="刪除${esc(classLabel(n))}" aria-label="刪除${esc(classLabel(n))}"${deletingKey?" disabled":""}>${deletingKey==="c"+n?"刪除中…":"🗑 刪除"}</button></div>`).join("")
   +classRegistry.groups[cc].map(n=>
-   `<div><label>${esc(classLabel(cc))} 第 ${n} 組組名</label><input data-alias="${n}" value="${esc(((classRegistry.groupNames||{})[cc]||{})[n]||"")}" placeholder="例如：彩虹組" maxlength="20"></div>`).join("");
+   `<div class="aliasRow"><div class="aliasField"><label>${esc(classLabel(cc))} 第 ${n} 組組名</label><input data-alias="${n}" value="${esc(((classRegistry.groupNames||{})[cc]||{})[n]||"")}" placeholder="例如：彩虹組" maxlength="20"${deletingKey?" disabled":""}></div><button type="button" class="rn-delete" data-delete-group="${n}" title="刪除${esc(classLabel(cc))} ${esc(groupLabel(n))}" aria-label="刪除${esc(classLabel(cc))} ${esc(groupLabel(n))}"${deletingKey?" disabled":""}>${deletingKey==="g"+n?"刪除中…":"🗑 刪除"}</button></div>`).join("");
+ document.querySelectorAll("[data-delete-class]").forEach(b=>b.onclick=()=>deleteClass(+b.dataset.deleteClass));
+ document.querySelectorAll("[data-delete-group]").forEach(b=>b.onclick=()=>deleteGroup(+b.dataset.deleteGroup));
  document.querySelectorAll("[data-class-alias]").forEach(inp=>inp.oninput=()=>{
   const n=inp.dataset.classAlias, v=inp.value.trim();
   if(v)classRegistry.classNames[n]=v;else delete classRegistry.classNames[n];
@@ -507,10 +561,82 @@ function saveRegistry(){
    .then(r=>{if(!r.ok)throw 0;$("groupSaveMsg").textContent="班級組別已保存（雲端）"})
    .catch(()=>{$("groupSaveMsg").textContent="班級組別已保存（本機）"})},600);
 }
+function saveRegistryNow(){
+ ensureRegistryShape(); classRegistry.ts=Math.max(Date.now(),(classRegistry.ts||0)+1);
+ try{localStorage.setItem("sceneClassRegistry",JSON.stringify(classRegistry))}catch(e){}
+ clearTimeout(registrySaveTimer);
+ return fetch(FB+"/sceneClasses/registry.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(classRegistry)})
+  .then(r=>{if(!r.ok)throw new Error(r.status);});
+}
+function clearLocalClassData(cc,groupOnly){
+ try{
+  const keys=[];
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)keys.push(k);}
+  keys.forEach(k=>{
+   if(groupOnly?k===`sceneClass_c${cc}_g${groupOnly}`:k.startsWith(`sceneClass_c${cc}_g`))localStorage.removeItem(k);});
+ }catch(e){}
+}
+async function deleteClass(n){
+ ensureRegistryShape();
+ if(deletingKey||!classRegistry.classes.includes(n))return;
+ if(classRegistry.classes.length<=1){$("groupSaveMsg").textContent="至少要保留一個班級";return;}
+ const label=classLabel(n),current=currentClass()===n;
+ const msg=`確定要刪除「${label}」嗎？\n\n這個班級會從清單移除，它所有組別抽到的情境、組員名字、角色分配和拍攝清單也會一併刪除，無法復原。\n其他班級不受影響；刪除的班級編號不會再重用。`
+  +(current?"\n\n你目前正在這個班級，刪除後會回到保留的班級。":"");
+ if(!confirm(msg))return;
+ deletingKey="c"+n; clearTimeout(registrySaveTimer); renderAliasEditor();
+ $("groupSaveMsg").textContent=`正在刪除「${label}」…`;
+ classRegistry.deletedClasses[n]=Date.now();
+ classRegistry.classes=classRegistry.classes.filter(c=>c!==n);
+ delete classRegistry.classNames[n]; delete classRegistry.groups[n]; delete classRegistry.groupNames[n];
+ delete classesCloud["c"+n];
+ ensureRegistryShape();
+ let registryOk=true,dataOk=true;
+ try{await saveRegistryNow();}catch(e){registryOk=false;}
+ try{
+  const r=await fetch(FB+`/sceneClasses/c${n}.json`,{method:"DELETE"});
+  if(!r.ok)throw new Error(r.status);
+ }catch(e){dataOk=false;}
+ clearLocalClassData(n);
+ deletingKey="";
+ if(current){location.replace(`scene.html?class=${classRegistry.classes[0]||1}`);return;}
+ renderClassBar();renderAliasEditor();renderOverview();
+ $("groupSaveMsg").textContent=registryOk&&dataOk?`已刪除「${label}」`
+  :`已刪除「${label}」（本機已記下，雲端同步稍後再試；編號不會重用）`;
+}
+async function deleteGroup(n){
+ ensureRegistryShape(); const cc=currentClass();
+ if(deletingKey||!classRegistry.groups[cc].includes(n))return;
+ if(classRegistry.groups[cc].length<=1){$("groupSaveMsg").textContent="每班至少要保留一組";return;}
+ const label=`${classLabel(cc)} ${groupLabel(n)}`,current=GROUP_ID===n;
+ const msg=`確定要刪除「${label}」嗎？\n\n這一組會從清單移除，它抽到的情境、組員名字、角色分配和拍攝清單也會一併刪除，無法復原。\n其他組別和其他班級不受影響；刪除的組別編號不會再重用。`
+  +(current?"\n\n你目前正在這一組，刪除後會回到老師版。":"");
+ if(!confirm(msg))return;
+ deletingKey="g"+n; clearTimeout(registrySaveTimer); renderAliasEditor();
+ $("groupSaveMsg").textContent=`正在刪除「${label}」…`;
+ classRegistry.deletedGroups[cc]=classRegistry.deletedGroups[cc]||{};
+ classRegistry.deletedGroups[cc][n]=Date.now();
+ classRegistry.groups[cc]=classRegistry.groups[cc].filter(g=>g!==n);
+ if(classRegistry.groupNames[cc])delete classRegistry.groupNames[cc][n];
+ if(classesCloud["c"+cc])delete classesCloud["c"+cc]["g"+n];
+ ensureRegistryShape();
+ let registryOk=true,dataOk=true;
+ try{await saveRegistryNow();}catch(e){registryOk=false;}
+ try{
+  const r=await fetch(FB+`/sceneClasses/c${cc}/g${n}.json`,{method:"DELETE"});
+  if(!r.ok)throw new Error(r.status);
+ }catch(e){dataOk=false;}
+ clearLocalClassData(cc,n);
+ deletingKey="";
+ if(current){location.replace(`scene.html?class=${cc}`);return;}
+ renderClassBar();renderAliasEditor();renderOverview();
+ $("groupSaveMsg").textContent=registryOk&&dataOk?`已刪除「${label}」`
+  :`已刪除「${label}」（本機已記下，雲端同步稍後再試；編號不會重用）`;
+}
 function collectNames(){for(let i=0;i<groupN;i++){const el=$("nm"+i);if(el)memberNames[i]=el.value}}
 function groupPayload(){collectNames();return{draw:lastDraw,groupN:groupN,names:memberNames.slice(0,4),assign:assignRoles,checks:checkState,ts:Date.now()}}
 function saveGroupState(){
- if(!GROUP_ID)return;
+ if(!GROUP_ID||currentDeleted())return;
  const payload=groupPayload(); localGroupTs=payload.ts;
  const cc=currentClass();
  try{localStorage.setItem(`sceneClass_c${cc}_g${GROUP_ID}`,JSON.stringify(payload))}catch(e){}
@@ -629,6 +755,7 @@ function migrateLegacyGroups(legacy){
  if(!legacy||typeof legacy!=="object")return false;
  const legacyGroups=Object.keys(legacy).filter(k=>/^g\d+$/.test(k)&&legacy[k]&&typeof legacy[k]==="object");
  if(!legacyGroups.length)return false;
+ if(classRegistry.deletedClasses&&classRegistry.deletedClasses[1])return false;
  if(classesCloud.c1&&Object.keys(classesCloud.c1).length)return false;
  classesCloud.c1={};
  legacyGroups.forEach(k=>{classesCloud.c1[k]=legacy[k]});
@@ -650,16 +777,37 @@ function loadClassesCloud(){
   const reg=d.registry;
   let registryDirty=false;
   if(reg&&Array.isArray(reg.classes)&&reg.classes.length){
-   if((reg.ts||0)>=classRegistry.ts){
-    classRegistry={classes:reg.classes,classNames:reg.classNames||{},groups:reg.groups||{},groupNames:reg.groupNames||{},ts:reg.ts||0};
-    try{localStorage.setItem("sceneClassRegistry",JSON.stringify(classRegistry))}catch(e){}}
-   else registryDirty=true;
+   const newer=(reg.ts||0)>=classRegistry.ts;
+   const deletedClasses=Object.assign({},cleanTombstones(classRegistry.deletedClasses,50));
+   Object.entries(cleanTombstones(reg.deletedClasses,50)).forEach(([c,ts])=>{
+    deletedClasses[c]=Math.max(deletedClasses[c]||0,ts);});
+   const deletedGroups={};
+   [classRegistry.deletedGroups||{},reg.deletedGroups||{}].forEach(src=>{
+    Object.entries(src).forEach(([c,gs])=>{
+     deletedGroups[c]=deletedGroups[c]||{};
+     Object.entries(cleanTombstones(gs,20)).forEach(([g,ts])=>{
+      deletedGroups[c][g]=Math.max(deletedGroups[c][g]||0,ts);});});});
+   const groups={},groupNames={};
+   const allClasses=[...new Set([].concat(classRegistry.classes||[],reg.classes||[]).map(Number))];
+   allClasses.forEach(c=>{
+    groups[c]=[...new Set([].concat((classRegistry.groups||{})[c]||[],(reg.groups||{})[c]||[]).map(Number))];
+    groupNames[c]=Object.assign({},newer?(classRegistry.groupNames||{})[c]||{}:(reg.groupNames||{})[c]||{},
+     newer?(reg.groupNames||{})[c]||{}:(classRegistry.groupNames||{})[c]||{});});
+   classRegistry={classes:allClasses,
+    classNames:Object.assign({},newer?classRegistry.classNames||{}:reg.classNames||{},
+     newer?reg.classNames||{}:classRegistry.classNames||{}),
+    groups:groups,groupNames:groupNames,
+    deletedClasses:deletedClasses,deletedGroups:deletedGroups,
+    ts:Math.max(reg.ts||0,classRegistry.ts||0)};
+   if(!newer)registryDirty=true;
+   try{localStorage.setItem("sceneClassRegistry",JSON.stringify(classRegistry))}catch(e){}
   }else registryDirty=true;
   const before=JSON.stringify([classRegistry.classes,classRegistry.groups]);
   ensureRegistryShape();
   if(JSON.stringify([classRegistry.classes,classRegistry.groups])!==before)registryDirty=true;
   migrateLegacyGroups(legacy);
   if(registryDirty&&!migratedLegacy)saveRegistry();
+  if(redirectIfDeleted())return;
   if(GROUP_ID){
    const cc=currentClass();
    const g=(classesCloud["c"+cc]||{})["g"+GROUP_ID];
@@ -673,8 +821,10 @@ function loadClassesCloud(){
 }
 $("addClassBtn").onclick=()=>{
  ensureRegistryShape();
- const next=Math.max(...classRegistry.classes)+1;
- if(next>50){$("groupSaveMsg").textContent="最多 50 班";return}
+ const usedC=classRegistry.classes.concat(Object.keys(classRegistry.deletedClasses||{}).map(Number),
+  Object.keys(classRegistry.classNames||{}).map(Number));
+ const next=Math.max(0,...usedC)+1;
+ if(next>50){$("groupSaveMsg").textContent="班級編號已用完（最多 50 班，刪除的編號不重用）";return}
  classRegistry.classes.push(next);
  classRegistry.groups[next]=[1,2,3,4]; classRegistry.groupNames[next]={};
  saveRegistry();renderClassBar();renderAliasEditor();renderOverview();
@@ -683,8 +833,11 @@ $("addClassBtn").onclick=()=>{
  const inp=document.querySelector(`[data-class-alias="${next}"]`);if(inp)inp.focus()};
 $("addGroupBtn").onclick=()=>{
  ensureRegistryShape(); const cc=currentClass();
- const next=Math.max(...classRegistry.groups[cc])+1;
- if(next>20){$("groupSaveMsg").textContent="每班最多 20 組";return}
+ const usedG=classRegistry.groups[cc].concat(
+  Object.keys((classRegistry.deletedGroups||{})[cc]||{}).map(Number),
+  Object.keys((classRegistry.groupNames||{})[cc]||{}).map(Number));
+ const next=Math.max(0,...usedG)+1;
+ if(next>20){$("groupSaveMsg").textContent="組別編號已用完（每班最多 20 組，刪除的編號不重用）";return}
  classRegistry.groups[cc].push(next);saveRegistry();renderClassBar();renderAliasEditor();renderOverview();
  $("aliasEditor").classList.add("on");
  const inp=document.querySelector(`[data-alias="${next}"]`);if(inp)inp.focus()};
