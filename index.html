@@ -244,6 +244,57 @@ button.x,button.close,button.modalX,button.vpopClose,button.delbtn,button.pinbtn
 .sechead{flex-wrap:wrap}
 .skyseason{max-width:none!important}
 </style>
+<style id="compactHead20261227">
+/* 首屏收緊（2026-12-27）：列表大圖縮高、站內改左縮圖＋右站名/祝賀/集章緊湊標頭，
+   五分頁共用同一標頭；主圖 contain 不裁主體、無文字壓圖。 */
+.wrap{padding-top:2px}
+h1{font-size:26px;margin:4px 0 0}
+body.stationView h1{display:none}
+.roomRow{margin-top:6px}
+.roomPickNote{margin-top:2px;font-size:12px}
+body.stationView .roomPickNote{display:none}
+.saveNote{min-height:0;margin:2px 0 0}
+.saveNote:empty{display:none}
+.sub{margin:0 0 6px;font-size:14px}
+.heroes{gap:10px}
+.heroesWrap{aspect-ratio:21/10;border-radius:18px}
+.bar.filterBar{margin:8px 0 2px}
+#sec-list{margin:8px 0;font-size:22px}
+.cards{gap:10px}
+.stationNavRow{position:sticky;top:4px;z-index:50;display:flex;gap:6px;align-items:center;margin:8px 0}
+.stationNavRow .backBtn{flex:0 0 auto;margin:0;padding:0 14px}
+.stationNavRow .secNav{position:static;flex:1 1 auto;min-width:0;margin:0;padding:5px;
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.stationNavRow .secNav button{padding:0 13px}
+.stationHead{display:flex;gap:14px;align-items:center;margin:0 0 10px;padding:10px;border-radius:20px;
+ background:linear-gradient(150deg,#ffffff,var(--st-pale));border:1.5px solid var(--st-border);
+ box-shadow:0 8px 22px rgba(62,67,119,.10)}
+.stationHead .hero{flex:0 0 200px;width:200px;aspect-ratio:16/10;margin:0;border-radius:16px;clip-path:inset(0 round 16px)}
+.stationHeadMain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.stationHead .festHead{margin:0;gap:8px}
+.stationHead .festHead h2{font-size:26px;line-height:1.25}
+.stationHead .heroMeta{margin:0;width:auto;justify-content:flex-start;gap:8px}
+.stationHead .heroMeta .tag{font-size:17px}
+.stationStamp{flex:0 0 auto;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;
+ color:var(--st-deep);background:linear-gradient(135deg,#ffffff,var(--st-soft));border:1px solid var(--st-border)}
+.stationHead #festMonths{margin:0;font-size:13px}
+.stationHead .heroBtns{margin:2px 0 0;justify-content:flex-start}
+.tabPane h2{margin:8px 0;font-size:22px}
+.tabPane .bar{margin:8px 0}
+.info{margin:10px 0}
+@media(max-width:640px){
+ h1{font-size:23px}
+ .heroesWrap{aspect-ratio:16/10;border-radius:16px}
+ .stationNavRow .backBtn{padding:0 10px}
+ .stationNavRow .secNav button{padding:0 11px}
+ .stationHead{gap:10px;padding:8px;border-radius:18px}
+ .stationHead .hero{flex-basis:118px;width:118px;aspect-ratio:4/3;border-radius:14px;clip-path:inset(0 round 14px)}
+ .stationHead .festHead h2{font-size:21px}
+ .stationHead .heroMeta .tag{font-size:15px}
+ .stationHead .heroBtns button{padding:0 9px}
+}
+@media(max-width:380px){.stationHead .hero{flex-basis:104px;width:104px}}
+</style>
 <style id="optPerf">
 .cards .card,.scard{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .vocab .vcard{content-visibility:auto;contain-intrinsic-size:auto 180px}
@@ -1278,21 +1329,24 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
  ${editingRoomNames?`<div class="editbox roomNameBox"><p class="note">幫每間教室取老師自己的代稱（例如王老師、201班），邊打邊保存，所有老師看到的名稱相同；清空就回到「教室 1」等預設名稱。教室不夠用，點「＋增加教室」自己加新的一間。刪除教室會一併清除該教室的獨立編輯與圖片，無法復原；共用版不可刪除。</p>
  <div class="rnGrid">${roomList().map(r=>`<div class="rnRow"><label>教室 ${r}<input data-room-name="${r}" value="${esc((roomNames.names||{})[r]||"")}" placeholder="教室 ${r}" maxlength="20" ${deletingRoom?"disabled":""} oninput="editRoomName('${r}',this.value)"></label><button type="button" class="rnDelete" title="刪除${esc(roomLabel(r))}" aria-label="刪除${esc(roomLabel(r))}" ${deletingRoom?"disabled":""} onclick="deleteRoom('${r}')">${deletingRoom===r?"刪除中…":"🗑 刪除"}</button></div>`).join("")}</div></div>`:""}
  ${ROOM?`<p class="roomBadgeWrap"><span class="roomBadge" id="roomBadge" title="${esc(roomLabel(ROOM))}（本教室獨立保存）">${esc(roomLabel(ROOM))}（本教室獨立保存）</span></p>`:""}
- <p class="saveNote" id="saveNote">${esc(_saveNoteText)}</p><p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>
+ <p class="saveNote" id="saveNote">${esc(_saveNoteText)}</p>${view==="list"?`<p class="sub">集章 ${saved.stamps.length} / ${FESTIVALS.length}</p>`:""}
  ${view==="list"?`<div class="heroes">${[["east","東方節日"],["west","西方節日"]].map(([k,tt])=>`<div class="heroesWrap" style="--hero:url('${heroImgs[k]||IMGS[k]}')"><img loading="eager" fetchpriority="high" decoding="async" src="${heroImgs[k]||IMGS[k]}" alt="${tt}" onload="fitHero(this)"></div>`).join("")}</div>
  <div class="bar filterBar">${[["all","全部"],["east","東方節日"],["west","西方節日"]].map(([k,t])=>`<button class="${filter===k?"on":""}" onclick="filter='${k}';cardLimit=6;render()">${t}</button>`).join("")}</div>
  <h2 id="sec-list">選一個節日出發</h2>
  <div class="cards">${list.slice(0,cardLimit).map((x,xi)=>`<button class="card ${x.id===cur?"sel":""}" style="background:linear-gradient(150deg,${x.pale},${x.soft})${x.id===cur?";border-color:"+x.color:""}" onclick="sel('${x.id}')" aria-pressed="${x.id===cur}"><span class="cardImg" style="--hero:url('${heroOf(x)}')"><img loading="${xi<4?"eager":"lazy"}" decoding="async" src="${heroOf(x)}" alt="${esc(x.name)}插圖"></span><span class="badge" style="background:linear-gradient(135deg,#ffffff,${x.soft||"#e0f5e9"});color:${x.color}">${x.badge}</span><b>${esc(x.name)}</b><span class="meta">${x.side==="east"?"東方":"西方"}・${esc(x.date)}</span></button>`).join("")}</div>${list.length>cardLimit?`<div id="cardSentinel" style="text-align:center;padding:14px"><button type="button" class="editBtn" onclick="cardLimit=99;render()">顯示全部 ${list.length} 個節日</button></div>`:""}`:""}
- ${view==="station"?`<button type="button" class="backBtn" onclick="backList()">← 回到節日列表</button>
- <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}<button type="button" onclick="backList()">回到節日列表</button></nav>
+ ${view==="station"?`<div class="stationNavRow"><button type="button" class="backBtn" onclick="backList()">← 節日列表</button>
+ <nav class="secNav" aria-label="本節日分頁">${[["intro","介紹"],["vocab","詞彙"],["dialogue","對話"],["quiz","測驗"],["task","任務卡"]].map(([id,t])=>`<button type="button" data-tab="${id}" class="${id==="intro"?"on":""}" onclick="setTab('${id}')">${t}</button>`).join("")}</nav></div>
+ <div class="stationHead">
  <div class="hero" id="sec-intro" style="--hero:url('${heroOf(f)}')"><img decoding="async" src="${heroOf(f)}" alt="${esc(f.name)}" onload="fitHero(this)"></div>
- <div class="heroMeta"><span class="tag">${esc(f.greeting)}</span>
- <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span></div>
+ <div class="stationHeadMain">
  <div class="festHead"><h2 id="festName">${esc(f.name)}</h2>
  <button type="button" class="editBtn edit-switch" ${esAttrs("編輯節日文字",editingInfo,"關閉時完成編輯（邊打邊保存）")} onclick="editingInfo=!editingInfo;render()">${esHtml("編輯節日文字",editingInfo)}</button>
  ${saved.info[f.id]?`<button class="editBtn" onclick="restoreInfo()">還原預設文字</button>`:""}</div>
- <div class="tabPane on" data-pane="intro">
+ <div class="heroMeta"><span class="tag">${esc(f.greeting)}</span><span class="stationStamp">集章 ${saved.stamps.length} / ${FESTIVALS.length}</span></div>
  <p class="note" id="festMonths">${esc(monthsText(f))}</p>
+ <span class="heroBtns"><label><button type="button" onclick="this.nextElementSibling.click()">更換主圖</button><input type="file" accept="image/*" style="display:none" onchange="uploadHero('${f.id}',this)"></label>${heroImgs[f.id]?`<button class="editBtn" onclick="restoreHero('${f.id}')">還原主圖</button>`:""}</span>
+ </div></div>
+ <div class="tabPane on" data-pane="intro">
  <p class="gloss" id="festIntroGloss" style="font-size:22px">${glossHtml(f.introGloss)}</p><p class="zh" id="festIntroZh">${esc(f.introZh)}</p>
  ${editingInfo?`<div class="editbox"><p class="note">邊打邊保存（本機＋雲端，本教室獨立）；節日名稱、常見月份、介紹會即時更新，其他欄位按「完成編輯」後更新。</p>
   <label>網頁標題<input value="${esc(saved.page.title)}" oninput="editPageTitle(this.value)"></label>
@@ -1410,7 +1464,7 @@ function render(){if(_ptrDown){_renderQueued=true;return;}const f=eff(F());
  </div>`:""}
  ${vocabPopHtml(f,vocab)}${dlgPopHtml(f,dlg)}
  <p class="foot">東西方節日手語教材・編輯會自動保存（本機＋雲端）</p>`;
- document.getElementById("app").innerHTML=h;if(_cardIO)_cardIO.disconnect();const _sent=document.getElementById("cardSentinel");if(_sent&&window.IntersectionObserver){_cardIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){_cardIO.disconnect();cardLimit+=8;render()}},{rootMargin:"120px"});_cardIO.observe(_sent)}document.querySelectorAll(".tabPane").forEach(p=>p.classList.toggle("on",p.dataset.pane===curTab));document.querySelectorAll(".secNav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===curTab));}
+ document.getElementById("app").innerHTML=h;if(_cardIO)_cardIO.disconnect();const _sent=document.getElementById("cardSentinel");if(_sent&&window.IntersectionObserver){_cardIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){_cardIO.disconnect();cardLimit+=8;render()}},{rootMargin:"120px"});_cardIO.observe(_sent)}document.querySelectorAll(".tabPane").forEach(p=>p.classList.toggle("on",p.dataset.pane===curTab));document.querySelectorAll(".secNav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===curTab));const _nb=document.querySelector(".secNav button.on");if(_nb){const _nv=_nb.parentElement;_nv.scrollLeft=Math.max(0,_nb.offsetLeft-(_nv.clientWidth-_nb.offsetWidth)/2);}}
 function vocabPopHtml(f,vocab){
  if(vocabPop===null||view!=="station"||!vocab.length)return"";
  if(vocabPop<0||vocabPop>=vocab.length)vocabPop=((vocabPop%vocab.length)+vocab.length)%vocab.length;
@@ -1478,6 +1532,7 @@ let curTab="intro";
 function setTab(id){curTab=id;
  document.querySelectorAll(".tabPane").forEach(p=>p.classList.toggle("on",p.dataset.pane===id));
  document.querySelectorAll(".secNav button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+ const _nb=document.querySelector(".secNav button.on");if(_nb){const _nv=_nb.parentElement;_nv.scrollLeft=Math.max(0,_nb.offsetLeft-(_nv.clientWidth-_nb.offsetWidth)/2);}
 }
 let _secObs=null;
 function setupSecNav(){if(_secObs)_secObs.disconnect();
