@@ -74,7 +74,7 @@ details.unitbox summary{font-weight:900;color:#2f3570;cursor:pointer}
 .feedback{border-radius:15px;padding:12px 14px;font-weight:900;margin-top:12px;text-align:center}
 .feedback.good{background:#e9f5e4;color:#2f6b3d;border:2px solid #bfe0b2}
 .feedback.bad{background:#fdecec;color:#a33;border:2px solid #f2c1c1}
-.fbIcon{font-size:76px;line-height:1.05}.fbAnswer{font-size:clamp(22px,6vw,32px);line-height:1.45;margin-top:6px;overflow-wrap:anywhere}.reviewIcon{font-size:44px;line-height:1;vertical-align:-8px;margin-right:6px}
+.fbIcon{font-size:76px;line-height:1.05}.overlay .card.fbCard.good{background:#eef7e9;border:3px solid #bfe0b2;color:#2f6b3d}.overlay .card.fbCard.bad{background:#fdf0f0;border:3px solid #f2c1c1;color:#a33}#fbClose{height:48px;font-size:17px;padding:0 28px;margin-top:16px}.fbRetained{font-size:20px}.fbRetained .fbAnswer{font-size:clamp(20px,5.5vw,27px)}.fbAnswer{font-size:clamp(22px,6vw,32px);line-height:1.45;margin-top:6px;overflow-wrap:anywhere}.reviewIcon{font-size:44px;line-height:1;vertical-align:-8px;margin-right:6px}
 .toprow{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:13px;background:#f4f7fd;margin:6px 0;font-weight:800}
 @media(max-width:640px){.btn{height:32px;font-size:13.5px;padding:0 13px}.panel{padding:15px}.tok{font-size:19px;padding:10px 15px}table{font-size:13.5px}}
 .entry{max-width:768px;margin:0 auto;padding:28px 0 8px}.entryHead{text-align:center;margin-bottom:40px}.entryBadge{display:inline-block;padding:4px 12px;border-radius:999px;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:800;margin-bottom:12px}.entryHead h1{font-size:30px;font-weight:900;color:#1e293b;margin:0 0 12px}.entryHead p{margin:0;color:#475569;font-size:16px;line-height:1.65}.entryGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.entryCard{background:#fff;border:2px solid transparent;border-radius:16px;padding:32px;text-align:left;box-shadow:0 1px 3px rgba(15,23,42,.08);cursor:pointer;font-family:inherit;transition:border-color .15s,box-shadow .15s}.entryCard:hover{box-shadow:0 4px 14px rgba(15,23,42,.12)}.entryCard.stu:hover{border-color:#14b8a6}.entryCard.tea:hover{border-color:#f59e0b}.entryTop{display:flex;align-items:center;gap:16px;margin-bottom:20px}.entryIcon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px}.entryCard.stu .entryIcon{background:#f0fdfa}.entryCard.tea .entryIcon{background:#fffbeb}.entryCard h2{font-size:20px;color:#1e293b;margin:0}.entryCard p{margin:0;color:#64748b;font-size:14px;line-height:1.7}.entryGo{display:inline-block;margin-top:20px;font-size:14px;font-weight:800}.entryCard.stu .entryGo{color:#0d9488}.entryCard.tea .entryGo{color:#d97706}@media(max-width:640px){.entry{padding-top:14px}.entryHead{margin-bottom:26px}.entryHead h1{font-size:27px}.entryGrid{grid-template-columns:1fr;gap:16px}.entryCard{padding:24px}}
@@ -187,7 +187,7 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 <label style="font-weight:800;color:#3d4a7a"><span id="qCountLabel">出題數</span> <input type="number" id="qCount" min="1" placeholder="全出" style="width:86px"></label>
 <label style="font-weight:800;color:#3d4a7a">總分 <input type="number" id="totalScore" min="1" value="100" style="width:86px"></label>
 <label style="font-weight:800;color:#3d4a7a">限時（分） <input type="number" id="timeLimit" min="0" placeholder="不限" style="width:86px"></label>
-<label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="showFeedback" checked disabled style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 答完顯示大讚／失敗符號與正確答案</label>
+<label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="showFeedback" checked disabled style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 答完彈窗顯示大讚／失敗符號與正確答案（關閉後保留正確答案）</label>
 <label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="perfEnabled" style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 實作評分（排完語序再打手語）</label>
 <label style="font-weight:800;color:#3d4a7a">實作占比 <input type="number" id="perfPercent" min="0" max="100" value="30" style="width:70px"> %</label>
 </div>
@@ -267,6 +267,11 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 <button class="btn" id="qrStart">▶ 開始測驗</button>
 </div>
 <div class="msg ok" id="roomMsg"></div>
+</div></div>
+
+<div class="overlay hide" id="fbOverlay" role="dialog" aria-modal="true" aria-label="作答回饋"><div class="card fbCard" id="fbCard" style="max-width:480px">
+<div id="fbModalBody"></div>
+<button class="btn primary" id="fbClose">知道了</button>
 </div></div>
 
 <div class="overlay hide" id="top5Overlay"><div class="card">
@@ -1199,21 +1204,43 @@ function currentOk(i){
 function answerFeedback(ok,q,extra){
   return '<div class="fbIcon" aria-hidden="true">'+(ok?"👍":"🤦")+'</div><div>'+(ok?"答對了！太棒了！":"再加油！")+'</div><div class="fbAnswer">正確語序：'+esc(q.toks.join("／"))+"</div>"+(extra?'<div>'+esc(extra)+"</div>":"");
 }
+const fbShownKeys={};
+function retainedFeedback(ok,q){
+  return '<div class="fbRetained">'+(ok?"👍 答對了！太棒了！":"🤦 再加油！")+'<div class="fbAnswer">正確語序：'+esc(q.toks.join("／"))+"</div></div>";
+}
+function showFeedbackPopup(ok,q,extra,key){
+  if(fbShownKeys[key])return;
+  fbShownKeys[key]=true;
+  $("fbCard").className="card fbCard "+(ok?"good":"bad");
+  $("fbModalBody").innerHTML=answerFeedback(ok,q,extra);
+  $("fbClose").textContent=roomMode==="rotate"?"看完正確答案，準備打手語 🤟":roomMode==="sync"?"知道了，等待下一題":"知道了";
+  $("fbOverlay").classList.remove("hide");
+  $("fbClose").focus();
+}
+function closeFeedbackPopup(){$("fbOverlay").classList.add("hide");}
+$("fbClose").onclick=closeFeedbackPopup;
+$("fbOverlay").addEventListener("click",e=>{if(e.target===$("fbOverlay"))closeFeedbackPopup();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fbOverlay").classList.contains("hide"))closeFeedbackPopup();});
 function updateFeedback(){
   const fb=$("stuFeedback");const q=examQs[qi];
   const complete=answers[qi].length===q.toks.length;
   if(roomMode==="sync"&&locked){
     const ok=currentOk(qi);
     fb.className="feedback "+(ok?"good":"bad");
-    fb.innerHTML=answerFeedback(ok,q,"已送出，等待老師切換下一題...");
+    fb.innerHTML=retainedFeedback(ok,q);
+    showFeedbackPopup(ok,q,"已送出，等待老師切換下一題...",qi+"|sync|"+answers[qi].join(","));
     return;
   }
   if(complete){
     if(roomMode==="rotate"){lockedQs[qi]=true;document.querySelectorAll("#ansZone .tok").forEach(el=>el.disabled=true);}
     const ok=currentOk(qi);
     fb.className="feedback "+(ok?"good":"bad");
-    fb.innerHTML=answerFeedback(ok,q,roomMode==="rotate"?"看完正確答案後，按「排完了，打手語 🤟」上台實作打手語。":"還可以改");
-  }else{fb.className="feedback hide";fb.innerHTML="";}
+    fb.innerHTML=retainedFeedback(ok,q);
+    showFeedbackPopup(ok,q,roomMode==="rotate"?"看完正確答案後，關閉彈窗，按「排完了，打手語 🤟」上台實作打手語。正確答案會留在頁面上。":"正確答案會留在頁面上，還可以改。",qi+"|"+roomMode+"|"+answers[qi].join(","));
+  }else{
+    fb.className="feedback hide";fb.innerHTML="";
+    Object.keys(fbShownKeys).forEach(k=>{if(k.indexOf(qi+"|")===0)delete fbShownKeys[k];});
+  }
 }
 let progTimer=null;
 function saveProgress(){
