@@ -58,6 +58,22 @@ th{color:#2f3570}
 .review .gloss{font-size:19px;font-weight:800;color:#2f3570}
 .right{color:#3d7a4a;font-weight:900}.wrong{color:#c0392b;font-weight:900}
 .hide{display:none!important}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#eef5fd;border:1.5px solid #d3e4f5;font-size:13px;font-weight:800;color:#3d5a7a}
+.tabs{display:flex;gap:8px;border-bottom:2px solid #e4e9f6;margin:14px 0;overflow-x:auto;white-space:nowrap}
+.tab{border:0;background:none;padding:9px 14px;font-size:15px;font-weight:900;color:#6a7794;border-bottom:3px solid transparent}
+.tab.on{color:#2f6b3d;border-bottom-color:#5b9e6e}
+.overlay{position:fixed;inset:0;background:rgba(38,44,80,.62);backdrop-filter:blur(4px);z-index:60;display:flex;align-items:center;justify-content:center;padding:12px}
+.overlay .card{background:#fff;border-radius:24px;padding:20px;max-width:560px;width:100%;max-height:94dvh;overflow:auto;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.qitem{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1.5px solid #e4e9f6;border-radius:13px;margin:6px 0;background:rgba(255,255,255,.85);cursor:pointer;font-size:14px}
+.qitem.on{border-color:#5b9e6e;background:#e9f5e4}
+.qitem input{width:18px;height:18px;accent-color:#5b9e6e;flex:0 0 auto;margin-top:2px}
+.qitem small{display:block;color:#6a7794;font-weight:700}
+details.unitbox{border:2px solid #e4e9f6;border-radius:16px;padding:10px 12px;margin:9px 0;background:rgba(255,255,255,.65)}
+details.unitbox summary{font-weight:900;color:#2f3570;cursor:pointer}
+.feedback{border-radius:15px;padding:12px 14px;font-weight:900;margin-top:12px;text-align:center}
+.feedback.good{background:#e9f5e4;color:#2f6b3d;border:2px solid #bfe0b2}
+.feedback.bad{background:#fdecec;color:#a33;border:2px solid #f2c1c1}
+.toprow{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:13px;background:#f4f7fd;margin:6px 0;font-weight:800}
 @media(max-width:640px){.btn{height:32px;font-size:13.5px;padding:0 13px}.panel{padding:15px}.tok{font-size:19px;padding:10px 15px}table{font-size:13.5px}}
 </style></head><body><main>
 <a class="back" href="portal.html">←回總入口</a>
@@ -71,41 +87,83 @@ th{color:#2f3570}
 </section>
 
 <section class="panel hide" id="teacherPanel">
-<h2>教師開考：選題目範圍</h2>
-<div id="bookPick"></div>
-<div class="row" style="margin-top:6px">
-<label style="font-weight:800;color:#3d4a7a">題數
-<select id="qCount"><option value="10">10 題</option><option value="15">15 題</option><option value="20" selected>20 題</option><option value="30">30 題</option><option value="0">全部</option></select></label>
-<span id="pickInfo" style="font-weight:800;color:#5a6a86"></span>
+<h2>教師主控台</h2>
+<div class="row">
+<span class="badge">測驗代碼 <b id="roomCode" style="font-size:22px;letter-spacing:.18em">----</b></span>
+<span class="badge" id="statusBadge">等待中</span>
+<span class="badge hide" id="teaTimer">⏱️ --:--</span>
+<span class="badge">參加 <b id="playerCount">0</b> 人</span>
+<span class="badge">已完成 <b id="finishedCount">0 / 0</b> 人</span>
+<span class="badge" id="selectedBadge">未勾選個別題目（依單元範圍抽題）</span>
 </div>
-<div class="row" style="margin-top:14px">
-<button class="btn primary" id="createExam">建立考試・產生代碼</button>
+<div class="row" style="margin-top:12px">
+<label style="font-weight:800;color:#3d4a7a">考試模式
+<select id="modeSelect"><option value="self">自主作答（各自寫完）</option><option value="sync">同步控題（老師換題）</option></select></label>
+<label style="font-weight:800;color:#3d4a7a">出題數 <input type="number" id="qCount" min="1" placeholder="全出" style="width:86px"></label>
+<label style="font-weight:800;color:#3d4a7a">總分 <input type="number" id="totalScore" min="1" value="100" style="width:86px"></label>
+<label style="font-weight:800;color:#3d4a7a">限時（分） <input type="number" id="timeLimit" min="0" placeholder="不限" style="width:86px"></label>
+<label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="showFeedback" checked style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 即時顯示對錯</label>
+</div>
+<div class="row" style="margin-top:13px">
+<button class="btn blue" id="showQrBtn">📱 學生加入 QR</button>
+<button class="btn" id="createExam">🔄 換新代碼</button>
+<button class="btn primary" id="startExam">▶ 開始測驗</button>
+<button class="btn blue hide" id="nextExamQ">下一題 ⏭</button>
+<button class="btn hide" id="endExam" style="border-color:#e5a3a3;color:#a33">⏹ 結束測驗</button>
+<button class="btn" id="resetRoom">重置房間</button>
 <button class="btn" id="teaBack">回首頁</button>
 </div>
-<div class="msg" id="teaMsg"></div>
+<div class="msg ok" id="teaMsg"></div>
+<div class="tabs">
+<button class="tab on" id="tabMonitorBtn">📡 即時監考看板</button>
+<button class="tab" id="tabBankBtn">📚 題庫管理（勾選題目）</button>
+</div>
+<div id="tabMonitor">
+<div class="badge" id="currentQInfo">尚未開始</div>
+<div id="currentQAns" class="feedback good hide" style="text-align:left"></div>
+<h2 style="margin-top:16px">學生作答進度與成績 <span id="dashInfo" style="font-size:15px;color:#5a6a86"></span></h2>
+<div style="overflow-x:auto"><table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>進度</th><th>答對題數</th><th>分數</th><th>名次</th><th>狀態</th></tr></thead><tbody id="dashBody"><tr><td colspan="8">等待學生輸入代碼加入...</td></tr></tbody></table></div>
+<div class="row" style="margin-top:12px">
+<button class="btn" id="top5Btn" disabled>🏆 等待全班完成...</button>
+<button class="btn blue" id="csvBtn">📥 匯出成績 CSV</button>
+<button class="btn blue" id="pdfBtn">🖨️ 成績 PDF</button>
+</div>
+</div>
+<div id="tabBank" class="hide">
+<p style="font-weight:700;color:#5a6a86;margin:4px 0 10px">先勾出題範圍單元（可跨冊多選；都不勾＝全部題目）。若再勾選個別題目，就以勾選的題目出題。題目會套用課本頁老師在雲端的修正，已刪除題不入考。</p>
+<div id="bookPick"></div>
+<div class="row"><span id="pickInfo" style="font-weight:800;color:#5a6a86"></span></div>
+<h2 style="margin-top:18px">個別勾選題目 <span id="selectedCount" style="font-size:15px;color:#5a6a86"></span></h2>
+<div class="row">
+<input type="text" id="bankSearch" placeholder="搜尋中文句子或語序詞彙" style="flex:1 1 220px">
+<button class="btn" id="selectAllQ">全選題目</button>
+<button class="btn" id="clearSelectedQ">清除勾選</button>
+</div>
+<div id="bankList" style="margin-top:10px"></div>
+</div>
 </section>
 
-<section class="panel hide" id="roomPanel">
-<div class="qrwrap">
-<h2>學生掃 QR 加入</h2>
+<div class="overlay hide" id="qrOverlay"><div class="card">
+<h2>📱 學生掃 QR code 加入測驗</h2>
+<p style="font-weight:700;color:#5a6a86">把這個畫面投影給全班，學生掃 QR code 就直接到加入頁，測驗代碼自動填好；只填班級、座號、姓名。</p>
 <div id="qrBox"></div>
-<div>測驗代碼 <span class="code" id="roomCode">----</span></div>
+<div>測驗代碼 <span class="code" id="qrCode">----</span></div>
+<div style="font-weight:800;color:#5a6a86">已加入：<span id="qrCount">0</span> 人</div>
 <div class="linkbox" id="joinLink"></div>
-<div class="row" style="justify-content:center">
-<button class="btn" id="copyLink">複製學生加入連結</button>
-<button class="btn primary" id="startExam">▶ 開始測驗</button>
-<button class="btn" id="endExam">結束測驗</button>
+<div class="row" style="justify-content:center;margin-top:10px">
+<button class="btn" id="qrSetQ">先設定題目</button>
+<button class="btn" id="qrMonitor">進入監考看板</button>
+<button class="btn primary" id="qrStart">▶ 開始測驗</button>
+<button class="btn blue" id="copyLink">複製學生加入連結</button>
 </div>
 <div class="msg ok" id="roomMsg"></div>
-</div>
-<h2 style="margin-top:18px">成績看板 <span id="dashInfo" style="font-size:15px;color:#5a6a86"></span></h2>
-<div style="overflow-x:auto"><table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>進度</th><th>答對</th><th>分數</th><th>名次</th><th>狀態</th></tr></thead><tbody id="dashBody"><tr><td colspan="8">尚無學生加入</td></tr></tbody></table></div>
-<div class="row" style="margin-top:12px">
-<button class="btn blue" id="csvBtn">下載成績 CSV</button>
-<button class="btn blue" id="pdfBtn">🖨️ 成績 PDF</button>
-<button class="btn" id="newExam">開新考試</button>
-</div>
-</section>
+</div></div>
+
+<div class="overlay hide" id="top5Overlay"><div class="card">
+<h2>🏆 測驗結束！TOP 5 榮譽榜</h2>
+<div id="top5List"></div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="top5Close">查看完整成績</button></div>
+</div></div>
 
 <section class="panel hide" id="joinPanel">
 <h2>學生加入</h2>
@@ -121,10 +179,12 @@ th{color:#2f3570}
 <h2 style="text-align:center">已加入，等待老師開始</h2>
 <p class="qmeta" id="waitInfo"></p>
 <p style="text-align:center;font-weight:700;color:#5a6a86">老師按「開始測驗」後，這裡會自動進入題目。</p>
+<p class="qmeta" id="lobbyCount"></p><div id="lobbyPlayers" class="row" style="justify-content:center"></div>
 </section>
 
 <section class="panel hide" id="examPanel">
-<div class="qmeta" id="qMeta"></div>
+<div class="row" style="justify-content:center"><span class="badge" id="stuModeBadge">自主作答</span><span class="badge hide" id="stuTimer">⏱️ --:--</span><span class="badge">目前分數 <b id="stuScore">0</b></span></div>
+<div class="qmeta" id="qMeta" style="margin-top:8px"></div>
 <div class="progress"><i id="qBar" style="width:0%"></i></div>
 <div class="zh" id="qZh"></div>
 <p class="qmeta">把詞彙拖曳（或點選）排成正確的手語語序</p>
@@ -137,17 +197,26 @@ th{color:#2f3570}
 <button class="btn" id="clearQ">清除本題</button>
 <button class="btn blue" id="nextQ">下一題</button>
 </div>
+<div id="stuFeedback" class="feedback hide"></div>
+<div class="qmeta hide" id="stuWaitingNext" style="margin-top:10px">已送出，等待老師切換下一題...</div>
 <div class="row" style="margin-top:12px;justify-content:center">
+<button class="btn blue hide" id="submitCurrentBtn" style="height:42px;font-size:16px;padding:0 26px">送出答案</button>
 <button class="btn primary" id="submitBtn" style="height:42px;font-size:17px;padding:0 30px">交卷</button>
 </div>
 <div class="msg" id="examMsg" style="text-align:center"></div>
+</section>
+
+<section class="panel hide" id="waitEndPanel">
+<h2 style="text-align:center">已完成作答</h2>
+<p style="text-align:center;font-weight:700;color:#5a6a86">全班同學皆作答完畢或倒數時間結束後，統一統計並公佈成績與 TOP 5 榮譽榜。</p>
+<p class="qmeta" id="waitFinishCount"></p>
 </section>
 
 <section class="panel hide" id="resultPanel">
 <h2 style="text-align:center">交卷完成</h2>
 <div class="scorebig" id="myScore"></div>
 <p class="qmeta" id="myScoreInfo"></p>
-<div id="reviewBox"></div>
+<div id="leaderBox"></div><div id="reviewBox"></div>
 </section>
 </main>
 <script>/* qrcode-generator MIT (Kazuhiko Arase) */
@@ -159,7 +228,7 @@ const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedataba
 const DATA={"7": {"title": "逛菜市場", "units": {"1": {"title": "去菜市場買菜", "qs": [{"zh": "爸爸和媽媽常常去菜市場買菜，", "toks": ["爸爸", "媽媽", "去", "菜市場", "菜", "買", "常常"]}, {"zh": "他們每個星期會去菜市場三次。", "toks": ["他們", "去", "菜市場", "每星期", "三次"]}, {"zh": "我只有星期日有空，", "toks": ["我", "星期日", "唯一", "空", "有"]}, {"zh": "每個星期只會陪爸爸和媽媽去一次。", "toks": ["爸爸", "媽媽", "我", "陪去", "每星期", "一次"]}, {"zh": "菜市場很熱鬧，", "toks": ["菜市場", "熱鬧", "很"]}, {"zh": "各種食物應有盡有，", "toks": ["食物", "各式各樣"]}, {"zh": "有菜、有魚、有肉、有水果。", "toks": ["菜", "魚", "肉", "水果", "有"]}, {"zh": "菜市場，爸爸、媽媽", "toks": ["菜市場", "爸爸", "媽媽"]}, {"zh": "我很喜歡和爸爸、媽媽一起去菜市場。", "toks": ["我們三個", "(三人)去", "我", "喜歡", "很"]}, {"zh": "媽媽常常去菜市場", "toks": ["媽媽", "去", "菜市場", "常常"]}, {"zh": "我星期日有空", "toks": ["我", "星期日", "空", "有"]}, {"zh": "菜市場很熱鬧", "toks": ["菜市場", "熱鬧", "很"]}, {"zh": "食物各式各樣", "toks": ["食物", "各式各樣"]}, {"zh": "有菜魚肉水果", "toks": ["菜", "魚", "肉", "水果", "有"]}, {"zh": "我陪去菜市場買菜", "toks": ["我", "陪去", "菜市場", "買菜"]}, {"zh": "他們每星期去三次", "toks": ["他們", "每星期", "三次", "去"]}, {"zh": "我每星期陪去一次", "toks": ["我", "每星期", "一次", "陪去"]}, {"zh": "水果各式各樣", "toks": ["水果", "各式各樣"]}, {"zh": "爸爸媽媽常常買菜", "toks": ["爸爸", "媽媽", "買菜", "常常"]}, {"zh": "我喜歡菜市場", "toks": ["我", "喜歡", "菜市場"]}]}, "2": {"title": "菜市場的食物", "qs": [{"zh": "菜市場有各式各樣的東西，", "toks": ["菜市場", "東西", "各式各樣"]}, {"zh": "今天雞肉、香菇、蛋、番茄、", "toks": ["今天", "雞肉", "香菇", "蛋", "番茄"]}, {"zh": "洋蔥和牛肉，我們要買。", "toks": ["洋蔥", "牛肉", "我們兩個", "想", "買"]}, {"zh": "買雞肉和香菇，晚上可以煮香菇雞湯。", "toks": ["雞肉", "香菇", "買晚上", "香菇雞湯", "煮", "可以"]}, {"zh": "買番茄和蛋，可以炒番茄和蛋。", "toks": ["番茄", "蛋", "買番茄", "蛋", "炒", "可以"]}, {"zh": "買牛肉和洋蔥，準備炒洋蔥和牛肉。", "toks": ["牛肉", "洋蔥", "買洋蔥", "牛肉", "準備", "炒"]}, {"zh": "早上去菜市場買菜，", "toks": ["早上", "去", "菜市場", "菜", "買++"]}, {"zh": "晚上我們就可以大吃一頓！", "toks": ["晚上", "我們", "大吃一頓", "可以！"]}, {"zh": "買雞肉和香菇", "toks": ["雞肉", "香菇", "買"]}, {"zh": "可以煮香菇雞湯", "toks": ["香菇雞湯", "煮", "可以"]}, {"zh": "可以炒番茄和蛋", "toks": ["番茄", "蛋", "炒", "可以"]}, {"zh": "準備炒洋蔥牛肉", "toks": ["牛肉", "洋蔥", "準備", "炒"]}, {"zh": "菜市場東西各式各樣", "toks": ["菜市場", "東西", "各式各樣"]}, {"zh": "今天我們想買菜", "toks": ["今天", "我們", "想", "買菜"]}, {"zh": "晚上可以大吃一頓", "toks": ["晚上", "大吃一頓", "可以"]}, {"zh": "哥哥煮番茄牛肉湯", "toks": ["哥哥", "番茄牛肉湯", "煮"]}, {"zh": "午餐有番茄炒蛋", "toks": ["午餐", "番茄炒蛋", "有"]}, {"zh": "爸爸買香菇雞肉", "toks": ["爸爸", "香菇", "雞肉", "買"]}, {"zh": "姊姊吃洋蔥炒牛肉", "toks": ["姊姊", "洋蔥炒牛肉", "吃"]}, {"zh": "早上去菜市場買菜", "toks": ["早上", "去", "菜市場", "買菜"]}]}, "3": {"title": "多少錢？", "qs": [{"zh": "媽媽問老闆：", "toks": ["老闆", "媽媽", "問(他)"]}, {"zh": "「牛肉一斤多少錢？」", "toks": ["牛肉", "斤", "一", "多少錢？"]}, {"zh": "老闆回答：", "toks": ["老闆", "告訴(她)"]}, {"zh": "「牛肉一斤三百元。」", "toks": ["牛肉", "斤", "一", "三百元"]}, {"zh": "媽媽買了兩斤牛肉，", "toks": ["牛肉", "斤", "二", "媽媽", "買"]}, {"zh": "一共付了六百元。", "toks": ["全部", "六百元", "給(你)"]}, {"zh": "接著去買雞肉，", "toks": ["下一個", "雞肉", "買"]}, {"zh": "媽媽問老闆：「一隻雞多少錢？」", "toks": ["老闆", "媽媽", "問(他)雞", "一", "多少錢？"]}, {"zh": "老闆回答：「一隻雞五百元。」", "toks": ["老闆", "告訴(她)雞", "一", "五百元"]}, {"zh": "媽媽買了一隻雞，", "toks": ["雞", "一", "媽媽", "買"]}, {"zh": "付了一千元，", "toks": ["一千元", "給(你)"]}, {"zh": "找回五百元。", "toks": ["五百元", "給(我)"]}, {"zh": "牛肉一斤三百元", "toks": ["牛肉", "斤", "一", "三百元"]}, {"zh": "兩斤牛肉六百元", "toks": ["牛肉", "斤", "二", "六百元"]}, {"zh": "一隻雞五百元", "toks": ["雞", "一", "五百元"]}, {"zh": "媽媽問老闆多少錢", "toks": ["媽媽", "老闆", "問", "多少錢"]}, {"zh": "老闆告訴媽媽價格", "toks": ["老闆", "告訴", "媽媽", "價格"]}, {"zh": "一共付六百元", "toks": ["全部", "六百元", "給(你)"]}, {"zh": "付一千元", "toks": ["一千元", "給(你)"]}, {"zh": "找回五百元", "toks": ["五百元", "給(我)"]}]}, "4": {"title": "水果貴不貴？", "qs": [{"zh": "水果的價錢每天都不同。", "toks": ["水果", "錢", "多少", "每天", "不一樣"]}, {"zh": "今天要買什麼水果呢？", "toks": ["今天", "水果", "買", "什麼？"]}, {"zh": "昨天鳳梨一顆七十元，", "toks": ["昨天", "鳳梨", "一", "七十元"]}, {"zh": "今天一顆九十元，", "toks": ["今天", "一", "九十元"]}, {"zh": "今天的鳳梨比昨天的貴。", "toks": ["鳳梨", "今天", "昨天", "比較今天", "貴"]}, {"zh": "昨天蘋果四顆一百元，", "toks": ["昨天", "蘋果", "四", "一百元"]}, {"zh": "今天五顆一百元，", "toks": ["今天", "五", "一百元"]}, {"zh": "今天的蘋果比昨天的便宜。", "toks": ["蘋果", "今天", "昨天", "比較今天", "便宜"]}, {"zh": "媽媽說：「今天買蘋果，", "toks": ["媽媽", "說今天", "蘋果", "買"]}, {"zh": "不會吃虧！」", "toks": ["吃虧", "不會！"]}, {"zh": "水果價錢每天不一樣", "toks": ["水果", "錢", "每天", "不一樣"]}, {"zh": "昨天鳳梨七十元", "toks": ["昨天", "鳳梨", "七十元"]}, {"zh": "今天鳳梨九十元", "toks": ["今天", "鳳梨", "九十元"]}, {"zh": "今天鳳梨貴", "toks": ["鳳梨", "今天", "貴"]}, {"zh": "今天蘋果便宜", "toks": ["蘋果", "今天", "便宜"]}, {"zh": "今天買蘋果", "toks": ["今天", "蘋果", "買"]}, {"zh": "不會吃虧", "toks": ["吃虧", "不會"]}, {"zh": "蘋果四顆一百元", "toks": ["蘋果", "四", "一百元"]}, {"zh": "蘋果五顆一百元", "toks": ["蘋果", "五", "一百元"]}, {"zh": "媽媽說買蘋果", "toks": ["媽媽", "說", "買", "蘋果"]}]}, "5": {"title": "幫忙提東西", "qs": [{"zh": "接近中午，我們已經買了好多東西。", "toks": ["中午", "接近我們", "買++", "多"]}, {"zh": "有蔬菜、魚、肉、水果、水餃、麵條，", "toks": ["菜", "魚", "肉", "水果", "水餃", "麵條", "有"]}, {"zh": "東西又多又重。", "toks": ["這些", "多", "重"]}, {"zh": "爸爸和媽媽提不動，", "toks": ["爸爸", "媽媽", "提", "不成"]}, {"zh": "爸爸問我：「你可以幫我提嗎？」", "toks": ["爸爸", "問(我)幫(我)", "提去", "可以？"]}, {"zh": "我接過蔬菜和水果，", "toks": ["我", "菜", "水果", "提來"]}, {"zh": "我們一邊聊天一邊散步回家。", "toks": ["我們三個", "聊天", "散步", "回家"]}, {"zh": "陪爸爸和媽媽去買菜，", "toks": ["爸爸", "媽媽", "我", "陪去", "菜", "買"]}, {"zh": "感覺真幸褔。", "toks": ["感覺", "幸福"]}, {"zh": "接近中午買好多", "toks": ["中午", "接近", "買", "多"]}, {"zh": "有菜魚肉水果", "toks": ["菜", "魚", "肉", "水果", "有"]}, {"zh": "東西又多又重", "toks": ["這些", "多", "重"]}, {"zh": "爸爸媽媽提不動", "toks": ["爸爸", "媽媽", "提", "不成"]}, {"zh": "可以幫我提嗎", "toks": ["幫(我)", "提去", "可以"]}, {"zh": "我接過菜和水果", "toks": ["我", "菜", "水果", "提來"]}, {"zh": "我們聊天散步回家", "toks": ["我們", "聊天", "散步", "回家"]}, {"zh": "陪去買菜很幸福", "toks": ["陪去", "買菜", "幸福"]}, {"zh": "感覺真幸福", "toks": ["感覺", "幸福"]}, {"zh": "買水餃和麵條", "toks": ["水餃", "麵條", "買"]}, {"zh": "東西重幫忙提", "toks": ["東西", "重", "幫忙", "提"]}]}}}, "8": {"title": "去餐廳吃飯", "units": {"1": {"title": "你想吃什麼？", "qs": [{"zh": "今天晚上我們想外出用餐，", "toks": ["今天", "晚上", "我們", "想", "外面", "吃飯"]}, {"zh": "水餃很便宜，媽媽老是想吃水餃。", "toks": ["水餃", "便宜媽媽", "想", "吃", "老是"]}, {"zh": "披薩店在家附近，爸爸想吃披薩。", "toks": ["披薩店", "家", "附近爸爸", "想", "吃披薩"]}, {"zh": "買漢堡很方便，妹妹想吃漢堡。", "toks": ["漢堡", "買", "方便妹妹", "想", "吃漢堡"]}, {"zh": "我們外出用餐，常常吃水餃，", "toks": ["我們", "外面", "吃飯水餃", "吃", "常常"]}, {"zh": "偶爾吃披薩和漢堡，", "toks": ["吃披薩", "吃漢堡", "偶爾"]}, {"zh": "從來沒有吃過牛排，", "toks": ["牛排", "吃", "從來沒有"]}, {"zh": "今天就試試吃牛排吧。", "toks": ["今天", "牛排", "吃(牛排)", "試試"]}, {"zh": "媽媽想吃水餃", "toks": ["媽媽", "想", "吃", "水餃"]}, {"zh": "爸爸想吃披薩", "toks": ["爸爸", "想", "吃披薩"]}, {"zh": "妹妹想吃漢堡", "toks": ["妹妹", "想", "吃漢堡"]}, {"zh": "水餃很便宜", "toks": ["水餃", "便宜"]}, {"zh": "披薩店在家附近", "toks": ["披薩店", "家", "附近"]}, {"zh": "買漢堡很方便", "toks": ["漢堡", "買", "方便"]}, {"zh": "我們常常吃水餃", "toks": ["水餃", "我們", "吃", "常常"]}, {"zh": "我們偶爾吃披薩", "toks": ["披薩", "我們", "吃", "偶爾"]}, {"zh": "我從來沒有吃過牛排", "toks": ["牛排", "我", "吃", "從來沒有"]}, {"zh": "今天試試牛排", "toks": ["今天", "牛排", "試試"]}, {"zh": "晚上我們外出用餐", "toks": ["晚上", "我們", "外面", "吃飯"]}, {"zh": "媽媽老是吃水餃", "toks": ["媽媽", "水餃", "吃", "老是"]}]}, "2": {"title": "餐桌禮儀", "qs": [{"zh": "妹妹從來沒有吃過牛排，", "toks": ["妹妹", "牛排", "吃(牛排)", "從來沒有"]}, {"zh": "今天來餐廳吃牛排。", "toks": ["今天", "來", "餐廳", "牛排", "吃(牛排)"]}, {"zh": "桌上有刀子、叉子和湯匙，", "toks": ["桌子上", "刀子", "叉子", "湯匙"]}, {"zh": "每個人都有，", "toks": ["每個", "全部", "有"]}, {"zh": "刀子和湯匙在右邊，叉子在左邊。", "toks": ["刀子", "湯匙", "右邊叉子", "左邊"]}, {"zh": "「牛排要輕輕切，不要大力切！」", "toks": ["牛排", "切(輕輕切)切(大力切)", "不！"]}, {"zh": "「吃東西和喝湯，不要發出聲音！」", "toks": ["吃", "喝湯吵雜", "不！"]}, {"zh": "媽媽說：", "toks": ["媽媽", "說"]}, {"zh": "「這些是餐桌禮儀。」", "toks": ["這幾點", "吃飯", "禮貌", "是"]}, {"zh": "刀子在右邊", "toks": ["刀子", "右邊"]}, {"zh": "叉子在左邊", "toks": ["叉子", "左邊"]}, {"zh": "湯匙在右邊", "toks": ["湯匙", "右邊"]}, {"zh": "桌上有刀子叉子湯匙", "toks": ["桌子上", "刀子", "叉子", "湯匙"]}, {"zh": "牛排輕輕切", "toks": ["牛排", "切(輕輕切)"]}, {"zh": "不要大力切", "toks": ["切(大力切)", "不"]}, {"zh": "喝湯不要吵", "toks": ["喝湯", "吵雜", "不"]}, {"zh": "妹妹沒吃過牛排", "toks": ["妹妹", "牛排", "吃", "從來沒有"]}, {"zh": "今天來餐廳吃飯", "toks": ["今天", "來", "餐廳", "吃飯"]}, {"zh": "這些是餐桌禮儀", "toks": ["這幾點", "吃飯", "禮貌", "是"]}, {"zh": "媽媽說禮貌重要", "toks": ["媽媽", "說", "禮貌", "重要"]}]}, "3": {"title": "蔬菜對身體好", "qs": [{"zh": "對身體好", "toks": ["蔬菜"]}, {"zh": "爸爸愛吃雞肉和魚，", "toks": ["雞", "魚", "這兩個", "爸爸", "吃", "喜歡"]}, {"zh": "我愛吃牛排和蝦子，", "toks": ["牛排", "蝦", "我", "吃", "喜歡"]}, {"zh": "我們都不愛吃蔬菜。", "toks": ["菜", "我們兩個", "吃", "不喜歡"]}, {"zh": "媽媽告訴我：", "toks": ["媽媽", "告訴(我)"]}, {"zh": "「多吃蔬菜，身體才會健康﹗」", "toks": ["菜", "吃", "多身體", "健康", "會﹗"]}, {"zh": "玉米、竹筍、茄子和地瓜葉，", "toks": ["玉米", "竹筍", "茄子", "地瓜葉"]}, {"zh": "這幾樣都營養又好吃，", "toks": ["這幾樣", "營養", "好吃"]}, {"zh": "能幫助身體強壯，快快長大。", "toks": ["身體", "強壯", "幫忙", "能長大", "快"]}, {"zh": "爸爸愛吃雞肉", "toks": ["爸爸", "雞", "吃", "喜歡"]}, {"zh": "爸爸愛吃魚", "toks": ["爸爸", "魚", "吃", "喜歡"]}, {"zh": "我愛吃牛排", "toks": ["我", "牛排", "吃", "喜歡"]}, {"zh": "我愛吃蝦子", "toks": ["我", "蝦", "吃", "喜歡"]}, {"zh": "我不愛吃蔬菜", "toks": ["菜", "我", "吃", "不喜歡"]}, {"zh": "多吃菜身體健康", "toks": ["菜", "吃", "多", "身體", "健康"]}, {"zh": "玉米營養好吃", "toks": ["玉米", "營養", "好吃"]}, {"zh": "竹筍營養好吃", "toks": ["竹筍", "營養", "好吃"]}, {"zh": "茄子幫助身體強壯", "toks": ["茄子", "身體", "強壯", "幫忙"]}, {"zh": "多吃地瓜葉長大快", "toks": ["地瓜葉", "吃", "多", "長大", "快"]}, {"zh": "媽媽告訴我吃蔬菜", "toks": ["媽媽", "告訴(我)", "吃", "菜"]}]}, "4": {"title": "刷卡還是付現？", "qs": [{"zh": "晚餐結束，", "toks": ["晚餐", "完"]}, {"zh": "爸爸去結帳，", "toks": ["爸爸", "去", "算", "多少錢"]}, {"zh": "服務生告訴他：", "toks": ["服務生", "告訴", "他"]}, {"zh": "「一共九百五十元。」", "toks": ["全部", "九百五十元"]}, {"zh": "「你要刷卡還是付現？」", "toks": ["你", "刷卡", "付錢", "什麼？"]}, {"zh": "爸爸刷卡，簽好了名，拿取發票。", "toks": ["爸爸", "刷卡簽名", "完發票", "拿"]}, {"zh": "晚餐豐盛又好吃，", "toks": ["晚餐", "豐盛", "好吃"]}, {"zh": "謝謝爸爸。", "toks": ["謝謝", "爸爸"]}, {"zh": "晚餐結束", "toks": ["晚餐", "完"]}, {"zh": "爸爸去結帳", "toks": ["爸爸", "去", "算", "多少錢"]}, {"zh": "一共九百五十元", "toks": ["全部", "九百五十元"]}, {"zh": "你要刷卡還是付現", "toks": ["你", "刷卡", "付錢", "什麼"]}, {"zh": "爸爸刷卡", "toks": ["爸爸", "刷卡"]}, {"zh": "簽名完拿發票", "toks": ["簽名", "完", "發票", "拿"]}, {"zh": "晚餐豐盛好吃", "toks": ["晚餐", "豐盛", "好吃"]}, {"zh": "謝謝爸爸", "toks": ["謝謝", "爸爸"]}, {"zh": "服務生告訴他", "toks": ["服務生", "告訴", "他"]}, {"zh": "媽媽去結帳", "toks": ["媽媽", "去", "算", "多少錢"]}, {"zh": "一共五百元", "toks": ["全部", "五百元"]}, {"zh": "我付現", "toks": ["我", "付錢"]}]}, "5": {"title": "回家前來個大合照", "qs": [{"zh": "回家之前，", "toks": ["回家", "之前"]}, {"zh": "爸爸叫大家來拍照，", "toks": ["爸爸", "招來(大家)", "拍照"]}, {"zh": "我負責拍照。", "toks": ["拍照", "我", "負責"]}, {"zh": "拍完照，", "toks": ["拍照", "完"]}, {"zh": "我馬上用LINE傳給大家，", "toks": ["馬上", "用LINE傳++"]}, {"zh": "這張照片會是很棒的回憶。", "toks": ["這", "照片", "回憶", "棒"]}, {"zh": "回家前拍照", "toks": ["回家", "之前", "拍照"]}, {"zh": "爸爸叫大家拍照", "toks": ["爸爸", "招來(大家)", "拍照"]}, {"zh": "我負責拍照", "toks": ["拍照", "我", "負責"]}, {"zh": "拍完馬上傳", "toks": ["拍照", "完", "馬上", "傳"]}, {"zh": "用LINE傳照片", "toks": ["用LINE傳", "照片"]}, {"zh": "這照片回憶很棒", "toks": ["這", "照片", "回憶", "棒"]}, {"zh": "媽媽負責拍照", "toks": ["媽媽", "負責", "拍照"]}, {"zh": "家人一起拍照", "toks": ["家人", "一起", "拍照"]}, {"zh": "照片傳給妹妹", "toks": ["照片", "傳給", "妹妹"]}, {"zh": "大家快樂拍照", "toks": ["大家", "快樂", "拍照"]}, {"zh": "回家前謝謝爸爸", "toks": ["回家", "之前", "謝謝", "爸爸"]}, {"zh": "我傳照片給大家", "toks": ["我", "照片", "傳給", "大家"]}, {"zh": "爸爸看照片很開心", "toks": ["爸爸", "看", "照片", "開心"]}, {"zh": "下次再來餐廳", "toks": ["下次", "再來", "餐廳"]}]}}}, "9": {"title": "狗狗生病了", "units": {"1": {"title": "狗狗身體不舒服", "qs": [{"zh": "我的小狗好像身體不對勁，", "toks": ["我", "狗", "身體", "不對", "好像"]}, {"zh": "牠不想吃東西，也不想走動，", "toks": ["牠", "吃", "不(狗)走路", "不"]}, {"zh": "牠可能是生病了。", "toks": ["牠", "生病", "可能"]}, {"zh": "我最近頭痛、有點發燒，", "toks": ["最近", "我", "頭", "痛", "發燒", "一點點"]}, {"zh": "不想吃飯，也睡不著覺，", "toks": ["吃飯", "不睡覺", "不成"]}, {"zh": "我可能感冒了。", "toks": ["我", "感冒", "可能"]}, {"zh": "爸爸帶我去看醫生，", "toks": ["爸爸", "帶", "我", "去", "看醫生"]}, {"zh": "醫生說：", "toks": ["醫生", "告訴(我)"]}, {"zh": "「按時吃藥，病就會好得快。」", "toks": ["服藥", "按時病", "痊癒", "快", "可以"]}, {"zh": "我也要帶小狗去看醫生，", "toks": ["狗", "我", "帶", "去", "看醫生", "要", "一樣"]}, {"zh": "希望牠的病趕快好起來。", "toks": ["希望", "牠", "病", "痊癒", "快"]}, {"zh": "弟弟不想吃藥", "toks": ["弟弟", "服藥", "不"]}, {"zh": "哥哥買不到菜", "toks": ["哥哥", "菜", "買", "不成"]}, {"zh": "我頭有點痛", "toks": ["我", "頭", "痛", "一點點"]}, {"zh": "爸爸帶我看醫生", "toks": ["爸爸", "帶", "我", "看醫生"]}, {"zh": "按時吃藥病好得快", "toks": ["服藥", "按時", "病", "痊癒", "快"]}, {"zh": "牠不想吃也不想走", "toks": ["牠", "吃", "不", "走路", "不"]}, {"zh": "我睡不著覺", "toks": ["我", "睡覺", "不成"]}, {"zh": "希望牠趕快好", "toks": ["希望", "牠", "痊癒", "快"]}, {"zh": "媽媽拿藥給弟弟吃", "toks": ["媽媽", "藥", "拿", "弟弟", "吃"]}]}, "2": {"title": "帶狗狗看醫生", "qs": [{"zh": "我們到了動物醫院，", "toks": ["動物醫院", "我們", "到"]}, {"zh": "醫生幫小狗做檢查。", "toks": ["狗", "醫生", "幫(狗)", "檢查"]}, {"zh": "小狗在發抖，牠很緊張，也很害怕。", "toks": ["狗", "發抖牠", "緊張", "很害怕", "很"]}, {"zh": "我小時候去醫院，", "toks": ["我", "小時候", "去", "醫院"]}, {"zh": "醫生幫我量體溫，做檢查，", "toks": ["醫生", "幫(我)", "量體溫", "檢查"]}, {"zh": "他告訴我要吃藥，", "toks": ["(醫生)告訴(我)", "服藥", "要"]}, {"zh": "我有點害怕，", "toks": ["我", "害怕", "一點點"]}, {"zh": "還要打針，我害怕極了。", "toks": ["再", "打針", "要我", "害怕", "很"]}, {"zh": "我現在已經長大，", "toks": ["我", "現在", "長大"]}, {"zh": "再也不害怕去看醫生了。", "toks": ["去", "看醫生", "不害怕"]}, {"zh": "我幫你打掃", "toks": ["我", "幫(你)", "打掃"]}, {"zh": "你幫我洗碗", "toks": ["你", "幫(我)", "洗碗"]}, {"zh": "姊姊有點擔心", "toks": ["姊姊", "擔心", "一點點"]}, {"zh": "爸爸非常緊張", "toks": ["爸爸", "緊張", "很"]}, {"zh": "小狗發抖很緊張", "toks": ["狗", "發抖", "緊張", "很"]}, {"zh": "我小時候很害怕", "toks": ["我", "小時候", "害怕", "很"]}, {"zh": "現在我長大不害怕", "toks": ["現在", "我", "長大", "不害怕"]}, {"zh": "醫生幫我量體溫", "toks": ["醫生", "幫(我)", "量體溫"]}, {"zh": "妹妹很喜歡糖果", "toks": ["妹妹", "糖果", "喜歡", "很"]}, {"zh": "弟弟希望爸爸幫他量體溫", "toks": ["弟弟", "希望", "爸爸", "幫(他)", "量體溫"]}]}, "3": {"title": "醫生的叮嚀", "qs": [{"zh": "小狗最近常拉肚子，", "toks": ["狗", "最近", "拉肚子", "常常"]}, {"zh": "醫生檢查完，我們拿了藥，", "toks": ["醫生", "檢查", "完我們", "藥", "拿"]}, {"zh": "回家之前，", "toks": ["回家", "之前"]}, {"zh": "醫生叮嚀我們：", "toks": ["醫生", "叮嚀(我們)"]}, {"zh": "「一定要注意小狗的食物。」", "toks": ["狗", "食物", "注意", "要(確定的表情)"]}, {"zh": "我記得以前拉肚子，", "toks": ["我", "記得", "以前", "拉肚子"]}, {"zh": "媽媽叮嚀我要吃清淡的食物，", "toks": ["媽媽", "叮嚀(我)", "吃", "清淡", "要"]}, {"zh": "還要按時吃藥。", "toks": ["再", "服藥", "按時"]}, {"zh": "我生病，媽媽照顧我，", "toks": ["我", "生病媽媽", "照顧(我)"]}, {"zh": "感覺好幸福。", "toks": ["感覺", "幸福"]}, {"zh": "媽媽叮嚀妹妹剪頭髮", "toks": ["妹妹", "媽媽", "叮嚀(妹妹)", "剪頭髮", "要"]}, {"zh": "媽媽叮嚀爸爸戴口罩", "toks": ["爸爸", "媽媽", "叮嚀(爸爸)", "戴口罩", "要"]}, {"zh": "爸爸照顧媽媽", "toks": ["媽媽", "爸爸", "照顧(媽媽)"]}, {"zh": "小狗常拉肚子", "toks": ["狗", "拉肚子", "常常"]}, {"zh": "檢查完拿藥", "toks": ["醫生", "檢查", "完", "藥", "拿"]}, {"zh": "媽媽叮嚀我吃清淡", "toks": ["媽媽", "叮嚀(我)", "吃", "清淡"]}, {"zh": "我生病媽媽照顧我", "toks": ["我", "生病", "媽媽", "照顧(我)"]}, {"zh": "早上媽媽照顧爺爺", "toks": ["早上", "爺爺", "媽媽", "照顧(他)"]}, {"zh": "一定要多喝水", "toks": ["喝水", "多", "要"]}, {"zh": "要記得帶雨傘", "toks": ["雨傘", "帶", "記得", "要"]}]}, "4": {"title": "狗狗不吃藥，怎麼辦？", "qs": [{"zh": "小狗生病了，我來照顧牠。", "toks": ["狗", "生病我", "照顧(狗)"]}, {"zh": "小狗不吃藥，該怎麼辦才好？", "toks": ["狗", "服藥", "不怎麼辦？"]}, {"zh": "我以前生病的時候，沒有力氣。", "toks": ["我", "以前", "生病力", "沒有"]}, {"zh": "我害怕藥的苦味，不想吃藥，", "toks": ["藥", "苦", "我", "害怕服藥", "不"]}, {"zh": "我和小狗一樣。", "toks": ["我", "狗", "我們兩個", "一樣"]}, {"zh": "媽媽跟我說，", "toks": ["媽媽", "告訴(我)"]}, {"zh": "吃完藥，可以吃一顆糖果，", "toks": ["服藥", "完糖果", "一", "吃", "可以"]}, {"zh": "吃到甜的，嘴巴就不會苦了。", "toks": ["吃", "甜苦", "不會"]}, {"zh": "小狗乖，快吃藥，", "toks": ["狗", "乖服藥", "快"]}, {"zh": "吃完藥，我拿餅乾給你吃，好不好？", "toks": ["吃", "完我", "餅乾", "給(你)", "吃好不好？"]}, {"zh": "我們去盪鞦韆好不好", "toks": ["我們", "去", "盪鞦韆", "好不好"]}, {"zh": "我可以游泳嗎", "toks": ["我", "游泳", "可以"]}, {"zh": "妹妹可以放風箏嗎", "toks": ["妹妹", "放風箏", "可以"]}, {"zh": "小狗不吃藥怎麼辦", "toks": ["狗", "服藥", "不", "怎麼辦"]}, {"zh": "我怕藥苦", "toks": ["藥", "苦", "我", "害怕"]}, {"zh": "吃完藥可以吃糖果", "toks": ["服藥", "完", "糖果", "吃", "可以"]}, {"zh": "小狗乖快吃藥", "toks": ["狗", "乖", "服藥", "快"]}, {"zh": "給你餅乾吃好不好", "toks": ["餅乾", "給(你)", "吃", "好不好"]}, {"zh": "打掃完姊姊可以盪鞦韆", "toks": ["打掃", "完", "姊姊", "盪鞦韆", "可以"]}, {"zh": "我們去散步好不好", "toks": ["我們兩個", "去", "散步", "好不好"]}]}, "5": {"title": "狗狗康復了", "qs": [{"zh": "小狗的病痊癒了，", "toks": ["狗", "病", "痊癒"]}, {"zh": "現在能吃能喝，", "toks": ["現在", "吃", "喝", "能"]}, {"zh": "可以跑來跑去，跟以前一樣。", "toks": ["(狗)跑來跑去", "可以以前", "一樣"]}, {"zh": "小狗生病的時候，", "toks": ["狗", "生病", "期間"]}, {"zh": "沒有辦法陪我去公園散步和玩飛盤，", "toks": ["公園", "陪(我)去", "散步", "玩飛盤", "沒有辦法"]}, {"zh": "我感覺好無聊。", "toks": ["我", "感覺", "無聊"]}, {"zh": "小狗已經恢復健康，", "toks": ["狗", "恢復", "健康"]}, {"zh": "現在牠可以陪我去公園玩了。", "toks": ["現在", "公園", "牠", "陪(我)去", "玩", "可以"]}, {"zh": "我們兩個追來追去，", "toks": ["我們兩個", "追來追去"]}, {"zh": "我照顧牠，有時牠照顧我，", "toks": ["我", "照顧(牠)(牠)照顧(我)", "偶爾"]}, {"zh": "這樣的生活好快樂！", "toks": ["這", "生活", "快樂", "棒！"]}, {"zh": "弟弟沒辦法去臺北", "toks": ["弟弟", "去", "臺北", "沒有辦法"]}, {"zh": "小狗沒辦法跑來跑去", "toks": ["狗", "跑來跑去", "沒有辦法"]}, {"zh": "媽媽陪兒子去旅遊", "toks": ["兒子", "媽媽", "陪(兒子)去", "旅遊"]}, {"zh": "爸爸陪女兒去爬山", "toks": ["女兒", "爸爸", "陪(女兒)去", "爬山"]}, {"zh": "小狗病好了", "toks": ["狗", "病", "痊癒"]}, {"zh": "現在能吃能喝", "toks": ["現在", "吃", "喝", "能"]}, {"zh": "我覺得無聊", "toks": ["我", "感覺", "無聊"]}, {"zh": "我們追來追去", "toks": ["我們兩個", "追來追去"]}, {"zh": "媽媽沒辦法看電視", "toks": ["媽媽", "電視", "欣賞", "沒有辦法"]}]}}}, "10": {"title": "妹妹過生日", "units": {"1": {"title": "邀請朋友", "qs": [{"zh": "這個星期天是妹妹的生日。", "toks": ["現在", "星期天", "妹妹", "生日"]}, {"zh": "她從早上就開始發簡訊：", "toks": ["妹妹", "早上", "開始", "傳簡訊"]}, {"zh": "「這個星期天是我的生日，", "toks": ["現在", "星期天", "我", "生日"]}, {"zh": "想邀請你來我家慶生。」", "toks": ["想", "邀請(你)", "家", "來", "生日", "慶祝"]}, {"zh": "下午收到了幾位朋友的回信：", "toks": ["下午", "朋友", "傳簡訊(妹妹)"]}, {"zh": "「謝謝邀請我，我可以去。」", "toks": ["邀請(我)", "謝謝我", "去", "可以"]}, {"zh": "「對不起，星期天我要學鋼琴，", "toks": ["對不起星期天", "我", "鋼琴", "學", "要"]}, {"zh": "我沒辦法去。」", "toks": ["去", "沒有辦法"]}, {"zh": "「抱歉，還不確定星期天是不是有空。", "toks": ["對不起星期天", "空", "有沒有", "不確定"]}, {"zh": "如果確定，再告訴你。」", "toks": ["如果", "確定再", "告訴(你)"]}, {"zh": "妹妹邀請了七個朋友，", "toks": ["朋友", "七", "妹妹", "(妹妹)邀請(朋友)"]}, {"zh": "四個可以來，", "toks": ["來", "可以", "四"]}, {"zh": "兩個沒有辦法來，", "toks": ["來", "沒有辦法", "二"]}, {"zh": "一個不確定。", "toks": ["來", "不確定", "一"]}, {"zh": "老師邀請朋友演講", "toks": ["老師", "朋友", "邀請(朋友)", "演講"]}, {"zh": "我們邀請老師一起拍照", "toks": ["我們", "老師", "邀請(老師)", "拍照", "一起"]}, {"zh": "妹妹確定去騎腳踏車", "toks": ["妹妹", "去", "騎腳踏車", "確定"]}, {"zh": "哥哥不確定去打棒球", "toks": ["哥哥", "去", "打棒球", "不確定"]}, {"zh": "妹妹早上開始傳簡訊", "toks": ["妹妹", "早上", "傳簡訊", "開始"]}, {"zh": "謝謝邀請我可以去", "toks": ["邀請(我)", "謝謝", "去", "可以"]}]}, "2": {"title": "買蛋糕", "qs": [{"zh": "星期天是妹妹八歲的生日，", "toks": ["星期日", "妹妹", "八歲", "生日"]}, {"zh": "她要自己選蛋糕。", "toks": ["她", "蛋糕", "自己", "選", "要"]}, {"zh": "麵包店裡有各式各樣的蛋糕，", "toks": ["麵包店", "蛋糕", "各式各樣", "有"]}, {"zh": "奶油、草莓和巧克力全部都有，", "toks": ["奶油", "草莓", "巧克力", "全部", "有"]}, {"zh": "她決定要買草莓蛋糕。", "toks": ["她", "草莓", "蛋糕", "決定", "買"]}, {"zh": "媽媽想買八吋的蛋糕，", "toks": ["蛋糕", "吋", "八", "媽媽", "想", "買"]}, {"zh": "妹妹想到朋友會來家裡，", "toks": ["妹妹", "想到", "朋友", "家", "來", "會"]}, {"zh": "八吋的蛋糕太小了，", "toks": ["蛋糕", "吋", "八", "小"]}, {"zh": "十二吋的蛋糕太大了，", "toks": ["吋", "十二", "大"]}, {"zh": "十吋的蛋糕剛剛好。", "toks": ["吋", "十", "適合", "棒"]}, {"zh": "付錢時，老闆問妹妹：", "toks": ["付錢妹妹", "老闆", "問(妹妹)"]}, {"zh": "「你今年幾歲？」", "toks": ["你", "現在", "幾歲？"]}, {"zh": "妹妹回答：", "toks": ["妹妹", "回答"]}, {"zh": "「我今年八歲，我需要八根蠟燭。」", "toks": ["我", "現在", "八歲蠟燭", "八", "要"]}, {"zh": "妹妹想買蛋糕", "toks": ["蛋糕", "妹妹", "想", "買"]}, {"zh": "哥哥想買書包", "toks": ["書包", "哥哥", "想", "買"]}, {"zh": "爸爸覺得蛋糕太小", "toks": ["爸爸", "覺得", "蛋糕", "小"]}, {"zh": "妹妹覺得書包太大", "toks": ["妹妹", "覺得", "書包", "大"]}, {"zh": "麵包店有各式各樣的蛋糕", "toks": ["麵包店", "蛋糕", "各式各樣", "有"]}, {"zh": "她決定買草莓蛋糕", "toks": ["她", "草莓", "蛋糕", "決定", "買"]}]}, "3": {"title": "準備慶生會", "qs": [{"zh": "星期天早上我們開始準備慶生會，", "toks": ["星期天", "早上", "我們", "慶生會", "開始", "準備"]}, {"zh": "媽媽要煮玉米濃湯，", "toks": ["玉米濃湯", "媽媽", "煮", "要"]}, {"zh": "爸爸會準備漢堡和披薩。", "toks": ["漢堡", "披薩", "這兩個", "爸爸", "準備", "會"]}, {"zh": "哥哥和我幫忙布置客廳，", "toks": ["客廳", "布置", "我", "哥哥", "我們兩個", "幫忙"]}, {"zh": "我準備了二十個氣球。", "toks": ["氣球", "二十", "我", "準備", "有"]}, {"zh": "晚上朋友來，", "toks": ["晚上", "朋友", "來"]}, {"zh": "大家可以一起聊天、吃蛋糕。", "toks": ["大家", "聊天", "蛋糕", "吃++", "一起", "可以"]}, {"zh": "爸爸和媽媽想要送妹妹腳踏車，", "toks": ["妹妹", "爸爸", "媽媽", "腳踏車", "(爸爸、媽媽)送(妹妹)", "想"]}, {"zh": "我要送她玩具，", "toks": ["妹妹", "我", "玩具", "(我)送(妹妹)", "要"]}, {"zh": "並且祝福她：「生日快樂，天天開心！」", "toks": ["再", "祝福(她)生日", "快樂每天", "開心！"]}, {"zh": "我們準備煮鳳梨雞湯", "toks": ["我們", "鳳梨雞湯", "煮", "準備"]}, {"zh": "媽媽準備煮湯圓", "toks": ["媽媽", "湯圓", "煮", "準備"]}, {"zh": "哥哥送妹妹帽子", "toks": ["妹妹", "哥哥", "帽子", "送(妹妹)"]}, {"zh": "我送朋友卡片", "toks": ["朋友", "我", "卡片", "送(朋友)"]}, {"zh": "我準備二十個氣球", "toks": ["氣球", "二十", "我", "準備", "有"]}, {"zh": "大家一起聊天吃蛋糕", "toks": ["大家", "聊天", "蛋糕", "吃", "一起"]}, {"zh": "他星期一下午跑步", "toks": ["星期一", "下午", "他", "跑步"]}, {"zh": "哥哥送媽媽卡片", "toks": ["媽媽", "哥哥", "卡片", "送(她)"]}, {"zh": "我們兩個幫忙布置客廳", "toks": ["客廳", "布置", "我們兩個", "幫忙"]}, {"zh": "生日快樂天天開心", "toks": ["生日", "快樂", "每天", "開心"]}]}, "4": {"title": "唱生日快樂歌", "qs": [{"zh": "大家坐在客廳，一起唱生日快樂歌，", "toks": ["客廳", "大家", "坐++生日", "快樂", "唱", "一起"]}, {"zh": "「祝你生日快樂！祝你生日快樂！", "toks": ["祝(你)", "生日", "快樂！祝(你)", "生日", "快樂！"]}, {"zh": "祝你生日快樂！祝你生日快樂！」", "toks": ["祝(你)", "生日", "快樂！祝(你)", "生日", "快樂！"]}, {"zh": "有一位朋友從很遠的地方來，", "toks": ["有", "朋友", "遠", "來"]}, {"zh": "他高高胖胖的，還戴著眼鏡，", "toks": ["他", "高", "胖", "戴眼鏡"]}, {"zh": "剛剛才知道他從國外來，", "toks": ["剛剛", "知道", "他", "國外", "來"]}, {"zh": "妹妹感到驚訝又感動。", "toks": ["妹妹", "驚訝", "感動"]}, {"zh": "她想到，前幾天有位朋友生日，", "toks": ["她", "想到前幾天", "有", "朋友", "生日"]}, {"zh": "大家忘記他的生日，他很難過。", "toks": ["他", "生日", "大家", "忘記他", "難過", "很"]}, {"zh": "妹妹今天生日，", "toks": ["妹妹", "今天", "生日"]}, {"zh": "有這麼多人記得還幫她慶祝，", "toks": ["人", "多", "記得", "幫(她)", "慶祝"]}, {"zh": "覺得自己好幸福。", "toks": ["她", "覺得", "自己", "幸福"]}, {"zh": "老師從學校來", "toks": ["老師", "學校", "來"]}, {"zh": "朋友從醫院來", "toks": ["朋友", "醫院", "來"]}, {"zh": "大家忘記他今天生日", "toks": ["今天", "他", "生日", "大家", "忘記"]}, {"zh": "姊姊記得妹妹眼鏡顏色", "toks": ["妹妹", "眼鏡", "顏色", "姊姊", "記得"]}, {"zh": "大家坐客廳一起唱生日快樂歌", "toks": ["客廳", "大家", "坐", "生日", "快樂", "唱", "一起"]}, {"zh": "他高高胖胖戴眼鏡", "toks": ["他", "高", "胖", "戴眼鏡"]}, {"zh": "剛知道他從國外來", "toks": ["剛剛", "知道", "他", "國外", "來"]}, {"zh": "妹妹驚訝又感動", "toks": ["妹妹", "驚訝", "感動"]}]}, "5": {"title": "許願", "qs": [{"zh": "生日快樂歌唱完後，", "toks": ["生日", "快樂", "唱", "完"]}, {"zh": "大家正好奇妹妹會許什麼願，", "toks": ["妹妹", "許願", "什麼", "我們", "好奇"]}, {"zh": "妹妹大聲說，", "toks": ["妹妹", "宣布"]}, {"zh": "第一個願望是早日學會溜直排輪，", "toks": ["願望", "第一", "溜直排輪", "學", "會", "趕快"]}, {"zh": "第二個願望是成功發明記錄機器，", "toks": ["第二", "記錄", "機器", "發明", "得到"]}, {"zh": "第三個願望是秘密，", "toks": ["第三", "秘密"]}, {"zh": "妹妹接著把蠟燭吹熄。", "toks": ["妹妹", "下一個", "蠟燭", "吹(蠟燭)", "熄滅(蠟燭)"]}, {"zh": "我們邊吃蛋糕邊聊天，", "toks": ["我們", "蛋糕", "吃", "聊天", "吃", "聊天"]}, {"zh": "我好奇問妹妹：", "toks": ["妹妹", "我", "好奇", "(我)問(妹妹)"]}, {"zh": "「發明記錄機器要做什麼？」", "toks": ["記錄", "機器", "發明", "做", "什麼？"]}, {"zh": "妹妹解釋：", "toks": ["妹妹", "解釋"]}, {"zh": "「我要留住你們的笑聲和快樂，", "toks": ["你們", "笑", "快樂", "我", "留", "要"]}, {"zh": "長大之後，可以重溫回憶。」", "toks": ["長大", "以後再", "回憶", "可以"]}, {"zh": "趕快吃飯", "toks": ["吃飯", "趕快"]}, {"zh": "趕快去刷牙", "toks": ["刷牙", "去", "趕快"]}, {"zh": "他們邊走路邊聊天", "toks": ["他們兩個", "走路", "聊天", "走路", "聊天"]}, {"zh": "我邊洗澡邊唱歌", "toks": ["我", "洗澡", "唱歌", "洗澡", "唱歌"]}, {"zh": "我們好奇妹妹許什麼願", "toks": ["妹妹", "許願", "什麼", "我們", "好奇"]}, {"zh": "第一個願望早日學會溜直排輪", "toks": ["願望", "第一", "溜直排輪", "學", "會", "趕快"]}, {"zh": "第二成功發明記錄機器", "toks": ["第二", "記錄", "機器", "發明", "得到"]}]}}}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-function show(id){["homePanel","teacherPanel","roomPanel","joinPanel","waitPanel","examPanel","resultPanel"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0);}
+function show(id){["homePanel","teacherPanel","joinPanel","waitPanel","examPanel","waitEndPanel","resultPanel"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0);}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 async function fbGet(path){const r=await fetch(FB+path);if(!r.ok)throw new Error("讀取失敗 "+r.status);return r.json();}
 async function fbPut(path,val){const r=await fetch(FB+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});if(!r.ok)throw new Error("儲存失敗 "+r.status);return r.json();}
@@ -187,7 +256,7 @@ function pickedUnits(){return [...document.querySelectorAll(".unitChk:checked")]
 function pickInfo(){
   document.querySelectorAll(".unitChk").forEach(c=>$("lab-"+c.dataset.b+"-"+c.dataset.u).classList.toggle("on",c.checked));
   const p=pickedUnits();let n=0;p.forEach(x=>n+=DATA[x.b].units[x.u].qs.length);
-  $("pickInfo").textContent=p.length?("已選 "+p.length+" 個單元，共 "+n+" 題"):"尚未選單元";
+  $("pickInfo").textContent=p.length?("出題範圍：已選 "+p.length+" 個單元，共 "+n+" 題"):"出題範圍：全部題目（400 題）";queueSettings();
 }
 /* 套用課本頁老師在雲端的語序修正：gone=已刪除排除、valid=取代、deleted=還原預設 */
 async function buildPool(picked){
@@ -202,7 +271,7 @@ async function buildPool(picked){
       let zh=q.zh,toks=q.toks;
       if(e&&typeof e.zh==="string"&&e.zh.trim()&&Array.isArray(e.toks)&&e.toks.length&&e.toks.every(t=>typeof t==="string"&&t.trim())){zh=e.zh.trim();toks=e.toks.map(t=>t.trim());}
       toks=toks.filter(Boolean);
-      if(toks.length>=2)out.push({zh:zh,toks:toks,b:+x.b,u:+x.u});
+      if(toks.length>=2)out.push({id:x.b+"-"+x.u+"-"+i,zh:zh,toks:toks,b:+x.b,u:+x.u});
     });
     return out;
   }));
@@ -210,16 +279,89 @@ async function buildPool(picked){
   pools.flat().forEach(q=>{const k=q.zh+"|"+q.toks.join(" ");if(!seen.has(k)){seen.add(k);pool.push(q);}});
   return pool;
 }
-let roomCode="",roomData=null,dashTimer=null;
+let roomCode="",roomData=null,dashTimer=null,dashStudents=[],selectedQ=new Set(),poolCache=null,top5ShownFor="";
+function allUnits(){const a=[];Object.keys(DATA).forEach(b=>Object.keys(DATA[b].units).forEach(u=>a.push({b:b,u:u})));return a;}
+function settings(){return{mode:$("modeSelect").value,showFeedback:$("showFeedback").checked,totalScore:Math.max(1,parseInt($("totalScore").value,10)||100),timeLimitMinutes:Math.max(0,parseInt($("timeLimit").value,10)||0),count:Math.max(0,parseInt($("qCount").value,10)||0)};}
+async function fullPool(){if(!poolCache)poolCache=await buildPool(allUnits());return poolCache;}
+async function questionsForExam(){
+  const pool=await fullPool();
+  let base;
+  if(selectedQ.size)base=pool.filter(q=>selectedQ.has(q.id));
+  else{const picked=pickedUnits();base=picked.length?pool.filter(q=>picked.some(x=>+x.b===q.b&&+x.u===q.u)):pool;}
+  const want=settings().count;
+  return shuffle(base).slice(0,want>0?Math.min(want,base.length):base.length);
+}
+function updateSelectedBadge(){
+  const n=selectedQ.size;
+  $("selectedBadge").textContent=n?("已勾選 "+n+" 題（隨機抽題）"):"未勾選個別題目（依單元範圍抽題）";
+  $("selectedCount").textContent=n?("已勾選 "+n+" 題"):"";
+}
+function renderBank(){
+  const kw=($("bankSearch").value||"").trim();
+  let h="";
+  Object.keys(DATA).forEach(b=>{
+    Object.keys(DATA[b].units).forEach(u=>{
+      const un=DATA[b].units[u];
+      const items=un.qs.map((q,i)=>({q:q,i:i,id:b+"-"+u+"-"+i})).filter(x=>!kw||x.q.zh.includes(kw)||x.q.toks.join("／").includes(kw));
+      if(!items.length)return;
+      const sel=items.filter(x=>selectedQ.has(x.id)).length;
+      h+='<details class="unitbox"'+(kw||sel?" open":"")+'><summary>第'+b+'冊《'+esc(DATA[b].title)+'》單元'+u+' '+esc(un.title)+'（'+items.length+' 題'+(sel?"・已勾 "+sel:"")+'）</summary>'
+        +'<div class="row" style="margin:8px 0"><button class="btn" data-selunit="'+b+"-"+u+'">勾選／取消此單元</button></div>';
+      items.forEach(x=>{
+        h+='<label class="qitem'+(selectedQ.has(x.id)?" on":"")+'"><input type="checkbox" class="qChk" data-id="'+x.id+'"'+(selectedQ.has(x.id)?" checked":"")+'><span>'+esc(x.q.zh)+'<small>'+esc(x.q.toks.join("／"))+'</small></span></label>';
+      });
+      h+="</details>";
+    });
+  });
+  $("bankList").innerHTML=h||'<p style="font-weight:800;color:#6a7794">找不到符合的題目。</p>';
+  document.querySelectorAll(".qChk").forEach(c=>c.addEventListener("change",()=>{
+    if(c.checked)selectedQ.add(c.dataset.id);else selectedQ.delete(c.dataset.id);
+    c.closest(".qitem").classList.toggle("on",c.checked);updateSelectedBadge();queueSettings();
+  }));
+  document.querySelectorAll("[data-selunit]").forEach(btn=>btn.onclick=()=>{
+    const ids=[...document.querySelectorAll('.qChk[data-id^="'+btn.dataset.selunit+'-"]')].map(c=>c.dataset.id);
+    const all=ids.length&&ids.every(id=>selectedQ.has(id));
+    ids.forEach(id=>all?selectedQ.delete(id):selectedQ.add(id));
+    renderBank();updateSelectedBadge();queueSettings();
+  });
+  updateSelectedBadge();
+}
+function enterTeacher(){
+  if(sessionStorage.getItem("tsl-teacher-mode")!=="1"){
+    let modal=document.getElementById("teacherPwModal");
+    if(!modal){
+      modal=document.createElement("div");modal.id="teacherPwModal";
+      modal.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem"><div style="background:#fff;border-radius:1rem;padding:1.5rem;width:100%;max-width:320px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25)"><div style="font-size:1.15rem;font-weight:900;margin-bottom:1rem">請輸入教師密碼</div><input id="teacherPwInput" type="password" inputmode="numeric" style="width:100%;padding:.8rem;border:2px solid #cbd5e1;border-radius:.8rem;text-align:center;font-size:1.2rem;letter-spacing:.3em"><div id="teacherPwError" style="color:#b45309;font-weight:700;font-size:.9rem;margin-top:.6rem;display:none">密碼錯誤</div><div style="display:flex;gap:.6rem;margin-top:1.1rem"><button id="teacherPwCancel" style="flex:1;padding:.8rem;border-radius:.8rem;border:2px solid #e2e8f0;background:#fff;font-weight:900;cursor:pointer">取消</button><button id="teacherPwOk" style="flex:1;padding:.8rem;border-radius:.8rem;border:none;background:#0d9488;color:#fff;font-weight:900;cursor:pointer">確認</button></div></div></div>';
+      document.body.appendChild(modal);
+      const submit=()=>{
+        const pw=document.getElementById("teacherPwInput").value;
+        let hh=2166136261;const t="tsl-teacher:"+pw;
+        for(let i=0;i<t.length;i++){hh^=t.charCodeAt(i);hh=Math.imul(hh,16777619)>>>0;}
+        if(hh!==1318609527){document.getElementById("teacherPwError").style.display="";return;}
+        sessionStorage.setItem("tsl-teacher-mode","1");modal.remove();enterTeacher();
+      };
+      document.getElementById("teacherPwOk").onclick=submit;
+      document.getElementById("teacherPwCancel").onclick=()=>modal.remove();
+      document.getElementById("teacherPwInput").onkeydown=e=>{if(e.key==="Enter")submit();};
+    }
+    setTimeout(()=>document.getElementById("teacherPwInput").focus(),50);
+    return;
+  }
+  renderPick();renderBank();show("teacherPanel");
+  if(!roomCode)createExam();
+  else{showRoom(false);pollDash();}
+}
+function switchTab(tab){
+  $("tabMonitor").classList.toggle("hide",tab!=="monitor");
+  $("tabBank").classList.toggle("hide",tab!=="bank");
+  $("tabMonitorBtn").classList.toggle("on",tab==="monitor");
+  $("tabBankBtn").classList.toggle("on",tab==="bank");
+}
 async function createExam(){
-  const picked=pickedUnits();
-  if(!picked.length){$("teaMsg").textContent="請先勾選至少一個單元。";return;}
-  $("createExam").disabled=true;$("teaMsg").className="msg ok";$("teaMsg").textContent="抓取題目中…";
+  $("createExam").disabled=true;$("teaMsg").className="msg ok";$("teaMsg").textContent="建立房間、抓取題目中…";
   try{
-    const pool=await buildPool(picked);
-    if(!pool.length)throw new Error("選的單元沒有可用題目");
-    const want=+$("qCount").value;
-    const qs=shuffle(pool).slice(0,want>0?Math.min(want,pool.length):pool.length);
+    const qs=await questionsForExam();
+    if(!qs.length)throw new Error("目前沒有可出的題目，請先勾選單元或題目");
     let code="",ok=false;
     for(let t=0;t<12&&!ok;t++){
       code=String(Math.floor(1000+Math.random()*9000));
@@ -227,70 +369,179 @@ async function createExam(){
       if(!old||(Date.now()-(old.createdAt||0)>12*3600*1000))ok=true;
     }
     if(!ok)throw new Error("代碼產生失敗，請再按一次");
-    roomData={status:"waiting",createdAt:Date.now(),units:picked.map(x=>x.b+"-"+x.u),questions:qs,total:qs.length};
+    const st=settings();
+    roomData={status:"waiting",createdAt:Date.now(),mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:null,currentIndex:0,questions:qs,total:qs.length};
     await fbPut("/orderExamRooms/"+code+".json",roomData);
-    roomCode=code;
+    roomCode=code;top5ShownFor="";
     try{localStorage.setItem("orderExamTeacher",JSON.stringify({code:code,at:Date.now()}));}catch(e){}
-    showRoom();
+    $("teaMsg").textContent="";
+    showRoom(true);
   }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="建立失敗："+e.message;}
   $("createExam").disabled=false;
 }
 function joinUrl(){return location.origin+location.pathname+"?join=student&code="+roomCode;}
-function showRoom(){
-  show("roomPanel");
-  $("roomCode").textContent=roomCode;
-  $("joinLink").textContent=joinUrl();
-  $("roomMsg").textContent="共 "+roomData.total+" 題・等待學生加入，準備好按「開始測驗」";
+function renderQr(){
+  $("roomCode").textContent=roomCode||"----";$("qrCode").textContent=roomCode||"----";
+  $("joinLink").textContent=roomCode?joinUrl():"";
+  if(!roomCode)return;
   try{const qr=qrcode(0,"M");qr.addData(joinUrl());qr.make();$("qrBox").innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true});}catch(e){$("qrBox").textContent=joinUrl();}
-  pollDash();
-  clearInterval(dashTimer);dashTimer=setInterval(pollDash,3000);
 }
-let dashStudents=[];
+function showRoom(openQr){
+  renderQr();
+  if(openQr&&roomData&&roomData.status==="waiting")$("qrOverlay").classList.remove("hide");
+  pollDash();
+  clearInterval(dashTimer);dashTimer=setInterval(pollDash,2500);
+}
+let settingsTimer=null;
+function queueSettings(){clearTimeout(settingsTimer);settingsTimer=setTimeout(updateRoomSettings,500);}
+async function updateRoomSettings(){
+  if(!roomCode||!roomData||roomData.status!=="waiting")return;
+  try{
+    const st=settings();const qs=await questionsForExam();
+    if(!qs.length)return;
+    await fbPatch("/orderExamRooms/"+roomCode+".json",{mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,questions:qs,total:qs.length,currentIndex:0});
+    roomData=Object.assign({},roomData,st,{questions:qs,total:qs.length,currentIndex:0});
+    pollDash();
+  }catch(e){}
+}
+function normArr(v){if(Array.isArray(v))return v.filter(Boolean);if(v&&typeof v==="object")return Object.keys(v).sort((a,b)=>a-b).map(k=>v[k]).filter(Boolean);return[];}
+function studentStats(room){
+  const qs=normArr(room.questions);
+  const list=Object.keys(room.students||{}).map(k=>Object.assign({key:k},room.students[k])).filter(s=>s&&s.name);
+  list.forEach(s=>{
+    const ans=s.answers&&typeof s.answers==="object"?s.answers:{};
+    const recs=Object.keys(ans).map(k=>ans[k]).filter(Boolean);
+    if(recs.length||s.answers){
+      s.progress=recs.length;
+      s.correct=recs.filter(r=>r.isCorrect).length;
+      s.score=qs.length?Math.round(s.correct/qs.length*(room.totalScore||100)*10)/10:0;
+    }
+    s.done=s.status==="submitted"||(qs.length>0&&(s.progress||0)>=qs.length);
+  });
+  return{qs:qs,list:list,finished:list.filter(s=>s.done).length,allFinished:list.length>0&&list.every(s=>s.done)};
+}
+function fmtTime(ms){const sec=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
 async function pollDash(){
   if(!roomCode)return;
   try{
     const room=await fbGet("/orderExamRooms/"+roomCode+".json");
     if(!room)return;
     roomData=room;
-    const st=room.students||{};
-    dashStudents=Object.keys(st).map(k=>st[k]).filter(s=>s&&s.name);
-    dashStudents.sort((a,b)=>(a.cls-b.cls)||(a.seat-b.seat));
-    const done=dashStudents.filter(s=>s.status==="submitted");
-    $("dashInfo").textContent="已加入 "+dashStudents.length+" 人・已交卷 "+done.length+" 人・共 "+room.total+" 題"+(room.status==="playing"?"・測驗中":room.status==="ended"?"・已結束":"・等待開始");
-    const ranks={};[...done].sort((a,b)=>b.score-a.score).forEach((s,i,arr)=>{ranks[s.cls+"_"+s.seat]=(i>0&&arr[i-1].score===s.score)?ranks[arr[i-1].cls+"_"+arr[i-1].seat]:i+1;});
-    $("dashBody").innerHTML=dashStudents.length?dashStudents.map(s=>"<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td>"+esc(s.name)+"</td><td>"+(s.progress||0)+" / "+room.total+"</td><td>"+(s.status==="submitted"?s.correct:"—")+"</td><td><b>"+(s.status==="submitted"?s.score:"—")+"</b></td><td>"+(ranks[s.cls+"_"+s.seat]||"—")+"</td><td>"+(s.status==="submitted"?"已交卷 ✓":s.status==="playing"?"作答中":"已加入")+"</td></tr>").join(""):'<tr><td colspan="8">尚無學生加入</td></tr>';
+    const stats=studentStats(room),qs=stats.qs;
+    dashStudents=stats.list;
+    if(room.status==="playing"&&(stats.allFinished||(room.endTime&&Date.now()>=room.endTime))){
+      await fbPatch("/orderExamRooms/"+roomCode+".json",{status:"ended"}).catch(()=>{});
+      room.status="ended";roomData=room;
+    }
+    const statusMap={waiting:"等待中",playing:"測驗進行中",ended:"已結束"};
+    $("statusBadge").textContent=statusMap[room.status]||room.status;
+    $("playerCount").textContent=dashStudents.length;
+    $("finishedCount").textContent=stats.finished+" / "+dashStudents.length;
+    $("qrCount").textContent=dashStudents.length;
+    $("showQrBtn").classList.toggle("hide",room.status!=="waiting");
+    if(room.status!=="waiting")$("qrOverlay").classList.add("hide");
+    $("startExam").classList.toggle("hide",room.status==="playing");
+    $("nextExamQ").classList.toggle("hide",!(room.status==="playing"&&room.mode==="sync"));
+    $("endExam").classList.toggle("hide",room.status!=="playing");
+    const timer=$("teaTimer");
+    if(room.status==="playing"&&room.endTime){timer.classList.remove("hide");timer.textContent="⏱️ "+fmtTime(room.endTime-Date.now());}
+    else timer.classList.add("hide");
+    const cur=qs[room.currentIndex||0];
+    if(room.status==="playing"&&cur){
+      $("currentQInfo").textContent=(room.mode==="sync"?"同步控題":"自主作答")+"・第"+cur.b+"冊單元"+cur.u+"・第 "+((room.currentIndex||0)+1)+" / "+qs.length+" 題（總分 "+(room.totalScore||100)+" 分）"+(room.mode==="sync"?"："+cur.zh:"");
+      if(room.mode==="sync"){$("currentQAns").classList.remove("hide");$("currentQAns").textContent="標準答案："+cur.toks.join("／");}
+      else $("currentQAns").classList.add("hide");
+    }else{
+      $("currentQInfo").textContent=room.status==="ended"?("測驗已結束（總分 "+(room.totalScore||100)+" 分）"):("等待開始（"+(room.mode==="sync"?"同步控題":"自主作答")+"・共 "+qs.length+" 題 / 總分 "+(room.totalScore||100)+" 分）");
+      $("currentQAns").classList.add("hide");
+    }
+    $("dashInfo").textContent="共 "+dashStudents.length+" 人・共 "+qs.length+" 題";
+    const ranks={};[...dashStudents].sort((a,b)=>(b.score||0)-(a.score||0)).forEach((s,i,arr)=>{ranks[s.key]=(i>0&&(arr[i-1].score||0)===(s.score||0))?ranks[arr[i-1].key]:i+1;});
+    const sorted=[...dashStudents].sort((a,b)=>(b.score||0)-(a.score||0)||a.cls-b.cls||a.seat-b.seat);
+    $("dashBody").innerHTML=sorted.length?sorted.map(s=>"<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td><b>"+esc(s.name)+"</b></td><td>"+(s.progress||0)+" / "+qs.length+"</td><td>"+(s.correct||0)+"</td><td><b>"+(s.score||0)+"</b></td><td>"+(ranks[s.key]||"—")+"</td><td>"+(s.done?"已完成 ✓":room.status==="playing"?"作答中":"已加入")+"</td></tr>").join(""):'<tr><td colspan="8">等待學生輸入代碼加入...</td></tr>';
+    const topBtn=$("top5Btn");
+    if(room.status==="ended"){
+      topBtn.disabled=false;topBtn.textContent="🏆 顯示前 5 名頒獎";
+      if(top5ShownFor!==roomCode+room.createdAt){top5ShownFor=roomCode+room.createdAt;openTop5(room);}
+    }else{topBtn.disabled=true;topBtn.textContent="🏆 等待全班完成...";}
   }catch(e){}
 }
+function openTop5(room){
+  const stats=studentStats(room||roomData);
+  const top=[...stats.list].sort((a,b)=>(b.score||0)-(a.score||0)||a.cls-b.cls||a.seat-b.seat).slice(0,5);
+  $("top5List").innerHTML=top.length?top.map((s,i)=>'<div class="toprow"><span>'+(i+1)+". "+esc(s.cls)+" 班 "+esc(s.seat)+" 號 "+esc(s.name)+'</span><span>'+(s.score||0)+' 分</span></div>').join(""):'<p style="font-weight:800;color:#6a7794">尚無學生成績</p>';
+  $("top5Overlay").classList.remove("hide");
+}
+async function startExamFn(){
+  if(!roomCode){await createExam();if(!roomCode)return;}
+  try{
+    const qs=await questionsForExam();
+    if(!qs.length){alert("目前沒有可出的題目，請先勾選單元或題目！");return;}
+    const st=settings();
+    const patch={status:"playing",currentIndex:0,questions:qs,total:qs.length,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:st.timeLimitMinutes>0?Date.now()+st.timeLimitMinutes*60000:null};
+    await fbPatch("/orderExamRooms/"+roomCode+".json",patch);
+    roomData=Object.assign({},roomData,patch);top5ShownFor="";
+    $("qrOverlay").classList.add("hide");switchTab("monitor");await pollDash();
+  }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="開始失敗，請再按一次";}
+}
+async function nextExamQuestion(){
+  if(!roomData)return;
+  const qs=normArr(roomData.questions);
+  if((roomData.currentIndex||0)+1<qs.length){
+    await fbPatch("/orderExamRooms/"+roomCode+".json",{currentIndex:(roomData.currentIndex||0)+1}).catch(()=>{});
+  }else await setStatus("ended");
+  pollDash();
+}
 async function setStatus(st){
-  try{await fbPatch("/orderExamRooms/"+roomCode+".json",{status:st});roomData.status=st;
-    $("roomMsg").textContent=st==="playing"?"測驗開始，學生畫面會自動進入題目":st==="ended"?"測驗已結束":"";
-    pollDash();
-  }catch(e){$("roomMsg").textContent="狀態更新失敗，請再按一次";}
+  try{await fbPatch("/orderExamRooms/"+roomCode+".json",{status:st});if(roomData)roomData.status=st;pollDash();}
+  catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="狀態更新失敗，請再按一次";}
+}
+async function resetRoom(){
+  if(!roomCode||!confirm("確定要清空學生紀錄並重置為等待狀態嗎？"))return;
+  try{
+    const qs=await questionsForExam();const st=settings();
+    const patch={status:"waiting",currentIndex:0,endTime:null,students:null,questions:qs,total:qs.length,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes};
+    await fbPatch("/orderExamRooms/"+roomCode+".json",patch);
+    roomData=Object.assign({},roomData,patch);top5ShownFor="";
+    $("top5Overlay").classList.add("hide");showRoom(true);
+  }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="重置失敗，請再按一次";}
 }
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
 function downloadCsv(){
-  const rows=[["班級","座號","姓名","答對題數","總題數","分數","狀態"]];
-  dashStudents.forEach(s=>rows.push([s.cls,s.seat,s.name,s.status==="submitted"?s.correct:"",roomData.total,s.status==="submitted"?s.score:"",s.status==="submitted"?"已交卷":"未交卷"]));
-  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  if(!roomData||!dashStudents.length){alert("目前還沒有學生成績可以匯出！");return;}
+  const qs=normArr(roomData.questions);
+  const headers=["班級","座號","姓名","總分(滿分"+(roomData.totalScore||100)+")","答對題數"].concat(qs.map((q,i)=>"第"+(i+1)+"題[第"+q.b+"冊-單元"+q.u+"]("+q.toks.join("／")+")"));
+  const rows=dashStudents.map(s=>{
+    const cells=qs.map((q,i)=>{const rec=s.answers&&s.answers[i];return rec?rec.input+"("+(rec.isCorrect?"對":"錯")+")":(s.detail&&s.detail[i]?s.detail[i].mine+"("+(s.detail[i].ok?"對":"錯")+")":"未作答");});
+    return [s.cls,s.seat,s.name,s.score||0,s.correct||0].concat(cells);
+  });
+  const blob=new Blob(["\ufeff"+[headers].concat(rows).map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="手語語序考試成績_"+roomCode+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function printPdf(){
+  if(!roomData||!dashStudents.length){alert("目前還沒有學生成績可以匯出！");return;}
   const w=window.open("","_blank");
-  if(!w){alert("瀏覽器擋住新視窗，請允許後再按一次");return;}
-  const done=dashStudents.filter(s=>s.status==="submitted");
-  const avg=done.length?Math.round(done.reduce((a,s)=>a+s.score,0)/done.length*10)/10:"—";
-  let h="<html><head><meta charset='utf-8'><title>手語語序考試成績</title><style>body{font-family:'Noto Sans TC',sans-serif}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:6px 8px;text-align:left}tr{page-break-inside:avoid}thead{display:table-header-group}</style></head><body>";
-  h+="<h2>手語語序考試成績</h2><p>測驗代碼 "+esc(roomCode)+"・共 "+roomData.total+" 題・參加 "+dashStudents.length+" 人・已交卷 "+done.length+" 人・平均 "+avg+" 分</p>";
-  h+="<table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>答對</th><th>分數</th><th>狀態</th></tr></thead><tbody>";
-  dashStudents.forEach(s=>{h+="<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td>"+esc(s.name)+"</td><td>"+(s.status==="submitted"?s.correct+" / "+roomData.total:"—")+"</td><td>"+(s.status==="submitted"?s.score:"—")+"</td><td>"+(s.status==="submitted"?"已交卷":"未交卷")+"</td></tr>";});
-  h+="</tbody></table><h3 style='page-break-before:always'>題目答案一覽</h3><ol>";
-  (roomData.questions||[]).forEach(q=>{h+="<li>"+esc(q.zh)+"（第"+q.b+"冊單元"+q.u+"）<br><b>"+esc(q.toks.join("／"))+"</b></li>";});
-  h+="</ol></body></html>";
-  w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),350);
+  if(!w){alert("瀏覽器擋住了列印視窗，請允許彈出視窗後再按一次「成績 PDF」。");return;}
+  const qs=normArr(roomData.questions),stats=studentStats(roomData);
+  const avg=dashStudents.length?Math.round(dashStudents.reduce((a,s)=>a+(s.score||0),0)/dashStudents.length*10)/10:0;
+  const sorted=[...dashStudents].sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
+  let h="<html><head><meta charset='utf-8'><title>手語語序考試成績_"+esc(roomCode)+"</title><style>@page{size:A4;margin:14mm 12mm}body{font-family:'Noto Sans TC',sans-serif;color:#1e293b}table{width:100%;border-collapse:collapse;font-size:13px}thead{display:table-header-group}th{background:#e3f0fb;border:1px solid #bcd6f2;padding:7px 6px}td{border:1px solid #e2e8f0;padding:6px;text-align:center}tbody tr{break-inside:avoid}td.name{text-align:left;font-weight:700}.answers{break-before:page}@media print{.no-print{display:none}}</style></head><body>";
+  h+="<button class='no-print' onclick='window.print()' style='float:right;padding:8px 16px;border:0;border-radius:10px;background:#0284c7;color:#fff;font-weight:900;cursor:pointer'>列印／存成 PDF</button>";
+  h+="<h1>手語語序考試成績</h1><p>測驗代碼："+esc(roomCode)+"　題數："+qs.length+" 題　滿分："+(roomData.totalScore||100)+" 分<br>參加："+dashStudents.length+" 人　已完成："+stats.finished+" 人　平均："+avg+" 分　匯出時間："+esc(new Date().toLocaleString("zh-TW",{hour12:false}))+"</p>";
+  h+="<table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>進度</th><th>答對題數</th><th>分數</th><th>名次</th><th>狀態</th></tr></thead><tbody>";
+  sorted.forEach(s=>{
+    const rank=1+dashStudents.filter(x=>(x.score||0)>(s.score||0)).length;
+    h+="<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td class='name'>"+esc(s.name)+"</td><td>"+(s.progress||0)+" / "+qs.length+"</td><td>"+(s.correct||0)+"</td><td><b>"+(s.score||0)+"</b></td><td>"+rank+"</td><td>"+(s.done?"已完成":"作答中")+"</td></tr>";
+  });
+  h+="</tbody></table><p style='color:#64748b;font-size:11.5px'>名次依分數計算，同分同名次；表格依班級、座號排列，方便登錄成績。</p>";
+  h+="<div class='answers'><h2>題目答案一覽</h2><table><thead><tr><th>題號</th><th>冊別・單元</th><th>中文句子</th><th>標準答案</th></tr></thead><tbody>";
+  qs.forEach((q,i)=>{h+="<tr><td>"+(i+1)+"</td><td>第"+q.b+"冊・單元"+q.u+"</td><td class='name'>"+esc(q.zh)+"</td><td class='name'>"+esc(q.toks.join("／"))+"</td></tr>";});
+  h+="</tbody></table></div></body></html>";
+  w.document.write(h);w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){}},350);
 }
 
 /* ---------- 學生 ---------- */
-let me=null,examQs=[],answers=[],poolOrder=[],qi=0,waitTimer=null,submitted=false;
+let me=null,examQs=[],answers=[],poolOrder=[],qi=0,waitTimer=null,submitted=false,roomMode="self",showFb=true,totalScore=100,endTime=null,locked=false,myAnswers={},started=false;
 async function joinExam(){
   const code=$("jCode").value.trim(),cls=parseInt($("jClass").value,10),seat=parseInt($("jSeat").value,10),name=$("jName").value.trim();
   if(!/^\d{4}$/.test(code)){$("joinMsg").textContent="請輸入 4 位數字測驗代碼。";return;}
@@ -307,56 +558,144 @@ async function joinExam(){
     if(old&&old.name&&old.name!==name)throw new Error("班級 "+cls+" 座號 "+seat+" 已由「"+old.name+"」加入，請確認座號");
     if(old&&old.status==="submitted")throw new Error("你已經交卷了，不能重考");
     me={code:code,cls:cls,seat:seat,name:name,key:key};
-    examQs=Array.isArray(room.questions)?room.questions:Object.keys(room.questions).sort((a,b)=>a-b).map(k=>room.questions[k]);
-    await fbPut("/orderExamRooms/"+code+"/students/"+key+".json",{cls:cls,seat:seat,name:name,status:"joined",progress:0,joinedAt:Date.now()});
-    $("waitInfo").textContent=cls+" 班 "+seat+" 號 "+name+"・共 "+examQs.length+" 題";
+    applyRoom(room);
+    if(!old)await fbPut("/orderExamRooms/"+code+"/students/"+key+".json",{cls:cls,seat:seat,name:name,status:"joined",progress:0,correct:0,score:0,joinedAt:Date.now()});
+    else if(old.answers)myAnswers=old.answers;
     show("waitPanel");
-    checkStart();clearInterval(waitTimer);waitTimer=setInterval(checkStart,2500);
+    pollRoom();clearInterval(waitTimer);waitTimer=setInterval(pollRoom,2000);
   }catch(e){$("joinMsg").className="msg";$("joinMsg").textContent=e.message;}
   $("joinBtn").disabled=false;
 }
-async function checkStart(){
+function applyRoom(room){
+  examQs=normArr(room.questions);
+  roomMode=room.mode==="sync"?"sync":"self";
+  showFb=room.showFeedback!==false;
+  totalScore=room.totalScore||100;
+  endTime=room.endTime||null;
+}
+async function pollRoom(){
+  if(!me)return;
   try{
-    const st=await fbGet("/orderExamRooms/"+me.code+"/status.json");
-    if(st==="playing"){clearInterval(waitTimer);startAnswering();}
-    else if(st==="ended"){clearInterval(waitTimer);$("waitInfo").textContent="測驗已結束。";}
+    const room=await fbGet("/orderExamRooms/"+me.code+".json");
+    if(!room)return;
+    applyRoom(room);
+    const stats=studentStats(room);
+    const mine=stats.list.find(s=>s.key===me.key);
+    if(mine)$("stuScore").textContent=mine.score||0;
+    if(room.status==="waiting"){
+      started=false;submitted=false;
+      $("waitInfo").textContent=me.cls+" 班 "+me.seat+" 號 "+me.name+"・測驗代碼 "+me.code+"・共 "+examQs.length+" 題・"+(roomMode==="sync"?"同步控題":"自主作答")+(room.timeLimitMinutes?"・限時 "+room.timeLimitMinutes+" 分鐘":"");
+      $("lobbyCount").textContent="已加入 "+stats.list.length+" 人";
+      $("lobbyPlayers").innerHTML=stats.list.map(s=>'<span class="badge">'+esc(s.cls)+" 班 "+esc(s.seat)+" 號 "+esc(s.name)+"</span>").join("");
+      show("waitPanel");
+    }else if(room.status==="playing"){
+      if(endTime&&Date.now()>=endTime){await finishExam(true);return;}
+      if(!started){startAnswering(room);}
+      else if(roomMode==="sync"&&(room.currentIndex||0)!==qi){
+        recordCurrent(false);
+        qi=Math.min(room.currentIndex||0,examQs.length-1);locked=false;renderQ();
+      }
+      if(submitted){
+        $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
+        show("waitEndPanel");
+        if(stats.allFinished)await fbPatch("/orderExamRooms/"+me.code+".json",{status:"ended"}).catch(()=>{});
+      }
+    }else if(room.status==="ended"){
+      clearInterval(waitTimer);
+      showResult(room);
+    }
   }catch(e){}
 }
-function startAnswering(){
-  answers=examQs.map(()=>[]);
+function startAnswering(room){
+  started=true;submitted=false;locked=false;
+  answers=examQs.map((q,i)=>{
+    const rec=myAnswers[i];
+    if(rec&&rec.input){
+      const toks=rec.input.split("／");const used=new Set();const idx=[];
+      toks.forEach(t=>{const j=q.toks.findIndex((x,k)=>x===t&&!used.has(k));if(j>=0){used.add(j);idx.push(j);}});
+      return idx;
+    }
+    return [];
+  });
   poolOrder=examQs.map(q=>{
     let idx=q.toks.map((_,i)=>i);
     for(let t=0;t<12;t++){idx=shuffle(idx);if(idx.some((v,i)=>v!==i))break;}
     return idx;
   });
-  qi=0;submitted=false;
+  qi=roomMode==="sync"?(room.currentIndex||0):0;
   fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{status:"playing"}).catch(()=>{});
   show("examPanel");renderQ();
 }
 function renderQ(){
-  const q=examQs[qi];
-  $("qMeta").textContent="第 "+(qi+1)+" / "+examQs.length+" 題（第"+q.b+"冊單元"+q.u+"）・已完成 "+answers.filter(a=>a.length).length+" 題";
+  const q=examQs[qi];if(!q)return;
+  $("stuModeBadge").textContent="語序排序 · "+(roomMode==="sync"?"同步":"自主");
+  $("qMeta").textContent="第 "+(qi+1)+" / "+examQs.length+" 題（第"+q.b+"冊單元"+q.u+"）・已完成 "+Object.keys(myAnswers).length+" 題";
   $("qBar").style.width=Math.round((qi+1)/examQs.length*100)+"%";
   $("qZh").textContent=q.zh;
   const placed=new Set(answers[qi]);
   $("ansZone").innerHTML=answers[qi].length?answers[qi].map((ti,pos)=>'<button class="tok placed" data-pos="'+pos+'" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">點下方詞彙，或拖曳到這裡排序</span>';
   const rest=poolOrder[qi].filter(ti=>!placed.has(ti));
   $("poolZone").innerHTML=rest.length?rest.map(ti=>'<button class="tok" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">詞彙都放上去了 ✓</span>';
+  $("prevQ").classList.toggle("hide",roomMode==="sync");
+  $("nextQ").classList.toggle("hide",roomMode==="sync");
+  $("submitBtn").classList.toggle("hide",roomMode==="sync");
+  $("submitCurrentBtn").classList.toggle("hide",roomMode!=="sync");
   $("prevQ").disabled=qi===0;$("nextQ").disabled=qi===examQs.length-1;
+  $("submitBtn").textContent=qi===examQs.length-1?"✅ 檢查完畢，完成作答":"交卷";
+  $("stuWaitingNext").classList.toggle("hide",!(roomMode==="sync"&&locked));
+  updateFeedback();
   bindToks();
+}
+function currentOk(i){
+  const q=examQs[i];return answers[i].length===q.toks.length&&answers[i].every((ti,j)=>q.toks[ti]===q.toks[j]);
+}
+function updateFeedback(){
+  const fb=$("stuFeedback");const q=examQs[qi];
+  const complete=answers[qi].length===q.toks.length;
+  if(roomMode==="sync"&&locked){
+    fb.className="feedback "+(showFb?(currentOk(qi)?"good":"bad"):"good");
+    fb.textContent=showFb?(currentOk(qi)?"✅ 答對了！太棒了！":"❌ 再加油！正確語序："+q.toks.join("／")):"已送出，等待老師切換下一題...";
+    return;
+  }
+  if(showFb&&complete){
+    fb.className="feedback "+(currentOk(qi)?"good":"bad");
+    fb.textContent=currentOk(qi)?"✅ 答對了！太棒了！":"❌ 再加油！正確語序："+q.toks.join("／")+"（還可以改）";
+  }else fb.className="feedback hide";
 }
 let progTimer=null;
 function saveProgress(){
+  if(roomMode==="self"){
+    if(answers[qi].length===examQs[qi].toks.length)recordCurrent(false);
+    else if(myAnswers[qi]){delete myAnswers[qi];pushMyAnswers();}
+  }
+  updateFeedback();
+}
+function recordCurrent(lock){
+  const q=examQs[qi];if(!q)return;
+  if(answers[qi].length){
+    myAnswers[qi]={input:answers[qi].map(ti=>q.toks[ti]).join("／"),isCorrect:currentOk(qi)};
+  }
+  if(lock)locked=true;
+  pushMyAnswers();
+}
+function pushMyAnswers(){
   clearTimeout(progTimer);
-  progTimer=setTimeout(()=>{fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{progress:answers.filter((a,i)=>a.length===examQs[i].toks.length).length}).catch(()=>{});},600);
+  progTimer=setTimeout(()=>{
+    const recs=Object.keys(myAnswers).map(k=>myAnswers[k]);
+    const correct=recs.filter(r=>r.isCorrect).length;
+    const score=examQs.length?Math.round(correct/examQs.length*totalScore*10)/10:0;
+    $("stuScore").textContent=score;
+    fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{answers:myAnswers,progress:recs.length,correct:correct,score:score,status:submitted?"submitted":"playing"}).catch(()=>{});
+  },350);
 }
 function bindToks(){
   document.querySelectorAll("#poolZone .tok").forEach(el=>{
-    el.addEventListener("click",()=>{answers[qi].push(+el.dataset.ti);renderQ();saveProgress();});
+    el.addEventListener("click",()=>{if(locked)return;answers[qi].push(+el.dataset.ti);renderQ();saveProgress();});
   });
   document.querySelectorAll("#ansZone .tok").forEach(el=>{
     let startX=0,startY=0,moved=false;
     el.addEventListener("pointerdown",ev=>{
+      if(locked)return;
       startX=ev.clientX;startY=ev.clientY;moved=false;
       try{el.setPointerCapture(ev.pointerId);}catch(e){}
       const move=e2=>{
@@ -366,10 +705,10 @@ function bindToks(){
         const over=els.find(x=>x!==el&&(()=>{const r=x.getBoundingClientRect();return e2.clientX>=r.left&&e2.clientX<=r.right&&e2.clientY>=r.top&&e2.clientY<=r.bottom;})());
         if(over){
           const from=+el.dataset.pos,to=+over.dataset.pos;
-          const arr=answers[qi];const [it]=arr.splice(from,1);arr.splice(to,0,it);
-          renderQ();
+          const arr=answers[qi];const it=arr.splice(from,1)[0];arr.splice(to,0,it);
+          renderQ();saveProgress();
           const nel=document.querySelector('#ansZone .tok[data-pos="'+to+'"]');
-          if(nel){nel.classList.add("drag");}
+          if(nel)nel.classList.add("drag");
         }
       };
       const up=()=>{
@@ -381,55 +720,99 @@ function bindToks(){
     });
   });
 }
-async function submitExam(){
-  if(submitted)return;
-  const blank=answers.map((a,i)=>a.length<examQs[i].toks.length?i+1:null).filter(Boolean);
-  if(blank.length&&!confirm("第 "+blank.join("、")+" 題還沒排完，確定交卷嗎？"))return;
-  if(!blank.length&&!confirm("確定交卷嗎？交卷後不能修改。"))return;
+async function finishExam(auto){
+  if(submitted&&!auto)return;
+  recordCurrent(false);
+  const blank=examQs.map((q,i)=>answers[i].length<q.toks.length?i+1:null).filter(Boolean);
+  if(!auto&&blank.length&&!confirm("第 "+blank.join("、")+" 題還沒排完，確定交卷嗎？"))return;
+  if(!auto&&!blank.length&&!confirm("確定交卷嗎？交卷後不能修改。"))return;
   let correct=0;
   const detail=examQs.map((q,i)=>{
     const mine=answers[i].map(ti=>q.toks[ti]);
     const ok=mine.length===q.toks.length&&mine.every((t,j)=>t===q.toks[j]);
     if(ok)correct++;
+    if(mine.length)myAnswers[i]={input:mine.join("／"),isCorrect:ok};
     return {zh:q.zh,answer:q.toks.join("／"),mine:mine.join("／"),ok:ok};
   });
-  const score=Math.round(correct/examQs.length*100);
-  $("submitBtn").disabled=true;$("examMsg").className="msg ok";$("examMsg").textContent="交卷中…";
+  const score=examQs.length?Math.round(correct/examQs.length*totalScore*10)/10:0;
+  $("submitBtn").disabled=true;$("examMsg").className="msg ok";$("examMsg").textContent=auto?"時間到，自動交卷中…":"交卷中…";
   try{
-    await fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{status:"submitted",progress:examQs.length,correct:correct,score:score,detail:detail,submittedAt:Date.now()});
+    await fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{status:"submitted",progress:Object.keys(myAnswers).length,correct:correct,score:score,answers:myAnswers,detail:detail,submittedAt:Date.now()});
     const back=await fbGet("/orderExamRooms/"+me.code+"/students/"+me.key+".json");
     if(!back||back.status!=="submitted")throw new Error("readback");
-    submitted=true;
-    $("myScore").textContent=score+" 分";
-    $("myScoreInfo").textContent=me.cls+" 班 "+me.seat+" 號 "+me.name+"・答對 "+correct+" / "+examQs.length+" 題";
-    $("reviewBox").innerHTML=detail.map((d,i)=>'<div class="review"><div>'+(i+1)+". "+esc(d.zh)+' <span class="'+(d.ok?"right":"wrong")+'">'+(d.ok?"✓ 答對":"✗ 答錯")+'</span></div><div class="gloss">正確語序：'+esc(d.answer)+"</div>"+(d.ok?"":'<div>我的答案：'+esc(d.mine||"（未作答）")+"</div>")+"</div>").join("");
-    show("resultPanel");
+    submitted=true;locked=true;
+    if(auto)await fbPatch("/orderExamRooms/"+me.code+".json",{status:"ended"}).catch(()=>{});
+    const room=await fbGet("/orderExamRooms/"+me.code+".json");
+    if(room&&room.status==="ended"){clearInterval(waitTimer);showResult(room);}
+    else{
+      const stats=studentStats(room||{questions:examQs,students:{}});
+      $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
+      show("waitEndPanel");
+      if(stats.allFinished)await fbPatch("/orderExamRooms/"+me.code+".json",{status:"ended"}).catch(()=>{});
+    }
   }catch(e){
     $("examMsg").className="msg";$("examMsg").textContent="交卷失敗，請檢查網路後再按一次交卷（答案還在，不會消失）";
     $("submitBtn").disabled=false;
   }
 }
+function submitExam(){finishExam(false);}
+function showResult(room){
+  applyRoom(room);
+  const stats=studentStats(room);
+  const mine=stats.list.find(s=>s.key===me.key)||{score:0,correct:0,answers:myAnswers};
+  const sorted=[...stats.list].sort((a,b)=>(b.score||0)-(a.score||0)||a.cls-b.cls||a.seat-b.seat);
+  const rank=1+stats.list.filter(s=>(s.score||0)>(mine.score||0)).length;
+  $("myScore").textContent=(mine.score||0)+" / "+totalScore+" 分";
+  $("myScoreInfo").textContent=me.cls+" 班 "+me.seat+" 號 "+me.name+"・答對 "+(mine.correct||0)+" / "+examQs.length+" 題・全班共 "+stats.list.length+" 人・第 "+rank+" 名";
+  $("leaderBox").innerHTML="<h2 style='margin-top:16px'>🏆 TOP 5 榮譽榜</h2>"+sorted.slice(0,5).map((s,i)=>'<div class="toprow"><span>'+(i+1)+". "+esc(s.cls)+" 班 "+esc(s.seat)+" 號 "+esc(s.name)+'</span><span>'+(s.score||0)+' 分</span></div>').join("");
+  const detail=mine.detail||examQs.map((q,i)=>{
+    const rec=(mine.answers||{})[i];
+    return {zh:q.zh,answer:q.toks.join("／"),mine:rec?rec.input:"",ok:!!(rec&&rec.isCorrect)};
+  });
+  $("reviewBox").innerHTML=detail.map((d,i)=>'<div class="review"><div>'+(i+1)+". "+esc(d.zh)+' <span class="'+(d.ok?"right":"wrong")+'">'+(d.ok?"✓ 答對":"✗ 答錯")+'</span></div><div class="gloss">正確語序：'+esc(d.answer)+"</div>"+(d.ok?"":'<div>我的答案：'+esc(d.mine||"（未作答）")+"</div>")+"</div>").join("");
+  show("resultPanel");
+  openTop5(room);
+}
+setInterval(()=>{
+  const el=$("stuTimer");
+  if(endTime&&started&&!submitted){el.classList.remove("hide");el.textContent="⏱️ "+fmtTime(endTime-Date.now());if(Date.now()>=endTime)finishExam(true);}
+  else el.classList.add("hide");
+},1000);
 
 /* ---------- 入口 ---------- */
-$("goTeacher").onclick=()=>{renderPick();show("teacherPanel");};
+$("goTeacher").onclick=enterTeacher;
 $("goStudent").onclick=()=>show("joinPanel");
-$("teaBack").onclick=()=>show("homePanel");
+$("teaBack").onclick=()=>{clearInterval(dashTimer);$("qrOverlay").classList.add("hide");show("homePanel");};
 $("joinBack").onclick=()=>show("homePanel");
 $("createExam").onclick=createExam;
 $("joinBtn").onclick=joinExam;
-$("startExam").onclick=()=>setStatus("playing");
-$("endExam").onclick=()=>{if(confirm("結束測驗？還沒加入的學生將不能再加入。"))setStatus("ended");};
+$("startExam").onclick=startExamFn;
+$("nextExamQ").onclick=nextExamQuestion;
+$("endExam").onclick=()=>{if(confirm("結束測驗？"))setStatus("ended");};
+$("resetRoom").onclick=resetRoom;
+$("showQrBtn").onclick=()=>{renderQr();$("qrOverlay").classList.remove("hide");};
+$("qrSetQ").onclick=()=>{$("qrOverlay").classList.add("hide");switchTab("bank");};
+$("qrMonitor").onclick=()=>{$("qrOverlay").classList.add("hide");switchTab("monitor");};
+$("qrStart").onclick=startExamFn;
 $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$("roomMsg").textContent="連結已複製 ✓";}catch(e){$("roomMsg").textContent="複製失敗，請長按連結複製";}};
+$("tabMonitorBtn").onclick=()=>switchTab("monitor");
+$("tabBankBtn").onclick=()=>switchTab("bank");
+$("bankSearch").addEventListener("input",renderBank);
+$("selectAllQ").onclick=()=>{document.querySelectorAll(".qChk").forEach(c=>selectedQ.add(c.dataset.id));renderBank();queueSettings();};
+$("clearSelectedQ").onclick=()=>{selectedQ.clear();renderBank();queueSettings();};
+["modeSelect","showFeedback","qCount","totalScore","timeLimit"].forEach(id=>$(id).addEventListener("change",queueSettings));
+$("top5Btn").onclick=()=>{if(roomData&&roomData.status==="ended")openTop5(roomData);};
+$("top5Close").onclick=()=>$("top5Overlay").classList.add("hide");
 $("csvBtn").onclick=downloadCsv;
 $("pdfBtn").onclick=printPdf;
-$("newExam").onclick=()=>{clearInterval(dashTimer);renderPick();show("teacherPanel");};
 $("prevQ").onclick=()=>{if(qi>0){qi--;renderQ();}};
 $("nextQ").onclick=()=>{if(qi<examQs.length-1){qi++;renderQ();}};
-$("clearQ").onclick=()=>{answers[qi]=[];renderQ();saveProgress();};
+$("clearQ").onclick=()=>{if(locked)return;answers[qi]=[];renderQ();saveProgress();};
+$("submitCurrentBtn").onclick=()=>{recordCurrent(true);renderQ();};
 $("submitBtn").onclick=submitExam;
 (function init(){
   const p=new URLSearchParams(location.search);
-  if(p.get("join")==="student"){show("joinPanel");if(p.get("code"))$("jCode").value=p.get("code");}
+  if(p.get("join")==="student"){show("joinPanel");if(p.get("code")){$("jCode").value=p.get("code");$("jCode").readOnly=true;$("joinMsg").className="msg ok";$("joinMsg").textContent="✅ 掃碼加入成功，測驗代碼已自動填好，只填班級、座號、姓名。";}}
 })();
 </script>
 </body></html>
