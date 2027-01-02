@@ -121,6 +121,27 @@ details.unitbox summary{font-weight:900;color:#2f3570;cursor:pointer}
 .bgmenu .mnote{font-size:12px;color:#94a3b8;margin:8px 4px 2px;line-height:1.5}
 @keyframes bgflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infinite}
+/* QR 投影畫面：比照全班測驗按鈕順序與顏色 */
+#qrOverlay{background:rgba(15,23,42,.7);backdrop-filter:blur(4px);padding:12px}
+#qrOverlay .card{background:#fff;border:1px solid #99f6e4;border-radius:24px;padding:28px;max-width:512px;max-height:96dvh;box-shadow:0 20px 25px -5px rgba(15,23,42,.1),0 8px 10px -6px rgba(15,23,42,.1)}
+#qrOverlay h2{font-size:24px;font-weight:900;color:#1e293b;margin:0 0 4px}
+#qrOverlay .qrDesc{font-size:14px;line-height:1.625;color:#64748b;font-weight:400;margin:0 0 16px}
+#qrOverlay #qrBox{border-color:#93c5e8;border-radius:16px;margin:0 auto}
+#qrOverlay .qrCodeLine{margin-top:12px;color:#475569;font-weight:700}
+#qrOverlay .code{font-size:30px;letter-spacing:.25em;color:#2b6ea8;vertical-align:middle}
+#qrOverlay .qrCountLine{margin-top:4px;font-size:14px;font-weight:700;color:#64748b}
+#qrOverlay .qrCountLine span{color:#2b6ea8}
+#qrOverlay .linkbox{margin:12px 0 0;background:#eff6fd;border:1px solid #c4e4f9;border-radius:8px;padding:8px 12px;font-size:12px;color:#2b6ea8}
+#qrOverlay .qrBtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+#qrOverlay .qrBtns .btn{height:auto;padding:10px 16px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-size:14px;font-weight:700;color:#334155;transition:background .15s}
+#qrOverlay .qrBtns .btn:hover{background:#f8fafc}
+#qrOverlay .qrBtns #copyLink{border-color:#93c5e8;color:#2b6ea8}
+#qrOverlay .qrBtns #copyLink:hover{background:#f0fdfa}
+#qrOverlay .qrBtns #qrMonitor{background:linear-gradient(135deg,#d6ecfd,#c4e4f9);border-color:#c4e4f9;color:#333876;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+#qrOverlay .qrBtns #qrStart{padding:10px 20px;background:linear-gradient(135deg,#93c5e8,#6aa8dc);border-color:#6aa8dc;color:#333876;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+#qrOverlay .msg{font-size:14px;color:#2b6ea8;min-height:0;margin-top:8px}
+#qrOverlay .msg:empty{display:none}
+@media(max-width:640px){#qrOverlay .card{padding:20px}}
 </style></head><body>
 <div class="topbar"><a class="back" href="portal.html">←回總入口</a><div class="bgwrap"><button type="button" class="bgbtn" id="bgBtn" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨本頁色系</span> ▼</button><div class="bgmenu hide" id="bgMenu"><div class="mgh">背景顏色</div><button type="button" class="mopt" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e8f3fc,#d6ecfd,#c4e4f9)"></span>🎨 本頁色系</button><button type="button" class="mopt" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><button type="button" class="mopt" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#d9f0fb)"></span>💜 藍紫夢境</button><button type="button" class="mopt" data-kind="palette" data-mode="sunny"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#eef6df,#e3f0fb)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" data-kind="palette" data-mode="fresh"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf6d8,#eef6df,#dcf7e8)"></span>🍋 黃綠清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開還是這個背景（保存在這台裝置）。</p></div></div></div>
 <header class="apphead"><div class="appheadIn">
@@ -195,16 +216,16 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 
 <div class="overlay hide" id="qrOverlay"><div class="card">
 <h2>📱 學生掃 QR code 加入測驗</h2>
-<p style="font-weight:700;color:#5a6a86">把這個畫面投影給全班，學生掃 QR code 就直接到加入頁，測驗代碼自動填好；只填班級、座號、姓名。</p>
+<p class="qrDesc">把這個畫面投影給全班，學生掃 QR code 就直接到加入頁，測驗代碼自動填好；只填班級、座號、姓名。</p>
 <div id="qrBox"></div>
-<div>測驗代碼 <span class="code" id="qrCode">----</span></div>
-<div style="font-weight:800;color:#5a6a86">已加入：<span id="qrCount">0</span> 人</div>
+<div class="qrCodeLine">測驗代碼 <span class="code" id="qrCode">----</span></div>
+<div class="qrCountLine">已加入：<span id="qrCount">0</span> 人</div>
 <div class="linkbox" id="joinLink"></div>
-<div class="row" style="justify-content:center;margin-top:10px">
+<div class="qrBtns">
+<button class="btn" id="copyLink">複製學生加入連結</button>
 <button class="btn" id="qrSetQ">先設定題目</button>
 <button class="btn" id="qrMonitor">進入監考看板</button>
-<button class="btn primary" id="qrStart">▶ 開始測驗</button>
-<button class="btn blue" id="copyLink">複製學生加入連結</button>
+<button class="btn" id="qrStart">▶ 開始測驗</button>
 </div>
 <div class="msg ok" id="roomMsg"></div>
 </div></div>
