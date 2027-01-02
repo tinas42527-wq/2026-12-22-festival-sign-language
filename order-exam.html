@@ -142,6 +142,18 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 #qrOverlay .msg{font-size:14px;color:#2b6ea8;min-height:0;margin-top:8px}
 #qrOverlay .msg:empty{display:none}
 @media(max-width:640px){#qrOverlay .card{padding:20px}}
+/* 歷史成績 */
+.histTools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.histTools input{flex:1 1 220px;min-width:0}
+.histCard{border:2px solid #dbe7f5;border-radius:18px;padding:14px;margin:11px 0;background:linear-gradient(135deg,#fff,#f4f9fd)}
+.histHead{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.histCode{font-size:30px;font-weight:900;letter-spacing:.18em;color:#2b6ea8;line-height:1.1}
+.histMeta{font-weight:700;color:#5a6a86;line-height:1.65;margin-top:5px;overflow-wrap:anywhere}
+.histBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.histDetail{margin-top:12px;overflow-x:auto}
+.histDetail table{min-width:0;font-size:13.5px}.histDetail th,.histDetail td{padding:7px 4px;white-space:nowrap}
+.histEmpty{font-weight:800;color:#6a7794;padding:18px 4px}
+@media(max-width:640px){.histBtns .btn{flex:1 1 42%}.histCode{font-size:27px}}
 </style></head><body>
 <div class="topbar"><a class="back" href="portal.html">←回總入口</a><div class="bgwrap"><button type="button" class="bgbtn" id="bgBtn" aria-haspopup="menu" aria-expanded="false"><span id="bgLabel">🎨本頁色系</span> ▼</button><div class="bgmenu hide" id="bgMenu"><div class="mgh">背景顏色</div><button type="button" class="mopt" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e8f3fc,#d6ecfd,#c4e4f9)"></span>🎨 本頁色系</button><button type="button" class="mopt" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><button type="button" class="mopt" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#d9f0fb)"></span>💜 藍紫夢境</button><button type="button" class="mopt" data-kind="palette" data-mode="sunny"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#eef6df,#e3f0fb)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" data-kind="palette" data-mode="fresh"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf6d8,#eef6df,#dcf7e8)"></span>🍋 黃綠清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開還是這個背景（保存在這台裝置）。</p></div></div></div>
 <header class="apphead"><div class="appheadIn">
@@ -188,6 +200,7 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 <div class="tabs">
 <button class="tab on" id="tabMonitorBtn">📡 即時監考看板</button>
 <button class="tab" id="tabBankBtn">📚 題庫管理（勾選題目）</button>
+<button class="tab" id="tabHistoryBtn">🕘 歷史成績</button>
 </div>
 <div id="tabMonitor">
 <div class="badge" id="currentQInfo">尚未開始</div>
@@ -211,6 +224,16 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 <button class="btn" id="clearSelectedQ">清除勾選</button>
 </div>
 <div id="bankList" style="margin-top:10px"></div>
+</div>
+<div id="tabHistory" class="hide">
+<p style="font-weight:700;color:#5a6a86;margin:4px 0 10px">每一場都會記錄測驗代碼、時間、班級與學生成績；換新代碼或重置房間後，舊成績仍保留在這裡。點「開啟房間」可看完整看板、匯出，或用原題目補考。</p>
+<div class="histTools">
+<input type="text" id="historySearch" placeholder="搜尋代碼、班級、姓名或日期">
+<button class="btn blue" id="historyRefresh">重新整理</button>
+<span id="historyInfo" style="font-weight:800;color:#5a6a86"></span>
+</div>
+<div class="msg ok" id="historyMsg"></div>
+<div id="historyList"><div class="histEmpty">尚未載入歷史成績。</div></div>
 </div>
 </section>
 
@@ -432,25 +455,31 @@ function enterTeacher(){
 function switchTab(tab){
   $("tabMonitor").classList.toggle("hide",tab!=="monitor");
   $("tabBank").classList.toggle("hide",tab!=="bank");
+  $("tabHistory").classList.toggle("hide",tab!=="history");
   $("tabMonitorBtn").classList.toggle("on",tab==="monitor");
   $("tabBankBtn").classList.toggle("on",tab==="bank");
+  $("tabHistoryBtn").classList.toggle("on",tab==="history");
+  if(tab==="history")loadHistory(false);
 }
 async function createExam(){
   $("createExam").disabled=true;$("teaMsg").className="msg ok";$("teaMsg").textContent="建立房間、抓取題目中…";
   try{
+    if(roomCode&&roomData)await saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
     const qs=await questionsForExam();
     if(!qs.length)throw new Error("目前沒有可出的題目，請先勾選單元或題目");
     let code="",ok=false;
     for(let t=0;t<12&&!ok;t++){
       code=String(Math.floor(1000+Math.random()*9000));
       const old=await fbGet("/orderExamRooms/"+code+".json").catch(()=>null);
+      if(old&&(Date.now()-(old.createdAt||0)>12*3600*1000))await saveHistorySnapshot(code,old,true).catch(()=>{});
       if(!old||(Date.now()-(old.createdAt||0)>12*3600*1000))ok=true;
     }
     if(!ok)throw new Error("代碼產生失敗，請再按一次");
-    const st=settings();
-    roomData={status:"waiting",createdAt:Date.now(),mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:null,currentIndex:0,questions:qs,total:qs.length};
+    const st=settings();const createdAt=Date.now();
+    roomData={status:"waiting",createdAt:createdAt,historyId:createdAt+"_"+code,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:null,currentIndex:0,questions:qs,total:qs.length};
     await fbPut("/orderExamRooms/"+code+".json",roomData);
     roomCode=code;top5ShownFor="";
+    await saveHistorySnapshot(code,roomData,true).catch(()=>{});
     try{localStorage.setItem("orderExamTeacher",JSON.stringify({code:code,at:Date.now()}));}catch(e){}
     $("teaMsg").textContent="";
     showRoom(true);
@@ -479,6 +508,7 @@ async function updateRoomSettings(){
     if(!qs.length)return;
     await fbPatch("/orderExamRooms/"+roomCode+".json",{mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,questions:qs,total:qs.length,currentIndex:0});
     roomData=Object.assign({},roomData,st,{questions:qs,total:qs.length,currentIndex:0});
+    saveHistorySnapshot(roomCode,roomData).catch(()=>{});
     pollDash();
   }catch(e){}
 }
@@ -507,7 +537,11 @@ async function pollDash(){
     roomData=room;
     const stats=studentStats(room),qs=stats.qs;
     dashStudents=stats.list;
-    if(room.status==="playing"&&(stats.allFinished||(room.endTime&&Date.now()>=room.endTime))){
+    if(room.status==="playing"&&room.awaitingMakeup&&stats.list.length>(room.makeupBaseCount||0)){
+      await fbPatch("/orderExamRooms/"+roomCode+".json",{awaitingMakeup:null,makeupBaseCount:null}).catch(()=>{});
+      room.awaitingMakeup=null;room.makeupBaseCount=null;roomData=room;
+    }
+    if(room.status==="playing"&&((stats.allFinished&&!room.awaitingMakeup)||(room.endTime&&Date.now()>=room.endTime))){
       await fbPatch("/orderExamRooms/"+roomCode+".json",{status:"ended"}).catch(()=>{});
       room.status="ended";roomData=room;
     }
@@ -516,8 +550,11 @@ async function pollDash(){
     $("playerCount").textContent=dashStudents.length;
     $("finishedCount").textContent=stats.finished+" / "+dashStudents.length;
     $("qrCount").textContent=dashStudents.length;
-    $("showQrBtn").classList.toggle("hide",room.status!=="waiting");
-    if(room.status!=="waiting")$("qrOverlay").classList.add("hide");
+    $("showQrBtn").classList.remove("hide");
+    $("qrStart").disabled=room.status==="playing";
+    $("qrStart").textContent=room.status==="playing"?"測驗進行中":"▶ 開始測驗";
+    if(room.status==="playing")$("qrOverlay").classList.add("hide");
+    saveHistorySnapshot(roomCode,room).catch(()=>{});
     $("startExam").classList.toggle("hide",room.status==="playing");
     $("nextExamQ").classList.toggle("hide",!(room.status==="playing"&&room.mode==="sync"));
     $("endExam").classList.toggle("hide",room.status!=="playing");
@@ -553,12 +590,14 @@ function openTop5(room){
 async function startExamFn(){
   if(!roomCode){await createExam();if(!roomCode)return;}
   try{
-    const qs=await questionsForExam();
+    const qs=(roomData&&roomData.status==="ended"&&normArr(roomData.questions).length)?normArr(roomData.questions):await questionsForExam();
     if(!qs.length){alert("目前沒有可出的題目，請先勾選單元或題目！");return;}
     const st=settings();
-    const patch={status:"playing",currentIndex:0,questions:qs,total:qs.length,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:st.timeLimitMinutes>0?Date.now()+st.timeLimitMinutes*60000:null};
+    const wasEnded=roomData&&roomData.status==="ended";
+    const patch={status:"playing",currentIndex:0,questions:qs,total:qs.length,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:st.timeLimitMinutes>0?Date.now()+st.timeLimitMinutes*60000:null,awaitingMakeup:wasEnded?true:null,makeupBaseCount:wasEnded?studentStats(roomData).list.length:null};
     await fbPatch("/orderExamRooms/"+roomCode+".json",patch);
     roomData=Object.assign({},roomData,patch);top5ShownFor="";
+    saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
     $("qrOverlay").classList.add("hide");switchTab("monitor");await pollDash();
   }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="開始失敗，請再按一次";}
 }
@@ -571,16 +610,19 @@ async function nextExamQuestion(){
   pollDash();
 }
 async function setStatus(st){
-  try{await fbPatch("/orderExamRooms/"+roomCode+".json",{status:st});if(roomData)roomData.status=st;pollDash();}
+  try{await fbPatch("/orderExamRooms/"+roomCode+".json",{status:st});if(roomData){roomData.status=st;saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});}pollDash();}
   catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="狀態更新失敗，請再按一次";}
 }
 async function resetRoom(){
   if(!roomCode||!confirm("確定要清空學生紀錄並重置為等待狀態嗎？"))return;
   try{
-    const qs=await questionsForExam();const st=settings();
-    const patch={status:"waiting",currentIndex:0,endTime:null,students:null,questions:qs,total:qs.length,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes};
+    const latest=await fbGet("/orderExamRooms/"+roomCode+".json").catch(()=>roomData);
+    if(latest)await saveHistorySnapshot(roomCode,latest,true).catch(()=>{});
+    const qs=await questionsForExam();const st=settings();const createdAt=Date.now();
+    const patch={status:"waiting",createdAt:createdAt,historyId:createdAt+"_"+roomCode,currentIndex:0,endTime:null,students:null,awaitingMakeup:null,makeupBaseCount:null,questions:qs,total:qs.length,mode:st.mode,showFeedback:st.showFeedback,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes};
     await fbPatch("/orderExamRooms/"+roomCode+".json",patch);
     roomData=Object.assign({},roomData,patch);top5ShownFor="";
+    await saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
     $("top5Overlay").classList.add("hide");showRoom(true);
   }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="重置失敗，請再按一次";}
 }
@@ -616,6 +658,190 @@ function printPdf(){
   qs.forEach((q,i)=>{h+="<tr><td>"+(i+1)+"</td><td>第"+q.b+"冊・單元"+q.u+"</td><td class='name'>"+esc(q.zh)+"</td><td class='name'>"+esc(q.toks.join("／"))+"</td></tr>";});
   h+="</tbody></table></div></body></html>";
   w.document.write(h);w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){}},350);
+}
+
+
+/* ---------- 歷史成績（記錄代碼，重置／換代碼後仍保留） ---------- */
+let historyEntries=[],historyLoading=false,historyOpenId="",historySnapshotSigs={},deletedHistoryIds=new Set();
+function historyIdFor(code,room){
+  if(room&&room.historyId)return String(room.historyId).replace(/[^0-9A-Za-z_-]/g,"_");
+  return String((room&&room.createdAt)||0)+"_"+code;
+}
+function historyEntryFromRoom(code,room){
+  const stats=studentStats(room||{}),qs=stats.qs;
+  const students={};
+  stats.list.forEach(s=>{
+    students[String(s.key).replace(/[^0-9A-Za-z_-]/g,"_")]={cls:s.cls,seat:s.seat,name:s.name||"",progress:s.progress||0,correct:s.correct||0,score:s.score||0,done:!!s.done,status:s.status||""};
+  });
+  const classes=[...new Set(stats.list.map(s=>String(s.cls)))].sort((a,b)=>(parseFloat(a)||0)-(parseFloat(b)||0)||a.localeCompare(b,"zh-Hant",{numeric:true}));
+  const scopes=[...new Set(qs.filter(q=>q&&q.b&&q.u).map(q=>"第"+q.b+"冊單元"+q.u))];
+  return{
+    id:historyIdFor(code,room),code:String(code),createdAt:(room&&room.createdAt)||0,updatedAt:Date.now(),
+    status:(room&&room.status)||"waiting",mode:(room&&room.mode)||"self",totalScore:(room&&room.totalScore)||100,
+    timeLimitMinutes:(room&&room.timeLimitMinutes)||0,questionCount:qs.length||(room&&room.total)||0,
+    participantCount:stats.list.length,finishedCount:stats.finished,
+    averageScore:stats.list.length?Math.round(stats.list.reduce((a,s)=>a+(s.score||0),0)/stats.list.length*10)/10:0,
+    classes:classes,scope:scopes.slice(0,6).join("、")+(scopes.length>6?"…":""),students:students
+  };
+}
+function normalizeHistoryEntry(id,raw){
+  if(!raw||typeof raw!=="object")return null;
+  const students={};
+  const src=raw.students&&typeof raw.students==="object"?raw.students:{};
+  Object.keys(src).forEach(k=>{const s=src[k];if(s&&s.name)students[k]={cls:s.cls,seat:s.seat,name:s.name,progress:+s.progress||0,correct:+s.correct||0,score:+s.score||0,done:!!s.done,status:s.status||""};});
+  const list=Object.values(students);
+  return{
+    id:String(raw.id||id),code:String(raw.code||String(id).split("_").pop()||""),createdAt:+raw.createdAt||0,updatedAt:+raw.updatedAt||0,
+    status:raw.status||"waiting",mode:raw.mode||"self",totalScore:+raw.totalScore||100,timeLimitMinutes:+raw.timeLimitMinutes||0,
+    questionCount:+raw.questionCount||0,participantCount:raw.participantCount!=null?+raw.participantCount:list.length,
+    finishedCount:raw.finishedCount!=null?+raw.finishedCount:list.filter(s=>s.done).length,
+    averageScore:+raw.averageScore||0,classes:Array.isArray(raw.classes)?raw.classes.map(String):[...new Set(list.map(s=>String(s.cls)))],
+    scope:raw.scope||"",students:students,deleted:!!raw.deleted
+  };
+}
+function mergeHistoryEntry(entry){
+  if(!entry)return;
+  if(entry.deleted)deletedHistoryIds.add(entry.id);else deletedHistoryIds.delete(entry.id);
+  const i=historyEntries.findIndex(e=>e.id===entry.id);
+  if(i>=0)historyEntries[i]=entry;else historyEntries.push(entry);
+  historyEntries.sort((a,b)=>(b.createdAt||b.updatedAt)-(a.createdAt||a.updatedAt));
+}
+async function saveHistorySnapshot(code,room,force){
+  if(!code||!room)return null;
+  const entry=historyEntryFromRoom(code,room);
+  if(deletedHistoryIds.has(entry.id))return null;
+  const sig=JSON.stringify(Object.assign({},entry,{updatedAt:0}));
+  if(!force&&historySnapshotSigs[entry.id]===sig)return entry;
+  historySnapshotSigs[entry.id]=sig;
+  mergeHistoryEntry(entry);
+  await fbPut("/orderExamHistory/"+encodeURIComponent(entry.id)+".json",entry);
+  if(!$("tabHistory").classList.contains("hide"))renderHistory();
+  return entry;
+}
+async function fetchOrderRoomSummary(code){
+  const base="/orderExamRooms/"+encodeURIComponent(code);
+  const vals=await Promise.all([
+    fbGet(base+"/createdAt.json").catch(()=>null),fbGet(base+"/historyId.json").catch(()=>null),
+    fbGet(base+"/status.json").catch(()=>null),fbGet(base+"/mode.json").catch(()=>null),
+    fbGet(base+"/totalScore.json").catch(()=>null),fbGet(base+"/timeLimitMinutes.json").catch(()=>null),
+    fbGet(base+"/total.json").catch(()=>null),fbGet(base+"/students.json").catch(()=>null),
+    fbGet(base+"/questions.json?shallow=true").catch(()=>null)
+  ]);
+  if(vals.every(v=>v==null))return null;
+  const qCount=vals[8]&&typeof vals[8]==="object"?Object.keys(vals[8]).length:0;
+  return{createdAt:vals[0]||0,historyId:vals[1]||"",status:vals[2]||"waiting",mode:vals[3]||"self",totalScore:vals[4]||100,timeLimitMinutes:vals[5]||0,total:vals[6]||qCount,students:vals[7]||{},questions:Array.from({length:qCount},()=>({}))};
+}
+async function loadHistory(force){
+  if(historyLoading)return;
+  historyLoading=true;
+  const msg=$("historyMsg");msg.className="msg ok";msg.textContent="載入歷史成績中…";
+  try{
+    if(roomCode&&roomData)await saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
+    const rawIndex=await fbGet("/orderExamHistory.json").catch(()=>null);
+    historyEntries=[];
+    if(rawIndex&&typeof rawIndex==="object")Object.keys(rawIndex).forEach(id=>mergeHistoryEntry(normalizeHistoryEntry(id,rawIndex[id])));
+    const meta=await fbGet("/orderExamHistoryMeta.json").catch(()=>null);
+    if(!meta||!meta.seededAt){
+      const shallow=await fbGet("/orderExamRooms.json?shallow=true").catch(()=>null);
+      const codes=shallow&&typeof shallow==="object"?Object.keys(shallow).filter(c=>/^\d{4}$/.test(c)):[];
+      for(let i=0;i<codes.length;i+=8){
+        const batch=codes.slice(i,i+8);
+        const summaries=await Promise.all(batch.map(code=>fetchOrderRoomSummary(code).catch(()=>null)));
+        await Promise.all(batch.map(async(code,j)=>{
+          const room=summaries[j];if(!room)return;
+          const entry=historyEntryFromRoom(code,room);
+          if(deletedHistoryIds.has(entry.id))return;
+          const old=historyEntries.find(e=>e.id===entry.id);
+          if(!old||entry.participantCount>=(old.participantCount||0)){
+            if(old&&old.scope&&!entry.scope)entry.scope=old.scope;
+            mergeHistoryEntry(entry);
+            await fbPut("/orderExamHistory/"+encodeURIComponent(entry.id)+".json",entry).catch(()=>{});
+          }
+        }));
+      }
+      await fbPut("/orderExamHistoryMeta.json",{seededAt:Date.now(),version:1}).catch(()=>{});
+    }else{
+      const stale=historyEntries.filter(e=>!e.deleted&&e.status!=="ended"&&(Date.now()-(e.createdAt||0)<7*24*3600*1000)).slice(0,60);
+      for(let i=0;i<stale.length;i+=8){
+        const batch=stale.slice(i,i+8);
+        const summaries=await Promise.all(batch.map(e=>fetchOrderRoomSummary(e.code).catch(()=>null)));
+        await Promise.all(batch.map(async(old,j)=>{
+          const room=summaries[j];if(!room||historyIdFor(old.code,room)!==old.id)return;
+          const entry=historyEntryFromRoom(old.code,room);
+          if(old.scope&&!entry.scope)entry.scope=old.scope;
+          mergeHistoryEntry(entry);
+          await fbPut("/orderExamHistory/"+encodeURIComponent(entry.id)+".json",entry).catch(()=>{});
+        }));
+      }
+    }
+    msg.textContent="";
+  }catch(e){
+    msg.className="msg";msg.textContent="歷史成績載入失敗，請檢查網路後按「重新整理」。";
+  }
+  historyLoading=false;
+  renderHistory();
+}
+function historyStatusText(st){return st==="ended"?"已結束":st==="playing"?"測驗進行中":"等待中";}
+function historyDateText(ts){return ts?new Date(ts).toLocaleString("zh-TW",{hour12:false}):"時間未記錄";}
+function renderHistory(){
+  const kw=($("historySearch").value||"").trim().toLowerCase();
+  const all=historyEntries.filter(e=>!e.deleted&&(e.participantCount||0)>0);
+  const list=all.filter(e=>{
+    if(!kw)return true;
+    const hay=[e.code,historyDateText(e.createdAt),historyStatusText(e.status),(e.classes||[]).join(" "),e.scope,Object.values(e.students||{}).map(s=>s.name).join(" ")].join(" ").toLowerCase();
+    return hay.includes(kw);
+  });
+  $("historyInfo").textContent="共 "+all.length+" 場"+(kw?"・符合 "+list.length+" 場":"");
+  $("historyList").innerHTML=list.length?list.map(e=>{
+    const students=Object.values(e.students||{}).sort((a,b)=>(parseFloat(a.cls)||0)-(parseFloat(b.cls)||0)||(parseFloat(a.seat)||0)-(parseFloat(b.seat)||0));
+    const detail=historyOpenId===e.id?'<div class="histDetail"><table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>答對/進度</th><th>分數</th><th>名次</th><th>狀態</th></tr></thead><tbody>'
+      +students.map(s=>"<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td><b>"+esc(s.name)+"</b></td><td>"+(s.progress||0)+" / "+(e.questionCount||0)+"</td><td>"+(s.correct||0)+"</td><td><b>"+(s.score||0)+"</b></td><td>"+(1+students.filter(x=>(x.score||0)>(s.score||0)).length)+"</td><td>"+(s.done?"已完成 ✓":"未完成")+"</td></tr>").join("")
+      +'</tbody></table><p style="font-weight:700;color:#5a6a86;margin:9px 0 0">補考：開啟房間後按「開始測驗」，會沿用這一場原題目；已交卷學生不能重考。</p></div>':"";
+    return '<article class="histCard"><div class="histHead"><div><div style="font-weight:900;color:#5a6a86">測驗代碼</div><div class="histCode">'+esc(e.code)+'</div></div>'
+      +'<span class="badge">'+historyStatusText(e.status)+'</span></div>'
+      +'<div class="histMeta">'+esc(historyDateText(e.createdAt))+'<br>班級：'+esc((e.classes||[]).join("、")||"未記錄")+'・參加 '+(e.participantCount||0)+' 人・已完成 '+(e.finishedCount||0)+' 人・平均 '+(e.averageScore||0)+' / '+(e.totalScore||100)+' 分<br>'
+      +(e.questionCount||0)+' 題・'+(e.mode==="sync"?"同步控題":"自主作答")+(e.timeLimitMinutes?"・限時 "+e.timeLimitMinutes+" 分鐘":"")+(e.scope?"<br>"+esc(e.scope):"")+'</div>'
+      +'<div class="histBtns"><button class="btn" data-history-action="detail" data-history-id="'+esc(e.id)+'">'+(historyOpenId===e.id?"收起成績":"查看成績")+'</button>'
+      +'<button class="btn blue" data-history-action="open" data-history-id="'+esc(e.id)+'">開啟房間</button>'
+      +'<button class="btn" data-history-action="csv" data-history-id="'+esc(e.id)+'">匯出 CSV</button>'
+      +'<button class="btn" data-history-action="delete" data-history-id="'+esc(e.id)+'">刪除紀錄</button></div>'+detail+'</article>';
+  }).join(""):'<div class="histEmpty">'+(all.length?"找不到符合的歷史成績。":"還沒有學生成績紀錄；學生加入測驗後，這裡會自動記錄代碼與成績。")+'</div>';
+  document.querySelectorAll("[data-history-action]").forEach(btn=>btn.onclick=()=>historyAction(btn.dataset.historyAction,btn.dataset.historyId));
+}
+async function historyAction(action,id){
+  const entry=historyEntries.find(e=>e.id===id);if(!entry)return;
+  if(action==="detail"){historyOpenId=historyOpenId===id?"":id;renderHistory();return;}
+  if(action==="csv"){
+    const students=Object.values(entry.students||{}).sort((a,b)=>(parseFloat(a.cls)||0)-(parseFloat(b.cls)||0)||(parseFloat(a.seat)||0)-(parseFloat(b.seat)||0));
+    const rows=[["測驗代碼","日期","班級","座號","姓名","進度","答對題數","分數","滿分","狀態"]].concat(students.map(s=>[entry.code,historyDateText(entry.createdAt),s.cls,s.seat,s.name,(s.progress||0)+"/"+(entry.questionCount||0),s.correct||0,s.score||0,entry.totalScore||100,s.done?"已完成":"未完成"]));
+    const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="手語語序歷史成績_"+entry.code+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return;
+  }
+  if(action==="delete"){
+    if(!confirm("確定刪除代碼 "+entry.code+" 這場歷史紀錄嗎？\n只刪歷史列表，不會刪房間或學生成績。"))return;
+    const tomb=Object.assign({},entry,{deleted:true,updatedAt:Date.now()});
+    try{await fbPut("/orderExamHistory/"+encodeURIComponent(id)+".json",tomb);mergeHistoryEntry(tomb);if(historyOpenId===id)historyOpenId="";renderHistory();}
+    catch(e){alert("刪除失敗，請再按一次。");}
+    return;
+  }
+  if(action==="open"){
+    try{
+      if(roomCode&&roomData&&roomCode!==entry.code)await saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
+      const room=await fbGet("/orderExamRooms/"+encodeURIComponent(entry.code)+".json");
+      if(!room){alert("這個代碼的房間已不存在，只能查看上方歷史成績。");return;}
+      if(historyIdFor(entry.code,room)!==entry.id){alert("這個代碼後來已重置或被新測驗使用，只能查看上方歷史成績，不能開啟舊房間。");return;}
+      roomCode=entry.code;roomData=room;top5ShownFor=room.status==="ended"?roomCode+room.createdAt:"";
+      $("modeSelect").value=room.mode==="sync"?"sync":"self";
+      $("showFeedback").checked=room.showFeedback!==false;
+      $("totalScore").value=room.totalScore||100;
+      $("timeLimit").value=room.timeLimitMinutes||"";
+      $("qCount").value=normArr(room.questions).length||room.total||"";
+      selectedQ.clear();renderBank();
+      try{localStorage.setItem("orderExamTeacher",JSON.stringify({code:roomCode,at:Date.now()}));}catch(e){}
+      switchTab("monitor");showRoom(room.status==="waiting");await pollDash();
+      $("teaMsg").className="msg ok";$("teaMsg").textContent="已開啟歷史房間，代碼 "+roomCode+"。";
+    }catch(e){alert("開啟房間失敗，請檢查網路後再試一次。");}
+  }
 }
 
 /* ---------- 學生 ---------- */
@@ -889,6 +1115,9 @@ $("qrStart").onclick=startExamFn;
 $("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$("roomMsg").textContent="連結已複製 ✓";}catch(e){$("roomMsg").textContent="複製失敗，請長按連結複製";}};
 $("tabMonitorBtn").onclick=()=>switchTab("monitor");
 $("tabBankBtn").onclick=()=>switchTab("bank");
+$("tabHistoryBtn").onclick=()=>switchTab("history");
+$("historyRefresh").onclick=()=>loadHistory(true);
+$("historySearch").addEventListener("input",renderHistory);
 $("bankSearch").addEventListener("input",renderBank);
 $("selectAllQ").onclick=()=>{document.querySelectorAll(".qChk").forEach(c=>selectedQ.add(c.dataset.id));renderBank();queueSettings();};
 $("clearSelectedQ").onclick=()=>{selectedQ.clear();renderBank();queueSettings();};
