@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手語語序考試</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(150deg,#f7f3d8,#eef6df 30%,#e3f0fb 62%,#ece4fa);color:#333a4d;min-height:100vh}
+main{max-width:920px;margin:0 auto;padding:10px 14px 64px}
+.back{display:inline-block;font-size:13px;font-weight:700;color:#4a5a8a;text-decoration:none;background:rgba(255,255,255,.75);border:1.5px solid #d8def2;border-radius:999px;padding:4px 12px;margin:4px 0 10px}
+.hero{border-radius:26px;padding:20px;text-align:center;background:linear-gradient(135deg,#fdf6d8,#eef6df 45%,#e3f0fb 75%,#ece4fa);border:2px solid #fff;box-shadow:0 12px 30px rgba(62,67,119,.14);margin-bottom:14px}
+h1{font-size:clamp(28px,6vw,40px);margin:0 0 4px;color:#2f3570}
+.sub{margin:0;color:#5a6a86;font-weight:600;font-size:15.5px}
+.panel{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:24px;padding:20px;box-shadow:0 10px 26px rgba(62,67,119,.12);margin-bottom:14px}
+.bigbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.bigbtn{flex:1 1 220px;max-width:340px;padding:20px 14px;border-radius:20px;border:2px solid #fff;font-size:21px;font-weight:900;color:#2f3570;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(62,67,119,.15)}
+.bigbtn small{display:block;font-size:14px;font-weight:700;color:#5a6a86;margin-top:5px}
+.bigbtn.tea{background:linear-gradient(135deg,#fdf3c4,#f7e7a0)}
+.bigbtn.stu{background:linear-gradient(135deg,#d9ecfb,#c3ddf7)}
+button{font-family:inherit;cursor:pointer}
+.btn{height:34px;padding:0 16px;border-radius:999px;border:2px solid #cfd9f2;background:#fff;font-size:14px;font-weight:800;color:#3d4a7a}
+.btn.primary{background:linear-gradient(135deg,#7fb069,#5b9e6e);border-color:#5b9e6e;color:#fff}
+.btn.blue{background:linear-gradient(135deg,#6aa8d8,#4f8fc4);border-color:#4f8fc4;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+h2{color:#2f3570;margin:0 0 10px;font-size:21px}
+.book{border:2px solid #e4e9f6;border-radius:18px;padding:12px 14px;margin-bottom:11px;background:linear-gradient(135deg,#fffdf2,#f4f9ec)}
+.book.b8{background:linear-gradient(135deg,#f2f9ff,#eaf4fc)}.book.b9{background:linear-gradient(135deg,#f7f2fd,#efe7fa)}.book.b10{background:linear-gradient(135deg,#fdf8e3,#fbf0cd)}
+.bookhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.bookhead b{font-size:17px;color:#2f3570}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.unit{display:flex;gap:7px;align-items:flex-start;background:rgba(255,255,255,.85);border:2px solid #dde4f4;border-radius:14px;padding:9px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.unit.on{border-color:#5b9e6e;background:#e9f5e4}
+.unit input{width:18px;height:18px;margin-top:1px;accent-color:#5b9e6e;flex:0 0 auto}
+.unit small{display:block;color:#6a7794;font-weight:600}
+select,input[type=text],input[type=number]{font-family:inherit;font-size:16px;padding:9px 12px;border:2px solid #cfd9f2;border-radius:13px;background:#fff;color:#333a4d}
+label.f{display:block;font-weight:800;color:#3d4a7a;margin:12px 0 5px}
+.msg{font-weight:800;color:#b3541e;min-height:22px;margin-top:9px}
+.ok{color:#3d7a4a}
+.qrwrap{text-align:center}
+#qrBox{width:min(300px,72vw);height:min(300px,72vw);background:#fff;border:2px solid #a9c8e8;border-radius:18px;padding:8px;margin:8px auto}
+#qrBox svg{width:100%;height:100%}
+.code{font-size:40px;font-weight:900;letter-spacing:.28em;color:#2f6b3d}
+.linkbox{word-break:break-all;background:#eef5fd;border:1.5px solid #d3e4f5;border-radius:12px;padding:8px 11px;font-size:13px;color:#3d5a7a;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1.5px solid #e4e9f6;padding:8px 6px;text-align:left}
+th{color:#2f3570}
+.zh{font-size:clamp(22px,5vw,30px);font-weight:900;color:#2f3570;text-align:center;margin:10px 0 4px}
+.qmeta{text-align:center;color:#6a7794;font-weight:700;font-size:14px}
+.zone{min-height:74px;border:2.5px dashed #a9bce0;border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;background:rgba(255,255,255,.7)}
+.zone.ans{border-style:solid;border-color:#7fb069;background:#f4faf0}
+.zonelab{font-weight:900;color:#3d4a7a;margin:14px 0 6px}
+.tok{padding:11px 18px;border-radius:999px;border:2px solid #b9c8ec;background:linear-gradient(135deg,#fff,#eaf1fd);font-size:21px;font-weight:900;color:#2f3570;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+.tok.placed{background:linear-gradient(135deg,#e9f5e4,#d3ecc9);border-color:#7fb069}
+.tok.drag{opacity:.85;box-shadow:0 10px 22px rgba(62,67,119,.3);z-index:5;position:relative}
+.empty{color:#93a2bd;font-weight:700;align-self:center}
+.progress{height:12px;background:#e4e9f6;border-radius:999px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#7fb069,#6aa8d8);border-radius:999px}
+.scorebig{font-size:56px;font-weight:900;color:#2f6b3d;text-align:center;margin:6px 0}
+.review{border-top:2px solid #e4e9f6;padding:11px 2px}
+.review .gloss{font-size:19px;font-weight:800;color:#2f3570}
+.right{color:#3d7a4a;font-weight:900}.wrong{color:#c0392b;font-weight:900}
+.hide{display:none!important}
+@media(max-width:640px){.btn{height:32px;font-size:13.5px;padding:0 13px}.panel{padding:15px}.tok{font-size:19px;padding:10px 15px}table{font-size:13.5px}}
+</style></head><body><main>
+<a class="back" href="portal.html">←回總入口</a>
+<div class="hero"><h1>手語語序考試</h1><p class="sub">題目來自第7–10冊課本各單元語序練習，拖曳詞彙排成正確手語語序</p></div>
+
+<section class="panel" id="homePanel">
+<div class="bigbtns">
+<button class="bigbtn tea" id="goTeacher">👩‍🏫 教師開考<small>選冊別單元・產生代碼與 QR</small></button>
+<button class="bigbtn stu" id="goStudent">✏️ 學生加入<small>輸入代碼・拖曳排序作答</small></button>
+</div>
+</section>
+
+<section class="panel hide" id="teacherPanel">
+<h2>教師開考：選題目範圍</h2>
+<div id="bookPick"></div>
+<div class="row" style="margin-top:6px">
+<label style="font-weight:800;color:#3d4a7a">題數
+<select id="qCount"><option value="10">10 題</option><option value="15">15 題</option><option value="20" selected>20 題</option><option value="30">30 題</option><option value="0">全部</option></select></label>
+<span id="pickInfo" style="font-weight:800;color:#5a6a86"></span>
+</div>
+<div class="row" style="margin-top:14px">
+<button class="btn primary" id="createExam">建立考試・產生代碼</button>
+<button class="btn" id="teaBack">回首頁</button>
+</div>
+<div class="msg" id="teaMsg"></div>
+</section>
+
+<section class="panel hide" id="roomPanel">
+<div class="qrwrap">
+<h2>學生掃 QR 加入</h2>
+<div id="qrBox"></div>
+<div>測驗代碼 <span class="code" id="roomCode">----</span></div>
+<div class="linkbox" id="joinLink"></div>
+<div class="row" style="justify-content:center">
+<button class="btn" id="copyLink">複製學生加入連結</button>
+<button class="btn primary" id="startExam">▶ 開始測驗</button>
+<button class="btn" id="endExam">結束測驗</button>
+</div>
+<div class="msg ok" id="roomMsg"></div>
+</div>
+<h2 style="margin-top:18px">成績看板 <span id="dashInfo" style="font-size:15px;color:#5a6a86"></span></h2>
+<div style="overflow-x:auto"><table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>進度</th><th>答對</th><th>分數</th><th>名次</th><th>狀態</th></tr></thead><tbody id="dashBody"><tr><td colspan="8">尚無學生加入</td></tr></tbody></table></div>
+<div class="row" style="margin-top:12px">
+<button class="btn blue" id="csvBtn">下載成績 CSV</button>
+<button class="btn blue" id="pdfBtn">🖨️ 成績 PDF</button>
+<button class="btn" id="newExam">開新考試</button>
+</div>
+</section>
+
+<section class="panel hide" id="joinPanel">
+<h2>學生加入</h2>
+<label class="f">測驗代碼（4 位數字）</label><input type="text" id="jCode" inputmode="numeric" maxlength="4" style="width:170px;font-size:22px;letter-spacing:.2em">
+<label class="f">班級</label><input type="number" id="jClass" min="1" style="width:150px">
+<label class="f">座號</label><input type="number" id="jSeat" min="1" style="width:150px">
+<label class="f">姓名</label><input type="text" id="jName" maxlength="20" style="width:min(280px,90%)">
+<div class="row" style="margin-top:16px"><button class="btn primary" id="joinBtn">加入考試</button><button class="btn" id="joinBack">回首頁</button></div>
+<div class="msg" id="joinMsg"></div>
+</section>
+
+<section class="panel hide" id="waitPanel">
+<h2 style="text-align:center">已加入，等待老師開始</h2>
+<p class="qmeta" id="waitInfo"></p>
+<p style="text-align:center;font-weight:700;color:#5a6a86">老師按「開始測驗」後，這裡會自動進入題目。</p>
+</section>
+
+<section class="panel hide" id="examPanel">
+<div class="qmeta" id="qMeta"></div>
+<div class="progress"><i id="qBar" style="width:0%"></i></div>
+<div class="zh" id="qZh"></div>
+<p class="qmeta">把詞彙拖曳（或點選）排成正確的手語語序</p>
+<div class="zonelab">我的答案（可拖曳調整順序，點一下放回）</div>
+<div class="zone ans" id="ansZone"></div>
+<div class="zonelab">詞彙</div>
+<div class="zone" id="poolZone"></div>
+<div class="row" style="margin-top:16px;justify-content:space-between">
+<button class="btn" id="prevQ">上一題</button>
+<button class="btn" id="clearQ">清除本題</button>
+<button class="btn blue" id="nextQ">下一題</button>
+</div>
+<div class="row" style="margin-top:12px;justify-content:center">
+<button class="btn primary" id="submitBtn" style="height:42px;font-size:17px;padding:0 30px">交卷</button>
+</div>
+<div class="msg" id="examMsg" style="text-align:center"></div>
+</section>
+
+<section class="panel hide" id="resultPanel">
+<h2 style="text-align:center">交卷完成</h2>
+<div class="scorebig" id="myScore"></div>
+<p class="qmeta" id="myScoreInfo"></p>
+<div id="reviewBox"></div>
+</section>
+</main>
+<script>/* qrcode-generator MIT (Kazuhiko Arase) */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+  </script>
+<script>
+"use strict";
+const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
+const DATA={"7": {"title": "逛菜市場", "units": {"1": {"title": "去菜市場買菜", "qs": [{"zh": "爸爸和媽媽常常去菜市場買菜，", "toks": ["爸爸", "媽媽", "去", "菜市場", "菜", "買", "常常"]}, {"zh": "他們每個星期會去菜市場三次。", "toks": ["他們", "去", "菜市場", "每星期", "三次"]}, {"zh": "我只有星期日有空，", "toks": ["我", "星期日", "唯一", "空", "有"]}, {"zh": "每個星期只會陪爸爸和媽媽去一次。", "toks": ["爸爸", "媽媽", "我", "陪去", "每星期", "一次"]}, {"zh": "菜市場很熱鬧，", "toks": ["菜市場", "熱鬧", "很"]}, {"zh": "各種食物應有盡有，", "toks": ["食物", "各式各樣"]}, {"zh": "有菜、有魚、有肉、有水果。", "toks": ["菜", "魚", "肉", "水果", "有"]}, {"zh": "菜市場，爸爸、媽媽", "toks": ["菜市場", "爸爸", "媽媽"]}, {"zh": "我很喜歡和爸爸、媽媽一起去菜市場。", "toks": ["我們三個", "(三人)去", "我", "喜歡", "很"]}, {"zh": "媽媽常常去菜市場", "toks": ["媽媽", "去", "菜市場", "常常"]}, {"zh": "我星期日有空", "toks": ["我", "星期日", "空", "有"]}, {"zh": "菜市場很熱鬧", "toks": ["菜市場", "熱鬧", "很"]}, {"zh": "食物各式各樣", "toks": ["食物", "各式各樣"]}, {"zh": "有菜魚肉水果", "toks": ["菜", "魚", "肉", "水果", "有"]}, {"zh": "我陪去菜市場買菜", "toks": ["我", "陪去", "菜市場", "買菜"]}, {"zh": "他們每星期去三次", "toks": ["他們", "每星期", "三次", "去"]}, {"zh": "我每星期陪去一次", "toks": ["我", "每星期", "一次", "陪去"]}, {"zh": "水果各式各樣", "toks": ["水果", "各式各樣"]}, {"zh": "爸爸媽媽常常買菜", "toks": ["爸爸", "媽媽", "買菜", "常常"]}, {"zh": "我喜歡菜市場", "toks": ["我", "喜歡", "菜市場"]}]}, "2": {"title": "菜市場的食物", "qs": [{"zh": "菜市場有各式各樣的東西，", "toks": ["菜市場", "東西", "各式各樣"]}, {"zh": "今天雞肉、香菇、蛋、番茄、", "toks": ["今天", "雞肉", "香菇", "蛋", "番茄"]}, {"zh": "洋蔥和牛肉，我們要買。", "toks": ["洋蔥", "牛肉", "我們兩個", "想", "買"]}, {"zh": "買雞肉和香菇，晚上可以煮香菇雞湯。", "toks": ["雞肉", "香菇", "買晚上", "香菇雞湯", "煮", "可以"]}, {"zh": "買番茄和蛋，可以炒番茄和蛋。", "toks": ["番茄", "蛋", "買番茄", "蛋", "炒", "可以"]}, {"zh": "買牛肉和洋蔥，準備炒洋蔥和牛肉。", "toks": ["牛肉", "洋蔥", "買洋蔥", "牛肉", "準備", "炒"]}, {"zh": "早上去菜市場買菜，", "toks": ["早上", "去", "菜市場", "菜", "買++"]}, {"zh": "晚上我們就可以大吃一頓！", "toks": ["晚上", "我們", "大吃一頓", "可以！"]}, {"zh": "買雞肉和香菇", "toks": ["雞肉", "香菇", "買"]}, {"zh": "可以煮香菇雞湯", "toks": ["香菇雞湯", "煮", "可以"]}, {"zh": "可以炒番茄和蛋", "toks": ["番茄", "蛋", "炒", "可以"]}, {"zh": "準備炒洋蔥牛肉", "toks": ["牛肉", "洋蔥", "準備", "炒"]}, {"zh": "菜市場東西各式各樣", "toks": ["菜市場", "東西", "各式各樣"]}, {"zh": "今天我們想買菜", "toks": ["今天", "我們", "想", "買菜"]}, {"zh": "晚上可以大吃一頓", "toks": ["晚上", "大吃一頓", "可以"]}, {"zh": "哥哥煮番茄牛肉湯", "toks": ["哥哥", "番茄牛肉湯", "煮"]}, {"zh": "午餐有番茄炒蛋", "toks": ["午餐", "番茄炒蛋", "有"]}, {"zh": "爸爸買香菇雞肉", "toks": ["爸爸", "香菇", "雞肉", "買"]}, {"zh": "姊姊吃洋蔥炒牛肉", "toks": ["姊姊", "洋蔥炒牛肉", "吃"]}, {"zh": "早上去菜市場買菜", "toks": ["早上", "去", "菜市場", "買菜"]}]}, "3": {"title": "多少錢？", "qs": [{"zh": "媽媽問老闆：", "toks": ["老闆", "媽媽", "問(他)"]}, {"zh": "「牛肉一斤多少錢？」", "toks": ["牛肉", "斤", "一", "多少錢？"]}, {"zh": "老闆回答：", "toks": ["老闆", "告訴(她)"]}, {"zh": "「牛肉一斤三百元。」", "toks": ["牛肉", "斤", "一", "三百元"]}, {"zh": "媽媽買了兩斤牛肉，", "toks": ["牛肉", "斤", "二", "媽媽", "買"]}, {"zh": "一共付了六百元。", "toks": ["全部", "六百元", "給(你)"]}, {"zh": "接著去買雞肉，", "toks": ["下一個", "雞肉", "買"]}, {"zh": "媽媽問老闆：「一隻雞多少錢？」", "toks": ["老闆", "媽媽", "問(他)雞", "一", "多少錢？"]}, {"zh": "老闆回答：「一隻雞五百元。」", "toks": ["老闆", "告訴(她)雞", "一", "五百元"]}, {"zh": "媽媽買了一隻雞，", "toks": ["雞", "一", "媽媽", "買"]}, {"zh": "付了一千元，", "toks": ["一千元", "給(你)"]}, {"zh": "找回五百元。", "toks": ["五百元", "給(我)"]}, {"zh": "牛肉一斤三百元", "toks": ["牛肉", "斤", "一", "三百元"]}, {"zh": "兩斤牛肉六百元", "toks": ["牛肉", "斤", "二", "六百元"]}, {"zh": "一隻雞五百元", "toks": ["雞", "一", "五百元"]}, {"zh": "媽媽問老闆多少錢", "toks": ["媽媽", "老闆", "問", "多少錢"]}, {"zh": "老闆告訴媽媽價格", "toks": ["老闆", "告訴", "媽媽", "價格"]}, {"zh": "一共付六百元", "toks": ["全部", "六百元", "給(你)"]}, {"zh": "付一千元", "toks": ["一千元", "給(你)"]}, {"zh": "找回五百元", "toks": ["五百元", "給(我)"]}]}, "4": {"title": "水果貴不貴？", "qs": [{"zh": "水果的價錢每天都不同。", "toks": ["水果", "錢", "多少", "每天", "不一樣"]}, {"zh": "今天要買什麼水果呢？", "toks": ["今天", "水果", "買", "什麼？"]}, {"zh": "昨天鳳梨一顆七十元，", "toks": ["昨天", "鳳梨", "一", "七十元"]}, {"zh": "今天一顆九十元，", "toks": ["今天", "一", "九十元"]}, {"zh": "今天的鳳梨比昨天的貴。", "toks": ["鳳梨", "今天", "昨天", "比較今天", "貴"]}, {"zh": "昨天蘋果四顆一百元，", "toks": ["昨天", "蘋果", "四", "一百元"]}, {"zh": "今天五顆一百元，", "toks": ["今天", "五", "一百元"]}, {"zh": "今天的蘋果比昨天的便宜。", "toks": ["蘋果", "今天", "昨天", "比較今天", "便宜"]}, {"zh": "媽媽說：「今天買蘋果，", "toks": ["媽媽", "說今天", "蘋果", "買"]}, {"zh": "不會吃虧！」", "toks": ["吃虧", "不會！"]}, {"zh": "水果價錢每天不一樣", "toks": ["水果", "錢", "每天", "不一樣"]}, {"zh": "昨天鳳梨七十元", "toks": ["昨天", "鳳梨", "七十元"]}, {"zh": "今天鳳梨九十元", "toks": ["今天", "鳳梨", "九十元"]}, {"zh": "今天鳳梨貴", "toks": ["鳳梨", "今天", "貴"]}, {"zh": "今天蘋果便宜", "toks": ["蘋果", "今天", "便宜"]}, {"zh": "今天買蘋果", "toks": ["今天", "蘋果", "買"]}, {"zh": "不會吃虧", "toks": ["吃虧", "不會"]}, {"zh": "蘋果四顆一百元", "toks": ["蘋果", "四", "一百元"]}, {"zh": "蘋果五顆一百元", "toks": ["蘋果", "五", "一百元"]}, {"zh": "媽媽說買蘋果", "toks": ["媽媽", "說", "買", "蘋果"]}]}, "5": {"title": "幫忙提東西", "qs": [{"zh": "接近中午，我們已經買了好多東西。", "toks": ["中午", "接近我們", "買++", "多"]}, {"zh": "有蔬菜、魚、肉、水果、水餃、麵條，", "toks": ["菜", "魚", "肉", "水果", "水餃", "麵條", "有"]}, {"zh": "東西又多又重。", "toks": ["這些", "多", "重"]}, {"zh": "爸爸和媽媽提不動，", "toks": ["爸爸", "媽媽", "提", "不成"]}, {"zh": "爸爸問我：「你可以幫我提嗎？」", "toks": ["爸爸", "問(我)幫(我)", "提去", "可以？"]}, {"zh": "我接過蔬菜和水果，", "toks": ["我", "菜", "水果", "提來"]}, {"zh": "我們一邊聊天一邊散步回家。", "toks": ["我們三個", "聊天", "散步", "回家"]}, {"zh": "陪爸爸和媽媽去買菜，", "toks": ["爸爸", "媽媽", "我", "陪去", "菜", "買"]}, {"zh": "感覺真幸褔。", "toks": ["感覺", "幸福"]}, {"zh": "接近中午買好多", "toks": ["中午", "接近", "買", "多"]}, {"zh": "有菜魚肉水果", "toks": ["菜", "魚", "肉", "水果", "有"]}, {"zh": "東西又多又重", "toks": ["這些", "多", "重"]}, {"zh": "爸爸媽媽提不動", "toks": ["爸爸", "媽媽", "提", "不成"]}, {"zh": "可以幫我提嗎", "toks": ["幫(我)", "提去", "可以"]}, {"zh": "我接過菜和水果", "toks": ["我", "菜", "水果", "提來"]}, {"zh": "我們聊天散步回家", "toks": ["我們", "聊天", "散步", "回家"]}, {"zh": "陪去買菜很幸福", "toks": ["陪去", "買菜", "幸福"]}, {"zh": "感覺真幸福", "toks": ["感覺", "幸福"]}, {"zh": "買水餃和麵條", "toks": ["水餃", "麵條", "買"]}, {"zh": "東西重幫忙提", "toks": ["東西", "重", "幫忙", "提"]}]}}}, "8": {"title": "去餐廳吃飯", "units": {"1": {"title": "你想吃什麼？", "qs": [{"zh": "今天晚上我們想外出用餐，", "toks": ["今天", "晚上", "我們", "想", "外面", "吃飯"]}, {"zh": "水餃很便宜，媽媽老是想吃水餃。", "toks": ["水餃", "便宜媽媽", "想", "吃", "老是"]}, {"zh": "披薩店在家附近，爸爸想吃披薩。", "toks": ["披薩店", "家", "附近爸爸", "想", "吃披薩"]}, {"zh": "買漢堡很方便，妹妹想吃漢堡。", "toks": ["漢堡", "買", "方便妹妹", "想", "吃漢堡"]}, {"zh": "我們外出用餐，常常吃水餃，", "toks": ["我們", "外面", "吃飯水餃", "吃", "常常"]}, {"zh": "偶爾吃披薩和漢堡，", "toks": ["吃披薩", "吃漢堡", "偶爾"]}, {"zh": "從來沒有吃過牛排，", "toks": ["牛排", "吃", "從來沒有"]}, {"zh": "今天就試試吃牛排吧。", "toks": ["今天", "牛排", "吃(牛排)", "試試"]}, {"zh": "媽媽想吃水餃", "toks": ["媽媽", "想", "吃", "水餃"]}, {"zh": "爸爸想吃披薩", "toks": ["爸爸", "想", "吃披薩"]}, {"zh": "妹妹想吃漢堡", "toks": ["妹妹", "想", "吃漢堡"]}, {"zh": "水餃很便宜", "toks": ["水餃", "便宜"]}, {"zh": "披薩店在家附近", "toks": ["披薩店", "家", "附近"]}, {"zh": "買漢堡很方便", "toks": ["漢堡", "買", "方便"]}, {"zh": "我們常常吃水餃", "toks": ["水餃", "我們", "吃", "常常"]}, {"zh": "我們偶爾吃披薩", "toks": ["披薩", "我們", "吃", "偶爾"]}, {"zh": "我從來沒有吃過牛排", "toks": ["牛排", "我", "吃", "從來沒有"]}, {"zh": "今天試試牛排", "toks": ["今天", "牛排", "試試"]}, {"zh": "晚上我們外出用餐", "toks": ["晚上", "我們", "外面", "吃飯"]}, {"zh": "媽媽老是吃水餃", "toks": ["媽媽", "水餃", "吃", "老是"]}]}, "2": {"title": "餐桌禮儀", "qs": [{"zh": "妹妹從來沒有吃過牛排，", "toks": ["妹妹", "牛排", "吃(牛排)", "從來沒有"]}, {"zh": "今天來餐廳吃牛排。", "toks": ["今天", "來", "餐廳", "牛排", "吃(牛排)"]}, {"zh": "桌上有刀子、叉子和湯匙，", "toks": ["桌子上", "刀子", "叉子", "湯匙"]}, {"zh": "每個人都有，", "toks": ["每個", "全部", "有"]}, {"zh": "刀子和湯匙在右邊，叉子在左邊。", "toks": ["刀子", "湯匙", "右邊叉子", "左邊"]}, {"zh": "「牛排要輕輕切，不要大力切！」", "toks": ["牛排", "切(輕輕切)切(大力切)", "不！"]}, {"zh": "「吃東西和喝湯，不要發出聲音！」", "toks": ["吃", "喝湯吵雜", "不！"]}, {"zh": "媽媽說：", "toks": ["媽媽", "說"]}, {"zh": "「這些是餐桌禮儀。」", "toks": ["這幾點", "吃飯", "禮貌", "是"]}, {"zh": "刀子在右邊", "toks": ["刀子", "右邊"]}, {"zh": "叉子在左邊", "toks": ["叉子", "左邊"]}, {"zh": "湯匙在右邊", "toks": ["湯匙", "右邊"]}, {"zh": "桌上有刀子叉子湯匙", "toks": ["桌子上", "刀子", "叉子", "湯匙"]}, {"zh": "牛排輕輕切", "toks": ["牛排", "切(輕輕切)"]}, {"zh": "不要大力切", "toks": ["切(大力切)", "不"]}, {"zh": "喝湯不要吵", "toks": ["喝湯", "吵雜", "不"]}, {"zh": "妹妹沒吃過牛排", "toks": ["妹妹", "牛排", "吃", "從來沒有"]}, {"zh": "今天來餐廳吃飯", "toks": ["今天", "來", "餐廳", "吃飯"]}, {"zh": "這些是餐桌禮儀", "toks": ["這幾點", "吃飯", "禮貌", "是"]}, {"zh": "媽媽說禮貌重要", "toks": ["媽媽", "說", "禮貌", "重要"]}]}, "3": {"title": "蔬菜對身體好", "qs": [{"zh": "對身體好", "toks": ["蔬菜"]}, {"zh": "爸爸愛吃雞肉和魚，", "toks": ["雞", "魚", "這兩個", "爸爸", "吃", "喜歡"]}, {"zh": "我愛吃牛排和蝦子，", "toks": ["牛排", "蝦", "我", "吃", "喜歡"]}, {"zh": "我們都不愛吃蔬菜。", "toks": ["菜", "我們兩個", "吃", "不喜歡"]}, {"zh": "媽媽告訴我：", "toks": ["媽媽", "告訴(我)"]}, {"zh": "「多吃蔬菜，身體才會健康﹗」", "toks": ["菜", "吃", "多身體", "健康", "會﹗"]}, {"zh": "玉米、竹筍、茄子和地瓜葉，", "toks": ["玉米", "竹筍", "茄子", "地瓜葉"]}, {"zh": "這幾樣都營養又好吃，", "toks": ["這幾樣", "營養", "好吃"]}, {"zh": "能幫助身體強壯，快快長大。", "toks": ["身體", "強壯", "幫忙", "能長大", "快"]}, {"zh": "爸爸愛吃雞肉", "toks": ["爸爸", "雞", "吃", "喜歡"]}, {"zh": "爸爸愛吃魚", "toks": ["爸爸", "魚", "吃", "喜歡"]}, {"zh": "我愛吃牛排", "toks": ["我", "牛排", "吃", "喜歡"]}, {"zh": "我愛吃蝦子", "toks": ["我", "蝦", "吃", "喜歡"]}, {"zh": "我不愛吃蔬菜", "toks": ["菜", "我", "吃", "不喜歡"]}, {"zh": "多吃菜身體健康", "toks": ["菜", "吃", "多", "身體", "健康"]}, {"zh": "玉米營養好吃", "toks": ["玉米", "營養", "好吃"]}, {"zh": "竹筍營養好吃", "toks": ["竹筍", "營養", "好吃"]}, {"zh": "茄子幫助身體強壯", "toks": ["茄子", "身體", "強壯", "幫忙"]}, {"zh": "多吃地瓜葉長大快", "toks": ["地瓜葉", "吃", "多", "長大", "快"]}, {"zh": "媽媽告訴我吃蔬菜", "toks": ["媽媽", "告訴(我)", "吃", "菜"]}]}, "4": {"title": "刷卡還是付現？", "qs": [{"zh": "晚餐結束，", "toks": ["晚餐", "完"]}, {"zh": "爸爸去結帳，", "toks": ["爸爸", "去", "算", "多少錢"]}, {"zh": "服務生告訴他：", "toks": ["服務生", "告訴", "他"]}, {"zh": "「一共九百五十元。」", "toks": ["全部", "九百五十元"]}, {"zh": "「你要刷卡還是付現？」", "toks": ["你", "刷卡", "付錢", "什麼？"]}, {"zh": "爸爸刷卡，簽好了名，拿取發票。", "toks": ["爸爸", "刷卡簽名", "完發票", "拿"]}, {"zh": "晚餐豐盛又好吃，", "toks": ["晚餐", "豐盛", "好吃"]}, {"zh": "謝謝爸爸。", "toks": ["謝謝", "爸爸"]}, {"zh": "晚餐結束", "toks": ["晚餐", "完"]}, {"zh": "爸爸去結帳", "toks": ["爸爸", "去", "算", "多少錢"]}, {"zh": "一共九百五十元", "toks": ["全部", "九百五十元"]}, {"zh": "你要刷卡還是付現", "toks": ["你", "刷卡", "付錢", "什麼"]}, {"zh": "爸爸刷卡", "toks": ["爸爸", "刷卡"]}, {"zh": "簽名完拿發票", "toks": ["簽名", "完", "發票", "拿"]}, {"zh": "晚餐豐盛好吃", "toks": ["晚餐", "豐盛", "好吃"]}, {"zh": "謝謝爸爸", "toks": ["謝謝", "爸爸"]}, {"zh": "服務生告訴他", "toks": ["服務生", "告訴", "他"]}, {"zh": "媽媽去結帳", "toks": ["媽媽", "去", "算", "多少錢"]}, {"zh": "一共五百元", "toks": ["全部", "五百元"]}, {"zh": "我付現", "toks": ["我", "付錢"]}]}, "5": {"title": "回家前來個大合照", "qs": [{"zh": "回家之前，", "toks": ["回家", "之前"]}, {"zh": "爸爸叫大家來拍照，", "toks": ["爸爸", "招來(大家)", "拍照"]}, {"zh": "我負責拍照。", "toks": ["拍照", "我", "負責"]}, {"zh": "拍完照，", "toks": ["拍照", "完"]}, {"zh": "我馬上用LINE傳給大家，", "toks": ["馬上", "用LINE傳++"]}, {"zh": "這張照片會是很棒的回憶。", "toks": ["這", "照片", "回憶", "棒"]}, {"zh": "回家前拍照", "toks": ["回家", "之前", "拍照"]}, {"zh": "爸爸叫大家拍照", "toks": ["爸爸", "招來(大家)", "拍照"]}, {"zh": "我負責拍照", "toks": ["拍照", "我", "負責"]}, {"zh": "拍完馬上傳", "toks": ["拍照", "完", "馬上", "傳"]}, {"zh": "用LINE傳照片", "toks": ["用LINE傳", "照片"]}, {"zh": "這照片回憶很棒", "toks": ["這", "照片", "回憶", "棒"]}, {"zh": "媽媽負責拍照", "toks": ["媽媽", "負責", "拍照"]}, {"zh": "家人一起拍照", "toks": ["家人", "一起", "拍照"]}, {"zh": "照片傳給妹妹", "toks": ["照片", "傳給", "妹妹"]}, {"zh": "大家快樂拍照", "toks": ["大家", "快樂", "拍照"]}, {"zh": "回家前謝謝爸爸", "toks": ["回家", "之前", "謝謝", "爸爸"]}, {"zh": "我傳照片給大家", "toks": ["我", "照片", "傳給", "大家"]}, {"zh": "爸爸看照片很開心", "toks": ["爸爸", "看", "照片", "開心"]}, {"zh": "下次再來餐廳", "toks": ["下次", "再來", "餐廳"]}]}}}, "9": {"title": "狗狗生病了", "units": {"1": {"title": "狗狗身體不舒服", "qs": [{"zh": "我的小狗好像身體不對勁，", "toks": ["我", "狗", "身體", "不對", "好像"]}, {"zh": "牠不想吃東西，也不想走動，", "toks": ["牠", "吃", "不(狗)走路", "不"]}, {"zh": "牠可能是生病了。", "toks": ["牠", "生病", "可能"]}, {"zh": "我最近頭痛、有點發燒，", "toks": ["最近", "我", "頭", "痛", "發燒", "一點點"]}, {"zh": "不想吃飯，也睡不著覺，", "toks": ["吃飯", "不睡覺", "不成"]}, {"zh": "我可能感冒了。", "toks": ["我", "感冒", "可能"]}, {"zh": "爸爸帶我去看醫生，", "toks": ["爸爸", "帶", "我", "去", "看醫生"]}, {"zh": "醫生說：", "toks": ["醫生", "告訴(我)"]}, {"zh": "「按時吃藥，病就會好得快。」", "toks": ["服藥", "按時病", "痊癒", "快", "可以"]}, {"zh": "我也要帶小狗去看醫生，", "toks": ["狗", "我", "帶", "去", "看醫生", "要", "一樣"]}, {"zh": "希望牠的病趕快好起來。", "toks": ["希望", "牠", "病", "痊癒", "快"]}, {"zh": "弟弟不想吃藥", "toks": ["弟弟", "服藥", "不"]}, {"zh": "哥哥買不到菜", "toks": ["哥哥", "菜", "買", "不成"]}, {"zh": "我頭有點痛", "toks": ["我", "頭", "痛", "一點點"]}, {"zh": "爸爸帶我看醫生", "toks": ["爸爸", "帶", "我", "看醫生"]}, {"zh": "按時吃藥病好得快", "toks": ["服藥", "按時", "病", "痊癒", "快"]}, {"zh": "牠不想吃也不想走", "toks": ["牠", "吃", "不", "走路", "不"]}, {"zh": "我睡不著覺", "toks": ["我", "睡覺", "不成"]}, {"zh": "希望牠趕快好", "toks": ["希望", "牠", "痊癒", "快"]}, {"zh": "媽媽拿藥給弟弟吃", "toks": ["媽媽", "藥", "拿", "弟弟", "吃"]}]}, "2": {"title": "帶狗狗看醫生", "qs": [{"zh": "我們到了動物醫院，", "toks": ["動物醫院", "我們", "到"]}, {"zh": "醫生幫小狗做檢查。", "toks": ["狗", "醫生", "幫(狗)", "檢查"]}, {"zh": "小狗在發抖，牠很緊張，也很害怕。", "toks": ["狗", "發抖牠", "緊張", "很害怕", "很"]}, {"zh": "我小時候去醫院，", "toks": ["我", "小時候", "去", "醫院"]}, {"zh": "醫生幫我量體溫，做檢查，", "toks": ["醫生", "幫(我)", "量體溫", "檢查"]}, {"zh": "他告訴我要吃藥，", "toks": ["(醫生)告訴(我)", "服藥", "要"]}, {"zh": "我有點害怕，", "toks": ["我", "害怕", "一點點"]}, {"zh": "還要打針，我害怕極了。", "toks": ["再", "打針", "要我", "害怕", "很"]}, {"zh": "我現在已經長大，", "toks": ["我", "現在", "長大"]}, {"zh": "再也不害怕去看醫生了。", "toks": ["去", "看醫生", "不害怕"]}, {"zh": "我幫你打掃", "toks": ["我", "幫(你)", "打掃"]}, {"zh": "你幫我洗碗", "toks": ["你", "幫(我)", "洗碗"]}, {"zh": "姊姊有點擔心", "toks": ["姊姊", "擔心", "一點點"]}, {"zh": "爸爸非常緊張", "toks": ["爸爸", "緊張", "很"]}, {"zh": "小狗發抖很緊張", "toks": ["狗", "發抖", "緊張", "很"]}, {"zh": "我小時候很害怕", "toks": ["我", "小時候", "害怕", "很"]}, {"zh": "現在我長大不害怕", "toks": ["現在", "我", "長大", "不害怕"]}, {"zh": "醫生幫我量體溫", "toks": ["醫生", "幫(我)", "量體溫"]}, {"zh": "妹妹很喜歡糖果", "toks": ["妹妹", "糖果", "喜歡", "很"]}, {"zh": "弟弟希望爸爸幫他量體溫", "toks": ["弟弟", "希望", "爸爸", "幫(他)", "量體溫"]}]}, "3": {"title": "醫生的叮嚀", "qs": [{"zh": "小狗最近常拉肚子，", "toks": ["狗", "最近", "拉肚子", "常常"]}, {"zh": "醫生檢查完，我們拿了藥，", "toks": ["醫生", "檢查", "完我們", "藥", "拿"]}, {"zh": "回家之前，", "toks": ["回家", "之前"]}, {"zh": "醫生叮嚀我們：", "toks": ["醫生", "叮嚀(我們)"]}, {"zh": "「一定要注意小狗的食物。」", "toks": ["狗", "食物", "注意", "要(確定的表情)"]}, {"zh": "我記得以前拉肚子，", "toks": ["我", "記得", "以前", "拉肚子"]}, {"zh": "媽媽叮嚀我要吃清淡的食物，", "toks": ["媽媽", "叮嚀(我)", "吃", "清淡", "要"]}, {"zh": "還要按時吃藥。", "toks": ["再", "服藥", "按時"]}, {"zh": "我生病，媽媽照顧我，", "toks": ["我", "生病媽媽", "照顧(我)"]}, {"zh": "感覺好幸福。", "toks": ["感覺", "幸福"]}, {"zh": "媽媽叮嚀妹妹剪頭髮", "toks": ["妹妹", "媽媽", "叮嚀(妹妹)", "剪頭髮", "要"]}, {"zh": "媽媽叮嚀爸爸戴口罩", "toks": ["爸爸", "媽媽", "叮嚀(爸爸)", "戴口罩", "要"]}, {"zh": "爸爸照顧媽媽", "toks": ["媽媽", "爸爸", "照顧(媽媽)"]}, {"zh": "小狗常拉肚子", "toks": ["狗", "拉肚子", "常常"]}, {"zh": "檢查完拿藥", "toks": ["醫生", "檢查", "完", "藥", "拿"]}, {"zh": "媽媽叮嚀我吃清淡", "toks": ["媽媽", "叮嚀(我)", "吃", "清淡"]}, {"zh": "我生病媽媽照顧我", "toks": ["我", "生病", "媽媽", "照顧(我)"]}, {"zh": "早上媽媽照顧爺爺", "toks": ["早上", "爺爺", "媽媽", "照顧(他)"]}, {"zh": "一定要多喝水", "toks": ["喝水", "多", "要"]}, {"zh": "要記得帶雨傘", "toks": ["雨傘", "帶", "記得", "要"]}]}, "4": {"title": "狗狗不吃藥，怎麼辦？", "qs": [{"zh": "小狗生病了，我來照顧牠。", "toks": ["狗", "生病我", "照顧(狗)"]}, {"zh": "小狗不吃藥，該怎麼辦才好？", "toks": ["狗", "服藥", "不怎麼辦？"]}, {"zh": "我以前生病的時候，沒有力氣。", "toks": ["我", "以前", "生病力", "沒有"]}, {"zh": "我害怕藥的苦味，不想吃藥，", "toks": ["藥", "苦", "我", "害怕服藥", "不"]}, {"zh": "我和小狗一樣。", "toks": ["我", "狗", "我們兩個", "一樣"]}, {"zh": "媽媽跟我說，", "toks": ["媽媽", "告訴(我)"]}, {"zh": "吃完藥，可以吃一顆糖果，", "toks": ["服藥", "完糖果", "一", "吃", "可以"]}, {"zh": "吃到甜的，嘴巴就不會苦了。", "toks": ["吃", "甜苦", "不會"]}, {"zh": "小狗乖，快吃藥，", "toks": ["狗", "乖服藥", "快"]}, {"zh": "吃完藥，我拿餅乾給你吃，好不好？", "toks": ["吃", "完我", "餅乾", "給(你)", "吃好不好？"]}, {"zh": "我們去盪鞦韆好不好", "toks": ["我們", "去", "盪鞦韆", "好不好"]}, {"zh": "我可以游泳嗎", "toks": ["我", "游泳", "可以"]}, {"zh": "妹妹可以放風箏嗎", "toks": ["妹妹", "放風箏", "可以"]}, {"zh": "小狗不吃藥怎麼辦", "toks": ["狗", "服藥", "不", "怎麼辦"]}, {"zh": "我怕藥苦", "toks": ["藥", "苦", "我", "害怕"]}, {"zh": "吃完藥可以吃糖果", "toks": ["服藥", "完", "糖果", "吃", "可以"]}, {"zh": "小狗乖快吃藥", "toks": ["狗", "乖", "服藥", "快"]}, {"zh": "給你餅乾吃好不好", "toks": ["餅乾", "給(你)", "吃", "好不好"]}, {"zh": "打掃完姊姊可以盪鞦韆", "toks": ["打掃", "完", "姊姊", "盪鞦韆", "可以"]}, {"zh": "我們去散步好不好", "toks": ["我們兩個", "去", "散步", "好不好"]}]}, "5": {"title": "狗狗康復了", "qs": [{"zh": "小狗的病痊癒了，", "toks": ["狗", "病", "痊癒"]}, {"zh": "現在能吃能喝，", "toks": ["現在", "吃", "喝", "能"]}, {"zh": "可以跑來跑去，跟以前一樣。", "toks": ["(狗)跑來跑去", "可以以前", "一樣"]}, {"zh": "小狗生病的時候，", "toks": ["狗", "生病", "期間"]}, {"zh": "沒有辦法陪我去公園散步和玩飛盤，", "toks": ["公園", "陪(我)去", "散步", "玩飛盤", "沒有辦法"]}, {"zh": "我感覺好無聊。", "toks": ["我", "感覺", "無聊"]}, {"zh": "小狗已經恢復健康，", "toks": ["狗", "恢復", "健康"]}, {"zh": "現在牠可以陪我去公園玩了。", "toks": ["現在", "公園", "牠", "陪(我)去", "玩", "可以"]}, {"zh": "我們兩個追來追去，", "toks": ["我們兩個", "追來追去"]}, {"zh": "我照顧牠，有時牠照顧我，", "toks": ["我", "照顧(牠)(牠)照顧(我)", "偶爾"]}, {"zh": "這樣的生活好快樂！", "toks": ["這", "生活", "快樂", "棒！"]}, {"zh": "弟弟沒辦法去臺北", "toks": ["弟弟", "去", "臺北", "沒有辦法"]}, {"zh": "小狗沒辦法跑來跑去", "toks": ["狗", "跑來跑去", "沒有辦法"]}, {"zh": "媽媽陪兒子去旅遊", "toks": ["兒子", "媽媽", "陪(兒子)去", "旅遊"]}, {"zh": "爸爸陪女兒去爬山", "toks": ["女兒", "爸爸", "陪(女兒)去", "爬山"]}, {"zh": "小狗病好了", "toks": ["狗", "病", "痊癒"]}, {"zh": "現在能吃能喝", "toks": ["現在", "吃", "喝", "能"]}, {"zh": "我覺得無聊", "toks": ["我", "感覺", "無聊"]}, {"zh": "我們追來追去", "toks": ["我們兩個", "追來追去"]}, {"zh": "媽媽沒辦法看電視", "toks": ["媽媽", "電視", "欣賞", "沒有辦法"]}]}}}, "10": {"title": "妹妹過生日", "units": {"1": {"title": "邀請朋友", "qs": [{"zh": "這個星期天是妹妹的生日。", "toks": ["現在", "星期天", "妹妹", "生日"]}, {"zh": "她從早上就開始發簡訊：", "toks": ["妹妹", "早上", "開始", "傳簡訊"]}, {"zh": "「這個星期天是我的生日，", "toks": ["現在", "星期天", "我", "生日"]}, {"zh": "想邀請你來我家慶生。」", "toks": ["想", "邀請(你)", "家", "來", "生日", "慶祝"]}, {"zh": "下午收到了幾位朋友的回信：", "toks": ["下午", "朋友", "傳簡訊(妹妹)"]}, {"zh": "「謝謝邀請我，我可以去。」", "toks": ["邀請(我)", "謝謝我", "去", "可以"]}, {"zh": "「對不起，星期天我要學鋼琴，", "toks": ["對不起星期天", "我", "鋼琴", "學", "要"]}, {"zh": "我沒辦法去。」", "toks": ["去", "沒有辦法"]}, {"zh": "「抱歉，還不確定星期天是不是有空。", "toks": ["對不起星期天", "空", "有沒有", "不確定"]}, {"zh": "如果確定，再告訴你。」", "toks": ["如果", "確定再", "告訴(你)"]}, {"zh": "妹妹邀請了七個朋友，", "toks": ["朋友", "七", "妹妹", "(妹妹)邀請(朋友)"]}, {"zh": "四個可以來，", "toks": ["來", "可以", "四"]}, {"zh": "兩個沒有辦法來，", "toks": ["來", "沒有辦法", "二"]}, {"zh": "一個不確定。", "toks": ["來", "不確定", "一"]}, {"zh": "老師邀請朋友演講", "toks": ["老師", "朋友", "邀請(朋友)", "演講"]}, {"zh": "我們邀請老師一起拍照", "toks": ["我們", "老師", "邀請(老師)", "拍照", "一起"]}, {"zh": "妹妹確定去騎腳踏車", "toks": ["妹妹", "去", "騎腳踏車", "確定"]}, {"zh": "哥哥不確定去打棒球", "toks": ["哥哥", "去", "打棒球", "不確定"]}, {"zh": "妹妹早上開始傳簡訊", "toks": ["妹妹", "早上", "傳簡訊", "開始"]}, {"zh": "謝謝邀請我可以去", "toks": ["邀請(我)", "謝謝", "去", "可以"]}]}, "2": {"title": "買蛋糕", "qs": [{"zh": "星期天是妹妹八歲的生日，", "toks": ["星期日", "妹妹", "八歲", "生日"]}, {"zh": "她要自己選蛋糕。", "toks": ["她", "蛋糕", "自己", "選", "要"]}, {"zh": "麵包店裡有各式各樣的蛋糕，", "toks": ["麵包店", "蛋糕", "各式各樣", "有"]}, {"zh": "奶油、草莓和巧克力全部都有，", "toks": ["奶油", "草莓", "巧克力", "全部", "有"]}, {"zh": "她決定要買草莓蛋糕。", "toks": ["她", "草莓", "蛋糕", "決定", "買"]}, {"zh": "媽媽想買八吋的蛋糕，", "toks": ["蛋糕", "吋", "八", "媽媽", "想", "買"]}, {"zh": "妹妹想到朋友會來家裡，", "toks": ["妹妹", "想到", "朋友", "家", "來", "會"]}, {"zh": "八吋的蛋糕太小了，", "toks": ["蛋糕", "吋", "八", "小"]}, {"zh": "十二吋的蛋糕太大了，", "toks": ["吋", "十二", "大"]}, {"zh": "十吋的蛋糕剛剛好。", "toks": ["吋", "十", "適合", "棒"]}, {"zh": "付錢時，老闆問妹妹：", "toks": ["付錢妹妹", "老闆", "問(妹妹)"]}, {"zh": "「你今年幾歲？」", "toks": ["你", "現在", "幾歲？"]}, {"zh": "妹妹回答：", "toks": ["妹妹", "回答"]}, {"zh": "「我今年八歲，我需要八根蠟燭。」", "toks": ["我", "現在", "八歲蠟燭", "八", "要"]}, {"zh": "妹妹想買蛋糕", "toks": ["蛋糕", "妹妹", "想", "買"]}, {"zh": "哥哥想買書包", "toks": ["書包", "哥哥", "想", "買"]}, {"zh": "爸爸覺得蛋糕太小", "toks": ["爸爸", "覺得", "蛋糕", "小"]}, {"zh": "妹妹覺得書包太大", "toks": ["妹妹", "覺得", "書包", "大"]}, {"zh": "麵包店有各式各樣的蛋糕", "toks": ["麵包店", "蛋糕", "各式各樣", "有"]}, {"zh": "她決定買草莓蛋糕", "toks": ["她", "草莓", "蛋糕", "決定", "買"]}]}, "3": {"title": "準備慶生會", "qs": [{"zh": "星期天早上我們開始準備慶生會，", "toks": ["星期天", "早上", "我們", "慶生會", "開始", "準備"]}, {"zh": "媽媽要煮玉米濃湯，", "toks": ["玉米濃湯", "媽媽", "煮", "要"]}, {"zh": "爸爸會準備漢堡和披薩。", "toks": ["漢堡", "披薩", "這兩個", "爸爸", "準備", "會"]}, {"zh": "哥哥和我幫忙布置客廳，", "toks": ["客廳", "布置", "我", "哥哥", "我們兩個", "幫忙"]}, {"zh": "我準備了二十個氣球。", "toks": ["氣球", "二十", "我", "準備", "有"]}, {"zh": "晚上朋友來，", "toks": ["晚上", "朋友", "來"]}, {"zh": "大家可以一起聊天、吃蛋糕。", "toks": ["大家", "聊天", "蛋糕", "吃++", "一起", "可以"]}, {"zh": "爸爸和媽媽想要送妹妹腳踏車，", "toks": ["妹妹", "爸爸", "媽媽", "腳踏車", "(爸爸、媽媽)送(妹妹)", "想"]}, {"zh": "我要送她玩具，", "toks": ["妹妹", "我", "玩具", "(我)送(妹妹)", "要"]}, {"zh": "並且祝福她：「生日快樂，天天開心！」", "toks": ["再", "祝福(她)生日", "快樂每天", "開心！"]}, {"zh": "我們準備煮鳳梨雞湯", "toks": ["我們", "鳳梨雞湯", "煮", "準備"]}, {"zh": "媽媽準備煮湯圓", "toks": ["媽媽", "湯圓", "煮", "準備"]}, {"zh": "哥哥送妹妹帽子", "toks": ["妹妹", "哥哥", "帽子", "送(妹妹)"]}, {"zh": "我送朋友卡片", "toks": ["朋友", "我", "卡片", "送(朋友)"]}, {"zh": "我準備二十個氣球", "toks": ["氣球", "二十", "我", "準備", "有"]}, {"zh": "大家一起聊天吃蛋糕", "toks": ["大家", "聊天", "蛋糕", "吃", "一起"]}, {"zh": "他星期一下午跑步", "toks": ["星期一", "下午", "他", "跑步"]}, {"zh": "哥哥送媽媽卡片", "toks": ["媽媽", "哥哥", "卡片", "送(她)"]}, {"zh": "我們兩個幫忙布置客廳", "toks": ["客廳", "布置", "我們兩個", "幫忙"]}, {"zh": "生日快樂天天開心", "toks": ["生日", "快樂", "每天", "開心"]}]}, "4": {"title": "唱生日快樂歌", "qs": [{"zh": "大家坐在客廳，一起唱生日快樂歌，", "toks": ["客廳", "大家", "坐++生日", "快樂", "唱", "一起"]}, {"zh": "「祝你生日快樂！祝你生日快樂！", "toks": ["祝(你)", "生日", "快樂！祝(你)", "生日", "快樂！"]}, {"zh": "祝你生日快樂！祝你生日快樂！」", "toks": ["祝(你)", "生日", "快樂！祝(你)", "生日", "快樂！"]}, {"zh": "有一位朋友從很遠的地方來，", "toks": ["有", "朋友", "遠", "來"]}, {"zh": "他高高胖胖的，還戴著眼鏡，", "toks": ["他", "高", "胖", "戴眼鏡"]}, {"zh": "剛剛才知道他從國外來，", "toks": ["剛剛", "知道", "他", "國外", "來"]}, {"zh": "妹妹感到驚訝又感動。", "toks": ["妹妹", "驚訝", "感動"]}, {"zh": "她想到，前幾天有位朋友生日，", "toks": ["她", "想到前幾天", "有", "朋友", "生日"]}, {"zh": "大家忘記他的生日，他很難過。", "toks": ["他", "生日", "大家", "忘記他", "難過", "很"]}, {"zh": "妹妹今天生日，", "toks": ["妹妹", "今天", "生日"]}, {"zh": "有這麼多人記得還幫她慶祝，", "toks": ["人", "多", "記得", "幫(她)", "慶祝"]}, {"zh": "覺得自己好幸福。", "toks": ["她", "覺得", "自己", "幸福"]}, {"zh": "老師從學校來", "toks": ["老師", "學校", "來"]}, {"zh": "朋友從醫院來", "toks": ["朋友", "醫院", "來"]}, {"zh": "大家忘記他今天生日", "toks": ["今天", "他", "生日", "大家", "忘記"]}, {"zh": "姊姊記得妹妹眼鏡顏色", "toks": ["妹妹", "眼鏡", "顏色", "姊姊", "記得"]}, {"zh": "大家坐客廳一起唱生日快樂歌", "toks": ["客廳", "大家", "坐", "生日", "快樂", "唱", "一起"]}, {"zh": "他高高胖胖戴眼鏡", "toks": ["他", "高", "胖", "戴眼鏡"]}, {"zh": "剛知道他從國外來", "toks": ["剛剛", "知道", "他", "國外", "來"]}, {"zh": "妹妹驚訝又感動", "toks": ["妹妹", "驚訝", "感動"]}]}, "5": {"title": "許願", "qs": [{"zh": "生日快樂歌唱完後，", "toks": ["生日", "快樂", "唱", "完"]}, {"zh": "大家正好奇妹妹會許什麼願，", "toks": ["妹妹", "許願", "什麼", "我們", "好奇"]}, {"zh": "妹妹大聲說，", "toks": ["妹妹", "宣布"]}, {"zh": "第一個願望是早日學會溜直排輪，", "toks": ["願望", "第一", "溜直排輪", "學", "會", "趕快"]}, {"zh": "第二個願望是成功發明記錄機器，", "toks": ["第二", "記錄", "機器", "發明", "得到"]}, {"zh": "第三個願望是秘密，", "toks": ["第三", "秘密"]}, {"zh": "妹妹接著把蠟燭吹熄。", "toks": ["妹妹", "下一個", "蠟燭", "吹(蠟燭)", "熄滅(蠟燭)"]}, {"zh": "我們邊吃蛋糕邊聊天，", "toks": ["我們", "蛋糕", "吃", "聊天", "吃", "聊天"]}, {"zh": "我好奇問妹妹：", "toks": ["妹妹", "我", "好奇", "(我)問(妹妹)"]}, {"zh": "「發明記錄機器要做什麼？」", "toks": ["記錄", "機器", "發明", "做", "什麼？"]}, {"zh": "妹妹解釋：", "toks": ["妹妹", "解釋"]}, {"zh": "「我要留住你們的笑聲和快樂，", "toks": ["你們", "笑", "快樂", "我", "留", "要"]}, {"zh": "長大之後，可以重溫回憶。」", "toks": ["長大", "以後再", "回憶", "可以"]}, {"zh": "趕快吃飯", "toks": ["吃飯", "趕快"]}, {"zh": "趕快去刷牙", "toks": ["刷牙", "去", "趕快"]}, {"zh": "他們邊走路邊聊天", "toks": ["他們兩個", "走路", "聊天", "走路", "聊天"]}, {"zh": "我邊洗澡邊唱歌", "toks": ["我", "洗澡", "唱歌", "洗澡", "唱歌"]}, {"zh": "我們好奇妹妹許什麼願", "toks": ["妹妹", "許願", "什麼", "我們", "好奇"]}, {"zh": "第一個願望早日學會溜直排輪", "toks": ["願望", "第一", "溜直排輪", "學", "會", "趕快"]}, {"zh": "第二成功發明記錄機器", "toks": ["第二", "記錄", "機器", "發明", "得到"]}]}}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function show(id){["homePanel","teacherPanel","roomPanel","joinPanel","waitPanel","examPanel","resultPanel"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0);}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+async function fbGet(path){const r=await fetch(FB+path);if(!r.ok)throw new Error("讀取失敗 "+r.status);return r.json();}
+async function fbPut(path,val){const r=await fetch(FB+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});if(!r.ok)throw new Error("儲存失敗 "+r.status);return r.json();}
+async function fbPatch(path,val){const r=await fetch(FB+path,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});if(!r.ok)throw new Error("儲存失敗 "+r.status);return r.json();}
+
+/* ---------- 教師選範圍 ---------- */
+function renderPick(){
+  let h="";
+  Object.keys(DATA).forEach(b=>{
+    h+='<div class="book b'+b+'"><div class="bookhead"><b>第'+b+'冊《'+esc(DATA[b].title)+'》</b>'
+      +'<button class="btn" data-all="'+b+'">全選此冊</button><button class="btn" data-none="'+b+'">取消此冊</button></div><div class="units">';
+    Object.keys(DATA[b].units).forEach(u=>{
+      const un=DATA[b].units[u];
+      h+='<label class="unit" id="lab-'+b+'-'+u+'"><input type="checkbox" class="unitChk" data-b="'+b+'" data-u="'+u+'"><span>單元'+u+' '+esc(un.title)+'<small>'+un.qs.length+' 題</small></span></label>';
+    });
+    h+="</div></div>";
+  });
+  $("bookPick").innerHTML=h;
+  document.querySelectorAll(".unitChk").forEach(c=>c.addEventListener("change",pickInfo));
+  document.querySelectorAll("[data-all]").forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.unitChk[data-b="'+btn.dataset.all+'"]').forEach(c=>c.checked=true);pickInfo();});
+  document.querySelectorAll("[data-none]").forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.unitChk[data-b="'+btn.dataset.none+'"]').forEach(c=>c.checked=false);pickInfo();});
+  pickInfo();
+}
+function pickedUnits(){return [...document.querySelectorAll(".unitChk:checked")].map(c=>({b:c.dataset.b,u:c.dataset.u}));}
+function pickInfo(){
+  document.querySelectorAll(".unitChk").forEach(c=>$("lab-"+c.dataset.b+"-"+c.dataset.u).classList.toggle("on",c.checked));
+  const p=pickedUnits();let n=0;p.forEach(x=>n+=DATA[x.b].units[x.u].qs.length);
+  $("pickInfo").textContent=p.length?("已選 "+p.length+" 個單元，共 "+n+" 題"):"尚未選單元";
+}
+/* 套用課本頁老師在雲端的語序修正：gone=已刪除排除、valid=取代、deleted=還原預設 */
+async function buildPool(picked){
+  const pools=await Promise.all(picked.map(async x=>{
+    let edited={};
+    try{edited=await fbGet("/book"+x.b+"unit"+x.u+"Order.json")||{};}catch(e){edited={};}
+    if(Array.isArray(edited)){const o={};edited.forEach((v,i)=>{if(v)o[i]=v;});edited=o;}
+    const out=[];
+    DATA[x.b].units[x.u].qs.forEach((q,i)=>{
+      const e=edited[i]||edited[String(i)];
+      if(e&&e.gone)return;
+      let zh=q.zh,toks=q.toks;
+      if(e&&typeof e.zh==="string"&&e.zh.trim()&&Array.isArray(e.toks)&&e.toks.length&&e.toks.every(t=>typeof t==="string"&&t.trim())){zh=e.zh.trim();toks=e.toks.map(t=>t.trim());}
+      toks=toks.filter(Boolean);
+      if(toks.length>=2)out.push({zh:zh,toks:toks,b:+x.b,u:+x.u});
+    });
+    return out;
+  }));
+  const seen=new Set(),pool=[];
+  pools.flat().forEach(q=>{const k=q.zh+"|"+q.toks.join(" ");if(!seen.has(k)){seen.add(k);pool.push(q);}});
+  return pool;
+}
+let roomCode="",roomData=null,dashTimer=null;
+async function createExam(){
+  const picked=pickedUnits();
+  if(!picked.length){$("teaMsg").textContent="請先勾選至少一個單元。";return;}
+  $("createExam").disabled=true;$("teaMsg").className="msg ok";$("teaMsg").textContent="抓取題目中…";
+  try{
+    const pool=await buildPool(picked);
+    if(!pool.length)throw new Error("選的單元沒有可用題目");
+    const want=+$("qCount").value;
+    const qs=shuffle(pool).slice(0,want>0?Math.min(want,pool.length):pool.length);
+    let code="",ok=false;
+    for(let t=0;t<12&&!ok;t++){
+      code=String(Math.floor(1000+Math.random()*9000));
+      const old=await fbGet("/orderExamRooms/"+code+".json").catch(()=>null);
+      if(!old||(Date.now()-(old.createdAt||0)>12*3600*1000))ok=true;
+    }
+    if(!ok)throw new Error("代碼產生失敗，請再按一次");
+    roomData={status:"waiting",createdAt:Date.now(),units:picked.map(x=>x.b+"-"+x.u),questions:qs,total:qs.length};
+    await fbPut("/orderExamRooms/"+code+".json",roomData);
+    roomCode=code;
+    try{localStorage.setItem("orderExamTeacher",JSON.stringify({code:code,at:Date.now()}));}catch(e){}
+    showRoom();
+  }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="建立失敗："+e.message;}
+  $("createExam").disabled=false;
+}
+function joinUrl(){return location.origin+location.pathname+"?join=student&code="+roomCode;}
+function showRoom(){
+  show("roomPanel");
+  $("roomCode").textContent=roomCode;
+  $("joinLink").textContent=joinUrl();
+  $("roomMsg").textContent="共 "+roomData.total+" 題・等待學生加入，準備好按「開始測驗」";
+  try{const qr=qrcode(0,"M");qr.addData(joinUrl());qr.make();$("qrBox").innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true});}catch(e){$("qrBox").textContent=joinUrl();}
+  pollDash();
+  clearInterval(dashTimer);dashTimer=setInterval(pollDash,3000);
+}
+let dashStudents=[];
+async function pollDash(){
+  if(!roomCode)return;
+  try{
+    const room=await fbGet("/orderExamRooms/"+roomCode+".json");
+    if(!room)return;
+    roomData=room;
+    const st=room.students||{};
+    dashStudents=Object.keys(st).map(k=>st[k]).filter(s=>s&&s.name);
+    dashStudents.sort((a,b)=>(a.cls-b.cls)||(a.seat-b.seat));
+    const done=dashStudents.filter(s=>s.status==="submitted");
+    $("dashInfo").textContent="已加入 "+dashStudents.length+" 人・已交卷 "+done.length+" 人・共 "+room.total+" 題"+(room.status==="playing"?"・測驗中":room.status==="ended"?"・已結束":"・等待開始");
+    const ranks={};[...done].sort((a,b)=>b.score-a.score).forEach((s,i,arr)=>{ranks[s.cls+"_"+s.seat]=(i>0&&arr[i-1].score===s.score)?ranks[arr[i-1].cls+"_"+arr[i-1].seat]:i+1;});
+    $("dashBody").innerHTML=dashStudents.length?dashStudents.map(s=>"<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td>"+esc(s.name)+"</td><td>"+(s.progress||0)+" / "+room.total+"</td><td>"+(s.status==="submitted"?s.correct:"—")+"</td><td><b>"+(s.status==="submitted"?s.score:"—")+"</b></td><td>"+(ranks[s.cls+"_"+s.seat]||"—")+"</td><td>"+(s.status==="submitted"?"已交卷 ✓":s.status==="playing"?"作答中":"已加入")+"</td></tr>").join(""):'<tr><td colspan="8">尚無學生加入</td></tr>';
+  }catch(e){}
+}
+async function setStatus(st){
+  try{await fbPatch("/orderExamRooms/"+roomCode+".json",{status:st});roomData.status=st;
+    $("roomMsg").textContent=st==="playing"?"測驗開始，學生畫面會自動進入題目":st==="ended"?"測驗已結束":"";
+    pollDash();
+  }catch(e){$("roomMsg").textContent="狀態更新失敗，請再按一次";}
+}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+function downloadCsv(){
+  const rows=[["班級","座號","姓名","答對題數","總題數","分數","狀態"]];
+  dashStudents.forEach(s=>rows.push([s.cls,s.seat,s.name,s.status==="submitted"?s.correct:"",roomData.total,s.status==="submitted"?s.score:"",s.status==="submitted"?"已交卷":"未交卷"]));
+  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="手語語序考試成績_"+roomCode+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function printPdf(){
+  const w=window.open("","_blank");
+  if(!w){alert("瀏覽器擋住新視窗，請允許後再按一次");return;}
+  const done=dashStudents.filter(s=>s.status==="submitted");
+  const avg=done.length?Math.round(done.reduce((a,s)=>a+s.score,0)/done.length*10)/10:"—";
+  let h="<html><head><meta charset='utf-8'><title>手語語序考試成績</title><style>body{font-family:'Noto Sans TC',sans-serif}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:6px 8px;text-align:left}tr{page-break-inside:avoid}thead{display:table-header-group}</style></head><body>";
+  h+="<h2>手語語序考試成績</h2><p>測驗代碼 "+esc(roomCode)+"・共 "+roomData.total+" 題・參加 "+dashStudents.length+" 人・已交卷 "+done.length+" 人・平均 "+avg+" 分</p>";
+  h+="<table><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>答對</th><th>分數</th><th>狀態</th></tr></thead><tbody>";
+  dashStudents.forEach(s=>{h+="<tr><td>"+esc(s.cls)+"</td><td>"+esc(s.seat)+"</td><td>"+esc(s.name)+"</td><td>"+(s.status==="submitted"?s.correct+" / "+roomData.total:"—")+"</td><td>"+(s.status==="submitted"?s.score:"—")+"</td><td>"+(s.status==="submitted"?"已交卷":"未交卷")+"</td></tr>";});
+  h+="</tbody></table><h3 style='page-break-before:always'>題目答案一覽</h3><ol>";
+  (roomData.questions||[]).forEach(q=>{h+="<li>"+esc(q.zh)+"（第"+q.b+"冊單元"+q.u+"）<br><b>"+esc(q.toks.join("／"))+"</b></li>";});
+  h+="</ol></body></html>";
+  w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),350);
+}
+
+/* ---------- 學生 ---------- */
+let me=null,examQs=[],answers=[],poolOrder=[],qi=0,waitTimer=null,submitted=false;
+async function joinExam(){
+  const code=$("jCode").value.trim(),cls=parseInt($("jClass").value,10),seat=parseInt($("jSeat").value,10),name=$("jName").value.trim();
+  if(!/^\d{4}$/.test(code)){$("joinMsg").textContent="請輸入 4 位數字測驗代碼。";return;}
+  if(!cls||cls<1){$("joinMsg").textContent="請填班級（數字）。";return;}
+  if(!seat||seat<1){$("joinMsg").textContent="請填座號（數字）。";return;}
+  if(!name){$("joinMsg").textContent="請填姓名。";return;}
+  $("joinBtn").disabled=true;$("joinMsg").className="msg ok";$("joinMsg").textContent="加入中…";
+  try{
+    const room=await fbGet("/orderExamRooms/"+code+".json");
+    if(!room||!room.questions)throw new Error("找不到這個代碼，請確認老師畫面上的代碼");
+    if(room.status==="ended")throw new Error("這場測驗已結束");
+    const key=cls+"_"+seat;
+    const old=(room.students||{})[key];
+    if(old&&old.name&&old.name!==name)throw new Error("班級 "+cls+" 座號 "+seat+" 已由「"+old.name+"」加入，請確認座號");
+    if(old&&old.status==="submitted")throw new Error("你已經交卷了，不能重考");
+    me={code:code,cls:cls,seat:seat,name:name,key:key};
+    examQs=Array.isArray(room.questions)?room.questions:Object.keys(room.questions).sort((a,b)=>a-b).map(k=>room.questions[k]);
+    await fbPut("/orderExamRooms/"+code+"/students/"+key+".json",{cls:cls,seat:seat,name:name,status:"joined",progress:0,joinedAt:Date.now()});
+    $("waitInfo").textContent=cls+" 班 "+seat+" 號 "+name+"・共 "+examQs.length+" 題";
+    show("waitPanel");
+    checkStart();clearInterval(waitTimer);waitTimer=setInterval(checkStart,2500);
+  }catch(e){$("joinMsg").className="msg";$("joinMsg").textContent=e.message;}
+  $("joinBtn").disabled=false;
+}
+async function checkStart(){
+  try{
+    const st=await fbGet("/orderExamRooms/"+me.code+"/status.json");
+    if(st==="playing"){clearInterval(waitTimer);startAnswering();}
+    else if(st==="ended"){clearInterval(waitTimer);$("waitInfo").textContent="測驗已結束。";}
+  }catch(e){}
+}
+function startAnswering(){
+  answers=examQs.map(()=>[]);
+  poolOrder=examQs.map(q=>{
+    let idx=q.toks.map((_,i)=>i);
+    for(let t=0;t<12;t++){idx=shuffle(idx);if(idx.some((v,i)=>v!==i))break;}
+    return idx;
+  });
+  qi=0;submitted=false;
+  fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{status:"playing"}).catch(()=>{});
+  show("examPanel");renderQ();
+}
+function renderQ(){
+  const q=examQs[qi];
+  $("qMeta").textContent="第 "+(qi+1)+" / "+examQs.length+" 題（第"+q.b+"冊單元"+q.u+"）・已完成 "+answers.filter(a=>a.length).length+" 題";
+  $("qBar").style.width=Math.round((qi+1)/examQs.length*100)+"%";
+  $("qZh").textContent=q.zh;
+  const placed=new Set(answers[qi]);
+  $("ansZone").innerHTML=answers[qi].length?answers[qi].map((ti,pos)=>'<button class="tok placed" data-pos="'+pos+'" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">點下方詞彙，或拖曳到這裡排序</span>';
+  const rest=poolOrder[qi].filter(ti=>!placed.has(ti));
+  $("poolZone").innerHTML=rest.length?rest.map(ti=>'<button class="tok" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">詞彙都放上去了 ✓</span>';
+  $("prevQ").disabled=qi===0;$("nextQ").disabled=qi===examQs.length-1;
+  bindToks();
+}
+let progTimer=null;
+function saveProgress(){
+  clearTimeout(progTimer);
+  progTimer=setTimeout(()=>{fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{progress:answers.filter((a,i)=>a.length===examQs[i].toks.length).length}).catch(()=>{});},600);
+}
+function bindToks(){
+  document.querySelectorAll("#poolZone .tok").forEach(el=>{
+    el.addEventListener("click",()=>{answers[qi].push(+el.dataset.ti);renderQ();saveProgress();});
+  });
+  document.querySelectorAll("#ansZone .tok").forEach(el=>{
+    let startX=0,startY=0,moved=false;
+    el.addEventListener("pointerdown",ev=>{
+      startX=ev.clientX;startY=ev.clientY;moved=false;
+      try{el.setPointerCapture(ev.pointerId);}catch(e){}
+      const move=e2=>{
+        if(Math.abs(e2.clientX-startX)+Math.abs(e2.clientY-startY)>8){moved=true;el.classList.add("drag");}
+        if(!moved)return;
+        const els=[...document.querySelectorAll("#ansZone .tok")];
+        const over=els.find(x=>x!==el&&(()=>{const r=x.getBoundingClientRect();return e2.clientX>=r.left&&e2.clientX<=r.right&&e2.clientY>=r.top&&e2.clientY<=r.bottom;})());
+        if(over){
+          const from=+el.dataset.pos,to=+over.dataset.pos;
+          const arr=answers[qi];const [it]=arr.splice(from,1);arr.splice(to,0,it);
+          renderQ();
+          const nel=document.querySelector('#ansZone .tok[data-pos="'+to+'"]');
+          if(nel){nel.classList.add("drag");}
+        }
+      };
+      const up=()=>{
+        el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);
+        if(!moved){answers[qi].splice(+el.dataset.pos,1);renderQ();saveProgress();}
+        else{renderQ();saveProgress();}
+      };
+      el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+    });
+  });
+}
+async function submitExam(){
+  if(submitted)return;
+  const blank=answers.map((a,i)=>a.length<examQs[i].toks.length?i+1:null).filter(Boolean);
+  if(blank.length&&!confirm("第 "+blank.join("、")+" 題還沒排完，確定交卷嗎？"))return;
+  if(!blank.length&&!confirm("確定交卷嗎？交卷後不能修改。"))return;
+  let correct=0;
+  const detail=examQs.map((q,i)=>{
+    const mine=answers[i].map(ti=>q.toks[ti]);
+    const ok=mine.length===q.toks.length&&mine.every((t,j)=>t===q.toks[j]);
+    if(ok)correct++;
+    return {zh:q.zh,answer:q.toks.join("／"),mine:mine.join("／"),ok:ok};
+  });
+  const score=Math.round(correct/examQs.length*100);
+  $("submitBtn").disabled=true;$("examMsg").className="msg ok";$("examMsg").textContent="交卷中…";
+  try{
+    await fbPatch("/orderExamRooms/"+me.code+"/students/"+me.key+".json",{status:"submitted",progress:examQs.length,correct:correct,score:score,detail:detail,submittedAt:Date.now()});
+    const back=await fbGet("/orderExamRooms/"+me.code+"/students/"+me.key+".json");
+    if(!back||back.status!=="submitted")throw new Error("readback");
+    submitted=true;
+    $("myScore").textContent=score+" 分";
+    $("myScoreInfo").textContent=me.cls+" 班 "+me.seat+" 號 "+me.name+"・答對 "+correct+" / "+examQs.length+" 題";
+    $("reviewBox").innerHTML=detail.map((d,i)=>'<div class="review"><div>'+(i+1)+". "+esc(d.zh)+' <span class="'+(d.ok?"right":"wrong")+'">'+(d.ok?"✓ 答對":"✗ 答錯")+'</span></div><div class="gloss">正確語序：'+esc(d.answer)+"</div>"+(d.ok?"":'<div>我的答案：'+esc(d.mine||"（未作答）")+"</div>")+"</div>").join("");
+    show("resultPanel");
+  }catch(e){
+    $("examMsg").className="msg";$("examMsg").textContent="交卷失敗，請檢查網路後再按一次交卷（答案還在，不會消失）";
+    $("submitBtn").disabled=false;
+  }
+}
+
+/* ---------- 入口 ---------- */
+$("goTeacher").onclick=()=>{renderPick();show("teacherPanel");};
+$("goStudent").onclick=()=>show("joinPanel");
+$("teaBack").onclick=()=>show("homePanel");
+$("joinBack").onclick=()=>show("homePanel");
+$("createExam").onclick=createExam;
+$("joinBtn").onclick=joinExam;
+$("startExam").onclick=()=>setStatus("playing");
+$("endExam").onclick=()=>{if(confirm("結束測驗？還沒加入的學生將不能再加入。"))setStatus("ended");};
+$("copyLink").onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$("roomMsg").textContent="連結已複製 ✓";}catch(e){$("roomMsg").textContent="複製失敗，請長按連結複製";}};
+$("csvBtn").onclick=downloadCsv;
+$("pdfBtn").onclick=printPdf;
+$("newExam").onclick=()=>{clearInterval(dashTimer);renderPick();show("teacherPanel");};
+$("prevQ").onclick=()=>{if(qi>0){qi--;renderQ();}};
+$("nextQ").onclick=()=>{if(qi<examQs.length-1){qi++;renderQ();}};
+$("clearQ").onclick=()=>{answers[qi]=[];renderQ();saveProgress();};
+$("submitBtn").onclick=submitExam;
+(function init(){
+  const p=new URLSearchParams(location.search);
+  if(p.get("join")==="student"){show("joinPanel");if(p.get("code"))$("jCode").value=p.get("code");}
+})();
+</script>
+</body></html>
