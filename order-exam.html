@@ -74,6 +74,7 @@ details.unitbox summary{font-weight:900;color:#2f3570;cursor:pointer}
 .feedback{border-radius:15px;padding:12px 14px;font-weight:900;margin-top:12px;text-align:center}
 .feedback.good{background:#e9f5e4;color:#2f6b3d;border:2px solid #bfe0b2}
 .feedback.bad{background:#fdecec;color:#a33;border:2px solid #f2c1c1}
+.fbIcon{font-size:76px;line-height:1.05}.fbAnswer{font-size:clamp(22px,6vw,32px);line-height:1.45;margin-top:6px;overflow-wrap:anywhere}.reviewIcon{font-size:44px;line-height:1;vertical-align:-8px;margin-right:6px}
 .toprow{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:13px;background:#f4f7fd;margin:6px 0;font-weight:800}
 @media(max-width:640px){.btn{height:32px;font-size:13.5px;padding:0 13px}.panel{padding:15px}.tok{font-size:19px;padding:10px 15px}table{font-size:13.5px}}
 .entry{max-width:768px;margin:0 auto;padding:28px 0 8px}.entryHead{text-align:center;margin-bottom:40px}.entryBadge{display:inline-block;padding:4px 12px;border-radius:999px;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:800;margin-bottom:12px}.entryHead h1{font-size:30px;font-weight:900;color:#1e293b;margin:0 0 12px}.entryHead p{margin:0;color:#475569;font-size:16px;line-height:1.65}.entryGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.entryCard{background:#fff;border:2px solid transparent;border-radius:16px;padding:32px;text-align:left;box-shadow:0 1px 3px rgba(15,23,42,.08);cursor:pointer;font-family:inherit;transition:border-color .15s,box-shadow .15s}.entryCard:hover{box-shadow:0 4px 14px rgba(15,23,42,.12)}.entryCard.stu:hover{border-color:#14b8a6}.entryCard.tea:hover{border-color:#f59e0b}.entryTop{display:flex;align-items:center;gap:16px;margin-bottom:20px}.entryIcon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px}.entryCard.stu .entryIcon{background:#f0fdfa}.entryCard.tea .entryIcon{background:#fffbeb}.entryCard h2{font-size:20px;color:#1e293b;margin:0}.entryCard p{margin:0;color:#64748b;font-size:14px;line-height:1.7}.entryGo{display:inline-block;margin-top:20px;font-size:14px;font-weight:800}.entryCard.stu .entryGo{color:#0d9488}.entryCard.tea .entryGo{color:#d97706}@media(max-width:640px){.entry{padding-top:14px}.entryHead{margin-bottom:26px}.entryHead h1{font-size:27px}.entryGrid{grid-template-columns:1fr;gap:16px}.entryCard{padding:24px}}
@@ -186,7 +187,7 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 <label style="font-weight:800;color:#3d4a7a"><span id="qCountLabel">出題數</span> <input type="number" id="qCount" min="1" placeholder="全出" style="width:86px"></label>
 <label style="font-weight:800;color:#3d4a7a">總分 <input type="number" id="totalScore" min="1" value="100" style="width:86px"></label>
 <label style="font-weight:800;color:#3d4a7a">限時（分） <input type="number" id="timeLimit" min="0" placeholder="不限" style="width:86px"></label>
-<label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="showFeedback" checked style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 即時顯示對錯</label>
+<label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="showFeedback" checked disabled style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 答完顯示大讚／失敗符號與正確答案</label>
 <label style="font-weight:800;color:#3d4a7a"><input type="checkbox" id="perfEnabled" style="width:18px;height:18px;vertical-align:-3px;accent-color:#5b9e6e"> 實作評分（排完語序再打手語）</label>
 <label style="font-weight:800;color:#3d4a7a">實作占比 <input type="number" id="perfPercent" min="0" max="100" value="30" style="width:70px"> %</label>
 </div>
@@ -325,7 +326,7 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 <section class="panel hide" id="waitEndPanel">
 <h2 style="text-align:center" id="waitEndTitle">已完成作答</h2>
 <p style="text-align:center;font-weight:700;color:#5a6a86" id="waitEndDesc">全班同學皆作答完畢或倒數時間結束後，統一統計並公佈成績與 TOP 5 榮譽榜。</p>
-<p class="qmeta" id="waitFinishCount"></p>
+<p class="qmeta" id="waitFinishCount"></p><div id="waitFeedback"></div>
 </section>
 
 <section class="panel hide" id="resultPanel">
@@ -1036,7 +1037,7 @@ async function historyAction(action,id){
 }
 
 /* ---------- 學生 ---------- */
-let me=null,examQs=[],answers=[],poolOrder=[],qi=0,waitTimer=null,submitted=false,roomMode="self",showFb=true,totalScore=100,orderMaxScore=100,perfEnabled=false,endTime=null,locked=false,myAnswers={},started=false,myTurnId=null;
+let me=null,examQs=[],answers=[],poolOrder=[],lockedQs=[],qi=0,waitTimer=null,submitted=false,roomMode="self",showFb=true,totalScore=100,orderMaxScore=100,perfEnabled=false,endTime=null,locked=false,myAnswers={},started=false,myTurnId=null;
 async function joinExam(){
   const code=$("jCode").value.trim(),cls=parseInt($("jClass").value,10),seat=parseInt($("jSeat").value,10),name=$("jName").value.trim();
   if(!/^\d{4}$/.test(code)){$("joinMsg").textContent="請輸入 4 位數字測驗代碼。";return;}
@@ -1100,14 +1101,15 @@ async function pollRoom(){
       }else if(room.currentStudentKey===me.key&&room.turnPhase==="signing"){
         submitted=true;
         $("waitEndTitle").textContent="請上台打手語 🤟";
-        $("waitEndDesc").textContent="語序排完了，請把剛才的句子打出手語。";
+        $("waitEndDesc").textContent="先看完下方正確答案，再把正確語序實作打出手語。";
         $("waitFinishCount").textContent=normArr(mine&&mine.turnQuestions).map(q=>q.zh).join("　");
         show("waitEndPanel");
       }else if(mine&&mine.done){
         submitted=true;
         $("waitEndTitle").textContent="已完成作答";
         $("waitEndDesc").textContent="已完成 ✓，等待全班同學輪流完成。";
-        $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
+        $("waitFeedback").innerHTML="";
+      $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
         show("waitEndPanel");
       }else{
         started=false;
@@ -1133,7 +1135,8 @@ async function pollRoom(){
       if(submitted){
         $("waitEndTitle").textContent="已完成作答";
         $("waitEndDesc").textContent="全班同學皆作答完畢或倒數時間結束後，統一統計並公佈成績與 TOP 5 榮譽榜。";
-        $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
+        $("waitFeedback").innerHTML="";
+      $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
         show("waitEndPanel");
         if(stats.allFinished)await fbPatch("/orderExamRooms/"+me.code+".json",{status:"ended"}).catch(()=>{});
       }
@@ -1150,7 +1153,7 @@ async function pollRoom(){
   }catch(e){}
 }
 function startAnswering(room){
-  started=true;submitted=false;locked=false;
+  started=true;submitted=false;locked=false;lockedQs=examQs.map(()=>false);
   answers=examQs.map((q,i)=>{
     const rec=myAnswers[i];
     if(rec&&rec.input){
@@ -1177,14 +1180,14 @@ function renderQ(){
   $("qBar").style.width=Math.round((qi+1)/examQs.length*100)+"%";
   $("qZh").textContent=q.zh;
   const placed=new Set(answers[qi]);
-  $("ansZone").innerHTML=answers[qi].length?answers[qi].map((ti,pos)=>'<button class="tok placed" data-pos="'+pos+'" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">點下方詞彙，或拖曳到這裡排序</span>';
+  $("ansZone").innerHTML=answers[qi].length?answers[qi].map((ti,pos)=>'<button class="tok placed" '+(lockedQs[qi]?'disabled ':'')+'data-pos="'+pos+'" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">點下方詞彙，或拖曳到這裡排序</span>';
   const rest=poolOrder[qi].filter(ti=>!placed.has(ti));
   $("poolZone").innerHTML=rest.length?rest.map(ti=>'<button class="tok" data-ti="'+ti+'">'+esc(q.toks[ti])+"</button>").join(""):'<span class="empty">詞彙都放上去了 ✓</span>';
   $("prevQ").classList.toggle("hide",roomMode==="sync");
   $("nextQ").classList.toggle("hide",roomMode==="sync");
   $("submitBtn").classList.toggle("hide",roomMode==="sync");
   $("submitCurrentBtn").classList.toggle("hide",roomMode!=="sync");
-  $("prevQ").disabled=qi===0;$("nextQ").disabled=qi===examQs.length-1;
+  $("clearQ").disabled=!!lockedQs[qi];$("prevQ").disabled=qi===0;$("nextQ").disabled=qi===examQs.length-1;
   $("submitBtn").textContent=roomMode==="rotate"?(qi===examQs.length-1?"排完了，打手語 🤟":"完成排語序"):qi===examQs.length-1?"✅ 檢查完畢，完成作答":"交卷";
   $("stuWaitingNext").classList.toggle("hide",!(roomMode==="sync"&&locked));
   updateFeedback();
@@ -1193,23 +1196,24 @@ function renderQ(){
 function currentOk(i){
   const q=examQs[i];return answers[i].length===q.toks.length&&answers[i].every((ti,j)=>q.toks[ti]===q.toks[j]);
 }
+function answerFeedback(ok,q,extra){
+  return '<div class="fbIcon" aria-hidden="true">'+(ok?"👍":"🤦")+'</div><div>'+(ok?"答對了！太棒了！":"再加油！")+'</div><div class="fbAnswer">正確語序：'+esc(q.toks.join("／"))+"</div>"+(extra?'<div>'+esc(extra)+"</div>":"");
+}
 function updateFeedback(){
   const fb=$("stuFeedback");const q=examQs[qi];
   const complete=answers[qi].length===q.toks.length;
-  if(roomMode==="rotate"){
-    if(complete){fb.className="feedback good";fb.textContent="排好了 ✓ 按「排完了，打手語 🤟」上台打出手語。";}
-    else fb.className="feedback hide";
-    return;
-  }
   if(roomMode==="sync"&&locked){
-    fb.className="feedback "+(showFb?(currentOk(qi)?"good":"bad"):"good");
-    fb.textContent=showFb?(currentOk(qi)?"✅ 答對了！太棒了！":"❌ 再加油！正確語序："+q.toks.join("／")):"已送出，等待老師切換下一題...";
+    const ok=currentOk(qi);
+    fb.className="feedback "+(ok?"good":"bad");
+    fb.innerHTML=answerFeedback(ok,q,"已送出，等待老師切換下一題...");
     return;
   }
-  if(showFb&&complete){
-    fb.className="feedback "+(currentOk(qi)?"good":"bad");
-    fb.textContent=currentOk(qi)?"✅ 答對了！太棒了！":"❌ 再加油！正確語序："+q.toks.join("／")+"（還可以改）";
-  }else fb.className="feedback hide";
+  if(complete){
+    if(roomMode==="rotate"){lockedQs[qi]=true;document.querySelectorAll("#ansZone .tok").forEach(el=>el.disabled=true);}
+    const ok=currentOk(qi);
+    fb.className="feedback "+(ok?"good":"bad");
+    fb.innerHTML=answerFeedback(ok,q,roomMode==="rotate"?"看完正確答案後，按「排完了，打手語 🤟」上台實作打手語。":"還可以改");
+  }else{fb.className="feedback hide";fb.innerHTML="";}
 }
 let progTimer=null;
 function saveProgress(){
@@ -1239,12 +1243,12 @@ function pushMyAnswers(){
 }
 function bindToks(){
   document.querySelectorAll("#poolZone .tok").forEach(el=>{
-    el.addEventListener("click",()=>{if(locked)return;answers[qi].push(+el.dataset.ti);renderQ();saveProgress();});
+    el.addEventListener("click",()=>{if(locked||lockedQs[qi])return;answers[qi].push(+el.dataset.ti);renderQ();saveProgress();});
   });
   document.querySelectorAll("#ansZone .tok").forEach(el=>{
     let startX=0,startY=0,moved=false;
     el.addEventListener("pointerdown",ev=>{
-      if(locked)return;
+      if(locked||lockedQs[qi])return;
       startX=ev.clientX;startY=ev.clientY;moved=false;
       try{el.setPointerCapture(ev.pointerId);}catch(e){}
       const move=e2=>{
@@ -1295,8 +1299,9 @@ async function finishExam(auto){
     submitted=true;locked=true;
     if(rotate){
       $("waitEndTitle").textContent="請上台打手語 🤟";
-      $("waitEndDesc").textContent="語序排完了，請把剛才的句子打出手語。";
+      $("waitEndDesc").textContent="先看完下方正確答案，再把正確語序實作打出手語。";
       $("waitFinishCount").textContent=examQs.map(q=>q.zh).join("　");
+      $("waitFeedback").innerHTML=detail.map((d,i)=>'<div class="feedback '+(d.ok?"good":"bad")+'">'+answerFeedback(d.ok,examQs[i],"看完正確答案後，請把正確語序實作打出手語。")+"</div>").join("");
       show("waitEndPanel");return;
     }
     if(auto)await fbPatch("/orderExamRooms/"+me.code+".json",{status:"ended"}).catch(()=>{});
@@ -1304,6 +1309,7 @@ async function finishExam(auto){
     if(room&&room.status==="ended"&&!(perfEnabled&&!(studentStats(room).list.find(s=>s.key===me.key)||{}).perfDone)){clearInterval(waitTimer);showResult(room);}
     else{
       const stats=studentStats(room||{questions:examQs,students:{}});
+      $("waitFeedback").innerHTML="";
       $("waitFinishCount").textContent="已完成 "+stats.finished+" / "+stats.list.length+" 人";
       show("waitEndPanel");
       if(stats.allFinished)await fbPatch("/orderExamRooms/"+me.code+".json",{status:"ended"}).catch(()=>{});
@@ -1321,21 +1327,22 @@ function showResult(room){
   const mine=stats.list.find(s=>s.key===me.key)||{score:0,correct:0,answers:myAnswers};
   const sorted=[...stats.list].sort((a,b)=>(b.score||0)-(a.score||0)||a.cls-b.cls||a.seat-b.seat);
   const rank=1+stats.list.filter(s=>(s.score||0)>(mine.score||0)).length;
+  const detail=mine.detail||examQs.map((q,i)=>{
+    const rec=(mine.answers||{})[i];
+    return {zh:q.zh,answer:q.toks.join("／"),mine:rec?rec.input:"",ok:!!(rec&&rec.isCorrect)};
+  });
+  const reviewHtml=detail.map((d,i)=>'<div class="review"><div><span class="reviewIcon" aria-hidden="true">'+(d.ok?"👍":"🤦")+'</span>'+(i+1)+". "+esc(d.zh)+' <span class="'+(d.ok?"right":"wrong")+'">'+(d.ok?"答對":"答錯")+'</span></div><div class="gloss">正確語序：'+esc(d.answer)+"</div>"+(d.ok?"":'<div>我的答案：'+esc(d.mine||"（未作答）")+"</div>")+"</div>").join("");
   if(roomMode==="rotate"){
     $("myScore").textContent="已完成 ✓";
     $("myScoreInfo").textContent=me.cls+" 班 "+me.seat+" 號 "+me.name+"・全班共 "+stats.list.length+" 人・成績由老師公布";
-    $("leaderBox").innerHTML="";$("reviewBox").innerHTML="";
+    $("leaderBox").innerHTML="";$("reviewBox").innerHTML=reviewHtml;
     show("resultPanel");
     return;
   }
   $("myScore").textContent=(mine.score||0)+" / "+totalScore+" 分";
   $("myScoreInfo").textContent=(perfEnabled?("語序分 "+(mine.orderScore||0)+" ＋ 實作分 "+(mine.perfDone?mine.perfScore:"未評")+"　"):"")+me.cls+" 班 "+me.seat+" 號 "+me.name+"・答對 "+(mine.correct||0)+" / "+examQs.length+" 題・全班共 "+stats.list.length+" 人・第 "+rank+" 名";
   $("leaderBox").innerHTML="<h2 style='margin-top:16px'>🏆 TOP 5 榮譽榜</h2>"+sorted.slice(0,5).map((s,i)=>'<div class="toprow"><span>'+(i+1)+". "+esc(s.cls)+" 班 "+esc(s.seat)+" 號 "+esc(s.name)+'</span><span>'+(s.score||0)+' 分</span></div>').join("");
-  const detail=mine.detail||examQs.map((q,i)=>{
-    const rec=(mine.answers||{})[i];
-    return {zh:q.zh,answer:q.toks.join("／"),mine:rec?rec.input:"",ok:!!(rec&&rec.isCorrect)};
-  });
-  $("reviewBox").innerHTML=detail.map((d,i)=>'<div class="review"><div>'+(i+1)+". "+esc(d.zh)+' <span class="'+(d.ok?"right":"wrong")+'">'+(d.ok?"✓ 答對":"✗ 答錯")+'</span></div><div class="gloss">正確語序：'+esc(d.answer)+"</div>"+(d.ok?"":'<div>我的答案：'+esc(d.mine||"（未作答）")+"</div>")+"</div>").join("");
+  $("reviewBox").innerHTML=reviewHtml;
   show("resultPanel");
   openTop5(room);
 }
@@ -1401,7 +1408,7 @@ $("csvBtn").onclick=downloadCsv;
 $("pdfBtn").onclick=printPdf;
 $("prevQ").onclick=()=>{if(qi>0){qi--;renderQ();}};
 $("nextQ").onclick=()=>{if(qi<examQs.length-1){qi++;renderQ();}};
-$("clearQ").onclick=()=>{if(locked)return;answers[qi]=[];renderQ();saveProgress();};
+$("clearQ").onclick=()=>{if(locked||lockedQs[qi])return;answers[qi]=[];renderQ();saveProgress();};
 $("submitCurrentBtn").onclick=()=>{recordCurrent(true);renderQ();};
 $("submitBtn").onclick=submitExam;
 $("drawTurnBtn").onclick=studentDrawTurn;
