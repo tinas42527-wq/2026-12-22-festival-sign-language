@@ -220,6 +220,7 @@ body.bgauto{background-size:220% 220%!important;animation:bgflow 24s ease infini
 </div>
 <div id="tabBank" class="hide">
 <p style="font-weight:700;color:#5a6a86;margin:4px 0 10px">先勾出題範圍單元（可跨冊多選；都不勾＝全部題目）。若再勾選個別題目，就以勾選的題目出題。題目會套用課本頁老師在雲端的修正，已刪除題不入考。</p>
+<div class="row" style="margin:0 0 10px;align-items:center"><span id="poolSyncInfo" style="font-weight:800;color:#5a6a86">尚未同步各冊題目</span><button class="btn" id="refreshPoolBtn">🔄 重新同步各冊題目</button></div>
 <div id="bookPick"></div>
 <div class="row"><span id="pickInfo" style="font-weight:800;color:#5a6a86"></span></div>
 <h2 style="margin-top:18px">個別勾選題目 <span id="selectedCount" style="font-size:15px;color:#5a6a86"></span></h2>
@@ -358,14 +359,18 @@ async function fbPut(path,val){const r=await fetch(FB+path,{method:"PUT",headers
 async function fbPatch(path,val){const r=await fetch(FB+path,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});if(!r.ok)throw new Error("儲存失敗 "+r.status);return r.json();}
 
 /* ---------- 教師選範圍 ---------- */
+let syncedPool=null,poolSyncedAt=0,poolSyncPromise=null,poolSyncFailed=false;
+function unitPoolCount(b,u){return syncedPool?syncedPool.filter(q=>q.b===+b&&q.u===+u).length:null;}
 function renderPick(){
+  const keep=new Set(pickedUnits().map(x=>x.b+"-"+x.u));
   let h="";
   Object.keys(DATA).forEach(b=>{
     h+='<div class="book b'+b+'"><div class="bookhead"><b>第'+b+'冊《'+esc(DATA[b].title)+'》</b>'
       +'<button class="btn" data-all="'+b+'">全選此冊</button><button class="btn" data-none="'+b+'">取消此冊</button></div><div class="units">';
     Object.keys(DATA[b].units).forEach(u=>{
       const un=DATA[b].units[u];
-      h+='<label class="unit" id="lab-'+b+'-'+u+'"><input type="checkbox" class="unitChk" data-b="'+b+'" data-u="'+u+'"><span>單元'+u+' '+esc(un.title)+'<small>'+un.qs.length+' 題</small></span></label>';
+      const cnt=unitPoolCount(b,u);
+      h+='<label class="unit" id="lab-'+b+'-'+u+'"><input type="checkbox" class="unitChk" data-b="'+b+'" data-u="'+u+'"'+(keep.has(b+"-"+u)?" checked":"")+'><span>單元'+u+' '+esc(un.title)+'<small>'+(cnt===null?"同步中…":cnt+" 題")+'</small></span></label>';
     });
     h+="</div></div>";
   });
@@ -378,21 +383,24 @@ function renderPick(){
 function pickedUnits(){return [...document.querySelectorAll(".unitChk:checked")].map(c=>({b:c.dataset.b,u:c.dataset.u}));}
 function pickInfo(){
   document.querySelectorAll(".unitChk").forEach(c=>$("lab-"+c.dataset.b+"-"+c.dataset.u).classList.toggle("on",c.checked));
-  const p=pickedUnits();let n=0;p.forEach(x=>n+=DATA[x.b].units[x.u].qs.length);
-  $("pickInfo").textContent=p.length?("出題範圍：已選 "+p.length+" 個單元，共 "+n+" 題"):"出題範圍：全部題目（400 題）";queueSettings();
+  const p=pickedUnits();let n=0;p.forEach(x=>n+=(unitPoolCount(x.b,x.u)||0));
+  $("pickInfo").textContent=!syncedPool?"出題範圍：同步各冊題目中…":(p.length?("出題範圍：已選 "+p.length+" 個單元，共 "+n+" 題"):("出題範圍：全部題目（"+syncedPool.length+" 題）"));queueSettings();
 }
 /* 套用課本頁老師在雲端的語序修正：gone=已刪除排除、valid=取代、deleted=還原預設 */
+let poolFetchFailures=0;
 async function buildPool(picked){
+  poolFetchFailures=0;
   const pools=await Promise.all(picked.map(async x=>{
     let edited={};
-    try{edited=await fbGet("/book"+x.b+"unit"+x.u+"Order.json")||{};}catch(e){edited={};}
+    try{edited=await fbGet("/book"+x.b+"unit"+x.u+"Order.json")||{};}catch(e){poolFetchFailures++;edited={};}
     if(Array.isArray(edited)){const o={};edited.forEach((v,i)=>{if(v)o[i]=v;});edited=o;}
     const out=[];
     DATA[x.b].units[x.u].qs.forEach((q,i)=>{
       const e=edited[i]||edited[String(i)];
       if(e&&e.gone)return;
       let zh=q.zh,toks=q.toks;
-      if(e&&typeof e.zh==="string"&&e.zh.trim()&&Array.isArray(e.toks)&&e.toks.length&&e.toks.every(t=>typeof t==="string"&&t.trim())){zh=e.zh.trim();toks=e.toks.map(t=>t.trim());}
+      const etoks=e?(Array.isArray(e.toks)?e.toks:(e.toks&&typeof e.toks==="object"?Object.keys(e.toks).sort((a,b)=>a-b).map(k=>e.toks[k]):null)):null;
+      if(e&&typeof e.zh==="string"&&e.zh.trim()&&etoks&&etoks.length&&etoks.every(t=>typeof t==="string"&&t.trim())){zh=e.zh.trim();toks=etoks.map(t=>t.trim());}
       toks=toks.filter(Boolean);
       if(toks.length>=2)out.push({id:x.b+"-"+x.u+"-"+i,zh:zh,toks:toks,b:+x.b,u:+x.u});
     });
@@ -402,26 +410,41 @@ async function buildPool(picked){
   pools.flat().forEach(q=>{const k=q.zh+"|"+q.toks.join(" ");if(!seen.has(k)){seen.add(k);pool.push(q);}});
   return pool;
 }
-let roomCode="",roomData=null,dashTimer=null,dashStudents=[],selectedQ=new Set(),poolCache=null,top5ShownFor="";
+let roomCode="",roomData=null,dashTimer=null,dashStudents=[],selectedQ=new Set(),top5ShownFor="";
 function allUnits(){const a=[];Object.keys(DATA).forEach(b=>Object.keys(DATA[b].units).forEach(u=>a.push({b:b,u:u})));return a;}
 function settings(){const mode=$("modeSelect").value;return{mode:mode,showFeedback:$("showFeedback").checked,perfEnabled:mode==="rotate"||$("perfEnabled").checked,perfPercent:Math.min(100,Math.max(0,parseInt($("perfPercent").value,10)||0)),totalScore:Math.max(1,parseInt($("totalScore").value,10)||100),timeLimitMinutes:Math.max(0,parseInt($("timeLimit").value,10)||0),count:Math.max(0,parseInt($("qCount").value,10)||0)};}
-async function fullPool(){if(!poolCache)poolCache=await buildPool(allUnits());return poolCache;}
-async function basePool(){
-  const pool=await fullPool();
+function poolSyncText(){const el=$("poolSyncInfo");if(!el)return;
+  el.textContent=poolSyncFailed?"⚠️ 同步各冊題目失敗，請按「重新同步」再試（未同步前不使用舊題目出題）":(syncedPool?("✓ 已同步各冊題目（共 "+syncedPool.length+" 題，已刪除題不入考）"+(poolSyncedAt?"・"+new Date(poolSyncedAt).toLocaleTimeString("zh-TW",{hour12:false}):"")):"同步各冊題目中…");}
+async function syncPool(force){
+  if(poolSyncPromise)return poolSyncPromise;
+  if(!force&&syncedPool&&Date.now()-poolSyncedAt<10000)return syncedPool;
+  poolSyncPromise=(async()=>{
+    const pool=await buildPool(allUnits());
+    if(poolFetchFailures>0){poolSyncFailed=true;poolSyncText();throw new Error("同步各冊題目失敗（"+poolFetchFailures+" 個單元讀不到），請檢查網路後重新同步");}
+    syncedPool=pool;poolSyncedAt=Date.now();poolSyncFailed=false;
+    const ids=new Set(pool.map(q=>q.id));[...selectedQ].forEach(id=>{if(!ids.has(id))selectedQ.delete(id);});
+    poolSyncText();renderPick();renderBank();
+    return pool;
+  })();
+  try{return await poolSyncPromise;}finally{poolSyncPromise=null;}
+}
+async function fullPool(force){return syncPool(!!force);}
+async function basePool(force){
+  const pool=await fullPool(force);
   if(selectedQ.size)return pool.filter(q=>selectedQ.has(q.id));
   const picked=pickedUnits();
   return picked.length?pool.filter(q=>picked.some(x=>+x.b===q.b&&+x.u===q.u)):pool;
 }
-async function questionsForExam(){
-  const base=await basePool();
+async function questionsForExam(force){
+  const base=await basePool(force);
   const want=settings().count;
   return shuffle(base).slice(0,want>0?Math.min(want,base.length):base.length);
 }
 function modeLabel(m){return m==="sync"?"同步控題":m==="rotate"?"個別輪流":"自主作答";}
-async function roomQuestions(){
+async function roomQuestions(force){
   const st=settings();
-  if(st.mode==="rotate"){const base=await basePool();return{qs:base,total:Math.max(1,st.count||1)};}
-  const qs=await questionsForExam();return{qs:qs,total:qs.length};
+  if(st.mode==="rotate"){const base=await basePool(force);return{qs:base,total:Math.max(1,st.count||1)};}
+  const qs=await questionsForExam(force);return{qs:qs,total:qs.length};
 }
 function updateSelectedBadge(){
   const n=selectedQ.size;
@@ -430,11 +453,12 @@ function updateSelectedBadge(){
 }
 function renderBank(){
   const kw=($("bankSearch").value||"").trim();
+  if(!syncedPool){$("bankList").innerHTML='<p style="font-weight:800;color:#6a7794">'+(poolSyncFailed?"同步失敗，請按上方「重新同步各冊題目」。":"同步各冊題目中…")+'</p>';updateSelectedBadge();return;}
   let h="";
   Object.keys(DATA).forEach(b=>{
     Object.keys(DATA[b].units).forEach(u=>{
       const un=DATA[b].units[u];
-      const items=un.qs.map((q,i)=>({q:q,i:i,id:b+"-"+u+"-"+i})).filter(x=>!kw||x.q.zh.includes(kw)||x.q.toks.join("／").includes(kw));
+      const items=syncedPool.filter(q=>q.b===+b&&q.u===+u).map(q=>({q:q,id:q.id})).filter(x=>!kw||x.q.zh.includes(kw)||x.q.toks.join("／").includes(kw));
       if(!items.length)return;
       const sel=items.filter(x=>selectedQ.has(x.id)).length;
       h+='<details class="unitbox"'+(kw||sel?" open":"")+'><summary>第'+b+'冊《'+esc(DATA[b].title)+'》單元'+u+' '+esc(un.title)+'（'+items.length+' 題'+(sel?"・已勾 "+sel:"")+'）</summary>'
@@ -479,7 +503,8 @@ function enterTeacher(){
     setTimeout(()=>document.getElementById("teacherPwInput").focus(),50);
     return;
   }
-  renderPick();renderBank();show("teacherPanel");
+  renderPick();renderBank();show("teacherPanel");poolSyncText();
+  syncPool(true).then(()=>{if(roomCode&&roomData&&roomData.status==="waiting")queueSettings();}).catch(e=>{$("teaMsg").className="msg";$("teaMsg").textContent=e.message;});
   if(!roomCode)createExam();
   else{showRoom(false);pollDash();}
 }
@@ -491,12 +516,13 @@ function switchTab(tab){
   $("tabBankBtn").classList.toggle("on",tab==="bank");
   $("tabHistoryBtn").classList.toggle("on",tab==="history");
   if(tab==="history")loadHistory(false);
+  if(tab==="bank")syncPool(true).then(()=>{if(roomCode&&roomData&&roomData.status==="waiting")queueSettings();}).catch(e=>{$("teaMsg").className="msg";$("teaMsg").textContent=e.message;});
 }
 async function createExam(){
   $("createExam").disabled=true;$("teaMsg").className="msg ok";$("teaMsg").textContent="建立房間、抓取題目中…";
   try{
     if(roomCode&&roomData)await saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
-    const rq=await roomQuestions();const qs=rq.qs;
+    const rq=await roomQuestions(true);const qs=rq.qs;
     if(!qs.length)throw new Error("目前沒有可出的題目，請先勾選單元或題目");
     let code="",ok=false;
     for(let t=0;t<12&&!ok;t++){
@@ -699,7 +725,7 @@ async function startExamFn(){
     const wasEnded=roomData&&roomData.status==="ended";
     let qs,total;
     if(wasEnded&&normArr(roomData.questions).length){qs=normArr(roomData.questions);total=roomData.total||qs.length;}
-    else{const rq=await roomQuestions();qs=rq.qs;total=rq.total;}
+    else{const rq=await roomQuestions(true);qs=rq.qs;total=rq.total;}
     if(!qs.length){alert("目前沒有可出的題目，請先勾選單元或題目！");return;}
     const turnOrder=st.mode==="rotate"?shuffle(studentStats(roomData||{}).list.filter(x=>!(wasEnded&&x.done&&x.perfDone)).map(x=>x.key)):null;
     const patch={status:"playing",currentIndex:0,questions:qs,total:total,mode:st.mode,showFeedback:st.showFeedback,perfEnabled:st.perfEnabled,perfPercent:st.perfPercent,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes,endTime:st.mode!=="rotate"&&st.timeLimitMinutes>0?Date.now()+st.timeLimitMinutes*60000:null,currentStudentKey:null,turnPhase:st.mode==="rotate"?"draw":null,turnId:null,turnEndTime:null,turnOrder:turnOrder,turnPos:st.mode==="rotate"?0:null,usedQIds:wasEnded?(roomData.usedQIds||null):null,awaitingMakeup:wasEnded?true:null,makeupBaseCount:wasEnded?studentStats(roomData).list.length:null};
@@ -707,7 +733,7 @@ async function startExamFn(){
     roomData=Object.assign({},roomData,patch);top5ShownFor="";
     saveHistorySnapshot(roomCode,roomData,true).catch(()=>{});
     $("qrOverlay").classList.add("hide");switchTab("monitor");await pollDash();
-  }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="開始失敗，請再按一次";}
+  }catch(e){$("teaMsg").className="msg";$("teaMsg").textContent="開始失敗："+(e&&e.message?e.message:"請再按一次");}
 }
 async function nextExamQuestion(){
   if(!roomData)return;
@@ -726,7 +752,7 @@ async function resetRoom(){
   try{
     const latest=await fbGet("/orderExamRooms/"+roomCode+".json").catch(()=>roomData);
     if(latest)await saveHistorySnapshot(roomCode,latest,true).catch(()=>{});
-    const rq=await roomQuestions();const qs=rq.qs;const st=settings();const createdAt=Date.now();
+    const rq=await roomQuestions(true);const qs=rq.qs;const st=settings();const createdAt=Date.now();
     const patch={status:"waiting",createdAt:createdAt,historyId:createdAt+"_"+roomCode,currentIndex:0,endTime:null,students:null,awaitingMakeup:null,makeupBaseCount:null,currentStudentKey:null,turnPhase:null,turnId:null,turnEndTime:null,usedQIds:null,turnOrder:null,turnPos:null,questions:qs,total:rq.total,mode:st.mode,showFeedback:st.showFeedback,perfEnabled:st.perfEnabled,perfPercent:st.perfPercent,totalScore:st.totalScore,timeLimitMinutes:st.timeLimitMinutes};
     await fbPatch("/orderExamRooms/"+roomCode+".json",patch);
     roomData=Object.assign({},roomData,patch);top5ShownFor="";
@@ -1415,6 +1441,9 @@ $("tabHistoryBtn").onclick=()=>switchTab("history");
 $("historyRefresh").onclick=()=>loadHistory(true);
 $("historySearch").addEventListener("input",renderHistory);
 $("bankSearch").addEventListener("input",renderBank);
+$("refreshPoolBtn").onclick=()=>{syncPool(true).then(()=>{if(roomCode&&roomData&&roomData.status==="waiting")queueSettings();$("teaMsg").className="msg ok";$("teaMsg").textContent="✓ 已重新同步各冊題目";}).catch(e=>{$("teaMsg").className="msg";$("teaMsg").textContent=e.message;});};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("teacherPanel").classList.contains("hide")&&roomData&&roomData.status==="waiting")syncPool(false).then(()=>queueSettings()).catch(()=>{});});
+window.addEventListener("focus",()=>{if(!$("teacherPanel").classList.contains("hide")&&roomData&&roomData.status==="waiting")syncPool(false).then(()=>queueSettings()).catch(()=>{});});
 $("selectAllQ").onclick=()=>{document.querySelectorAll(".qChk").forEach(c=>selectedQ.add(c.dataset.id));renderBank();queueSettings();};
 $("clearSelectedQ").onclick=()=>{selectedQ.clear();renderBank();queueSettings();};
 function syncModeUi(){
