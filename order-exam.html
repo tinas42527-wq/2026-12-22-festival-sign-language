@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>手語語序考試</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(150deg,#f7f3d8,#eef6df 30%,#e3f0fb 62%,#ece4fa);color:#333a4d;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#e8f3fc,#eef6fd 55%,#f4f9fd);color:#333a4d;min-height:100vh}
 main{max-width:920px;margin:0 auto;padding:10px 14px 64px}
 .back{display:inline-block;font-size:13px;font-weight:700;color:#4a5a8a;text-decoration:none;background:rgba(255,255,255,.75);border:1.5px solid #d8def2;border-radius:999px;padding:4px 12px;margin:4px 0 10px}
 .hero{border-radius:26px;padding:20px;text-align:center;background:linear-gradient(135deg,#fdf6d8,#eef6df 45%,#e3f0fb 75%,#ece4fa);border:2px solid #fff;box-shadow:0 12px 30px rgba(62,67,119,.14);margin-bottom:14px}
@@ -75,14 +75,13 @@ details.unitbox summary{font-weight:900;color:#2f3570;cursor:pointer}
 .feedback.bad{background:#fdecec;color:#a33;border:2px solid #f2c1c1}
 .toprow{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:13px;background:#f4f7fd;margin:6px 0;font-weight:800}
 @media(max-width:640px){.btn{height:32px;font-size:13.5px;padding:0 13px}.panel{padding:15px}.tok{font-size:19px;padding:10px 15px}table{font-size:13.5px}}
-</style></head><body><main>
+.entry{max-width:768px;margin:0 auto;padding:28px 0 8px}.entryHead{text-align:center;margin-bottom:40px}.entryBadge{display:inline-block;padding:4px 12px;border-radius:999px;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:800;margin-bottom:12px}.entryHead h1{font-size:30px;font-weight:900;color:#1e293b;margin:0 0 12px}.entryHead p{margin:0;color:#475569;font-size:16px;line-height:1.65}.entryGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.entryCard{background:#fff;border:2px solid transparent;border-radius:16px;padding:32px;text-align:left;box-shadow:0 1px 3px rgba(15,23,42,.08);cursor:pointer;font-family:inherit;transition:border-color .15s,box-shadow .15s}.entryCard:hover{box-shadow:0 4px 14px rgba(15,23,42,.12)}.entryCard.stu:hover{border-color:#14b8a6}.entryCard.tea:hover{border-color:#f59e0b}.entryTop{display:flex;align-items:center;gap:16px;margin-bottom:20px}.entryIcon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px}.entryCard.stu .entryIcon{background:#f0fdfa}.entryCard.tea .entryIcon{background:#fffbeb}.entryCard h2{font-size:20px;color:#1e293b;margin:0}.entryCard p{margin:0;color:#64748b;font-size:14px;line-height:1.7}.entryGo{display:inline-block;margin-top:20px;font-size:14px;font-weight:800}.entryCard.stu .entryGo{color:#0d9488}.entryCard.tea .entryGo{color:#d97706}@media(max-width:640px){.entry{padding-top:14px}.entryHead{margin-bottom:26px}.entryHead h1{font-size:27px}.entryGrid{grid-template-columns:1fr;gap:16px}.entryCard{padding:24px}}</style></head><body><main>
 <a class="back" href="portal.html">←回總入口</a>
-<div class="hero"><h1>手語語序考試</h1><p class="sub">題目來自第7–10冊課本各單元語序練習，拖曳詞彙排成正確手語語序</p></div>
-
-<section class="panel" id="homePanel">
-<div class="bigbtns">
-<button class="bigbtn tea" id="goTeacher">👩‍🏫 教師開考<small>選冊別單元・產生代碼與 QR</small></button>
-<button class="bigbtn stu" id="goStudent">✏️ 學生加入<small>輸入代碼・拖曳排序作答</small></button>
+<section class="entry" id="homePanel">
+<div class="entryHead"><span class="entryBadge">雲端同步教室</span><h1>請選擇您的身分進入測驗</h1><p>老師選第7–10冊課本各單元語序題，設定題數、總分與考試時間後，全班輸入 4 位數代碼即可同步作答。</p></div>
+<div class="entryGrid">
+<button class="entryCard stu" id="goStudent"><span class="entryTop"><span class="entryIcon">🎓</span><h2>我是學生</h2></span><p>輸入老師提供的 4 位數測驗代碼與班級、座號、姓名，進入等待大廳，拖曳詞彙排成正確手語語序。</p><span class="entryGo">加入測驗 →</span></button>
+<button class="entryCard tea" id="goTeacher"><span class="entryTop"><span class="entryIcon">🧑‍🏫</span><h2>我是老師</h2></span><p>建立測驗房間、選冊別單元與題目、控時測驗，並匯出成績 CSV／PDF。</p><span class="entryGo">進入主控台 →</span></button>
 </div>
 </section>
 
